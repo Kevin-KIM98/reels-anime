@@ -18,7 +18,7 @@
 | 항목 | 넣을 값 |
 | --- | --- |
 | 사진 | `assets/brand/profile.png` (1080×1080, 원형으로 잘려도 얼굴·모자 유지) |
-| 이름 (검색에 걸림, 64자) | `Adam | The Reborn Kid Archmage` |
+| 이름 (검색에 걸림, 64자) | `Adam · The Reborn Kid Archmage` |
 | 사용자 이름 | `pocket.fantasy` |
 | 소개 (150자) | 아래 3안 중 하나 |
 | 링크 | 지금은 비워 둔다 |
