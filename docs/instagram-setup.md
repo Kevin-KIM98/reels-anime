@@ -1,0 +1,107 @@
+# 인스타그램 계정 만들기·연결 가이드 (@pocket.fantasy)
+
+작업지시서 11장 '영주' 체크리스트를 순서대로 풀어 쓴 문서다. 앱 메뉴 이름은 버전에 따라 조금 다를 수 있다.
+토큰·앱 시크릿은 채팅과 저장소 파일에 쓰지 않는다. GitHub Secrets에만 넣는다.
+
+## 1. 계정 만들기 (휴대폰 인스타 앱)
+
+1. 앱 실행 → **새 계정 만들기**.
+2. 가입 수단은 **채널 전용 새 이메일**을 권장한다. 개인 번호·개인 이메일과 분리해 두면 나중에 관리를 넘기거나 복구하기 쉽다.
+3. 생년월일은 실제 성인 날짜로 넣는다. 미성년 계정은 일부 기능(수익화 등)이 막힌다.
+4. 사용자 이름: `pocket.fantasy`. 이미 쓰이고 있으면 `pocket.fantasy.tv`, `pocketfantasy.daily` 순으로 시도하고, 정해진 이름을 Claude에게 알려 `config/channel.yaml`의 `account_handle`을 고친다.
+5. 비밀번호를 정하고 가입한다. 바로 **2단계 인증**을 켠다: 설정 → 계정 센터 → 비밀번호 및 보안 → 2단계 인증 → 인증 앱(권장).
+
+## 2. 프로필 꾸미기
+
+프로필 → **프로필 편집**.
+
+| 항목 | 넣을 값 |
+| --- | --- |
+| 사진 | `assets/brand/profile.png` (1080×1080, 원형으로 잘려도 얼굴·모자 유지) |
+| 이름 (검색에 걸림, 64자) | `Adam｜회귀한 꼬마 대마법사` |
+| 사용자 이름 | `pocket.fantasy` |
+| 소개 (150자) | 아래 3안 중 하나 |
+| 링크 | 지금은 비워 둔다 |
+| 성별·대명사 | 비워 둔다 |
+
+**소개 추천안**
+
+A (세계관형, 추천)
+```
+마왕을 죽인 대마법사, 일곱 살로 회귀했다.
+마왕이 돌아오기까지 3,650일 🧙‍♂️
+매일 밤 9시 새 이야기 | English VO + 한글 자막
+```
+
+B (짧고 영어 강조)
+```
+Reborn as a 7-year-old mage. 3,650 days left.
+회귀한 꼬마 대마법사의 30초 판타지
+매일 21:00 🌙
+```
+
+C (시청자 행동 유도)
+```
+일곱 살 몸에 갇힌 대마법사 Adam
+매일 밤 9시, 30초 회귀 판타지
+다음 화가 궁금하면 팔로우 ✨
+```
+
+## 3. 프로페셔널 계정으로 바꾸기
+
+1. 프로필 → 오른쪽 위 ☰ → **설정 및 활동** → **계정 유형 및 도구** → **프로페셔널 계정으로 전환**.
+2. 카테고리: **디지털 크리에이터** (또는 '엔터테인먼트 웹사이트').
+3. 유형: **크리에이터** 선택. 비즈니스도 API 게시는 되지만, 크리에이터가 음악·인사이트 면에서 이 채널에 맞는다.
+4. 연락처 정보 표시는 끈다(개인 이메일 노출 방지).
+
+## 4. Facebook 페이지 만들기·연결
+
+중요: 페이지는 **나중에 Meta 개발자 앱을 만들 Facebook 계정**으로 만든다. 다른 계정이 관리하는 페이지는 토큰 창에 나타나지 않는다.
+
+1. Facebook(PC 권장) → 페이지 → **새 페이지 만들기**.
+   - 이름 `Pocket Fantasy`, 카테고리 `디지털 크리에이터`, 소개는 2장 A안 첫 줄.
+2. 페이지 → 설정 → **연결된 계정** → Instagram → 연결 → `pocket.fantasy`로 로그인.
+3. 연결 후 같은 화면에서 **연결된 인스타 계정 이름이 `pocket.fantasy`인지 꼭 확인**한다. 브라우저에 로그인된 다른 인스타 계정이 대신 연결된 사례가 있다.
+4. 'Page Publishing Authorization(페이지 게시 승인)' 안내가 나오면 본인 확인을 끝낸다.
+
+## 5. Meta 개발자 앱과 토큰
+
+1. https://developers.facebook.com → 같은 Facebook 계정으로 로그인 → **앱 만들기**.
+2. 이용 사례: **Instagram에서 메시지 및 콘텐츠 관리**.
+3. **Facebook 로그인이 포함된 API 설정** 탭을 연다(기본 'Instagram 로그인' 탭이 아님).
+4. 권한 7개를 추가한다:
+   `instagram_basic` · `instagram_content_publish` · `pages_show_list` · `pages_read_engagement` · `business_management` · `instagram_manage_insights` · `instagram_manage_comments`
+5. 앱 설정 → 기본 설정 → **개인정보처리방침 URL** 입력 (7장 공개 사이트에 `privacy.html`을 올려 쓸 수 있다. 필요하면 Claude가 만든다).
+6. 앱은 **게시하지 않는다(개발 모드 유지)**. 내 계정에만 올리므로 앱 심사가 필요 없다.
+7. **비즈니스용 Facebook 로그인 → 구성 만들기**: 사용자 액세스 토큰, 위 권한 7개 포함. 구성이 없으면 다음 단계 버튼이 비활성이다.
+8. **그래프 API 탐색기** → 앱·구성 선택 → **Generate Access Token** → 페이지와 `pocket.fantasy` 체크 → 허용 → 단기 토큰.
+9. 단기 토큰 → 장기 사용자 토큰 → **페이지 토큰(만료 없음)** 으로 교환한다.
+   - 확인: `me/accounts?fields=id,name,instagram_business_account{id,username}` → username이 `pocket.fantasy`인 항목의 `instagram_business_account.id` = **IG_USER_ID**
+   - 교환·페이지 토큰 추출은 Claude가 안내한다. 토큰 문자열은 채팅에 붙여 넣지 않는다.
+
+## 6. GitHub Secrets 넣기
+
+GitHub `Kevin-KIM98/reels-anime` → Settings → Secrets and variables → Actions → **New repository secret**
+
+- `IG_ACCESS_TOKEN` = 페이지 토큰
+- `IG_USER_ID` = 5-9의 숫자 ID
+
+## 7. 공개 폴더(site/) 배포 — Cloudflare Pages 예시
+
+1. https://dash.cloudflare.com → Workers & Pages → 만들기 → Pages → **Git에 연결** → `reels-anime` 저장소 선택.
+2. 프로덕션 브랜치 `main`, 빌드 명령 비움, **빌드 출력 디렉터리 `site`**.
+3. 배포가 끝나면 주소(예: `https://reels-anime.pages.dev`)를 Claude에게 알려준다 → `tools/ig_config.json`의 `public_base`가 `<주소>/ig`가 된다.
+
+## 8. Claude에게 알려줄 것 (토큰은 제외)
+
+- 확정된 사용자 이름
+- 프로페셔널 전환·페이지 연결 완료 여부
+- Cloudflare Pages 주소
+- Secrets 2개 입력 완료 여부
+
+그 뒤 Claude가 게시 도구 4개를 붙이고 `check`로 연결을 확인한 뒤, 승인된 편을 21:00에 게시하도록 설정한다.
+
+## 9. 게시 후 할 일
+
+- 1화는 프로필 상단에 **고정**한다(게시물 ⋯ → 프로필에 고정).
+- AI 레이블: 그림·영상은 코드로 그렸고 음성은 TTS다. 표기 여부는 영주가 정한다(API로는 켤 수 없어 앱에서 수정).
