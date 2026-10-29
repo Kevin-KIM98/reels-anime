@@ -18,33 +18,33 @@
 | 항목 | 넣을 값 |
 | --- | --- |
 | 사진 | `assets/brand/profile.png` (1080×1080, 원형으로 잘려도 얼굴·모자 유지) |
-| 이름 (검색에 걸림, 64자) | `Adam｜회귀한 꼬마 대마법사` |
+| 이름 (검색에 걸림, 64자) | `Adam | The Reborn Kid Archmage` |
 | 사용자 이름 | `pocket.fantasy` |
 | 소개 (150자) | 아래 3안 중 하나 |
 | 링크 | 지금은 비워 둔다 |
 | 성별·대명사 | 비워 둔다 |
 
-**소개 추천안**
+**소개 추천안 (영어)**
 
 A (세계관형, 추천)
 ```
-마왕을 죽인 대마법사, 일곱 살로 회귀했다.
-마왕이 돌아오기까지 3,650일 🧙‍♂️
-매일 밤 9시 새 이야기 | English VO + 한글 자막
+Killed the Demon King. Woke up 7 years old. 🧙‍♂️
+3,650 days until he returns.
+New episode nightly · English VO + Korean subs
 ```
 
-B (짧고 영어 강조)
+B (짧고 간결)
 ```
-Reborn as a 7-year-old mage. 3,650 days left.
-회귀한 꼬마 대마법사의 30초 판타지
-매일 21:00 🌙
+A grand mage reborn in a kid's body.
+10 years to get strong again.
+30-sec fantasy, daily at 9 PM KST 🌙
 ```
 
-C (시청자 행동 유도)
+C (팔로우 유도)
 ```
-일곱 살 몸에 갇힌 대마법사 Adam
-매일 밤 9시, 30초 회귀 판타지
-다음 화가 궁금하면 팔로우 ✨
+Adam, the archmage stuck in a 7-year-old body.
+Daily 30-second regression fantasy.
+Follow to see what happens next ✨
 ```
 
 ## 3. 프로페셔널 계정으로 바꾸기
@@ -59,7 +59,7 @@ C (시청자 행동 유도)
 중요: 페이지는 **나중에 Meta 개발자 앱을 만들 Facebook 계정**으로 만든다. 다른 계정이 관리하는 페이지는 토큰 창에 나타나지 않는다.
 
 1. Facebook(PC 권장) → 페이지 → **새 페이지 만들기**.
-   - 이름 `Pocket Fantasy`, 카테고리 `디지털 크리에이터`, 소개는 2장 A안 첫 줄.
+   - Page name `Pocket Fantasy`, category `Digital creator`, intro `Killed the Demon King. Woke up 7 years old.`
 2. 페이지 → 설정 → **연결된 계정** → Instagram → 연결 → `pocket.fantasy`로 로그인.
 3. 연결 후 같은 화면에서 **연결된 인스타 계정 이름이 `pocket.fantasy`인지 꼭 확인**한다. 브라우저에 로그인된 다른 인스타 계정이 대신 연결된 사례가 있다.
 4. 'Page Publishing Authorization(페이지 게시 승인)' 안내가 나오면 본인 확인을 끝낸다.
