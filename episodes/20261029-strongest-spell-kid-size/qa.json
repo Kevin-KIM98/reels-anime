@@ -1,0 +1,83 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.64s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.0 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "11 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 29.24s vs audio 29.24s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 177"
+    }
+  ],
+  "manual": [
+    {
+      "check": "representative_frames",
+      "pass": true,
+      "detail": "S01~S09 대표 프레임 확인: 얼굴·글자 잘림 없음, 캐릭터 색·비율 시트와 일치"
+    },
+    {
+      "check": "safe_area",
+      "pass": true,
+      "detail": "자막 중심 x=470, 오른쪽 15%·하단 20% 침범 없음. 화면 글자(10 YEARS, BONK!, 3,650 DAYS, DAY 1) 상단 8% 아래"
+    },
+    {
+      "check": "subtitle_korean",
+      "pass": true,
+      "detail": "맞춤법·반말 통일 확인"
+    },
+    {
+      "check": "topic_overlap_14d",
+      "pass": true,
+      "detail": "최근 14일 게시물 없음"
+    },
+    {
+      "note": "S03 후반: Adam 등장(걷기)이 약 1.5초 걸려 잠깐 빈 들판이 보임 — 실패 아님, 영주 판단"
+    },
+    {
+      "note": "1차 렌더 음량 -15.5 LUFS 실패 → 음량 보정 방식 수정 후 1회 재렌더로 통과"
+    }
+  ]
+}
