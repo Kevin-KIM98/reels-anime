@@ -29,7 +29,7 @@ art_style: "두꺼운 외곽선 + 단색 면, 밤하늘 톤 배경, 빛 효과�
 voice:
   engine: kokoro                     # 고정 (무료)
   voice_id: af_heart                 # 2026-10-29 영주 요청으로 여성 목소리로 변경 (이전 am_michael)
-  speed: 0.95
+  speed: 0.88                        # 2026-10-29 영주 요청 (이전 0.95)
 
 music: none                          # none 또는 assets/music/ 안의 파일명 (사용 권리 있는 곡만)
 

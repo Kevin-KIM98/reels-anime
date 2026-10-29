@@ -22,7 +22,7 @@ window.seek = (t) => {
   } else {
     const u = t - cut, d = Math.max(0.5, c.dur - cut);
     s = W.field(t);
-    const p = W.seg(u, 0, d * 0.85);
+    const p = 0.35 + 0.65 * W.seg(u, 0, Math.min(0.9, d * 0.85)); // 화면 가장자리에서 바로 보이게 시작
     s += Adam.shadow({ pose: "enter", p, x: 460, y: 1200, scale: 1.6 });
     s += Adam.svg({ expression: "happy", pose: "enter", p, wand: true, mouth: W.lip(null), x: 460, y: 1200, scale: 1.6 });
   }
