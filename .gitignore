@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# reels-anime
+tools/.ig_env
+episodes/*/frames/
+node_modules/
+.cache/
+.DS_Store

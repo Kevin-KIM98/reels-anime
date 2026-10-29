@@ -1,0 +1,41 @@
+# 채널 설정 — 작업지시서 2장
+# TODO 항목을 모두 채우기 전에는 Claude가 제작을 시작하지 않는다.
+
+platform: instagram_reels            # 고정
+narration_language: en               # 고정
+subtitle_language: ko                # 고정 (화면에 번인)
+on_screen_text_language: en          # 고정
+
+video:
+  width: 1080                        # 고정
+  height: 1920                       # 고정
+  fps: 30                            # 고정
+  length_seconds: TODO               # 권장 30~60
+
+account_handle: TODO                 # 예: "@..."
+audience: TODO                       # 예: 영어 표현을 익히고 싶은 한국 20~30대
+topic_scope: TODO                    # 예: 생활 썰, 교훈 우화, 반전 스토리
+korean_speech_style: TODO            # 반말 또는 존댓말 (채널 전체 고정)
+show_english_line_in_subtitle: TODO  # true/false — 한글 자막 위에 영어 문장 작게 표시
+
+main_character:
+  name: TODO
+  personality: TODO                  # 한 줄
+  colors: TODO                       # 2~3개, 예: ["#F4B6C2", "#2E2E3A"]
+
+art_style: TODO                      # 예: 두꺼운 외곽선 + 단색 면, 파스텔 톤
+
+voice:
+  engine: kokoro                     # 고정 (무료)
+  voice_id: TODO                     # 샘플 3개 들어보고 선택 (예: af_heart, am_michael)
+  speed: 0.95
+
+music: TODO                          # none 또는 assets/music/ 안의 파일명 (사용 권리 있는 곡만)
+
+schedule:
+  posts_per_day: 1
+  post_time_kst: TODO                # 예: "21:00"
+
+hashtags:
+  fixed: TODO                        # 최대 5개, 예: ["#영어공부"]
+  max_total: 5
