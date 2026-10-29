@@ -13,7 +13,7 @@
     hipL: [-20, -66], hipR: [20, -66], hatBrim: [0, -318],
   };
   const EXPRESSIONS = ["neutral", "happy", "surprised", "sad", "angry", "embarrassed"];
-  const POSES = ["stand", "walk", "wave", "look", "jump", "enter", "exit"];
+  const POSES = ["stand", "walk", "wave", "look", "jump", "enter", "exit", "cast", "carve"];
 
   const TAU = Math.PI * 2;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -52,6 +52,16 @@
         q.sy = 1 - 0.1 * k; q.armL = q.armR = 30;
       }
       q.sx = 1 + (1 - q.sy) * 0.5;
+    } else if (name === "cast") { // 주문 외우기: 0~0.3 지팡이를 들어 올리고, 이후 떨며 버틴다
+      const k = easeOut(clamp01(p / 0.3));
+      q.armR = 8 + 127 * k + (p > 0.3 ? Math.sin(TAU * 6 * p) * 3 : 0);
+      q.armL = 8 + 32 * k;
+      q.head = -3 * k;
+      q.dy = 0;
+    } else if (name === "carve") { // 새기기: 오른쪽 벽을 지팡이로 긁는다
+      q.armR = 85 + Math.sin(TAU * 4 * p) * 15;
+      q.head = 6;
+      q.eyeX = 8;
     } else if (name !== "stand") {
       throw new Error("unknown pose: " + name);
     }
@@ -150,16 +160,17 @@
       `<ellipse cx="0" cy="${by}" rx="122" ry="22" ${st(C.robe)}/></g>`;
   }
 
-  // opts: expression, pose, p(0~1 동작 위상), mouth(null|0|1|2 립싱크), wand, x, y, scale, flip
+  // opts: expression, pose, p(0~1 동작 위상; cast·carve는 지팡이 자동), mouth(null|0|1|2 립싱크), wand, x, y, scale, flip
   function svg(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, wand: false, x: 0, y: 0, scale: 1, flip: false }, opts);
     const q = pose(o.pose, clamp01(o.p));
+    const wand = o.wand || o.pose === "cast" || o.pose === "carve";
     const [nx, ny] = PIVOT.neck;
     const sx = o.scale * (o.flip ? -1 : 1);
     return `<g transform="translate(${o.x + q.dx * o.scale} ${o.y + q.dy * o.scale}) scale(${sx} ${o.scale}) scale(${q.sx} ${q.sy})">` +
       leg(PIVOT.hipL[0], q.liftL) + leg(PIVOT.hipR[0], q.liftR) +
       body() +
-      arm(-1, q.armL, false) + arm(1, q.armR, o.wand) +
+      arm(-1, q.armL, false) + arm(1, q.armR, wand) +
       `<g transform="rotate(${q.head} ${nx} ${ny})">${head(o.expression, o.mouth, q.eyeX)}</g>` +
       `</g>`;
   }

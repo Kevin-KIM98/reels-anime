@@ -46,16 +46,18 @@
 
   // 2줄: 동작 6개
   s += label(RX, 425, "POSES", 26, "start");
-  const poses = [["stand", 0], ["walk", 0.25], ["wave", 0.1], ["look", 0.25], ["jump", 0.5], ["enter", 0.6]];
+  const poses = [["stand", 0], ["walk", 0.25], ["wave", 0.1], ["look", 0.25], ["jump", 0.5], ["enter", 0.6], ["cast", 0.6], ["carve", 0.1]];
+  const PW = 1220 / poses.length;
   poses.forEach(([name, p], i) => {
-    const x = RX + i * CW;
-    s += card(x, 441, CW - 13, 380);
+    const x = RX + i * PW;
+    s += card(x, 441, PW - 10, 380);
     let inner = `<line x1="-200" y1="0" x2="200" y2="0" stroke="#DDD6F3" stroke-width="6"/>` + A.shadow({ pose: name, p });
     if (name === "enter") inner += `<path d="M-200 -120 h60 M-200 -200 h80 M-200 -280 h50" stroke="#C9BFEA" stroke-width="10" stroke-linecap="round"/>`;
-    const expr = name === "jump" ? "happy" : name === "look" ? "surprised" : name === "wave" ? "happy" : "neutral";
+    if (name === "carve") inner += `<rect x="150" y="-420" width="60" height="420" fill="#C9A27E" stroke="${C.line}" stroke-width="6"/>`;
+    const expr = { jump: "happy", look: "surprised", wave: "happy", cast: "angry" }[name] || "neutral";
     inner += A.svg({ pose: name, p, expression: expr });
-    s += crop(x + 5, 451, 180, 320, "-200 -640 400 680", inner);
-    s += label(x + (CW - 13) / 2, 800, name === "enter" ? "enter / exit" : name);
+    s += crop(x + 4, 451, PW - 18, 320, "-200 -640 400 680", inner);
+    s += label(x + (PW - 10) / 2, 800, name === "enter" ? "enter / exit" : name, 20);
   });
 
   // 3줄: 립싱크, 팔레트, 관절
