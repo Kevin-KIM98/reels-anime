@@ -10,7 +10,7 @@ video:
   width: 1080                        # 고정
   height: 1920                       # 고정
   fps: 30                            # 고정
-  length_seconds: 35                 # 권장 30~60 (약 80단어)
+  length_seconds: 30                 # 권장 30~60 (약 70단어)
 
 account_handle: "@pocket.fantasy"
 audience: "판타지 이야기를 즐기는 한국 20대"
@@ -28,7 +28,7 @@ art_style: "두꺼운 외곽선 + 단색 면, 밤하늘 톤 배경, 빛 효과�
 
 voice:
   engine: kokoro                     # 고정 (무료)
-  voice_id: am_michael               # 영주 선택. 샘플(am_michael, bm_george, af_heart) 비교 후 최종 확인
+  voice_id: am_michael               # 샘플 3개 비교 후 영주 확정 (2026-10-29)
   speed: 0.95
 
 music: none                          # none 또는 assets/music/ 안의 파일명 (사용 권리 있는 곡만)
