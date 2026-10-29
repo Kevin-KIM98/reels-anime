@@ -167,7 +167,7 @@ venv.bak/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site  (reels-anime: site/ is the public upload folder, keep it tracked)
 
 # mypy
 .mypy_cache/
