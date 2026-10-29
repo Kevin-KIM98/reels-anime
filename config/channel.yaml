@@ -12,7 +12,7 @@ video:
   fps: 30                            # 고정
   length_seconds: 35                 # 권장 30~60 (약 80단어)
 
-account_handle: TODO                 # 예: "@..."
+account_handle: "@pocket.fantasy"
 audience: "판타지 이야기를 즐기는 한국 20대"
 topic_scope: "판타지 소설풍 짧은 이야기 — 마법, 무협, 시간이동 등"
 korean_speech_style: 반말            # 채널 전체 고정
@@ -28,14 +28,14 @@ art_style: "두꺼운 외곽선 + 단색 면, 밤하늘 톤 배경, 빛 효과�
 
 voice:
   engine: kokoro                     # 고정 (무료)
-  voice_id: TODO                     # 샘플 3개 들어보고 선택 (예: af_heart, am_michael)
+  voice_id: am_michael               # 영주 선택. 샘플(am_michael, bm_george, af_heart) 비교 후 최종 확인
   speed: 0.95
 
 music: TODO                          # none 또는 assets/music/ 안의 파일명 (사용 권리 있는 곡만)
 
 schedule:
   posts_per_day: 1
-  post_time_kst: TODO                # 예: "21:00"
+  post_time_kst: "21:00"
 
 hashtags:
   fixed: TODO                        # 최대 5개, 예: ["#영어공부"]
