@@ -56,13 +56,19 @@ Follow to see what happens next ✨
 
 ## 4. Facebook 페이지 만들기·연결
 
-중요: 페이지는 **나중에 Meta 개발자 앱을 만들 Facebook 계정**으로 만든다. 다른 계정이 관리하는 페이지는 토큰 창에 나타나지 않는다.
+중요: 페이지는 **나중에 Meta 개발자 앱을 만들 Facebook 계정**으로 만든다. 다른 계정이 관리하는 페이지는 토큰 창에 나타나지 않는다. PC 크롬 권장.
 
-1. Facebook(PC 권장) → 페이지 → **새 페이지 만들기**.
-   - Page name `Pocket Fantasy`, category `Digital creator`, intro `Killed the Demon King. Woke up 7 years old.`
-2. 페이지 → 설정 → **연결된 계정** → Instagram → 연결 → `pocket.fantasy`로 로그인.
-3. 연결 후 같은 화면에서 **연결된 인스타 계정 이름이 `pocket.fantasy`인지 꼭 확인**한다. 브라우저에 로그인된 다른 인스타 계정이 대신 연결된 사례가 있다.
-4. 'Page Publishing Authorization(페이지 게시 승인)' 안내가 나오면 본인 확인을 끝낸다.
+1. https://www.facebook.com 에 그 계정으로 로그인.
+2. 페이지 만들기: https://www.facebook.com/pages/create
+   - Page name `Pocket Fantasy`, category `Digital creator`(디지털 크리에이터), bio `Killed the Demon King. Woke up 7 years old.` → **페이지 만들기**
+   - 다음 단계: 연락처·위치·WhatsApp·친구 초대는 건너뛰기, 프로필 사진은 `assets/brand/profile.png` → **완료**
+3. 페이지로 전환: 오른쪽 위 내 사진 → `Pocket Fantasy` 선택.
+4. 인스타 연결(페이지로 전환한 상태): https://www.facebook.com/settings/?tab=linked_profiles
+   → Instagram → **연결** → 안내 확인 → 인스타 로그인 창에서 `pocket.fantasy`로 로그인.
+   - 브라우저에 다른 인스타 계정이 로그인돼 있으면 먼저 https://www.instagram.com 에서 로그아웃하거나 시크릿 창에서 한다.
+   - 대안: Meta Business Suite https://business.facebook.com → 설정 → 계정 → Instagram 계정 → 연결.
+5. 확인: 같은 연결된 계정 화면에 `pocket.fantasy`가 보이고, 인스타 앱 프로필 편집 → '페이지'에 `Pocket Fantasy`가 보이면 완료.
+6. '페이지 게시 승인(Page Publishing Authorization)' 안내가 뜨면 화면 지시대로 본인 확인을 끝낸다.
 
 ## 5. Meta 개발자 앱과 토큰
 
