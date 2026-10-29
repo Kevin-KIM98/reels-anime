@@ -50,12 +50,24 @@ def add_music(music, voice_wav, total, out_wav):
          "-filter_complex", filt, "-map", "[o]", "-ac", "1", str(out_wav)])
 
 
+def measure_lufs(path):
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"])
+    return float(r.stderr[r.stderr.rindex("Summary:"):].split("I:")[1].split("LUFS")[0])
+
+
 def loudnorm(src, dst):
-    r = run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
-    m = json.loads(r.stderr[r.stderr.rindex("{"):])
-    af = (f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
-          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", af, "-ar", "48000", "-ac", "2", str(dst)])
+    # 측정 → 이득 → 피크 제한(-1.5 dBFS) → 재측정 보정. (loudnorm 필터는 짧은 음성에서 dynamic 모드로 빠져 목표에 못 미침)
+    limit = 10 ** (-1.5 / 20)
+    gain = TARGET_LUFS - measure_lufs(src)
+    for _ in range(5):
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af",
+             f"volume={gain:.2f}dB,alimiter=limit={limit:.4f}:level=disabled", "-ar", "48000", "-ac", "2", str(dst)])
+        err = TARGET_LUFS - measure_lufs(dst)
+        print(f"loudness pass: gain {gain:+.2f} dB, off {err:+.2f} LU", file=sys.stderr)
+        if abs(err) <= 0.3:
+            return
+        gain += err
+    sys.exit(f"loudness did not converge (off by {err:.2f} LU)")
 
 
 def mouth_levels(voice_wav, fps, frames):
