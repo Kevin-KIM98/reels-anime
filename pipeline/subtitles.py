@@ -26,6 +26,10 @@ def parse(script_path):
             if not sentences or sentences[-1]["ko"] is not None:
                 sys.exit(f"KO without VO: {line}")
             sentences[-1]["ko"] = [s.strip() for s in line[3:].split(" / ")]
+        elif line.startswith("HOLD:"):
+            if not sentences or sentences[-1]["scene"] != scene:
+                sys.exit(f"HOLD before any VO in {scene}")
+            sentences[-1]["hold"] = float(line[5:])
     missing = [s["id"] for s in sentences if not s["ko"]]
     if missing:
         sys.exit(f"VO without KO: {missing}")
@@ -49,17 +53,23 @@ def durations(manifest):
 def build(ep):
     sentences = parse(ep / "script.md")
     lengths = durations(ep / "audio" / "manifest.json")
-    t, cues = 0.0, []
+    t, cues, scenes = 0.0, [], []
     for i, s in enumerate(sentences):
         if s["id"] not in lengths:
             sys.exit(f"no audio for {s['id']}")
         if i:
             t += GAP
+        if not scenes or scenes[-1]["id"] != s["scene"]:
+            if scenes:
+                scenes[-1]["end"] = round(t, 3)
+            scenes.append({"id": s["scene"], "start": round(t, 3)})
         d = lengths[s["id"]]
         cues.append({"id": s["id"], "scene": s["scene"], "start": round(t, 3), "end": round(t + d, 3), "en": s["vo"], "ko": s["ko"]})
-        t += d
+        t += d + s.get("hold", 0.0)
+    scenes[-1]["end"] = round(t, 3)
     out = ep / "subtitles.json"
-    out.write_text(json.dumps({"total": round(t, 3), "gap": GAP, "cues": cues}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    data = {"total": round(t, 3), "gap": GAP, "audio_total": round(sum(lengths[s["id"]] for s in sentences), 3), "scenes": scenes, "cues": cues}
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{out}: {len(cues)} cues, total {t:.2f}s")
 
 

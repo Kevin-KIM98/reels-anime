@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S07 | Reality — 예전의 마나 vs 지금의 마나(촛불만큼).
+window.seek = (t) => {
+  const c = W.ctx();
+  let s = W.field(t, { top: "#1E1D40", bottom: "#3F3A7A" });
+  s += W.gauge(110, 290, 760, W.easeOut(W.seg(t, 0.1, 0.7)), "THEN", W.P.gold);
+  s += W.gauge(110, 450, 760, 0.025 * W.seg(t, 0.8, 1.0), "NOW", "#FF9F80");
+  const k = W.pop(W.seg(t, 1.3, 1.7));
+  s += `<g transform="translate(220 900) scale(${k}) translate(-220 -900)">` + W.candle(190, 960, 1.6, t) + W.text(270, 930, "= MAX", 56, W.P.white, { anchor: "start" }) + `</g>`;
+  s += Adam.shadow({ x: 630, y: 1180, scale: 1.3 });
+  s += Adam.svg({ expression: "sad", mouth: W.lip(null), x: 630, y: 1180, scale: 1.3 });
+  W.stage(s);
+};
+window.seek(0);
+</script>
+</body>
+</html>

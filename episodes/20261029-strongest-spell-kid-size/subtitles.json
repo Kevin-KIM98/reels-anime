@@ -1,6 +1,54 @@
 {
-  "total": 30.74,
+  "total": 31.24,
   "gap": 0.15,
+  "audio_total": 29.24,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.26
+    },
+    {
+      "id": "S02",
+      "start": 3.26,
+      "end": 6.61
+    },
+    {
+      "id": "S03",
+      "start": 6.61,
+      "end": 12.41
+    },
+    {
+      "id": "S04",
+      "start": 12.41,
+      "end": 15.03
+    },
+    {
+      "id": "S05",
+      "start": 15.03,
+      "end": 17.64
+    },
+    {
+      "id": "S06",
+      "start": 17.64,
+      "end": 20.12
+    },
+    {
+      "id": "S07",
+      "start": 20.12,
+      "end": 23.58
+    },
+    {
+      "id": "S08",
+      "start": 23.58,
+      "end": 27.25
+    },
+    {
+      "id": "S09",
+      "start": 27.25,
+      "end": 31.24
+    }
+  ],
   "cues": [
     {
       "id": "S01-1",
@@ -69,8 +117,8 @@
     {
       "id": "S06-1",
       "scene": "S06",
-      "start": 17.14,
-      "end": 19.47,
+      "start": 17.64,
+      "end": 19.97,
       "en": "One acorn. Right on my head.",
       "ko": [
         "도토리 한 알.",
@@ -80,8 +128,8 @@
     {
       "id": "S07-1",
       "scene": "S07",
-      "start": 19.62,
-      "end": 22.93,
+      "start": 20.12,
+      "end": 23.43,
       "en": "This body can't even hold a candle's worth of mana.",
       "ko": [
         "이 몸으론",
@@ -91,8 +139,8 @@
     {
       "id": "S08-1",
       "scene": "S08",
-      "start": 23.08,
-      "end": 26.6,
+      "start": 23.58,
+      "end": 27.1,
       "en": "Fine. Three thousand six hundred fifty days on my wall.",
       "ko": [
         "좋아. 벽에 새겼다.",
@@ -102,8 +150,8 @@
     {
       "id": "S09-1",
       "scene": "S09",
-      "start": 26.75,
-      "end": 28.24,
+      "start": 27.25,
+      "end": 28.74,
       "en": "Day one: push-ups.",
       "ko": [
         "1일 차, 팔굽혀펴기."
@@ -112,8 +160,8 @@
     {
       "id": "S09-2",
       "scene": "S09",
-      "start": 28.39,
-      "end": 30.74,
+      "start": 28.89,
+      "end": 31.24,
       "en": "Ten years to be the strongest again.",
       "ko": [
         "10년 안에",

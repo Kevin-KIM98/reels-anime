@@ -1,7 +1,7 @@
 # The Strongest Spell, Kid Size — 대본
 
 - 목표 30초 · VO 영어(문장당 12단어 이하) · KO 반말, 한 줄 16자·2줄 이하
-- KO의 ` / `는 자막 줄바꿈
+- KO의 ` / `는 자막 줄바꿈 · `HOLD:`는 그 장면 끝의 무음 정지(초)
 
 ## S01 | Hook — 눈 뜬 일곱 살
 VO: I killed the Demon King. Then I woke up seven.
@@ -24,6 +24,7 @@ KO: 스타 폴. / 마왕을 끝낸 그 주문.
 ## S05 | Pause — 정지 0.5초 + 줌인
 VO: Something falls from the sky.
 KO: 하늘에서 뭔가 떨어진다.
+HOLD: 0.5
 
 ## S06 | Twist — 도토리
 VO: One acorn. Right on my head.
