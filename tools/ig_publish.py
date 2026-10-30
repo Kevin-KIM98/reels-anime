@@ -182,6 +182,7 @@ def post(pid, kind, yes):
     link = api("GET", mid, tok, fields="permalink").get("permalink", "")
     xs = items(); it = find(xs, pid)
     it["status"], it["url"] = DONE, link
+    it["media_id"], it["posted_at"] = mid, time.strftime("%Y-%m-%dT%H:%M:%S%z")  # 성과 수집(ig_insights.py)용
     it["memo"] = (it.get("memo", "") + f" / API 게시 {time.strftime('%Y-%m-%d %H:%M')} media_id {mid}").strip(" /")
     save(xs)
     print(f"게시 완료: {link}\n→ 앱에서 게시물 ⋯ → 수정 → AI 레이블(필요 시) 켜기")
