@@ -1,3 +1,3 @@
-{"ledger": "data/posts.json", "stage_dir": "site/ig", "public_base": "https://REPLACE-AFTER-CLOUDFLARE.pages.dev/ig",
+{"ledger": "data/posts.json", "stage_dir": "site/ig", "public_base": "https://reels-anime.pages.dev/ig",
  "fixed_tags": ["#판타지", "#회귀", "#fantasyanimation"], "max_tags": 5, "caption_suffix": "", "done_status": "발행완료",
  "default_ratio": "4:5", "ledger_indent": 2, "api_version": "v26.0"}
