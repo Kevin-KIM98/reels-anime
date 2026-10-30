@@ -28,7 +28,7 @@
 | Lina | 8살 울보 꼬마. 전생에서 '검성'이 된 Adam의 동료 | 머리 #E8704F · 코랄 #FF9F80 · 크림 #FFF3DC · 남색 | 승인 (2026-10-30, 시트 `characters/sheets/lina-sheet.png`) |
 | Mochi | Adam의 모자를 집으로 삼은 슬라임 펫. 마왕 마나를 감지 | 민트 #7FD6C2 · 검게 변하면 #2C2A45 + 붉은 눈 | 승인 (2026-10-30, 시트 `characters/sheets/mochi-sheet.png`) |
 | Oren | 새벽마다 산책하는 노인. 전생에서 Adam을 지키다 죽은 스승 | 회청색 목도리 #6B7FA6 · 갈색 조끼 · 흰 역삼각형 턱수염 | 승인 (2026-10-30, 역삼각형 턱수염으로 수정 후, 시트 `characters/sheets/oren-sheet.png`) |
-| Cedric | 금발 귀족 천재 소년. 라이벌에서 동료로 | 금색 · 짙은 초록 | **필요** (17화 전) |
+| Cedric | 금발 곱슬 귀족 천재 소년. 라이벌에서 동료로 | 금발 #F2C94C · 초록 조끼 #3E8A65 · 망토 #2F6B4F | 승인 (2026-10-30, 시트 `characters/sheets/cedric-sheet.png`) |
 | 마왕 | 실루엣만(뿔 둘·붉은 눈). `characters/world.js`의 `demonKing` | 검정 · 붉은 눈 | 실루엣이라 시트 불필요 |
 
 새 캐릭터는 캐릭터 시트 PNG를 만들어 **영주 승인을 받은 뒤에만** 등장시킨다(작업지시서 6장).
