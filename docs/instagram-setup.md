@@ -72,18 +72,25 @@ Follow to see what happens next ✨
 
 ## 5. Meta 개발자 앱과 토큰
 
-1. https://developers.facebook.com → 같은 Facebook 계정으로 로그인 → **앱 만들기**.
-2. 이용 사례: **Instagram에서 메시지 및 콘텐츠 관리**.
-3. **Facebook 로그인이 포함된 API 설정** 탭을 연다(기본 'Instagram 로그인' 탭이 아님).
-4. 권한 7개를 추가한다:
+페이지를 만든 **같은 Facebook 계정**으로 한다. PC 크롬 권장. 앱 시크릿·토큰은 채팅·저장소에 쓰지 않는다.
+
+1. 개발자 등록(처음 한 번): https://developers.facebook.com → 로그인 → **시작하기** → 휴대폰·이메일 인증 → 직업 '개발자'.
+2. 앱 만들기: https://developers.facebook.com/apps → **앱 만들기**
+   - 앱 이름 `Pocket Fantasy Publisher` (이름에 Instagram·IG·Facebook·Meta를 넣으면 거절됨), 연락처 이메일
+   - 이용 사례 **Instagram에서 메시지 및 콘텐츠 관리**
+   - 비즈니스 포트폴리오: **아직 연결하지 않음** → 앱 만들기 → 비밀번호 확인
+3. 권한: 대시보드 → 이용 사례 → 위 이용 사례 **맞춤 설정** → **Facebook 로그인이 포함된 API 설정** 탭 → 7개 각각 **추가**
    `instagram_basic` · `instagram_content_publish` · `pages_show_list` · `pages_read_engagement` · `business_management` · `instagram_manage_insights` · `instagram_manage_comments`
-5. 앱 설정 → 기본 설정 → **개인정보처리방침 URL** 입력 (7장 공개 사이트에 `privacy.html`을 올려 쓸 수 있다. 필요하면 Claude가 만든다).
-6. 앱은 **게시하지 않는다(개발 모드 유지)**. 내 계정에만 올리므로 앱 심사가 필요 없다.
-7. **비즈니스용 Facebook 로그인 → 구성 만들기**: 사용자 액세스 토큰, 위 권한 7개 포함. 구성이 없으면 다음 단계 버튼이 비활성이다.
-8. **그래프 API 탐색기** → 앱·구성 선택 → **Generate Access Token** → 페이지와 `pocket.fantasy` 체크 → 허용 → 단기 토큰.
-9. 단기 토큰 → 장기 사용자 토큰 → **페이지 토큰(만료 없음)** 으로 교환한다.
-   - 확인: `me/accounts?fields=id,name,instagram_business_account{id,username}` → username이 `pocket.fantasy`인 항목의 `instagram_business_account.id` = **IG_USER_ID**
-   - 교환·페이지 토큰 추출은 Claude가 안내한다. 토큰 문자열은 채팅에 붙여 넣지 않는다.
+4. 앱 설정 → 기본 설정: 개인정보처리방침 URL `<Cloudflare Pages 주소>/privacy.html` (아직 배포 전이면 나중에), 카테고리 → 변경 내용 저장. 앱은 **개발 모드 그대로**.
+5. 구성 만들기: 왼쪽 **비즈니스용 Facebook 로그인 → 구성** (없으면 제품 추가에서 '비즈니스용 Facebook 로그인' 설정) → **구성 만들기**
+   - 이름 `ig-publish`, 로그인 변형 일반, 액세스 토큰 **사용자 액세스 토큰**, 권한 7개 선택 → 만들기
+6. 단기 토큰: https://developers.facebook.com/tools/explorer
+   - 오른쪽 Meta 앱 `Pocket Fantasy Publisher` → 사용자 또는 페이지 **사용자 토큰** → 구성 `ig-publish` → **Generate Access Token**
+   - 팝업에서 페이지 `Pocket Fantasy`·인스타 `pocket.fantasy` 체크 → 저장
+7. IG_USER_ID 확인: 탐색기 입력란에 `me/accounts?fields=id,name,instagram_business_account{id,username}` → 제출 → `username: pocket.fantasy` 옆 `id` (숫자, 비밀 아님).
+8. 장기 토큰: https://developers.facebook.com/tools/debug/accesstoken → 탐색기 토큰 붙여넣기 → 디버그 → 맨 아래 **액세스 토큰 연장** → 새 토큰(60일).
+9. 페이지 토큰(만료 없음): 탐색기 액세스 토큰 칸에 8의 장기 토큰을 붙여넣고 `me/accounts?fields=name,access_token` 제출 → `Pocket Fantasy`의 `access_token`.
+   - 디버거에 넣어 '만료: 안 함', 유형 'Page'인지 확인 → 이 값이 **IG_ACCESS_TOKEN**. 바로 6장 Secrets에 넣는다.
 
 ## 6. GitHub Secrets 넣기
 
