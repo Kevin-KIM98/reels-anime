@@ -8,6 +8,7 @@
   post <id> [--kind auto] [--yes]   게시 → 대장에 done_status + 링크 기록
   unstage <id> [--yes]          게시 끝난 공개 파일 삭제
   purge <id>                    게시 끝난 편의 원본 영상(.mp4) 삭제 — 저장소 용량 관리
+  probe <id>                    게시된 릴스를 내려받아 오디오·음량 점검
 
 설정: tools/ig_config.json  /  비밀: 환경변수 IG_ACCESS_TOKEN·IG_USER_ID 또는 tools/.ig_env(.gitignore)
 """
@@ -211,6 +212,29 @@ def purge(pid):
     print("삭제함: " + (", ".join(gone) if gone else "없음") + " — 커밋·푸시")
 
 
+def probe(pid):
+    """게시된 릴스를 인스타가 처리한 그대로 내려받아 오디오·영상 스트림과 음량을 확인한다(점검용)."""
+    tok, _ = env()
+    it = find(items(), pid)
+    if not it.get("media_id"):
+        sys.exit(f"media_id 없음: {pid}")
+    m = api("GET", it["media_id"], tok, fields="media_type,media_product_type,media_url,permalink")
+    print(f"{pid} · {m.get('media_product_type')} · {m.get('permalink')}")
+    if not m.get("media_url"):
+        sys.exit("media_url 없음")
+    tmp = Path("/tmp") / f"probe-{pid}.mp4"
+    with urllib.request.urlopen(urllib.request.Request(m["media_url"], headers={"User-Agent": UA}), timeout=120) as r:
+        tmp.write_bytes(r.read())
+    if not shutil.which("ffprobe"):
+        sys.exit("ffprobe 없음")
+    pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,channels,sample_rate,duration", "-of", "compact", str(tmp)], capture_output=True, text=True)
+    vd = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(tmp), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+    vol = [ln.split("] ")[-1] for ln in vd.stderr.splitlines() if "mean_volume" in ln or "max_volume" in ln]
+    print(f"size {tmp.stat().st_size} bytes")
+    print(pr.stdout.strip() or "(스트림 없음)")
+    print(" / ".join(vol) if vol else "오디오 없음(volumedetect 결과 없음)")
+
+
 def check():
     tok, uid = env()
     print(json.dumps(api("GET", uid, tok, fields="id,username,media_count"), ensure_ascii=False))
@@ -225,6 +249,7 @@ if __name__ == "__main__":
     p = sp.add_parser("post"); p.add_argument("id"); p.add_argument("--kind", default="auto"); p.add_argument("--yes", action="store_true")
     u = sp.add_parser("unstage"); u.add_argument("id"); u.add_argument("--yes", action="store_true")
     g = sp.add_parser("purge"); g.add_argument("id")
+    pb = sp.add_parser("probe"); pb.add_argument("id")
     a = ap.parse_args()
     {"check": check, "stage": lambda: stage(a.id, None if a.ratio == "none" else a.ratio), "wait": lambda: wait(a.id),
-     "post": lambda: post(a.id, a.kind, a.yes), "unstage": lambda: unstage(a.id, a.yes), "purge": lambda: purge(a.id)}[a.c]()
+     "post": lambda: post(a.id, a.kind, a.yes), "unstage": lambda: unstage(a.id, a.yes), "purge": lambda: purge(a.id), "probe": lambda: probe(a.id)}[a.c]()

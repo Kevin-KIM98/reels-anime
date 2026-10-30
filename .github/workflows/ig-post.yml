@@ -47,6 +47,11 @@ jobs:
           failed=0
           while read -r ID; do
             [ -z "$ID" ] && continue
+            if [ "$ID" = "probe" ]; then   # tools/ig_queue/probe.json {"id": "<episode id>"}
+              PID=$(python3 -c "import json;print(json.load(open('$Q/probe.json'))['id'])")
+              { echo "- $(date '+%Y-%m-%d %H:%M') · probe $PID"; python3 tools/ig_publish.py probe "$PID" 2>&1 | sed 's/^/    /'; } >> $Q/_log.md
+              rm -f $Q/probe.json; continue
+            fi
             if [ "$ID" = "stagetest" ]; then
               mkdir -p site/ig/stagetest && cp "$(ls episodes/*/out/cover.jpg | head -1)" site/ig/stagetest/01.jpg
               if stage_push stagetest && python3 tools/ig_publish.py wait stagetest > /tmp/out 2>&1; then echo "- $(date '+%Y-%m-%d %H:%M') · stagetest OK · $(cat /tmp/out)" >> $Q/_log.md

@@ -6,3 +6,9 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 {"id": "17841462769338394", "media_count": 0, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 0, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-10-30 21:49 · 20261029-strongest-spell-kid-size · https://www.instagram.com/reel/DfHnmTalOBo/
+- 2026-10-30 21:53 · probe 20261029-strongest-spell-kid-size
+    20261029-strongest-spell-kid-size · REELS · https://www.instagram.com/reel/DfHnmTalOBo/
+    size 1879880 bytes
+    stream|codec_name=h264|codec_type=video|duration=29.600000
+    stream|codec_name=aac|codec_type=audio|sample_rate=48000|channels=2|duration=29.716042
+    mean_volume: -17.5 dB / max_volume: -3.8 dB
