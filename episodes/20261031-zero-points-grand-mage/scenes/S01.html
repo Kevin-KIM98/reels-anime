@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S01 | Hook — 학당 교실(와이드), 작은 책상에 앉은 대마법사. 처음 2.6초 위쪽(y<340)은 제목 띠 자리.
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2();
+  s += W.classroom(t, { boardY: 400, boardH: 460 });
+  s += W.chalk(600, 520, [["WELCOME", 60], ["1st GRADE", 60]]);
+  s += W.desk(220, 1010, 640);
+  // 다른 아이들(뒷줄 실루엣, 작게)
+  s += W.classmateBack(190, 1000, 0.55) + W.classmateBack(880, 1000, 0.55, 0);
+  s += Adam.shadow({ x: 540, y: 1150, scale: 1.2 });
+  s += Adam.svg({ expression: t < 1.6 ? "neutral" : "happy", pose: "look", p: W.seg(t, 0.4, 2.2), mouth: W.lip(null), x: 540, y: 1150, scale: 1.2 });
+  // 책상이 작다: 책상 위로 머리만 — 책상을 캐릭터 앞에 다시 그려 앉은 느낌
+  s += `<rect x="220" y="1010" width="640" height="48" rx="10" fill="#C9A27E" stroke="#22223B" stroke-width="8"/>`;
+  s += `<rect x="330" y="1016" width="150" height="24" rx="4" fill="#FFF8E7" stroke="#22223B" stroke-width="5"/>`;
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.0 + 0.05 * W.easeInOut(W.seg(t, 0, d)), 540, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

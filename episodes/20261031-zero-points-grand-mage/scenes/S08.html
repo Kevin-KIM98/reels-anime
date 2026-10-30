@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S08 | Score — 시험지 클로즈업, 0 도장 쾅, 메모. Adam 클로즈업(2.4, 발 y 1150 위).
+window.seek = (t) => {
+  const d = W.ctx().dur, k = W.pop(W.seg(t, 0.35, 0.7)), note = t > 1.6 ? "Nice handwriting." : "";
+  let s = W.defs2();
+  s += W.classroom(t, { board: false, window: false, deskBack: false });
+  s += W.desk(-40, 1040, 1160);
+  s += Adam.shadow({ x: 300, y: 1140, scale: 2.4 });
+  s += Adam.svg({ expression: "embarrassed", pose: "stand", mouth: W.lip(null), x: 300, y: 1140, scale: 2.4 });
+  s += `<rect x="-40" y="1040" width="1160" height="48" rx="10" fill="#C9A27E" stroke="#22223B" stroke-width="8"/>`;
+  s += W.testPaper(470, 330, 460, 600, k, note, -4);
+  s += W.teacherHand(900, 540, 1 - W.seg(t, 0.8, 1.3), "stamp", t);
+  if (k > 0 && t < 1.2) s += W.burst(760, 560, 160 * k, "#FFFFFF", 0.8 * (1 - W.seg(t, 0.5, 1.0)), 8, t * 60);
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, d), 640, 760));
+};
+window.seek(0);
+</script>
+</body>
+</html>

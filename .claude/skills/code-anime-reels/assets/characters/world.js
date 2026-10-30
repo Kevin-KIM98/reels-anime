@@ -252,7 +252,7 @@
   W.textGlow = (x, y, str, size, fill = P.gold, o = {}) =>
     `<text x="${x}" y="${y}" font-family="Pretendard" font-weight="800" font-size="${size}" fill="${fill}" text-anchor="${o.anchor || "middle"}" opacity="${o.glow === undefined ? 0.85 : o.glow}" filter="url(#blur18)" ${o.transform ? `transform="${o.transform}"` : ""}>${str}</text>` +
     W.text(x, y, str, size, fill, o) +
-    `<text x="${x}" y="${y - 3}" font-family="Pretendard" font-weight="800" font-size="${size}" fill="#FFF8DC" text-anchor="${o.anchor || "middle"}" opacity="0.35" ${o.transform ? `transform="${o.transform}"` : ""}>${str}</text>`;
+    `<text x="${x}" y="${y - 3}" font-family="Pretendard" font-weight="800" font-size="${size}" fill="#FFF8DC" text-anchor="${o.anchor || "middle"}" opacity="${(0.35 * (o.opacity === undefined ? 1 : o.opacity)).toFixed(3)}" ${o.transform ? `transform="${o.transform}"` : ""}>${str}</text>`;
   // 빛 기둥
   W.lightColumn = (x, yTop, yBot, wTop, wBot, color = P.glow, o = 0.35) =>
     `<path d="M${x - wTop} ${yTop} L${x + wTop} ${yTop} L${x + wBot} ${yBot} L${x - wBot} ${yBot} Z" fill="${color}" opacity="${o}" filter="url(#blur18)"/>`;
@@ -265,4 +265,98 @@
     }
     return s;
   };
+})(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 2화 소품 (학당): 교실·칠판·선생님 손·옆자리 아이 실루엣·성냥·시험지·공책. 전부 순수 함수. defs2() 필요. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  // 교실: 회벽 + 창문(낮) + 칠판 + 책상 줄 + 바닥. o.board=false 면 칠판 없음, o.boards=3 이면 칠판 3개
+  W.classroom = (t, o = {}) => {
+    let s = `<defs><linearGradient id="wallc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C4"/><stop offset="1" stop-color="#EDE7D8"/></linearGradient>` +
+      `<linearGradient id="dayc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#D6F0FF"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#wallc)"/>`;
+    s += `<rect width="1080" height="360" fill="#000" opacity="0.08"/>`;
+    // 창문(왼쪽 위) + 햇빛
+    if (o.window !== false) {
+      s += `<rect x="60" y="400" width="250" height="300" rx="14" fill="url(#dayc)" stroke="${C.line}" stroke-width="10"/>` +
+        `<path d="M185 400 V700 M60 550 H310" stroke="${C.line}" stroke-width="8"/>` +
+        `<circle cx="120" cy="470" r="30" fill="#FFF3C4" opacity="0.9"/>` +
+        W.glow(185, 560, 220, "#FFF3C4", 0.35);
+    }
+    // 칠판
+    const boards = o.boards || (o.board === false ? 0 : 1);
+    for (let i = 0; i < boards; i++) {
+      const bx = boards === 1 ? 380 : 40 + i * 345, bw = boards === 1 ? 640 : 320, by = o.boardY || 380, bh = o.boardH || 520;
+      s += `<rect x="${bx - 14}" y="${by - 14}" width="${bw + 28}" height="${bh + 28}" rx="14" fill="#8C6A50" stroke="${C.line}" stroke-width="8"/>` +
+        `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="#2F4F3F"/>` +
+        `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="#000" opacity="0.12"/>` +
+        `<rect x="${bx + 20}" y="${by + bh - 8}" width="${bw - 40}" height="16" rx="6" fill="#A9805C" stroke="${C.line}" stroke-width="5"/>`;
+    }
+    if (o.tint) s += `<rect width="1080" height="1920" fill="${o.tint}" opacity="${o.tintOpacity === undefined ? 0.18 : o.tintOpacity}"/>`;
+    // 책상 줄(뒤쪽 두 줄, 작게) + 바닥
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="#B08D6A"/><line x1="0" y1="1150" x2="1080" y2="1150" stroke="${C.line}" stroke-width="8"/>`;
+    for (let y = 1230; y < 1920; y += 90) s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#8C6A50" stroke-width="4" opacity="0.7"/>`;
+    [[120, 1000], [760, 1000]].forEach(([x, y]) => {
+      if (o.deskBack === false) return;
+      s += `<rect x="${x}" y="${y}" width="220" height="40" rx="8" fill="#C9A27E" stroke="${C.line}" stroke-width="7"/>` +
+        `<rect x="${x + 16}" y="${y + 40}" width="18" height="110" fill="#A9805C" stroke="${C.line}" stroke-width="5"/><rect x="${x + 186}" y="${y + 40}" width="18" height="110" fill="#A9805C" stroke="${C.line}" stroke-width="5"/>`;
+    });
+    return s;
+  };
+  // 책상(앞쪽, 큰 것). x,y = 상판 왼쪽 위
+  W.desk = (x, y, w = 640, h = 48) =>
+    `<rect x="${x}" y="${y + h}" width="${w}" height="400" fill="#A9805C" opacity="0.35"/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#C9A27E" stroke="${C.line}" stroke-width="8"/>` +
+    `<rect x="${x + 24}" y="${y + h}" width="26" height="${1150 - y - h}" fill="#A9805C" stroke="${C.line}" stroke-width="6"/><rect x="${x + w - 50}" y="${y + h}" width="26" height="${1150 - y - h}" fill="#A9805C" stroke="${C.line}" stroke-width="6"/>`;
+  // 칠판 글씨(분필): 흰색, 외곽선 없음, 살짝 기울임. lines = [[text, size], ...], n = 보이는 글자 수(전체 문자열 기준)
+  W.chalk = (x, y, lines, n = 1e9, color = "#F4F1E8") => {
+    let s = "", used = 0;
+    lines.forEach(([txt, size], i) => {
+      const take = Math.max(0, Math.min(txt.length, n - used)); used += txt.length;
+      if (take > 0) s += `<text x="${x}" y="${y + i * size * 1.45}" font-family="Pretendard" font-weight="700" font-size="${size}" fill="${color}" opacity="0.92" transform="rotate(-1.5 ${x} ${y})">${txt.slice(0, take)}</text>`;
+    });
+    return s;
+  };
+  // 선생님 손(오른쪽 프레임 밖에서 들어옴): 소매 + 손, item = 'candle' | 'pointer' | 'stamp' | null. k = 들어온 정도 0~1
+  W.teacherHand = (x, y, k = 1, item = null, t = 0) => {
+    const dx = (1 - k) * 420;
+    let s = `<g transform="translate(${dx} 0)">` +
+      `<path d="M${x + 60} ${y - 70} L1200 ${y - 110} L1200 ${y + 30} L${x + 60} ${y + 40} Z" fill="#6B7FA6" stroke="${C.line}" stroke-width="8" stroke-linejoin="round"/>` +
+      `<ellipse cx="${x}" cy="${y}" rx="64" ry="50" fill="#FFE0C7" stroke="${C.line}" stroke-width="8"/>` +
+      `<path d="M${x - 50} ${y - 30} q-30 -10 -24 14 M${x - 54} ${y + 2} q-30 -4 -22 16" fill="none" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/>`;
+    if (item === "candle") s += W.candle(x - 40, y + 60, 2.2, t);
+    if (item === "pointer") s += `<line x1="${x - 40}" y1="${y - 10}" x2="${x - 330}" y2="${y + 120}" stroke="${C.line}" stroke-width="18" stroke-linecap="round"/><line x1="${x - 40}" y1="${y - 10}" x2="${x - 330}" y2="${y + 120}" stroke="#8C5A3C" stroke-width="9" stroke-linecap="round"/>`;
+    if (item === "stamp") s += `<rect x="${x - 36}" y="${y + 30}" width="72" height="60" rx="8" fill="#8C5A3C" stroke="${C.line}" stroke-width="7"/><rect x="${x - 46}" y="${y + 86}" width="92" height="22" rx="4" fill="#E85D75" stroke="${C.line}" stroke-width="6"/>`;
+    return s + `</g>`;
+  };
+  // 옆자리 아이 뒷모습 실루엣(시트 불필요): 갈색 더벅머리 + 초록 셔츠, 책상 앞. x,y = 발 사이 바닥
+  W.classmateBack = (x, y, s = 1, armUp = 0) =>
+    `<g transform="translate(${x} ${y}) scale(${s})">` +
+    `<rect x="-20" y="-70" width="40" height="70" rx="8" fill="#3A3A5C" stroke="${C.line}" stroke-width="7"/>` +
+    `<path d="M-64 -70 L64 -70 L54 -200 Q0 -214 -54 -200 Z" fill="#3E8A65" stroke="${C.line}" stroke-width="8" stroke-linejoin="round"/>` +
+    `<g transform="rotate(${-70 * armUp} 46 -190)"><path d="M46 -190 L92 -120" stroke="${C.line}" stroke-width="30" stroke-linecap="round"/><path d="M46 -190 L92 -120" stroke="#3E8A65" stroke-width="16" stroke-linecap="round"/><circle cx="94" cy="-118" r="14" fill="#FFE0C7" stroke="${C.line}" stroke-width="6"/></g>` +
+    `<circle cx="0" cy="-262" r="68" fill="#FFE0C7" stroke="${C.line}" stroke-width="8"/>` +
+    `<path d="M-74 -262 C-80 -352 80 -352 74 -262 L70 -230 Q40 -246 20 -226 Q0 -250 -20 -226 Q-40 -246 -70 -230 Z" fill="#7A5230" stroke="${C.line}" stroke-width="8" stroke-linejoin="round"/>` +
+    `</g>`;
+  // 성냥: 막대 + 머리, flame 0~1 (불꽃 크기), 큰 클로즈업용
+  W.match = (x, y, s = 1, flame = 0, t = 0) => {
+    const f = flame * (1 + 0.06 * Math.sin(t * 23) + 0.04 * Math.sin(t * 9.5));
+    let out = `<g transform="translate(${x} ${y}) scale(${s})">`;
+    if (flame > 0) out += `<ellipse cx="0" cy="${-120 * f}" rx="${90 * f}" ry="${150 * f}" fill="#FFB347" opacity="0.5" filter="url(#blur40)"/>`;
+    out += `<rect x="-14" y="0" width="28" height="260" rx="6" fill="#E3C9A8" stroke="${C.line}" stroke-width="7"/>` +
+      `<ellipse cx="0" cy="0" rx="26" ry="34" fill="#C0392B" stroke="${C.line}" stroke-width="7"/>`;
+    if (flame > 0) out += `<path d="M0 -10 Q-${70 * f} -${110 * f} 0 -${230 * f} Q${70 * f} -${110 * f} 0 -10 Z" fill="#FFB347" stroke="${C.line}" stroke-width="6" stroke-linejoin="round"/>` +
+      `<path d="M0 -20 Q-${34 * f} -${80 * f} 0 -${150 * f} Q${34 * f} -${80 * f} 0 -20 Z" fill="#FFE9A8"/>`;
+    return out + `</g>`;
+  };
+  // 시험지: 종이 + 줄 + 제목, stamp 0~1 (0점 도장), note = 선생님 메모
+  W.testPaper = (x, y, w, h, stamp = 0, note = "", tilt = -3) =>
+    `<g transform="rotate(${tilt} ${x + w / 2} ${y + h / 2})">` +
+    `<rect x="${x + 10}" y="${y + 12}" width="${w}" height="${h}" rx="6" fill="#000" opacity="0.18"/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#FFF8E7" stroke="${C.line}" stroke-width="8"/>` +
+    [1, 2, 3, 4, 5, 6].map((i) => `<line x1="${x + 40}" y1="${y + 120 + i * 58}" x2="${x + w - 40}" y2="${y + 120 + i * 58}" stroke="#C9C0B0" stroke-width="3"/>`).join("") +
+    `<text x="${x + 40}" y="${y + 90}" font-family="Pretendard" font-weight="800" font-size="40" fill="${C.line}">TEST: LIGHT A CANDLE</text>` +
+    (stamp > 0 ? `<g transform="translate(${x + w - 170} ${y + 230}) rotate(-14) scale(${stamp})"><circle r="110" fill="none" stroke="#E85D75" stroke-width="14"/><text y="46" font-family="Pretendard" font-weight="800" font-size="150" fill="#E85D75" text-anchor="middle">0</text></g>` : "") +
+    (note ? `<text x="${x + 40}" y="${y + h - 50}" font-family="Pretendard" font-weight="700" font-size="46" fill="#E85D75" transform="rotate(-2 ${x + 40} ${y + h - 50})">${note}</text>` : "") +
+    `</g>`;
 })(typeof window !== "undefined" ? window : globalThis);

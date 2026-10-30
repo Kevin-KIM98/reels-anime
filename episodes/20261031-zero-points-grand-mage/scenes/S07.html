@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S07 | Twist — 성냥 불꽃 클로즈업(불꽃 높이 ≥ 300px), 번쩍 + FULL MARKS. 마지막 0.4초 정지(줌 아웃).
+window.seek = (t) => {
+  const d = W.ctx().dur, hold = d - 0.4, tt = Math.min(t, hold);
+  const f = W.easeOut(W.seg(tt, 0.05, 0.35));
+  let s = W.defs2();
+  s += `<rect width="1080" height="1920" fill="#1B1A3F"/>`;
+  s += W.glow(540, 760, 520 * f, "#FFB347", 0.9 * f);
+  s += `<g opacity="${(0.35 * f).toFixed(2)}" filter="url(#blur6)">` + W.burst(540, 760, 700, "#FFE9A8", 1, 18, tt * 40) + `</g>`;
+  s += W.match(540, 1000, 1.6, f, tt);
+  s += W.flash(0.9 * (1 - W.seg(tt, 0.05, 0.4)));
+  const k = W.pop(W.seg(tt, 0.7, 1.05));
+  s += `<g transform="translate(540 400) scale(${k}) translate(-540 -400)">` + W.textGlow(540, 400, "FULL MARKS", 120, W.P.gold, { glow: 0.9 }) + `</g>`;
+  s += W.sparks(tt, 540, 1000, 16, 380, "#FFB347");
+  s += W.vignette(0.5);
+  W.stage(W.camera(s, 1.12 - 0.12 * W.easeOut(W.seg(t, hold, d)), 540, 800));
+};
+window.seek(0);
+</script>
+</body>
+</html>
