@@ -55,6 +55,7 @@ jobs:
               git add -A; git commit -q -m "ig stage $ID" || true; push
               if python3 tools/ig_publish.py wait "$ID" >> /tmp/out 2>&1 && python3 tools/ig_publish.py post "$ID" --kind "$K" --yes >> /tmp/out 2>&1; then
                 python3 tools/ig_publish.py unstage "$ID" --yes
+                python3 tools/ig_publish.py purge "$ID" >> /tmp/out 2>&1 || true   # 게시 후 영상 보관 안 함
                 rm -f "$Q/$ID.json" "$Q/$ID.error.txt"
                 echo "- $(date '+%Y-%m-%d %H:%M') · $ID · $(grep -o 'https://www.instagram.com[^ ]*' /tmp/out | tail -1)" >> $Q/_log.md
                 cat /tmp/out; continue
