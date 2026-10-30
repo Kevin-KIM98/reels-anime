@@ -35,6 +35,8 @@ window.seek(0);
 `W.seg(t,a,b)` 0~1 구간화 · `W.easeOut/easeIn/easeInOut/pop` · `W.lerp` · `W.camera(svg, zoom, cx, cy, dx, dy)` 줌·흔들림 · `W.text(x,y,str,size,fill,{anchor,stroke,sw,opacity,transform})` 외곽선 글자 · `W.sky(id,top,bottom)` · `W.stars(t)` · `W.burst(x,y,r,color,opacity,rays,rot)` · `W.flash(opacity)` · `W.dizzy` · `W.tears` · `W.gauge`.
 장르 소품(`room`, `field`, `demonKing`, `magicCircle`, `acorn`, `candle`)은 판타지 예시다. 새 장르는 팔레트 `P`와 소품을 바꾼다.
 
+**v2 도우미(빛·질감·깊이, 2026-10-30)**: 장면 맨 앞에 `W.defs2()`(흐림 필터·비네트·나무결 패턴) → 배경은 겹이 있는 `W.field2(t, 금빛k)`·`W.room2(t, {windowX, shelfX, lanternX})` → 빛나는 것에는 `W.glow(x,y,r,color,o)` 뒤판과 `filter="url(#blur18)"` 복제본 → 큰 글자는 `W.textGlow` → `W.lightColumn`, `W.sparks`, `W.stars2` → 장면 끝에 `W.vignette()`. 1화 S04·S08 전후 비교에서 생성 이미지와의 격차가 절반쯤 줄었다. 새 장르는 `field2/room2`를 본떠 자기 장소 함수를 만든다.
+
 ## 연출 규칙 (1화 분석 2026-10-30에서 나온 기본값, docs/improvements.md 1~6과 같다)
 
 1. **반전.** 반전 대상(소품·글자)은 화면 높이의 15% 이상(≈290px). 반전 직전 0.5초 정지+줌인(`HOLD: 0.5` + `W.camera` 줌), 반전 직후에도 0.4초 이상 대상에 줌인한 정지. 도토리가 100px로 0.3초 만에 떨어지면 폰에서는 효과음 글자로만 상황을 짐작한다.

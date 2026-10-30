@@ -155,3 +155,114 @@
 
   root.W = W;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== 연출 도우미 v2 (2026-10-30 영주 승인, improvements.md 7번): 빛·질감·깊이. 전부 순수 함수. =====
+// defs2()를 장면 맨 앞에 넣어야 blur·vig·wood2 가 동작한다. field2/room2 가 field/room 을 대체한다(옛것은 호환용으로 남김).
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  // 공통 defs: 흐림 필터, 비네트, 나무결 패턴. 장면 맨 앞에 한 번 넣는다.
+  W.defs2 = (wood = "#C9A27E", woodDark = "#A9805C") =>
+    `<defs>` +
+    `<filter id="blur6" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>` +
+    `<filter id="blur18" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>` +
+    `<filter id="blur40" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="40"/></filter>` +
+    `<radialGradient id="vig" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>` +
+    `<pattern id="wood2" width="135" height="420" patternUnits="userSpaceOnUse">` +
+      `<rect width="135" height="420" fill="${wood}"/>` +
+      `<path d="M18 0 q6 90 -4 200 q-8 110 6 220 M64 0 q-8 120 4 230 q10 100 -6 190 M108 0 q8 80 -2 190 q-10 120 4 230" fill="none" stroke="${woodDark}" stroke-width="3" opacity="0.55"/>` +
+      `<ellipse cx="40" cy="300" rx="9" ry="14" fill="none" stroke="${woodDark}" stroke-width="3" opacity="0.6"/><ellipse cx="40" cy="300" rx="4" ry="7" fill="${woodDark}" opacity="0.5"/>` +
+      `<line x1="0" y1="0" x2="0" y2="420" stroke="${woodDark}" stroke-width="7"/>` +
+    `</pattern>` +
+    `</defs>`;
+  W.vignette = (o = 1) => `<rect width="1080" height="1920" fill="url(#vig)" opacity="${o}"/>`;
+  // 발광 점: 흐린 원 두 겹
+  W.glow = (x, y, r, color = P.glow, o = 0.8) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${(o * 0.5).toFixed(3)}" filter="url(#blur40)"/>` +
+    `<circle cx="${x}" cy="${y}" r="${r * 0.45}" fill="${color}" opacity="${(o * 0.7).toFixed(3)}" filter="url(#blur18)"/>`;
+  // 광륜 있는 별
+  W.stars2 = (t, opacity = 1, maxY = 1000) => {
+    const S = [[90,260,4],[210,180,3],[330,330,5],[470,220,3],[610,300,4],[760,200,3],[880,340,4],[1000,250,3],[150,480,3],[400,520,4],[690,470,3],[940,560,3],[60,700,3],[280,760,4],[560,690,3],[820,760,4],[1020,860,3],[130,900,2],[720,880,2],[360,620,2],[900,120,2]];
+    return S.filter((s) => s[1] < maxY).map(([x, y, r], i) => {
+      const tw = 0.55 + 0.45 * Math.sin(t * 2.2 + i * 1.7), o = (tw * opacity).toFixed(3);
+      return `<circle cx="${x}" cy="${y}" r="${r * 3}" fill="${P.glow}" opacity="${(tw * opacity * 0.35).toFixed(3)}" filter="url(#blur6)"/>` +
+        `<g transform="translate(${x} ${y}) scale(${r / 4})" opacity="${o}"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="${P.glow}"/></g>`;
+    }).join("");
+  };
+  // 깊이 있는 밤 들판: 하늘 그라데이션 + 달 + 먼 산 3겹(대기 원근) + 풀·꽃 + 전경 풀 실루엣. k = 금빛 정도(0~1)
+  W.field2 = (t, k = 0, o = {}) => {
+    const top = o.top || "#1B1A3F", mid = o.mid || "#3A3478", bottom = o.bottom || "#6A5FB8";
+    let s = `<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="0.55" stop-color="${mid}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>` +
+      `<linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC94D" stop-opacity="${(0.9 * k).toFixed(3)}"/><stop offset="0.6" stop-color="#FFE9A8" stop-opacity="${(0.5 * k).toFixed(3)}"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#sky2)"/>`;
+    s += W.stars2(t, 1 - 0.6 * k, 1000);
+    s += `<rect width="1080" height="1920" fill="url(#gold2)"/>`;
+    // 먼 산 (멀수록 밝고 푸르게)
+    s += `<path d="M0 1010 Q180 900 360 980 T720 960 T1080 940 V1920 H0 Z" fill="#5A52A8" opacity="0.9"/>`;
+    s += `<path d="M0 1060 Q250 960 520 1040 T1080 1010 V1920 H0 Z" fill="#453E8E"/>`;
+    s += `<path d="M0 1120 Q300 1060 600 1110 T1080 1090 V1920 H0 Z" fill="${o.hill || "#2F2D5E"}" stroke="${C.line}" stroke-width="8"/>`;
+    // 풀·꽃
+    const TUFT = [[120,1150],[380,1180],[700,1160],[900,1210],[240,1230],[560,1250],[820,1300],[60,1320]];
+    TUFT.forEach(([x, y]) => { s += `<path d="M${x} ${y} l10 -30 l8 30 l10 -24 l8 24" fill="none" stroke="#4E4A8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`; });
+    [[180,1200],[640,1215],[960,1260],[420,1290]].forEach(([x, y], i) => {
+      s += `<g transform="translate(${x} ${y})"><circle r="9" fill="#FFF3DC"/><circle r="4" fill="#FFD166"/></g>`;
+    });
+    // 전경 풀 실루엣(아래쪽 비우지 않기)
+    s += `<path d="M0 1700 q60 -90 110 0 q40 -120 90 0 q50 -70 100 0 q60 -140 120 0 q40 -80 90 0 q60 -110 120 0 q50 -70 100 0 q60 -130 120 0 q40 -90 100 0 q30 -60 60 0 V1920 H0 Z" fill="#1E1C44" opacity="0.9"/>`;
+    return s;
+  };
+  // 질감 있는 방: 나무결 벽 + 창문 + 랜턴 빛 + 선반·책 + 러그 + 바닥 널
+  W.room2 = (t, o = {}) => {
+    const wx = o.windowX === undefined ? 640 : o.windowX, wy = 330;
+    let s = `<rect width="1080" height="1920" fill="url(#wood2)"/>`;
+    // 벽 윗쪽 어두운 그라데이션(천장 그림자)
+    s += `<defs><linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="roomsky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1A3F"/><stop offset="1" stop-color="#5E54A8"/></linearGradient></defs>` +
+      `<rect width="1080" height="420" fill="url(#ceil)"/>`;
+    // 창문
+    if (wx < 1080) {
+      s += `<rect x="${wx - 14}" y="${wy - 14}" width="328" height="368" rx="20" fill="#8C6A50" stroke="${C.line}" stroke-width="8"/>`;
+      s += `<rect x="${wx}" y="${wy}" width="300" height="340" rx="12" fill="url(#roomsky2)" stroke="${C.line}" stroke-width="8"/>`;
+      s += `<circle cx="${wx + 210}" cy="${wy + 90}" r="48" fill="${P.glow}" opacity="0.5" filter="url(#blur18)"/><circle cx="${wx + 200}" cy="${wy + 100}" r="40" fill="${P.glow}"/><circle cx="${wx + 220}" cy="${wy + 88}" r="34" fill="#1B1A3F"/>`;
+      [[wx + 40, wy + 60], [wx + 90, wy + 250], [wx + 250, wy + 290], [wx + 150, wy + 40]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="3" fill="${P.glow}"/>`; });
+      s += `<path d="M${wx + 150} ${wy} V${wy + 340} M${wx} ${wy + 170} H${wx + 300}" stroke="${C.line}" stroke-width="10"/>`;
+    }
+    // 선반 + 책·병
+    const sx = o.shelfX === undefined ? 90 : o.shelfX, sy = 560;
+    s += `<rect x="${sx}" y="${sy}" width="300" height="22" rx="6" fill="#7A5230" stroke="${C.line}" stroke-width="6"/>`;
+    [["#7B5CD6", 34, 92], ["#E8613C", 26, 70], ["#2A9D8F", 30, 84], ["#FFD166", 24, 60]].forEach(([c, w, h], i) => {
+      const x = sx + 20 + i * 44; s += `<rect x="${x}" y="${sy - h}" width="${w}" height="${h}" rx="4" fill="${c}" stroke="${C.line}" stroke-width="5"/>`;
+    });
+    s += `<path d="M${sx + 230} ${sy} v-60 q0 -22 18 -22 q18 0 18 22 v60 Z" fill="#8FD3FF" stroke="${C.line}" stroke-width="5" opacity="0.9"/>`;
+    // 랜턴(줄에 매달림) + 따뜻한 빛
+    const lx = o.lanternX === undefined ? 930 : o.lanternX, ly = 520, f = 1 + 0.05 * Math.sin(t * 9);
+    s += W.glow(lx, ly + 30, 260 * f, "#FFB347", 0.55);
+    s += `<line x1="${lx}" y1="0" x2="${lx}" y2="${ly - 60}" stroke="${C.line}" stroke-width="6"/>`;
+    s += `<path d="M${lx - 30} ${ly - 60} h60 l10 20 h-80 Z" fill="#4A3B2A" stroke="${C.line}" stroke-width="5"/>`;
+    s += `<rect x="${lx - 26}" y="${ly - 40}" width="52" height="80" rx="8" fill="#FFD166" stroke="${C.line}" stroke-width="5"/>`;
+    s += `<path d="M${lx} ${ly + 20} q-10 -16 0 -34 q10 18 0 34 Z" fill="#FFF3C4"/>`;
+    s += `<rect x="${lx - 32}" y="${ly + 40}" width="64" height="14" rx="4" fill="#4A3B2A" stroke="${C.line}" stroke-width="5"/>`;
+    // 바닥
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="#8C6A50"/><line x1="0" y1="1150" x2="1080" y2="1150" stroke="${C.line}" stroke-width="8"/>`;
+    for (let y = 1230; y < 1920; y += 90) s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#6E5240" stroke-width="4"/>`;
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="#000" opacity="0.12"/>`;
+    // 러그
+    s += `<ellipse cx="540" cy="1560" rx="380" ry="120" fill="#7B5CD6" opacity="0.55" stroke="${C.line}" stroke-width="6"/><ellipse cx="540" cy="1560" rx="280" ry="80" fill="none" stroke="#FFD166" stroke-width="6" opacity="0.7"/>`;
+    return s;
+  };
+  // 발광 글자: 흐린 금빛 뒤판 + 본체 + 밝은 윗선
+  W.textGlow = (x, y, str, size, fill = P.gold, o = {}) =>
+    `<text x="${x}" y="${y}" font-family="Pretendard" font-weight="800" font-size="${size}" fill="${fill}" text-anchor="${o.anchor || "middle"}" opacity="${o.glow === undefined ? 0.85 : o.glow}" filter="url(#blur18)" ${o.transform ? `transform="${o.transform}"` : ""}>${str}</text>` +
+    W.text(x, y, str, size, fill, o) +
+    `<text x="${x}" y="${y - 3}" font-family="Pretendard" font-weight="800" font-size="${size}" fill="#FFF8DC" text-anchor="${o.anchor || "middle"}" opacity="0.35" ${o.transform ? `transform="${o.transform}"` : ""}>${str}</text>`;
+  // 빛 기둥
+  W.lightColumn = (x, yTop, yBot, wTop, wBot, color = P.glow, o = 0.35) =>
+    `<path d="M${x - wTop} ${yTop} L${x + wTop} ${yTop} L${x + wBot} ${yBot} L${x - wBot} ${yBot} Z" fill="${color}" opacity="${o}" filter="url(#blur18)"/>`;
+  // 떠오르는 반짝이 입자(결정적)
+  W.sparks = (t, cx, cy, n = 14, spread = 420, color = P.gold) => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const ph = (t * 0.35 + i * 0.173) % 1, x = cx + Math.sin(i * 2.4) * spread + Math.sin(t * 2 + i) * 12, y = cy - ph * 700, r = 4 + (i % 3) * 3;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${color}" opacity="${(1 - ph).toFixed(2)}"/>`;
+    }
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

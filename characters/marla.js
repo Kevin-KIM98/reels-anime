@@ -161,8 +161,10 @@
   }
 
   // opts: expression, pose, p(0~1), mouth(null|0|1|2 립싱크), flask(오른손 플라스크; pour는 자동), x, y, scale, flip
+  // 셀 셰이딩 한 단계(2026-10-30 영주 승인, 기본 켜짐): 몸 오른쪽·목 아래 그림자, 얼굴 오른쪽 아래 초승달. clipPath 는 로컬 좌표라 같은 id 재사용 가능.
+  const shadeOverlay = (q, nx, ny, o) => `<clipPath id="shB"><path d="M-46 -304 L46 -304 L62 -148 Q0 -136 -62 -148 Z"/></clipPath><g clip-path="url(#shB)"><path d="M16 -304 L46 -304 L62 -148 L16 -148 Z" fill="#000" opacity="0.2"/><path d="M-46 -304 L46 -304 L51 -288 Q0 -276 -51 -288 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="shF"><circle cx="0" cy="-385" r="78"/></clipPath><path d="M-78 -385 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 Z M-90.7 -399.5 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#shF)"/></g>`;
   function svg(opts = {}) {
-    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, flask: false, x: 0, y: 0, scale: 1, flip: false }, opts);
+    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, flask: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const [nx, ny] = PIVOT.neck;
     const sc = o.scale * K;
@@ -171,7 +173,7 @@
       body() +
       arm(-1, q.armL) + arm(1, q.armR, { flask: o.flask || q.flask === 1, tilt: q.tilt }) +
       `<g transform="rotate(${q.head} ${nx} ${ny})">${head(o.expression, o.mouth, q.eyeX, q.soot)}</g>` +
-      `</g>`;
+      (o.shade ? shadeOverlay(q, nx, ny, o) : "") + `</g>`;
   }
 
   function shadow(opts = {}) {

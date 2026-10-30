@@ -167,8 +167,10 @@
   }
 
   // opts: expression, pose, p(0~1), mouth(null|0|1|2 립싱크), hood(기본 true), x, y, scale, flip
+  // 셀 셰이딩 한 단계(2026-10-30 영주 승인, 기본 켜짐): 몸 오른쪽·목 아래 그림자, 얼굴 오른쪽 아래 초승달. clipPath 는 로컬 좌표라 같은 id 재사용 가능.
+  const shadeOverlay = (q, nx, ny, o) => `<clipPath id="shB"><path d="M-36 -174 L36 -174 L62 -60 Q0 -50 -62 -60 Z"/></clipPath><g clip-path="url(#shB)"><path d="M13 -174 L36 -174 L62 -60 L13 -60 Z" fill="#000" opacity="0.2"/><path d="M-36 -174 L36 -174 L40 -158 Q0 -146 -40 -158 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="shF"><circle cx="0" cy="-250" r="86"/></clipPath><path d="M-86 -250 a86 86 0 1 0 172 0 a86 86 0 1 0 -172 0 Z M-100.0 -266.0 a86 86 0 1 0 172 0 a86 86 0 1 0 -172 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#shF)"/></g>` + (o.hood ? `<clipPath id="shH"><path d="M-108 -186 C-122 -300 -84 -362 0 -366 C84 -362 122 -300 108 -186 Q60 -164 0 -168 Q-60 -164 -108 -186 Z"/></clipPath><path d="M84 -380 L130 -380 L130 -150 L84 -150 Z" fill="#000" opacity="0.2" clip-path="url(#shH)"/>` : "");
   function svg(opts = {}) {
-    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, hood: true, x: 0, y: 0, scale: 1, flip: false }, opts);
+    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, hood: true, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const [nx, ny] = PIVOT.neck;
     return `<g transform="translate(${o.x + q.dx * o.scale} ${o.y + q.dy * o.scale}) scale(${o.scale * (o.flip ? -1 : 1)} ${o.scale}) scale(${q.sx} ${q.sy})">` +
@@ -177,7 +179,7 @@
       body() +
       arm(-1, q.armL) + arm(1, q.armR, q.orb) +
       `<g transform="rotate(${q.head} ${nx} ${ny})">${head(o.expression, o.mouth, q.eyeX, o.hood)}</g>` +
-      `</g>`;
+      (o.shade ? shadeOverlay(q, nx, ny, o) : "") + `</g>`;
   }
 
   function shadow(opts = {}) {
