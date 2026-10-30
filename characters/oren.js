@@ -7,7 +7,7 @@
     line: "#22223B", skin: "#F6D2B8", hair: "#F5F5F2", cheek: "#E8A598", mouth: "#6B2A3A", white: "#FFFFFF",
     cane: "#8C5A3C", glow: "#8FD3FF", tear: "#8FD3FF",
   };
-  const SW = 8;
+  const SW = 5; // 2026-10-31 v2: 안쪽 선 가늘게(바깥은 OUTLINE 필터)
   const K = 1.15; // 어른 크기 배율 (Adam·Lina와 같은 scale을 넘기면 자동으로 더 크다)
   const PIVOT = {
     neck: [0, -300], shoulderL: [-50, -286], shoulderR: [50, -286],
@@ -78,10 +78,11 @@
     const finger = opt.point ? `<rect x="-4" y="116" width="9" height="26" rx="4" ${st(C.skin, 'stroke-width="5"')}/>` : "";
     return `<g transform="rotate(${rot} ${x} ${y}) translate(${x} ${y})">` + cane +
       `<path d="M-15 -6 L15 -6 L20 96 Q0 104 -20 96 Z" ${st(C.shirt)}/>` +
-      finger + `<circle cx="0" cy="110" r="15" ${st(C.skin)}/></g>`;
+      finger + `<ellipse cx="${-side * 12.8}" cy="103.2" rx="6.9" ry="9.0" ${st(C.skin)}/><circle cx="0" cy="110" r="15" ${st(C.skin)}/></g>`;
   }
 
-  function body() {
+  function body() { return bodyBase() + `<path d="M-40 -246 Q-44 -200 -50 -158 M40 -246 Q44 -200 50 -158" fill="none" stroke="#6E523E" stroke-width="3.5" stroke-linecap="round"/><path d="M-2 -262 Q0 -214 -4 -160" fill="none" stroke="#D9CBB0" stroke-width="3" stroke-linecap="round"/>`; } // 옷 주름(v2)
+  function bodyBase() {
     return `<path d="M-48 -304 L48 -304 L66 -148 Q0 -136 -66 -148 Z" ${st(C.shirt)}/>` +
       // 조끼
       `<path d="M-48 -300 L-12 -296 L-16 -150 L-64 -152 Z" ${st(C.vest)}/><path d="M48 -300 L12 -296 L16 -150 L64 -152 Z" ${st(C.vest)}/>` +
@@ -94,7 +95,7 @@
   function pair(svgR, x, y) {
     return `<g transform="translate(${x} ${y})">${svgR}</g><g transform="translate(${-x} ${y}) scale(-1 1)">${svgR}</g>`;
   }
-  const dot = (ry = 8) => `<ellipse rx="6" ry="${ry}" fill="${C.line}"/><circle cx="2" cy="-3" r="2" fill="${C.white}"/>`;
+  const dot = (ry = 8) => `<ellipse rx="6" ry="${ry}" fill="${C.line}"/><ellipse cy="${(ry * 0.3).toFixed(1)}" rx="4.2" ry="${(ry * 0.5).toFixed(1)}" fill="#7A8FB8"/><circle cx="2" cy="-3" r="2" fill="${C.white}"/><circle cx="-2" cy="${(ry * 0.42).toFixed(1)}" r="1.2" fill="${C.white}"/>`;
   const arc = (d, w = 6) => `<path d="${d}" fill="none" stroke="${C.line}" stroke-width="${w}" stroke-linecap="round"/>`;
   // 짙은 흰 눈썹 (오른쪽 기준, 바깥쪽이 +x)
   const browShape = (inner, outer) =>
@@ -153,7 +154,7 @@
   // opts: expression, pose, p(0~1), mouth(null|0|1|2 립싱크), cane(기본 true), x, y, scale, flip
   // 셀 셰이딩 한 단계(2026-10-30 영주 승인, 기본 켜짐): 몸 오른쪽·목 아래 그림자, 얼굴 오른쪽 아래 초승달. clipPath 는 로컬 좌표라 같은 id 재사용 가능.
   const shadeOverlay = (q, nx, ny, o) => `<clipPath id="shB"><path d="M-48 -304 L48 -304 L66 -148 Q0 -136 -66 -148 Z"/></clipPath><g clip-path="url(#shB)"><path d="M17 -304 L48 -304 L66 -148 L17 -148 Z" fill="#000" opacity="0.2"/><path d="M-48 -304 L48 -304 L53 -288 Q0 -276 -53 -288 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="translate(0 ${q.headDy}) rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="shF"><circle cx="0" cy="-385" r="80"/></clipPath><path d="M-80 -385 a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0 Z M-93.0 -399.9 a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#shF)"/></g>`;
-  function svg(opts = {}) {
+  function svgRaw(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, cane: true, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const [nx, ny] = PIVOT.neck;
@@ -173,6 +174,14 @@
     const o = Object.assign({ pose: "stand", p: 0, x: 0, y: 0, scale: 1 }, opts);
     const q = pose(o.pose, clamp01(o.p));
     return `<ellipse cx="${o.x + q.dx * o.scale}" cy="${o.y}" rx="${100 * o.scale * K}" ry="${15 * o.scale * K}" fill="#000" opacity="0.18"/>`;
+  }
+
+
+  // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
+  const OUTLINE = `<defs><filter id="chOL" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="7" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  function svg(opts = {}) {
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1;
+    return raw.slice(0, i) + OUTLINE + `<g filter="url(#chOL)">` + raw.slice(i, raw.length - 4) + `</g></g>`;
   }
 
   root.Oren = { svg, shadow, pose, COLORS: C, PIVOT, EXPRESSIONS, POSES, HEIGHT: 540, SCALE: K };

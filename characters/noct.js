@@ -8,7 +8,7 @@
     line: "#22223B", skin: "#F3E4DC", cheek: "#E9A9A6", hair: "#2B2D3A", hairLight: "#4A4D60", eye: "#FF4D6D",
     horn: "#1E1A26", gem: "#FF4D6D", mouth: "#6B2A3A", white: "#FFFFFF", orb: "#2A1633", glow: "#B48CFF", tear: "#8FD3FF",
   };
-  const SW = 8;
+  const SW = 5; // 2026-10-31 v2: 안쪽 선 가늘게(바깥은 OUTLINE 필터)
   const PIVOT = {
     neck: [0, -170], shoulderL: [-42, -156], shoulderR: [42, -156],
     hipL: [-19, -66], hipR: [19, -66],
@@ -84,13 +84,14 @@
       : "";
     return `<g transform="rotate(${rot} ${x} ${y}) translate(${x} ${y})">` +
       `<path d="M-13 -6 L13 -6 L20 58 Q0 66 -20 58 Z" ${st(C.hood)}/>` +
-      `<circle cx="0" cy="70" r="12" ${st(C.skin)}/>` + ball + `</g>`;
+      `<ellipse cx="${-side * 10.2}" cy="64.6" rx="5.5" ry="7.2" ${st(C.skin)}/><circle cx="0" cy="70" r="12" ${st(C.skin)}/>` + ball + `</g>`;
   }
 
   function cloakBack() { // 무릎까지 내려오는 망토 (몸 뒤)
     return `<path d="M-44 -176 Q-104 -110 -96 -40 Q-48 -30 0 -34 Q48 -30 96 -40 Q104 -110 44 -176 Z" ${st(C.hood)}/>`;
   }
-  function body() {
+  function body() { return bodyBase() + `<path d="M-18 -106 Q-22 -86 -28 -64 M20 -104 Q26 -86 30 -66" fill="none" stroke="#6E7380" stroke-width="3.5" stroke-linecap="round"/>`; } // 옷 주름(v2)
+  function bodyBase() {
     return `<path d="M-36 -174 L36 -174 L62 -60 Q0 -50 -62 -60 Z" ${st(C.tunic)}/>` +
       `<path d="M-58 -70 Q0 -60 58 -70" fill="none" stroke="${C.tunicDark}" stroke-width="7" stroke-linecap="round"/>` +
       `<rect x="-52" y="-118" width="104" height="11" rx="5" fill="${C.hood}" stroke="${C.line}" stroke-width="5"/>` +
@@ -106,7 +107,7 @@
   // 붉은 눈 + 세로 동공. lid: 윗눈꺼풀이 덮는 정도(0~1)
   const redEye = (lid = 0.35, ry = 13) =>
     `<ellipse rx="10" ry="${ry}" fill="${C.eye}" stroke="${C.line}" stroke-width="4"/><ellipse rx="3" ry="${ry - 4}" fill="${C.line}"/>` +
-    `<circle cx="3" cy="-5" r="2.6" fill="${C.white}"/>` +
+    `<ellipse cy="${(ry * 0.45).toFixed(1)}" rx="6" ry="${(ry * 0.22).toFixed(1)}" fill="#FF9AAE"/><circle cx="3" cy="-5" r="2.6" fill="${C.white}"/><circle cx="-3" cy="${(ry * 0.4).toFixed(1)}" r="1.5" fill="${C.white}"/>` +
     (lid > 0 ? `<rect x="-14" y="${-ry - 5}" width="28" height="${2 * ry * lid + 5}" fill="${C.skin}"/>` +
       `<path d="M-12 ${-ry + 2 * ry * lid} Q0 ${-ry + 2 * ry * lid - 3} 12 ${-ry + 2 * ry * lid}" fill="none" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/>` : "");
   const brow = (d) => `<path d="${d}" fill="none" stroke="${C.hair}" stroke-width="6" stroke-linecap="round"/>`;
@@ -169,7 +170,7 @@
   // opts: expression, pose, p(0~1), mouth(null|0|1|2 립싱크), hood(기본 true), x, y, scale, flip
   // 셀 셰이딩 한 단계(2026-10-30 영주 승인, 기본 켜짐): 몸 오른쪽·목 아래 그림자, 얼굴 오른쪽 아래 초승달. clipPath 는 로컬 좌표라 같은 id 재사용 가능.
   const shadeOverlay = (q, nx, ny, o) => `<clipPath id="shB"><path d="M-36 -174 L36 -174 L62 -60 Q0 -50 -62 -60 Z"/></clipPath><g clip-path="url(#shB)"><path d="M13 -174 L36 -174 L62 -60 L13 -60 Z" fill="#000" opacity="0.2"/><path d="M-36 -174 L36 -174 L40 -158 Q0 -146 -40 -158 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="shF"><circle cx="0" cy="-250" r="86"/></clipPath><path d="M-86 -250 a86 86 0 1 0 172 0 a86 86 0 1 0 -172 0 Z M-100.0 -266.0 a86 86 0 1 0 172 0 a86 86 0 1 0 -172 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#shF)"/></g>` + (o.hood ? `<clipPath id="shH"><path d="M-108 -186 C-122 -300 -84 -362 0 -366 C84 -362 122 -300 108 -186 Q60 -164 0 -168 Q-60 -164 -108 -186 Z"/></clipPath><path d="M84 -380 L130 -380 L130 -150 L84 -150 Z" fill="#000" opacity="0.2" clip-path="url(#shH)"/>` : "");
-  function svg(opts = {}) {
+  function svgRaw(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, hood: true, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const [nx, ny] = PIVOT.neck;
@@ -187,6 +188,14 @@
     const q = pose(o.pose, clamp01(o.p));
     const k = 1 - Math.min(1, -Math.min(0, q.dy) / 200);
     return `<ellipse cx="${o.x + q.dx * o.scale}" cy="${o.y}" rx="${96 * k * o.scale}" ry="${14 * k * o.scale}" fill="#000" opacity="${0.18 * k}"/>`;
+  }
+
+
+  // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
+  const OUTLINE = `<defs><filter id="chOL" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="7" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  function svg(opts = {}) {
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1;
+    return raw.slice(0, i) + OUTLINE + `<g filter="url(#chOL)">` + raw.slice(i, raw.length - 4) + `</g></g>`;
   }
 
   root.Noct = { svg, shadow, pose, COLORS: C, PIVOT, EXPRESSIONS, POSES, HEIGHT: 385 };

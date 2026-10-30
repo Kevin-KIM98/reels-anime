@@ -7,7 +7,7 @@
     body: "#7FD6C2", bodyLight: "#B5EFE2", line: "#22223B", cheek: "#F4A7A0", white: "#FFFFFF", mouth: "#2F6B5E",
     darkBody: "#2C2A45", darkLight: "#4A4670", darkEye: "#FF4D6D", darkLine: "#8A80D6",
   };
-  const SW = 7;
+  const SW = 5; // 2026-10-31 v2: 안쪽 선 가늘게(바깥은 OUTLINE 필터)
   const W0 = 130, H0 = 105;
   const EXPRESSIONS = ["neutral", "happy", "surprised", "sad", "angry", "sleepy"];
   const POSES = ["idle", "bounce", "stretch", "flat", "gulp", "shake"];
@@ -58,7 +58,7 @@
   function face(expr, w, h, dark, gulp) {
     const ey = -h * 0.46, ex = w * 0.17, my = -h * 0.26;
     const eyeCol = dark ? C.darkEye : C.line;
-    const dot = (rx = 7, ry = 9) => `<ellipse rx="${rx}" ry="${ry}" fill="${eyeCol}"/>` + (dark ? "" : `<circle cx="2.5" cy="-3.5" r="2.6" fill="${C.white}"/>`);
+    const dot = (rx = 7, ry = 9) => `<ellipse rx="${rx}" ry="${ry}" fill="${eyeCol}"/>` + (dark ? "" : `<circle cx="2.5" cy="-3.5" r="2.6" fill="${C.white}"/><circle cx="-2.4" cy="3.6" r="1.4" fill="${C.white}"/>`);
     const arc = (d) => `<path d="${d}" fill="none" stroke="${eyeCol}" stroke-width="5" stroke-linecap="round"/>`;
     const eyes = {
       neutral: dot(), happy: arc("M-8 3 Q0 -7 8 3"), surprised: `<circle r="10" fill="${C.white}" stroke="${eyeCol}" stroke-width="4"/><circle r="4.5" fill="${eyeCol}"/>`,
@@ -84,7 +84,7 @@
   }
 
   // opts: expression, pose, p(0~1), dark(검게 변한 상태), x, y, scale, flip
-  function svg(opts = {}) {
+  function svgRaw(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "idle", p: 0, dark: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const w = W0 * q.sx, h = H0 * q.sy;
@@ -106,6 +106,14 @@
     const a = Object.assign({ x: 0, y: 0, scale: 1, flip: false }, adam);
     const fx = a.flip ? -1 : 1;
     return svg(Object.assign({ scale: a.scale * 0.62 }, mochi, { x: a.x + fx * -14 * a.scale, y: a.y - 402 * a.scale }));
+  }
+
+
+  // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
+  const OUTLINE = `<defs><filter id="chOL" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="7" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  function svg(opts = {}) {
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1;
+    return raw.slice(0, i) + OUTLINE + `<g filter="url(#chOL)">` + raw.slice(i, raw.length - 4) + `</g></g>`;
   }
 
   root.Mochi = { svg, shadow, pose, onHat, COLORS: C, EXPRESSIONS, POSES, WIDTH: W0, HEIGHT: H0 };

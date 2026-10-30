@@ -7,7 +7,7 @@
     legs: "#22223B", skin: "#FFE0C7", cheek: "#F4A7A0", mouth: "#6B2A3A", tongue: "#E8828A",
     white: "#FFFFFF", ribbon: "#FF9F80", plaster: "#F6E2B8", wood: "#B07A4A", woodDark: "#8C5A3C", tear: "#8FD3FF",
   };
-  const SW = 8;
+  const SW = 5; // 2026-10-31 v2: 안쪽 선 가늘게(바깥은 OUTLINE 필터)
   const PIVOT = {
     neck: [0, -170], shoulderL: [-40, -154], shoulderR: [40, -154],
     hipL: [-18, -66], hipR: [18, -66],
@@ -88,10 +88,11 @@
     return `<g transform="rotate(${rot} ${x} ${y}) translate(${x} ${y})">` + blade +
       `<path d="M-12 -6 L12 -6 L16 52 Q0 60 -16 52 Z" ${st(C.tunic)}/>` +
       `<path d="M-15 46 Q0 54 15 46" fill="none" stroke="${C.trim}" stroke-width="6" stroke-linecap="round"/>` +
-      `<circle cx="0" cy="66" r="12" ${st(C.skin)}/></g>`;
+      `<ellipse cx="${-side * 10.2}" cy="60.6" rx="5.5" ry="7.2" ${st(C.skin)}/><circle cx="0" cy="66" r="12" ${st(C.skin)}/></g>`;
   }
 
-  function body() {
+  function body() { return bodyBase() + `<path d="M-18 -104 Q-24 -86 -30 -66 M22 -100 Q28 -84 32 -68" fill="none" stroke="#E2CFA8" stroke-width="3.5" stroke-linecap="round"/>`; } // 옷 주름(v2)
+  function bodyBase() {
     return `<path d="M-36 -172 L36 -172 L70 -62 Q0 -50 -70 -62 Z" ${st(C.tunic)}/>` +
       `<path d="M-64 -72 Q0 -62 64 -72" fill="none" stroke="${C.trim}" stroke-width="8" stroke-linecap="round"/>` +
       `<rect x="-54" y="-118" width="108" height="12" rx="5" fill="${C.trim}" stroke="${C.line}" stroke-width="5"/>` +
@@ -105,7 +106,7 @@
   }
   // 울보라 눈이 크고 반짝임 두 개
   const bigEye = (ry = 15) =>
-    `<ellipse cx="0" cy="0" rx="11" ry="${ry}" fill="${C.line}"/><circle cx="4" cy="-6" r="4.5" fill="${C.white}"/><circle cx="-3" cy="5" r="2.2" fill="${C.white}"/>`;
+    `<ellipse cx="0" cy="0" rx="11" ry="${ry}" fill="${C.line}"/><ellipse cx="0" cy="${(ry * 0.32).toFixed(1)}" rx="8" ry="${(ry * 0.52).toFixed(1)}" fill="#C0583A"/><ellipse cx="0" cy="${(ry * 0.5).toFixed(1)}" rx="4.5" ry="${(ry * 0.2).toFixed(1)}" fill="#F2A07E"/><circle cx="4" cy="-6" r="4.5" fill="${C.white}"/><circle cx="-3" cy="5" r="2.2" fill="${C.white}"/>`;
   const brow = (d) => `<path d="${d}" fill="none" stroke="${C.hair}" stroke-width="7" stroke-linecap="round"/>`;
   const tearPath = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 q-7 12 0 16 q7 -4 0 -16 Z" fill="${C.tear}" stroke="${C.line}" stroke-width="3"/>`;
 
@@ -176,7 +177,7 @@
   // opts: expression, pose, p(0~1), mouth(null|0|1|2 립싱크), sword(연습검; swing·guard는 자동), x, y, scale, flip
   // 셀 셰이딩 한 단계(2026-10-30 영주 승인, 기본 켜짐): 몸 오른쪽·목 아래 그림자, 얼굴 오른쪽 아래 초승달. clipPath 는 로컬 좌표라 같은 id 재사용 가능.
   const shadeOverlay = (q, nx, ny, o) => `<clipPath id="shB"><path d="M-36 -172 L36 -172 L70 -62 Q0 -50 -70 -62 Z"/></clipPath><g clip-path="url(#shB)"><path d="M13 -172 L36 -172 L70 -62 L13 -62 Z" fill="#000" opacity="0.2"/><path d="M-36 -172 L36 -172 L40 -156 Q0 -144 -40 -156 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="shF"><circle cx="0" cy="-248" r="84"/></clipPath><path d="M-84 -248 a84 84 0 1 0 168 0 a84 84 0 1 0 -168 0 Z M-97.7 -263.6 a84 84 0 1 0 168 0 a84 84 0 1 0 -168 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#shF)"/></g>`;
-  function svg(opts = {}) {
+  function svgRaw(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, sword: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const sword = o.sword || q.sword === 1;
@@ -195,6 +196,14 @@
     const q = pose(o.pose, clamp01(o.p));
     const k = 1 - Math.min(1, -Math.min(0, q.dy) / 200);
     return `<ellipse cx="${o.x + q.dx * o.scale}" cy="${o.y}" rx="${84 * k * o.scale}" ry="${14 * k * o.scale}" fill="#000" opacity="${0.18 * k}"/>`;
+  }
+
+
+  // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
+  const OUTLINE = `<defs><filter id="chOL" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="7" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  function svg(opts = {}) {
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1;
+    return raw.slice(0, i) + OUTLINE + `<g filter="url(#chOL)">` + raw.slice(i, raw.length - 4) + `</g></g>`;
   }
 
   root.Lina = { svg, shadow, pose, COLORS: C, PIVOT, EXPRESSIONS, POSES, HEIGHT: 345 };
