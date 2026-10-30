@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Noct character sheet</title>
+<style>
+  html, body { margin: 0; background: #F3F0F5; }
+  svg { display: block; font-family: "DejaVu Sans", sans-serif; }
+</style>
+</head>
+<body>
+<svg id="sheet" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="../adam.js"></script>
+<script src="../lina.js"></script>
+<script src="../oren.js"></script>
+<script src="../cedric.js"></script>
+<script src="../noct.js"></script>
+<script>
+  const N = window.Noct, D = window.Cedric, L = window.Lina, A = window.Adam, O = window.Oren, C = N.COLORS;
+  const label = (x, y, text, size = 22, anchor = "middle", fill = C.line) =>
+    `<text x="${x}" y="${y}" font-size="${size}" font-weight="bold" fill="${fill}" text-anchor="${anchor}">${text}</text>`;
+  const crop = (x, y, w, h, vb, inner) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}">${inner}</svg>`;
+  const card = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#FFFFFF" stroke="#E2D8E6" stroke-width="3"/>`;
+
+  let s = "";
+  // 왼쪽: 대표 정면 (해 질 녘 마을 톤)
+  s += `<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9D8DB3"/><stop offset="1" stop-color="#E6DFEE"/></linearGradient></defs>`;
+  s += `<rect x="30" y="30" width="600" height="1020" rx="28" fill="url(#dusk)"/>`;
+  s += `<rect x="30" y="940" width="600" height="110" fill="#C2B5D2"/><rect x="30" y="1022" width="600" height="28" fill="#C2B5D2"/>`;
+  s += N.shadow({ x: 330, y: 940, scale: 1.75 });
+  s += N.svg({ expression: "neutral", x: 330, y: 940, scale: 1.75 });
+  s += label(70, 92, "NOCT", 54, "start", "#FFFFFF");
+  s += label(72, 128, "the Demon King, reborn as a quiet kid", 22, "start", C.line);
+  s += label(330, 1000, "height ≈ 385u to horn tips (Adam 470u with hat)", 18, "middle", "#5A3762");
+
+  const RX = 670;
+  // 1줄: 표정 7개
+  s += label(RX, 62, "EXPRESSIONS", 26, "start");
+  const EW = 1220 / N.EXPRESSIONS.length;
+  N.EXPRESSIONS.forEach((e, i) => {
+    const x = RX + i * EW;
+    s += card(x, 78, EW - 10, 300);
+    s += crop(x + 4, 86, EW - 18, 236, "-150 -410 300 290", N.svg({ expression: e }));
+    s += label(x + (EW - 10) / 2, 358, e, 20);
+  });
+
+  // 2줄: 동작 9개
+  s += label(RX, 425, "POSES", 26, "start");
+  const poses = [["stand", 0], ["walk", 0.25], ["wave", 0.1], ["look", 0.25], ["jump", 0.5], ["enter", 0.6], ["exit", 0.4], ["cast", 0.6], ["hood", 0.5]];
+  const PW = 1220 / poses.length;
+  poses.forEach(([name, p], i) => {
+    const x = RX + i * PW;
+    s += card(x, 441, PW - 8, 380);
+    let inner = `<line x1="-200" y1="0" x2="200" y2="0" stroke="#E2D8E6" stroke-width="6"/>` + N.shadow({ pose: name, p });
+    if (name === "enter") inner += `<path d="M-200 -120 h60 M-200 -200 h80 M-200 -280 h50" stroke="#E2D8E6" stroke-width="10" stroke-linecap="round"/>`;
+    const expr = { jump: "surprised", look: "surprised", wave: "shy", exit: "sad", cast: "angry", hood: "shy", walk: "neutral", enter: "smile" }[name] || "neutral";
+    inner += N.svg({ pose: name, p, expression: expr });
+    s += crop(x + 3, 451, PW - 14, 320, "-220 -600 440 640", inner);
+    s += label(x + (PW - 8) / 2, 800, name, 18);
+  });
+
+  // 3줄: 립싱크, 팔레트, Adam과 키 비교
+  s += label(RX, 872, "HOOD OFF (S2 EP.7) · LIP SYNC", 22, "start");
+  [["angry", null, false, "reveal"], ["smile", null, false, "hood off"], ["neutral", 2, true, "mouth 2"]].forEach(([e, m, h, t], i) => {
+    const x = RX + i * 140;
+    s += card(x, 888, 128, 162);
+    s += crop(x + 4, 892, 120, 128, "-130 -390 260 270", N.svg({ expression: e, mouth: m, hood: h }));
+    s += label(x + 64, 1038, t, 18);
+  });
+
+  const PX = RX + 440;
+  s += label(PX, 872, "PALETTE", 26, "start");
+  [["hood", C.hood], ["rim", C.hoodLight], ["tunic", C.tunic], ["eye", C.eye], ["hair", C.hair], ["horn", C.horn]].forEach(([n, c], i) => {
+    const x = PX + (i % 3) * 130, y = 892 + Math.floor(i / 3) * 80;
+    s += `<rect x="${x}" y="${y}" width="44" height="44" rx="8" fill="${c}" stroke="${C.line}" stroke-width="3"/>`;
+    s += label(x + 52, y + 20, n, 17, "start");
+    s += `<text x="${x + 52}" y="${y + 42}" font-size="15" fill="#5A3762">${c}</text>`;
+  });
+
+  const JX = RX + 850;
+  s += label(JX, 872, "SIZE", 26, "start");
+  s += card(JX, 888, 370, 162);
+  s += crop(JX + 10, 893, 350, 152, "-480 -560 960 580",
+    `<line x1="-480" y1="0" x2="480" y2="0" stroke="#E2D8E6" stroke-width="6"/>` +
+    L.svg({ x: -360, expression: "happy" }) + A.svg({ x: -130, expression: "happy" }) + N.svg({ x: 110, expression: "smile" }) + D.svg({ x: 350, expression: "smug" }));
+
+  document.getElementById("sheet").innerHTML = s;
+</script>
+</body>
+</html>
