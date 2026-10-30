@@ -14,7 +14,7 @@
 1. **아이디어**: 시즌제로 간다. `docs/season-1.md`에서 상태 '예정'인 가장 앞 편을 만든다(유형·반전·떡밥 유지, 새 캐릭터는 시트 승인 후에만). `ideas/inbox.md`에 영주 아이디어가 있으면 그 편 대본에 녹이거나 영주에게 끼워 넣을지 묻는다. 웹 검색(최근 7일)·`data/insights.csv`는 훅·연출 참고용. 브리프는 `episodes/<YYYYMMDD-slug>/brief.md`.
 2. **대본·자막**: `script.md`에 `## S01 | 장면명` 아래 `VO:`(영어, 12단어 이하) / `KO:`(한글 자막, 한 줄 16자·2줄 이하) 짝으로 쓴다.
 3. **음성**: kokoro-narration 스킬, 문장별 파일(`S01-1`…). `manifest.json` 길이로 `subtitles.json`.
-4. **장면·렌더**: `characters/` 코드만 불러 쓴다. 장면은 `window.seek(t)`만 내보내고 시계·난수·CSS 자동 애니메이션 금지. 자막은 `pipeline/subtitle_layer.js`가 그린다. 편마다 `episodes/<id>/episode.json`(`{"number": N, "title": "영어 제목"}`)을 두면 처음 2.6초 동안 `EP.N` + 영어 제목 띠가 훅 위에 겹친다(2화부터, 2026-10-30 영주 승인, 한글 제목 없음). 1080×1920, 30fps, H.264+AAC, -14 LUFS, `-preset veryfast`.
+4. **장면·렌더**: `characters/` 코드만 불러 쓴다. 장면은 `window.seek(t)`만 내보내고 시계·난수·CSS 자동 애니메이션 금지. 자막은 `pipeline/subtitle_layer.js`가 그린다. 편마다 `episodes/<id>/episode.json`(`{"season": S, "number": N, "title": "영어 제목"}`)을 두면 처음 2.6초 동안 `SEASON S · EP.N` + 영어 제목 띠가 훅 위에 겹친다(2화부터, 2026-10-30 영주 승인, 한글 제목 없음). 1080×1920, 30fps, H.264+AAC, -14 LUFS, `-preset veryfast`.
 5. **검수**: `pipeline/qa.py` + 대표 프레임 직접 확인. 실패 시 원인 수정 후 1회만 재렌더, 또 실패하면 멈추고 보고.
 6. **자동 승인·보고** (2026-10-30 영주 결정: 완전 자동 게시): 자동 검수(`qa.py`)와 대표 프레임 확인을 모두 통과하면 대장 상태를 '승인'(`approved_by: auto-qa`, `approved_at` KST)으로 바꾸고 main에 반영한다. 영주에게는 `final.mp4`, `cover.jpg`, 캡션(영어 훅 1줄 + 한국어 1줄 + 해시태그 5개 이하), 검수 요약, 발음 확인 단어를 보고만 한다.
 7. **게시**: 매일 21:00 KST `ig-post.yml`이 '승인' 중 가장 오래된 1편을 instagram-graph-publish 스킬 방식으로 게시한다. 영주가 게시 전에 멈추라고 하면 그 편을 '보류'로 바꾼다.
