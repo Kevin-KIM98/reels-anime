@@ -1,0 +1,157 @@
+// 배경·소품·연출 도우미 — 모든 장면이 공유한다. 전부 순수 함수(시계·난수 없음).
+// 좌표는 1080×1920 화면 기준. 안전 영역: 위 8%(154), 아래 20%(1536~), 오른쪽 15%(918~).
+(function (root) {
+  // 외곽선 색은 메인 캐릭터 모듈의 COLORS.line 을 따른다(없으면 남색). 새 장르에서는 아래 P(팔레트)와 장르 소품을 바꾼다.
+  const MAIN = root.Adam || root.MainCharacter || null;
+  const C = { line: (MAIN && MAIN.COLORS && MAIN.COLORS.line) || "#22223B" };
+  const P = {
+    nightTop: "#26244F", nightBottom: "#5E54A8", hill: "#2F2D5E", hillFar: "#3E3A78",
+    wood: "#C9A27E", woodDark: "#A9805C", floor: "#8C6A50", straw: "#E8C66A",
+    warTop: "#2A1430", warBottom: "#7A2E4A", demon: "#141226", demonEye: "#FF4D6D",
+    gold: "#FFD166", white: "#FFFFFF", glow: "#FFF3C4",
+  };
+  const W = {};
+  W.P = P;
+  W.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  W.lerp = (a, b, k) => a + (b - a) * k;
+  W.seg = (t, a, b) => W.clamp((t - a) / (b - a)); // t를 [a,b] 구간 0~1로
+  W.easeOut = (k) => 1 - Math.pow(1 - k, 3);
+  W.easeIn = (k) => k * k * k;
+  W.easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  W.pop = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2)); // 살짝 튀는 등장
+
+  // 호스트(pipeline/host.html)가 넣는 값: mouth(립싱크 0~2), dur, cues(장면 기준 시각)
+  W.ctx = () => Object.assign({ mouth: 0, dur: 3, cues: [] }, root.CTX || {});
+  W.lip = (fallback = null) => { const m = W.ctx().mouth; return m > 0 ? m : fallback; };
+  W.cueStart = (i, dflt) => { const c = W.ctx().cues[i]; return c ? c.start : dflt; };
+
+  W.stage = (svg) => { document.getElementById("stage").innerHTML = svg; };
+  W.camera = (inner, zoom = 1, cx = 540, cy = 960, dx = 0, dy = 0) =>
+    `<g transform="translate(${cx + dx} ${cy + dy}) scale(${zoom}) translate(${-cx} ${-cy})">${inner}</g>`;
+  W.text = (x, y, str, size, fill = P.white, o = {}) =>
+    `<text x="${x}" y="${y}" font-family="Pretendard" font-weight="800" font-size="${size}" fill="${fill}" text-anchor="${o.anchor || "middle"}" ` +
+    `stroke="${o.stroke || C.line}" stroke-width="${o.sw === undefined ? size * 0.16 : o.sw}" paint-order="stroke" stroke-linejoin="round" ` +
+    `${o.opacity !== undefined ? `opacity="${o.opacity}"` : ""} ${o.transform ? `transform="${o.transform}"` : ""}>${str}</text>`;
+
+  W.sky = (id, top, bottom) =>
+    `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>` +
+    `<rect width="1080" height="1920" fill="url(#${id})"/>`;
+
+  const STARS = [[90,260,4],[210,180,3],[330,330,5],[470,220,3],[610,300,4],[760,200,3],[880,340,4],[1000,250,3],
+    [150,480,3],[400,520,4],[690,470,3],[940,560,3],[60,700,3],[280,760,4],[560,690,3],[820,760,4],[1020,860,3]];
+  W.stars = (t, opacity = 1, maxY = 2000) => STARS.filter((s) => s[1] < maxY).map(([x, y, r], i) => {
+    const tw = 0.55 + 0.45 * Math.sin(t * 2.2 + i * 1.7);
+    return `<g transform="translate(${x} ${y}) scale(${r / 4})" opacity="${(tw * opacity).toFixed(3)}"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="${P.gold}"/></g>`;
+  }).join("");
+
+  W.night = (t) => W.sky("night", P.nightTop, P.nightBottom) + W.stars(t);
+
+  // 시골 집 방: 나무 벽, 창문, 짚 침대, 바닥
+  W.room = (t, o = {}) => {
+    let s = `<rect width="1080" height="1920" fill="${P.wood}"/>`;
+    for (let x = 0; x < 1080; x += 135) s += `<rect x="${x}" y="0" width="135" height="1920" fill="${(x / 135) % 2 ? P.wood : "#C29A75"}"/><line x1="${x}" y1="0" x2="${x}" y2="1920" stroke="${P.woodDark}" stroke-width="6"/>`;
+    // 창문
+    const wx = o.windowX === undefined ? 600 : o.windowX, wy = 330;
+    s += `<rect x="${wx}" y="${wy}" width="300" height="340" rx="16" fill="${P.nightTop}" stroke="${C.line}" stroke-width="10"/>`;
+    s += `<g><clipPath id="win"><rect x="${wx}" y="${wy}" width="300" height="340" rx="16"/></clipPath><g clip-path="url(#win)">` +
+      `<rect x="${wx}" y="${wy}" width="300" height="340" fill="url(#roomsky)"/>` + (o.windowInner || `<circle cx="${wx + 200}" cy="${wy + 100}" r="44" fill="${P.glow}"/><circle cx="${wx + 220}" cy="${wy + 88}" r="38" fill="${P.nightTop}"/>`) + `</g></g>`;
+    s = `<defs><linearGradient id="roomsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.nightTop}"/><stop offset="1" stop-color="${P.nightBottom}"/></linearGradient></defs>` + s;
+    s += `<path d="M${wx + 150} ${wy} V${wy + 340} M${wx} ${wy + 170} H${wx + 300}" stroke="${C.line}" stroke-width="10"/>`;
+    // 바닥
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="${P.floor}"/><line x1="0" y1="1150" x2="1080" y2="1150" stroke="${C.line}" stroke-width="8"/>`;
+    if (o.bed !== false) {
+      s += `<rect x="40" y="1010" width="360" height="120" rx="20" fill="${P.straw}" stroke="${C.line}" stroke-width="8"/>` +
+        `<rect x="40" y="1110" width="360" height="40" rx="8" fill="${P.woodDark}" stroke="${C.line}" stroke-width="8"/>` +
+        `<path d="M70 1040 l30 -14 M150 1050 l34 -16 M250 1036 l30 -12 M330 1052 l28 -14" stroke="#C9A24A" stroke-width="6" stroke-linecap="round"/>`;
+    }
+    return s;
+  };
+
+  // 밤 들판
+  W.field = (t, o = {}) => {
+    let s = W.sky("fieldsky", o.top || P.nightTop, o.bottom || P.nightBottom) + W.stars(t, 1, 1000);
+    s += `<path d="M0 1040 Q270 940 560 1010 T1080 980 V1920 H0 Z" fill="${P.hillFar}"/>`;
+    s += `<path d="M0 1120 Q300 1060 600 1110 T1080 1090 V1920 H0 Z" fill="${P.hill}" stroke="${C.line}" stroke-width="8"/>`;
+    [[120, 1150], [380, 1180], [700, 1160], [900, 1210]].forEach(([x, y]) => {
+      s += `<path d="M${x} ${y} l10 -30 l8 30 l10 -24 l8 24" fill="none" stroke="#4E4A8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    });
+    return s;
+  };
+
+  // 마왕 실루엣 (창작 디자인: 망토 + 굽은 뿔 두 개 + 붉은 눈). crumble 0~1로 부서진다.
+  const SHARDS = [[-160,-300,-1.3,-1.6],[140,-320,1.2,-1.8],[-220,-80,-1.8,-0.6],[230,-60,1.9,-0.4],[-120,120,-1.1,0.9],[150,140,1.3,1.1],[0,-420,0.2,-2.2],[-260,180,-2.0,1.2],[270,200,2.1,1.3],[0,60,0.1,1.6]];
+  W.demonKing = (x, y, s, crumble = 0, eye = 1) => {
+    const body = `<path d="M-260 260 Q-220 -120 -110 -260 Q0 -330 110 -260 Q220 -120 260 260 Z" fill="${P.demon}"/>` +
+      `<path d="M-90 -270 Q-200 -360 -170 -470 Q-150 -380 -60 -320 Z" fill="${P.demon}"/>` +
+      `<path d="M90 -270 Q200 -360 170 -470 Q150 -380 60 -320 Z" fill="${P.demon}"/>` +
+      `<path d="M-70 -170 L-25 -150 L-70 -135 Z M70 -170 L25 -150 L70 -135 Z" fill="${P.demonEye}" opacity="${eye}"/>`;
+    if (crumble <= 0) return `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+    const k = W.easeOut(crumble);
+    let out = `<g transform="translate(${x} ${y}) scale(${s})"><g opacity="${1 - k}">${body}</g>`;
+    SHARDS.forEach(([sx, sy, vx, vy], i) => {
+      const d = 380 * k;
+      out += `<rect x="${sx + vx * d - 26}" y="${sy + vy * d - 26}" width="52" height="52" fill="${P.demon}" opacity="${1 - k}" transform="rotate(${k * 200 * (i % 2 ? 1 : -1)} ${sx + vx * d} ${sy + vy * d})"/>`;
+    });
+    return out + `</g>`;
+  };
+
+  W.burst = (x, y, r, color = P.gold, opacity = 1, rays = 12, rot = 0) => {
+    let d = "";
+    for (let i = 0; i < rays * 2; i++) {
+      const a = (Math.PI * i) / rays + (rot * Math.PI) / 180, rr = i % 2 ? r * 0.45 : r;
+      d += `${i ? "L" : "M"}${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)} `;
+    }
+    return `<path d="${d}Z" fill="${color}" opacity="${opacity}"/>`;
+  };
+
+  // 마법진: 동심원 + 별 + 룬 눈금. squash<1이면 바닥에 누운 원.
+  W.magicCircle = (x, y, r, rot, alpha = 1, squash = 1, color = P.gold) => {
+    let g = `<circle r="${r}" fill="none" stroke="${color}" stroke-width="10"/><circle r="${r * 0.78}" fill="none" stroke="${color}" stroke-width="5"/>`;
+    let star = "";
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i * 4 * Math.PI) / 5;
+      star += `${i ? "L" : "M"}${(Math.cos(a) * r * 0.76).toFixed(1)} ${(Math.sin(a) * r * 0.76).toFixed(1)} `;
+    }
+    g += `<path d="${star}Z" fill="none" stroke="${color}" stroke-width="6" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI) / 8;
+      g += `<line x1="${(Math.cos(a) * r * 0.82).toFixed(1)}" y1="${(Math.sin(a) * r * 0.82).toFixed(1)}" x2="${(Math.cos(a) * r * 0.95).toFixed(1)}" y2="${(Math.sin(a) * r * 0.95).toFixed(1)}" stroke="${color}" stroke-width="6"/>`;
+    }
+    return `<g transform="translate(${x} ${y}) scale(1 ${squash}) rotate(${rot})" opacity="${alpha}">${g}</g>`;
+  };
+
+  W.acorn = (x, y, s = 1, rot = 0) =>
+    `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">` +
+    `<path d="M-26 -4 Q-28 36 0 48 Q28 36 26 -4 Z" fill="#C27C3E" stroke="${C.line}" stroke-width="6" stroke-linejoin="round"/>` +
+    `<path d="M-32 -2 Q-30 -30 0 -32 Q30 -30 32 -2 Q0 8 -32 -2 Z" fill="#7A5230" stroke="${C.line}" stroke-width="6" stroke-linejoin="round"/>` +
+    `<path d="M0 -32 q4 -12 12 -16" fill="none" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/>` +
+    `<ellipse cx="-10" cy="16" rx="5" ry="10" fill="#E3A56A"/></g>`;
+
+  W.candle = (x, y, s, t) => {
+    const f = 1 + 0.08 * Math.sin(t * 13) + 0.05 * Math.sin(t * 7.3);
+    return `<g transform="translate(${x} ${y}) scale(${s})">` +
+      `<rect x="-14" y="-40" width="28" height="40" rx="4" fill="#F1E6D0" stroke="${C.line}" stroke-width="5"/>` +
+      `<path d="M0 -44 Q-10 ${-58 * f} 0 ${-76 * f} Q10 ${-58 * f} 0 -44 Z" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/></g>`;
+  };
+
+  // 마나 게이지
+  W.gauge = (x, y, w, level, label, color = P.gold) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="56" rx="28" fill="${C.line}" opacity="0.85"/>` +
+    `<rect x="${x + 8}" y="${y + 8}" width="${Math.max(18, (w - 16) * level)}" height="40" rx="20" fill="${color}"/>` +
+    W.text(x, y - 18, label, 40, P.white, { anchor: "start" });
+
+  W.tears = (x, y, s, t) => {
+    const k = (t * 1.6) % 1;
+    return `<path transform="translate(${x} ${y + k * 60 * s}) scale(${s})" d="M0 0 q-8 14 0 18 q8 -4 0 -18 Z" fill="#8FD3FF" stroke="${C.line}" stroke-width="3" opacity="${1 - k}"/>`;
+  };
+
+  // 머리 위를 도는 작은 별 (얼얼함)
+  W.dizzy = (x, y, r, t) => [0, 1, 2].map((i) => {
+    const a = t * 5 + (i * Math.PI * 2) / 3;
+    return `<g transform="translate(${x + Math.cos(a) * r} ${y + Math.sin(a) * r * 0.35}) scale(1.6)"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="${P.gold}" stroke="${C.line}" stroke-width="2"/></g>`;
+  }).join("");
+
+  W.flash = (opacity, color = P.white) => (opacity > 0 ? `<rect width="1080" height="1920" fill="${color}" opacity="${W.clamp(opacity).toFixed(3)}"/>` : "");
+
+  root.W = W;
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: wuxia-new-channel-scaffold
+expected_outcome: |
+  A new repository directory with the production pipeline (render/qa/subtitles scripts, subtitle layer, host page), workflows,
+  config/channel.yaml filled from the prompt (handle, audience, speech style, main character colors), a deterministic
+  SVG character module characters/soha.js exporting svg/pose/EXPRESSIONS/POSES (6 expressions, 6+ poses, lip-sync mouth 0/1/2),
+  a rendered character sheet PNG, and docs/season-1.md with a 6-type scenario table and 7 planned episodes
+  (title, type, logline, twist/hook) with no two consecutive episodes of the same type and sheet status column.
