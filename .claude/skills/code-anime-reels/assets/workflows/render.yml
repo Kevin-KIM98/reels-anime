@@ -1,0 +1,29 @@
+name: Render episode
+# 영상은 저장소에 두지 않는다(2026-10-30). 확인용으로 한 편을 렌더해 Actions 아티팩트(7일)로만 남긴다.
+# 실제 게시 때의 렌더는 ig-post.yml 이 같은 방법으로 직접 한다.
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "episode id (episodes/<id>)", required: true}
+permissions: {contents: read}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/render-setup
+      - name: render + qa
+        run: |
+          python3 pipeline/render.py "episodes/${{ github.event.inputs.id }}"
+          python3 pipeline/qa.py "episodes/${{ github.event.inputs.id }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.id }}
+          path: |
+            episodes/${{ github.event.inputs.id }}/out/final.mp4
+            episodes/${{ github.event.inputs.id }}/out/cover.jpg
+            episodes/${{ github.event.inputs.id }}/qa.json
+          retention-days: 7

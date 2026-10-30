@@ -1,0 +1,41 @@
+# 채널 설정 — TODO 항목을 모두 채우기 전에는 Claude가 제작을 시작하지 않는다.
+
+platform: instagram_reels            # 고정
+narration_language: en               # 고정
+subtitle_language: ko                # 고정 (화면에 번인)
+on_screen_text_language: en          # 고정
+
+video:
+  width: 1080                        # 고정
+  height: 1920                       # 고정
+  fps: 30                            # 고정
+  length_seconds: 30                 # 권장 30~60 (약 70단어)
+
+account_handle: "TODO"               # 예: "@pocket.fantasy"
+audience: "TODO"                     # 예: "판타지 이야기를 즐기는 한국 20대"
+topic_scope: "TODO"                  # 예: "무협풍 짧은 이야기 — 복수, 수련, 강호의 인정"
+korean_speech_style: 반말            # 채널 전체 고정 (반말 | 존댓말)
+show_english_line_in_subtitle: true  # 한글 자막 위에 영어 문장 작게(36px) 표시
+
+main_character:
+  name: TODO
+  personality: "TODO"                # 한 줄
+  backstory: "TODO"
+  colors: ["#TODO", "#TODO", "#22223B"]  # 주색 2개 + 외곽선
+
+art_style: "두꺼운 외곽선 + 단색 면, TODO 톤 배경, 빛 효과는 반투명 원·별"
+
+voice:
+  engine: kokoro                     # 고정 (무료)
+  voice_id: TODO                     # af_heart(여) · am_michael(남) 등, 샘플 듣고 결정
+  speed: 0.9
+
+music: none                          # none 또는 assets/music/ 안의 파일명 (사용 권리 있는 곡만)
+
+schedule:
+  posts_per_day: 1
+  post_time_kst: "21:00"
+
+hashtags:
+  fixed: ["#TODO", "#TODO", "#TODO"]  # 나머지 2개는 편마다 주제태그
+  max_total: 5

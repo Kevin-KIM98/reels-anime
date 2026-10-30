@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: office-romance-first-scene
+expected_outcome: |
+  characters/daeun.js (deterministic svg(opts), expressions, poses, lip-sync), episodes/<id>/script.md in the
+  "## S01 | name" + "VO:" (<=12 words) / "KO:" (<=16 chars per line, <=2 lines) format with LEAD and HOLD before the twist
+  and ~70 words total, scenes/S01..S03.html each exporting only window.seek(t) with no Date.now/Math.random/CSS animation,
+  and three 1080x1920 PNG stills where the character is inside the safe area and the twist object (the coffee) is large.
