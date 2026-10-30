@@ -47,6 +47,8 @@ python3 pipeline/subtitles.py extract episodes/<id>          # audio/vo.json  [{
 python3 pipeline/subtitles.py build episodes/<id>            # manifest.json 길이 → subtitles.json
 ```
 
+Kokoro가 아직 없을 때(시험·미리보기): `audio/manifest.json`을 단어 수 × 0.36초 정도로 추정해 `"estimated": true`를 붙여 두고 스틸만 뽑는다. 실제 음성이 나오면 다시 build 한다.
+
 `subtitles.json`: `total`, `lead`, `scenes[{id,start,end}]`, `cues[{id,scene,start,end,en,ko[]}]`. 장면 길이 = 그 장면 문장들 + 간격 + HOLD. 장면 코드의 `W.ctx().dur`·`W.cueStart(i)`가 이 값을 받는다.
 
 ## 자막 레이어 (pipeline/subtitle_layer.js, 장면 코드가 건드리지 않는다)
