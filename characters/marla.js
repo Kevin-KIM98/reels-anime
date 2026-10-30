@@ -7,7 +7,7 @@
     pants: "#4A3B33", boot: "#5A3D2B", line: "#22223B", skin: "#F6D2B8", cheek: "#EFA290", mouth: "#6B2A3A",
     white: "#FFFFFF", copper: "#C8733A", glass: "#BFE8E2", pencil: "#FFD166", flask: "#E6F4F1", potion: "#C77DFF", soot: "#3A3A3A", tear: "#8FD3FF",
   };
-  const SW = 8;
+  const SW = 5; // 2026-10-31 v2: 안쪽 선 가늘게(바깥은 OUTLINE 필터)
   const K = 1.08;
   const PIVOT = {
     neck: [0, -300], shoulderL: [-48, -286], shoulderR: [48, -286],
@@ -61,7 +61,8 @@
     return q;
   }
 
-  function leg(hx, lift) {
+  function leg(hx, lift) { return "<!--L-->" + legBase(hx, lift) + "<!--/L-->"; } // 다리는 얇은 외곽선(svg 래퍼)
+  function legBase(hx, lift) {
     return `<g transform="translate(0 ${-lift})">` +
       `<rect x="${hx - 12}" y="-154" width="24" height="140" rx="10" ${st(C.pants)}/>` +
       `<ellipse cx="${hx + (hx < 0 ? -6 : 6)}" cy="-12" rx="23" ry="13" ${st(C.boot)}/></g>`;
@@ -85,10 +86,11 @@
       `<path d="M-15 -6 L15 -6 L17 50 L-17 50 Z" ${st(C.blouse)}/>` +
       `<rect x="-19" y="42" width="38" height="14" rx="6" ${st(C.blouseDark, 'stroke-width="5"')}/>` + // 걷어 올린 소매
       `<path d="M-11 54 L11 54 L10 96 L-10 96 Z" ${st(C.skin)}/>` + prop +
-      `<circle cx="0" cy="104" r="14" ${st(C.skin)}/></g>`;
+      `<ellipse cx="${-side * 11.9}" cy="97.7" rx="6.4" ry="8.4" ${st(C.skin)}/><circle cx="0" cy="104" r="14" ${st(C.skin)}/></g>`;
   }
 
-  function body() {
+  function body() { return bodyBase() + `<path d="M-26 -180 Q-30 -160 -36 -136 M28 -184 Q32 -160 38 -138" fill="none" stroke="#D9854A" stroke-width="3.5" stroke-linecap="round"/>`; } // 옷 주름(v2)
+  function bodyBase() {
     return `<path d="M-46 -304 L46 -304 L62 -148 Q0 -136 -62 -148 Z" ${st(C.blouse)}/>` +
       `<path d="M-20 -304 L0 -284 L20 -304" fill="none" stroke="${C.white}" stroke-width="7" stroke-linejoin="round"/>` +
       // 앞치마 + 주머니 + 그을음 자국
@@ -104,7 +106,7 @@
   function pair(svgR, x, y) {
     return `<g transform="translate(${x} ${y})">${svgR}</g><g transform="translate(${-x} ${y}) scale(-1 1)">${svgR}</g>`;
   }
-  const dot = (ry = 11) => `<ellipse rx="8" ry="${ry}" fill="${C.line}"/><circle cx="3" cy="-4" r="3" fill="${C.white}"/>`;
+  const dot = (ry = 11) => `<ellipse rx="8" ry="${ry}" fill="${C.line}"/><ellipse cy="${(ry * 0.32).toFixed(1)}" rx="5.8" ry="${(ry * 0.5).toFixed(1)}" fill="#2A9D8F"/><ellipse cy="${(ry * 0.5).toFixed(1)}" rx="3" ry="${(ry * 0.2).toFixed(1)}" fill="#8FDCCF"/><circle cx="3" cy="-4" r="3" fill="${C.white}"/><circle cx="-2.5" cy="${(ry * 0.42).toFixed(1)}" r="1.6" fill="${C.white}"/>`;
   const arc = (d, w = 6) => `<path d="${d}" fill="none" stroke="${C.line}" stroke-width="${w}" stroke-linecap="round"/>`;
   const brow = (d) => `<path d="${d}" fill="none" stroke="${C.hair}" stroke-width="6" stroke-linecap="round"/>`;
   const star = `<path d="M0 -13 L3.5 -3.5 L13 0 L3.5 3.5 L0 13 L-3.5 3.5 L-13 0 L-3.5 -3.5 Z" fill="${C.pencil}" stroke="${C.line}" stroke-width="3" stroke-linejoin="round"/>`;
@@ -162,8 +164,8 @@
 
   // opts: expression, pose, p(0~1), mouth(null|0|1|2 립싱크), flask(오른손 플라스크; pour는 자동), x, y, scale, flip
   // 셀 셰이딩 한 단계(2026-10-30 영주 승인, 기본 켜짐): 몸 오른쪽·목 아래 그림자, 얼굴 오른쪽 아래 초승달. clipPath 는 로컬 좌표라 같은 id 재사용 가능.
-  const shadeOverlay = (q, nx, ny, o) => `<clipPath id="shB"><path d="M-46 -304 L46 -304 L62 -148 Q0 -136 -62 -148 Z"/></clipPath><g clip-path="url(#shB)"><path d="M16 -304 L46 -304 L62 -148 L16 -148 Z" fill="#000" opacity="0.2"/><path d="M-46 -304 L46 -304 L51 -288 Q0 -276 -51 -288 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="shF"><circle cx="0" cy="-385" r="78"/></clipPath><path d="M-78 -385 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 Z M-90.7 -399.5 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#shF)"/></g>`;
-  function svg(opts = {}) {
+  const shadeOverlay = (q, nx, ny, o) => `<clipPath id="maB"><path d="M-46 -304 L46 -304 L62 -148 Q0 -136 -62 -148 Z"/></clipPath><g clip-path="url(#maB)"><path d="M16 -304 L46 -304 L62 -148 L16 -148 Z" fill="#000" opacity="0.2"/><path d="M-46 -304 L46 -304 L51 -288 Q0 -276 -51 -288 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="maF"><circle cx="0" cy="-385" r="78"/></clipPath><path d="M-78 -385 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 Z M-90.7 -399.5 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#maF)"/></g>`;
+  function svgRaw(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, flask: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const [nx, ny] = PIVOT.neck;
@@ -181,6 +183,23 @@
     const q = pose(o.pose, clamp01(o.p));
     const k = 1 - Math.min(1, -Math.min(0, q.dy) / 200);
     return `<ellipse cx="${o.x + q.dx * o.scale}" cy="${o.y}" rx="${96 * k * o.scale * K}" ry="${15 * k * o.scale * K}" fill="#000" opacity="${0.18 * k}"/>`;
+  }
+
+
+  // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
+  // 다리는 따로(<!--L--> 표시) 얇게(+2.5) 감싼다 — 몸 전체를 한 번에 두껍게 하면 두 다리 사이 틈이 메워져 다리가 붙어 보인다.
+  // 둥근 팽창: 알파 이진화 → 가우스 흐림(σ) → 낮은 문턱값(4%) → 선 색. 곧은 가장자리에서 약 1.75σ 바깥까지(σ 4 ≈ 7, σ 1.6 ≈ 2.8)
+  const T25 = "0 " + Array(24).fill(1).join(" ");
+  const olf = (id, sigma) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
+    `<feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>` +
+    `<feGaussianBlur in="a" stdDeviation="${sigma}" result="b"/><feComponentTransfer in="b" result="d"><feFuncA type="discrete" tableValues="${T25}"/></feComponentTransfer>` +
+    `<feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
+    `<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  const OUTLINE = `<defs>${olf("chOL", 4)}${olf("chOL2", 1.6)}</defs>`;
+  function svg(opts = {}) {
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1, inner = raw.slice(i, raw.length - 4);
+    const out = inner.split(/<!--\/?L-->/).map((seg, k) => (seg ? `<g filter="url(#${k % 2 ? "chOL2" : "chOL"})">${seg}</g>` : "")).join("");
+    return raw.slice(0, i) + OUTLINE + out + `</g>`;
   }
 
   root.Marla = { svg, shadow, pose, COLORS: C, PIVOT, EXPRESSIONS, POSES, HEIGHT: 545, SCALE: K };
