@@ -1,0 +1,66 @@
+name: IG publish
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["tools/ig_queue/*.json"]
+  schedule:
+    - cron: "0 12 * * *"   # 매일 21:00 KST — '승인' 중 가장 오래된 1편
+  workflow_dispatch:
+    inputs:
+      id: {description: "ledger id", required: true}
+concurrency: {group: ig-post, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  post:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          pip install -q pillow
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          git config user.name "ig-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: publish queue
+        run: |
+          push() { for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && return 0; sleep 5; done; return 1; }
+          Q=tools/ig_queue
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 -c "import json;xs=[x for x in json.load(open('data/posts.json')) if x.get('status')=='승인'];xs.sort(key=lambda x:x.get('approved_at',''));print(xs[0]['id'] if xs else '')" > /tmp/ids
+            [ -s /tmp/ids ] && [ -n "$(cat /tmp/ids)" ] || { echo "승인된 편 없음 — 게시 안 함"; exit 0; }
+          elif [ -n "${{ github.event.inputs.id }}" ]; then echo "${{ github.event.inputs.id }}" > /tmp/ids
+          else ls $Q/*.json 2>/dev/null | xargs -r -n1 basename | sed 's/\.json$//' > /tmp/ids; fi
+          failed=0
+          while read -r ID; do
+            [ -z "$ID" ] && continue
+            if [ "$ID" != "check" ] && [ "$GITHUB_REF_NAME" != "main" ]; then
+              echo "skip $ID: 게시는 main 에서만" ; continue
+            fi
+            if [ "$ID" = "check" ]; then
+              python3 tools/ig_publish.py check >> $Q/_log.md 2>&1 || failed=1; rm -f $Q/check.json; continue
+            fi
+            R=$(python3 -c "import json;print(json.load(open('$Q/$ID.json')).get('ratio','4:5'))" 2>/dev/null || echo 4:5)
+            K=$(python3 -c "import json;print(json.load(open('$Q/$ID.json')).get('kind','auto'))" 2>/dev/null || echo auto)
+            ST=$(python3 -c "import json;print(next((x.get('status','') for x in json.load(open('data/posts.json')) if x.get('id')=='$ID'),''))")
+            if [ "$ST" != "승인" ]; then echo "skip $ID: 대장 상태 '$ST' (승인만 게시)"; echo "$ID: 상태 $ST — 승인 아님" > "$Q/$ID.error.txt"; failed=1; continue; fi
+            if python3 tools/ig_publish.py stage "$ID" --ratio "$R" > /tmp/out 2>&1; then
+              git add -A; git commit -q -m "ig stage $ID" || true; push
+              if python3 tools/ig_publish.py wait "$ID" >> /tmp/out 2>&1 && python3 tools/ig_publish.py post "$ID" --kind "$K" --yes >> /tmp/out 2>&1; then
+                python3 tools/ig_publish.py unstage "$ID" --yes
+                rm -f "$Q/$ID.json" "$Q/$ID.error.txt"
+                echo "- $(date '+%Y-%m-%d %H:%M') · $ID · $(grep -o 'https://www.instagram.com[^ ]*' /tmp/out | tail -1)" >> $Q/_log.md
+                cat /tmp/out; continue
+              fi
+            fi
+            cat /tmp/out; tail -5 /tmp/out > "$Q/$ID.error.txt"; failed=1
+          done < /tmp/ids
+          git add -A; git commit -q -m "ig: publish $(tr '\n' ' ' < /tmp/ids)" || true; push
+          exit $failed

@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S05 | Pause — 하늘에서 뭔가 떨어진다. 마지막 0.5초 정지 + 줌인.
+window.seek = (t) => {
+  const c = W.ctx(), dur = c.dur, hold = dur - 0.5;
+  const tt = Math.min(t, hold);
+  const f = W.seg(tt, 0.2, hold);
+  const ox = W.lerp(720, 520, f), oy = W.lerp(180, 700, f);
+  let s = W.field(tt);
+  const g = 1 - W.seg(tt, 0, 0.8);
+  s += `<defs><linearGradient id="goldsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC94D" stop-opacity="${(0.95 * g).toFixed(3)}"/><stop offset="0.55" stop-color="#FFE9A8" stop-opacity="${(0.55 * g).toFixed(3)}"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#goldsky)"/>`;
+  const tx = ox + 200 * 0.38, ty = oy - 200, tr = 0.7 * W.seg(tt, 0.25, 0.4);
+  s += `<defs><linearGradient id="trail" x1="${tx}" y1="${ty}" x2="${ox}" y2="${oy}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${W.P.glow}" stop-opacity="0"/><stop offset="1" stop-color="${W.P.glow}" stop-opacity="${tr}"/></linearGradient></defs>`;
+  s += `<path d="M${tx} ${ty} L${ox - 16} ${oy + 6} L${ox + 16} ${oy - 6} Z" fill="url(#trail)"/>`;
+  s += `<circle cx="${ox}" cy="${oy}" r="64" fill="${W.P.gold}" opacity="0.28"/><circle cx="${ox}" cy="${oy}" r="38" fill="${W.P.gold}" opacity="0.55"/><circle cx="${ox}" cy="${oy}" r="18" fill="${W.P.white}"/>`;
+  s += Adam.shadow({ x: 300, y: 1170, scale: 1.15 });
+  s += Adam.svg({ expression: "surprised", pose: "look", p: 0.75, mouth: W.lip(null), x: 300, y: 1170, scale: 1.15 });
+  const z = 1 + 0.35 * W.easeOut(W.seg(t, hold, dur));
+  W.stage(W.camera(s, z, ox, oy, 0, 0));
+};
+window.seek(0);
+</script>
+</body>
+</html>

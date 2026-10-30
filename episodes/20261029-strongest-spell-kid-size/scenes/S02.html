@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S02 | Mirror — 작아진 몸을 둘러보고, 머릿속 주문들이 떠오른다.
+window.seek = (t) => {
+  const c = W.ctx(), turn = W.cueStart(0, 0) + 1.25, dur = c.dur;
+  let s = W.room(t, { bed: false, windowX: 700 });
+  s += `<rect width="1080" height="1920" fill="#22223B" opacity="0.25"/>`;
+  const expr = t < turn ? "embarrassed" : "happy";
+  // 머릿속 주문: 머리 둘레를 도는 작은 마법진 5개
+  const k = W.easeOut(W.seg(t, turn, turn + 0.6));
+  let orbit = "";
+  for (let i = 0; i < 5; i++) {
+    const a = t * 0.9 + (i * Math.PI * 2) / 5;
+    const x = 470 + Math.cos(a) * 360 * k, y = 760 + Math.sin(a) * 170 * k;
+    const color = [W.P.gold, "#B48CFF", "#8FD3FF", W.P.gold, "#FF9F80"][i];
+    orbit += W.magicCircle(x, y, 46, t * 80 * (i % 2 ? 1 : -1), k, 1, color);
+  }
+  s += orbit;
+  s += Adam.svg({ expression: expr, pose: "look", p: W.seg(t, 0, Math.min(turn, dur)), mouth: W.lip(null), x: 470, y: 1560, scale: 2.5 });
+  W.stage(W.camera(s, 1.02 - 0.02 * W.seg(t, 0, dur)));
+};
+window.seek(0);
+</script>
+</body>
+</html>

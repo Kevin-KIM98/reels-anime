@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S04 | Chant — 지팡이를 들고 'Star Fall'. 마법진이 피어나고 하늘이 금빛이 된다.
+window.seek = (t) => {
+  const c = W.ctx(), dur = c.dur, k = W.seg(t, 0, dur);
+  let s = W.field(t);
+  const g = W.easeIn(k);
+  s += `<defs><linearGradient id="goldsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC94D" stop-opacity="${(0.95 * g).toFixed(3)}"/><stop offset="0.55" stop-color="#FFE9A8" stop-opacity="${(0.55 * g).toFixed(3)}"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#goldsky)"/>` + W.stars(t, g);
+  s += W.magicCircle(540, 420, 300, t * 30, W.easeOut(W.seg(t, 1.0, 1.8)) * 0.85);
+  s += W.magicCircle(420, 1180, 330, t * 40, W.easeOut(W.seg(t, 0.2, 0.8)), 0.28);
+  s += Adam.shadow({ x: 420, y: 1180, scale: 1.6 });
+  s += Adam.svg({ expression: "angry", pose: "cast", p: k, mouth: W.lip(null), x: 420, y: 1180, scale: 1.6 });
+  s += W.magicCircle(650, 690, 120, -t * 70, W.easeOut(W.seg(t, 0.55, 1.1)), 1, W.P.white);
+  s += W.burst(650, 700, 60 + 30 * Math.sin(t * 20), W.P.glow, W.seg(t, 0.5, 0.8), 8, t * 90);
+  W.stage(W.camera(s, 1.06 - 0.06 * W.easeOut(k)));
+};
+window.seek(0);
+</script>
+</body>
+</html>

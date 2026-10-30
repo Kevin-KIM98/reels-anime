@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S09 | Day One — 1일 차 팔굽혀펴기(실패), 그리고 다시 최강을 향해.
+window.seek = (t) => {
+  const c = W.ctx(), cut = W.cueStart(1, 1.14);
+  let s = W.room(t, { bed: false, windowX: 620 });
+  s += W.text(330, 330, "DAY 1", 150, W.P.gold);
+  if (t < cut) {
+    const sc = 1.4, lift = -Math.abs(Math.sin(t * 5)) * 22;
+    const body = Adam.svg({ expression: "embarrassed", scale: sc });
+    s += `<ellipse cx="480" cy="1150" rx="330" ry="22" fill="#000" opacity="0.18"/>`;
+    s += `<g transform="translate(800 ${1150 - 86 * sc + lift}) rotate(-90)">${body}</g>`;
+    s += W.text(840, 900, "1…", 90, W.P.white, { opacity: W.seg(t, 0.4, 0.5) });
+  } else {
+    const u = t - cut, d = Math.max(0.5, c.dur - cut);
+    s += `<g opacity="0.14">` + Adam.svg({ x: 460, y: 1330, scale: 2.6, wand: true }) + `</g>`;
+    s += Adam.shadow({ x: 460, y: 1150, scale: 1.75 });
+    s += Adam.svg({ expression: "happy", wand: true, mouth: W.lip(null), x: 460, y: 1150, scale: 1.75 });
+    s = W.camera(s, 1 + 0.05 * W.seg(u, 0, d));
+  }
+  W.stage(s);
+};
+window.seek(0);
+</script>
+</body>
+</html>

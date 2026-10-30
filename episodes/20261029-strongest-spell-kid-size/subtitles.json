@@ -1,0 +1,172 @@
+{
+  "total": 29.21,
+  "gap": 0.15,
+  "audio_total": 27.21,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.12
+    },
+    {
+      "id": "S02",
+      "start": 3.12,
+      "end": 6.24
+    },
+    {
+      "id": "S03",
+      "start": 6.24,
+      "end": 11.62
+    },
+    {
+      "id": "S04",
+      "start": 11.62,
+      "end": 14.12
+    },
+    {
+      "id": "S05",
+      "start": 14.12,
+      "end": 16.54
+    },
+    {
+      "id": "S06",
+      "start": 16.54,
+      "end": 18.91
+    },
+    {
+      "id": "S07",
+      "start": 18.91,
+      "end": 22.15
+    },
+    {
+      "id": "S08",
+      "start": 22.15,
+      "end": 25.54
+    },
+    {
+      "id": "S09",
+      "start": 25.54,
+      "end": 29.21
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.0,
+      "end": 2.97,
+      "en": "I killed the Demon King. Then I woke up seven.",
+      "ko": [
+        "마왕을 죽였다.",
+        "눈 떠 보니 일곱 살이었다."
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.12,
+      "end": 6.09,
+      "en": "Tiny hands. But every spell is still in my head.",
+      "ko": [
+        "손은 작아졌다.",
+        "주문은 전부 머릿속에 있다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.24,
+      "end": 8.59,
+      "en": "The Demon King returns in ten years.",
+      "ko": [
+        "마왕은 10년 뒤 돌아온다."
+      ]
+    },
+    {
+      "id": "S03-2",
+      "scene": "S03",
+      "start": 8.74,
+      "end": 11.47,
+      "en": "So why wait? Let's test the strongest spell.",
+      "ko": [
+        "기다릴 거 있나?",
+        "최강 주문부터 써 보자."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.62,
+      "end": 13.97,
+      "en": "Star Fall. The spell that ended him.",
+      "ko": [
+        "스타 폴.",
+        "마왕을 끝낸 그 주문."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.12,
+      "end": 15.89,
+      "en": "Something falls from the sky.",
+      "ko": [
+        "하늘에서 뭔가 떨어진다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 16.54,
+      "end": 18.76,
+      "en": "One acorn. Right on my head.",
+      "ko": [
+        "도토리 한 알.",
+        "정확히 내 머리 위로."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 18.91,
+      "end": 22.0,
+      "en": "This body can't even hold a candle's worth of mana.",
+      "ko": [
+        "이 몸으론",
+        "촛불만 한 마나도 버겁다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 22.15,
+      "end": 25.39,
+      "en": "Fine. Three thousand six hundred fifty days on my wall.",
+      "ko": [
+        "좋아. 벽에 새겼다.",
+        "3,650일."
+      ]
+    },
+    {
+      "id": "S09-1",
+      "scene": "S09",
+      "start": 25.54,
+      "end": 26.99,
+      "en": "Day one: push-ups.",
+      "ko": [
+        "1일 차, 팔굽혀펴기."
+      ]
+    },
+    {
+      "id": "S09-2",
+      "scene": "S09",
+      "start": 27.14,
+      "end": 29.21,
+      "en": "Ten years to be the strongest again.",
+      "ko": [
+        "10년 안에",
+        "다시 최강이 된다."
+      ]
+    }
+  ]
+}
