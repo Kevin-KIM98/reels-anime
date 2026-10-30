@@ -177,7 +177,7 @@
 
   // opts: expression, pose, p(0~1), mouth(null|0|1|2 립싱크), sword(연습검; swing·guard는 자동), x, y, scale, flip
   // 셀 셰이딩 한 단계(2026-10-30 영주 승인, 기본 켜짐): 몸 오른쪽·목 아래 그림자, 얼굴 오른쪽 아래 초승달. clipPath 는 로컬 좌표라 같은 id 재사용 가능.
-  const shadeOverlay = (q, nx, ny, o) => `<clipPath id="shB"><path d="M-36 -172 L36 -172 L70 -62 Q0 -50 -70 -62 Z"/></clipPath><g clip-path="url(#shB)"><path d="M13 -172 L36 -172 L70 -62 L13 -62 Z" fill="#000" opacity="0.2"/><path d="M-36 -172 L36 -172 L40 -156 Q0 -144 -40 -156 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="shF"><circle cx="0" cy="-248" r="84"/></clipPath><path d="M-84 -248 a84 84 0 1 0 168 0 a84 84 0 1 0 -168 0 Z M-97.7 -263.6 a84 84 0 1 0 168 0 a84 84 0 1 0 -168 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#shF)"/></g>`;
+  const shadeOverlay = (q, nx, ny, o) => `<clipPath id="liB"><path d="M-36 -172 L36 -172 L70 -62 Q0 -50 -70 -62 Z"/></clipPath><g clip-path="url(#liB)"><path d="M13 -172 L36 -172 L70 -62 L13 -62 Z" fill="#000" opacity="0.2"/><path d="M-36 -172 L36 -172 L40 -156 Q0 -144 -40 -156 Z" fill="#000" opacity="0.14"/></g>` + `<g transform="rotate(${q.head} ${nx} ${ny})">` + `<clipPath id="liF"><circle cx="0" cy="-248" r="84"/></clipPath><path d="M-84 -248 a84 84 0 1 0 168 0 a84 84 0 1 0 -168 0 Z M-97.7 -263.6 a84 84 0 1 0 168 0 a84 84 0 1 0 -168 0 Z" fill-rule="evenodd" fill="#000" opacity="0.17" clip-path="url(#liF)"/></g>`;
   function svgRaw(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, sword: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
@@ -202,11 +202,14 @@
 
   // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
   // 다리는 따로(<!--L--> 표시) 얇게(+2.5) 감싼다 — 몸 전체를 한 번에 두껍게 하면 두 다리 사이 틈이 메워져 다리가 붙어 보인다.
-  const olf = (id, r) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
+  // 둥근 팽창: 알파 이진화 → 가우스 흐림(σ) → 낮은 문턱값(4%) → 선 색. 곧은 가장자리에서 약 1.75σ 바깥까지(σ 4 ≈ 7, σ 1.6 ≈ 2.8)
+  const T25 = "0 " + Array(24).fill(1).join(" ");
+  const olf = (id, sigma) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
     `<feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>` +
-    `<feMorphology in="a" operator="dilate" radius="${r}" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
+    `<feGaussianBlur in="a" stdDeviation="${sigma}" result="b"/><feComponentTransfer in="b" result="d"><feFuncA type="discrete" tableValues="${T25}"/></feComponentTransfer>` +
+    `<feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
     `<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  const OUTLINE = `<defs>${olf("chOL", 7)}${olf("chOL2", 2.5)}</defs>`;
+  const OUTLINE = `<defs>${olf("chOL", 4)}${olf("chOL2", 1.6)}</defs>`;
   function svg(opts = {}) {
     const raw = svgRaw(opts), i = raw.indexOf(">") + 1, inner = raw.slice(i, raw.length - 4);
     const out = inner.split(/<!--\/?L-->/).map((seg, k) => (seg ? `<g filter="url(#${k % 2 ? "chOL2" : "chOL"})">${seg}</g>` : "")).join("");

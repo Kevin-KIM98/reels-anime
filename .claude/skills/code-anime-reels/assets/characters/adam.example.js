@@ -31,7 +31,7 @@
   function pose(name, p) {
     const s = Math.sin(TAU * p);
     const q = { dx: 0, dy: s * 2, sx: 1, sy: 1, rot: 0, armL: 10, armR: 10, elL: -14, elR: -14, hipL: 3, hipR: 3, kneeL: 0, kneeR: 0,
-      liftL: 0, liftR: 0, head: 0, eyeX: 0, armRBack: false };
+      liftL: 0, liftR: 0, head: 0, eyeX: 0, armRBack: false, robeSy: 1, feetFront: false };
     if (name === "walk" || name === "enter" || name === "exit") {
       const w = Math.sin(TAU * (name === "walk" ? p : p * 3));
       q.dy = -Math.abs(w) * 6; q.liftL = Math.max(0, w) * 12; q.liftR = Math.max(0, -w) * 12;
@@ -56,13 +56,13 @@
       q.armR = 80 + Math.sin(TAU * 4 * p) * 14; q.elR = 12 + Math.sin(TAU * 4 * p + 1) * 14; q.armL = 14; q.elL = -46; q.head = 6; q.eyeX = 8;
     } else if (name === "run") {
       const w = Math.sin(TAU * p * 2);
-      q.dy = -Math.abs(w) * 16; q.liftL = Math.max(0, w) * 34; q.liftR = Math.max(0, -w) * 34; q.rot = 3;
-      q.kneeL = -Math.max(0, w) * 85; q.kneeR = -Math.max(0, -w) * 85; q.hipL = 8 + Math.max(0, w) * 22; q.hipR = 8 + Math.max(0, -w) * 22;
-      q.armL = 36 + w * 34; q.armR = 36 - w * 34; q.elL = -95 + w * 15; q.elR = -95 - w * 15; q.head = 3 + w * 3;
-    } else if (name === "sit") { // 바닥에 양반다리
-      q.dy = 44; q.hipL = q.hipR = 78; q.kneeL = q.kneeR = -125; q.armL = q.armR = 26; q.elL = q.elR = -26; q.head = s * 2;
-    } else if (name === "crouch") { // 무릎 굽히고 준비 자세
-      q.dy = 26 + s * 2; q.hipL = q.hipR = 34; q.kneeL = q.kneeR = -72; q.armL = q.armR = 20; q.elL = q.elR = -66; q.head = -2;
+      q.dy = -Math.abs(w) * 22; q.liftL = Math.max(0, w) * 44; q.liftR = Math.max(0, -w) * 44; q.rot = 5;
+      q.kneeL = -Math.max(0, w) * 105; q.kneeR = -Math.max(0, -w) * 105; q.hipL = 10 + Math.max(0, w) * 34; q.hipR = 10 + Math.max(0, -w) * 34;
+      q.armL = 40 + w * 48; q.armR = 40 - w * 48; q.elL = -100 + w * 20; q.elR = -100 - w * 20; q.head = 4 + w * 4; q.robeSy = 0.94;
+    } else if (name === "sit") { // 바닥에 앉아 두 다리를 앞으로 뻗음: 정면에서는 로브 밑으로 부츠 밑창 두 개가 보이고, 손은 바닥을 짚는다
+      q.dy = 46; q.feetFront = true; q.armL = q.armR = 46; q.elL = q.elR = 14; q.head = s * 2; q.robeSy = 0.96;
+    } else if (name === "crouch") { // 다리를 넓게 벌리고 무릎을 굽힌 준비 자세: 로브가 접혀 올라가 벌어진 다리가 보이고, 주먹을 앞으로
+      q.dy = 12 + s * 2; q.robeSy = 0.78; q.hipL = q.hipR = 55; q.kneeL = q.kneeR = -55; q.armL = q.armR = 26; q.elL = q.elR = -112; q.head = -3;
     } else if (name === "pushup") { // 발끝 기준으로 몸을 눕힌다. p 0→0.5 내려가고 0.5→1 올라온다
       q.side = true; q.d = (1 - Math.cos(TAU * p)) / 2; q.dy = 0;   // 0 = 위(팔 폄), 1 = 아래(팔꿈치 접음). 옆모습 전용 그림(pushupSide)
     } else if (name !== "stand") {
@@ -83,6 +83,14 @@
         art(ln(`M-11 17 Q0 13 11 17`, C.hairLight, 3)) +
         art(`<ellipse cx="${side * 11}" cy="21" rx="6" ry="3" fill="${C.white}" opacity="0.3"/>`) +
       `</g></g>`;
+  }
+
+  // 앉은 자세에서 앞으로 뻗은 두 다리: 정면에서 보이는 부츠 밑창
+  function soles() {
+    return [-1, 1].map((sd) => `<g transform="translate(${sd * 34} -57) rotate(${sd * 8})">` +
+      `<rect x="-12" y="-22" width="24" height="20" rx="8" ${st(C.pants)}/>` +
+      `<ellipse cx="0" cy="4" rx="19" ry="24" ${st(C.boot)}/>` +
+      art(`<ellipse cx="0" cy="6" rx="11" ry="15" fill="${C.hairLight}"/>` + ln("M-8 -2 h16 M-8 8 h16 M-7 18 h14", C.boot, 3)) + `</g>`).join("");
   }
 
   function wandSvg(side) {
@@ -223,9 +231,10 @@
 
   function figure(o, q, wand) {
     const [nx, ny] = PIVOT.neck;
-    let s = leg(-1, q.hipL, q.kneeL, q.liftL) + leg(1, q.hipR, q.kneeR, q.liftR);
+    let s = q.feetFront ? "" : leg(-1, q.hipL, q.kneeL, q.liftL) + leg(1, q.hipR, q.kneeR, q.liftR);
     if (q.armRBack) s += arm(1, q.armR, q.elR, wand);
-    s += body(o.shade);
+    s += q.robeSy !== 1 ? `<g transform="translate(0 -176) scale(${(1 + (1 - q.robeSy) * 0.6).toFixed(3)} ${q.robeSy}) translate(0 176)">${body(o.shade)}</g>` : body(o.shade);
+    if (q.feetFront) s += soles();
     s += arm(-1, q.armL, q.elL, false);
     if (!q.armRBack) s += arm(1, q.armR, q.elR, wand);
     return s + `<g transform="rotate(${q.head} ${nx} ${ny})">${head(o.expression, o.mouth, q.eyeX, o.shade)}</g>`;

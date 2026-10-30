@@ -54,7 +54,8 @@
 
   // 셀 셰이딩(2026-10-30 영주 승인, 기본 켜짐): 블롭 오른쪽 아래 그림자
   const blobShade = (w, h) => { const hw = w / 2, d = `M${-hw} -6 C${-hw} ${-h * 0.72} ${-w * 0.3} ${-h} 0 ${-h} C${w * 0.3} ${-h} ${hw} ${-h * 0.72} ${hw} -6 Q0 8 ${-hw} -6 Z`;
-    return `<clipPath id="shM"><path d="${d}"/></clipPath><ellipse cx="${w * 0.28}" cy="${-h * 0.28}" rx="${w * 0.62}" ry="${h * 0.6}" fill="#000" opacity="0.14" clip-path="url(#shM)"/>`; };
+    const id = `shM${Math.round(w)}_${Math.round(h)}`; // 모양이 동작마다 달라 id 도 크기별로(같은 id 면 첫 정의만 쓰여 그림자가 샌다)
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><ellipse cx="${w * 0.28}" cy="${-h * 0.28}" rx="${w * 0.62}" ry="${h * 0.6}" fill="#000" opacity="0.14" clip-path="url(#${id})"/>`; };
   function face(expr, w, h, dark, gulp) {
     const ey = -h * 0.46, ex = w * 0.17, my = -h * 0.26;
     const eyeCol = dark ? C.darkEye : C.line;
@@ -111,11 +112,14 @@
 
   // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
   // 다리는 따로(<!--L--> 표시) 얇게(+2.5) 감싼다 — 몸 전체를 한 번에 두껍게 하면 두 다리 사이 틈이 메워져 다리가 붙어 보인다.
-  const olf = (id, r) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
+  // 둥근 팽창: 알파 이진화 → 가우스 흐림(σ) → 낮은 문턱값(4%) → 선 색. 곧은 가장자리에서 약 1.75σ 바깥까지(σ 4 ≈ 7, σ 1.6 ≈ 2.8)
+  const T25 = "0 " + Array(24).fill(1).join(" ");
+  const olf = (id, sigma) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
     `<feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>` +
-    `<feMorphology in="a" operator="dilate" radius="${r}" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
+    `<feGaussianBlur in="a" stdDeviation="${sigma}" result="b"/><feComponentTransfer in="b" result="d"><feFuncA type="discrete" tableValues="${T25}"/></feComponentTransfer>` +
+    `<feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
     `<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  const OUTLINE = `<defs>${olf("chOL", 7)}${olf("chOL2", 2.5)}</defs>`;
+  const OUTLINE = `<defs>${olf("chOL", 4)}${olf("chOL2", 1.6)}</defs>`;
   function svg(opts = {}) {
     const raw = svgRaw(opts), i = raw.indexOf(">") + 1, inner = raw.slice(i, raw.length - 4);
     const out = inner.split(/<!--\/?L-->/).map((seg, k) => (seg ? `<g filter="url(#${k % 2 ? "chOL2" : "chOL"})">${seg}</g>` : "")).join("");
