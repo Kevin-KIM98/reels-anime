@@ -56,9 +56,9 @@
     if (name === "enter") inner += `<path d="M-230 -120 h60 M-230 -200 h80 M-230 -280 h50" stroke="#C9BFEA" stroke-width="10" stroke-linecap="round"/>`;
     if (name === "carve") inner += `<rect x="170" y="-420" width="60" height="420" fill="#C9A27E" stroke="${C.line}" stroke-width="6"/>`;
     inner += A.svg({ pose: name, p, expression: expr });
-    const vb = name === "pushup" ? "-400 -380 520 420" : "-240 -640 480 680";
+    const vb = name === "pushup" ? "-420 -420 480 450" : "-240 -640 480 680";
     s += crop(x + 4, y + 6, 158, 206, vb, inner);
-    s += label(x + 83, y + 232, name === "pushup" ? (p ? "push-up ↓ (draft)" : "push-up ↑ (draft)") : name === "enter" ? "enter / exit" : name, 17);
+    s += label(x + 83, y + 232, name === "pushup" ? (p ? "push-up ↓" : "push-up ↑") : name === "enter" ? "enter / exit" : name, 17);
   });
 
   // 립싱크 · 팔레트 · 관절

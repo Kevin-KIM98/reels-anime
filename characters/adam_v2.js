@@ -65,11 +65,7 @@
     } else if (name === "crouch") { // 무릎 굽히고 준비 자세
       q.dy = 26 + s * 2; q.hipL = q.hipR = 34; q.kneeL = q.kneeR = -72; q.armL = q.armR = 20; q.elL = q.elR = -66; q.head = -2;
     } else if (name === "pushup") { // 발끝 기준으로 몸을 눕힌다. p 0→0.5 내려가고 0.5→1 올라온다
-      const d = (1 - Math.cos(TAU * p)) / 2;          // 0 = 위, 1 = 아래
-      q.rot = -48 - 16 * d; q.dy = 0;
-      q.armL = 48 - 104 * d; q.elL = 120 * d;          // 위: 곧게 아래로 / 아래: 위팔은 발 쪽으로 들리고 아래팔은 수직
-      q.armR = -48 + 104 * d; q.elR = -120 * d; q.armRBack = true;
-      q.hipL = q.hipR = 1; q.kneeL = q.kneeR = 0; q.head = 30 + 10 * d;
+      q.side = true; q.d = (1 - Math.cos(TAU * p)) / 2; q.dy = 0;   // 0 = 위(팔 폄), 1 = 아래(팔꿈치 접음). 옆모습 전용 그림(pushupSide)
     } else if (name !== "stand") {
       throw new Error("unknown pose: " + name);
     }
@@ -236,13 +232,94 @@
     return s + `<g transform="rotate(${q.head} ${nx} ${ny})">${head(o.expression, o.mouth, q.eyeX, o.shade)}</g>`;
   }
 
+
+  // ---------- 옆모습 팔굽혀펴기 (왼쪽을 본다, flip 하면 오른쪽). 원점 = 발끝이 닿은 바닥 ----------
+  // 몸은 발끝을 축으로 곧게 기울고(위 21° ↔ 아래 11°), 손은 바닥에 고정, 팔은 2관절 IK로 접힌다.
+  function pushupSide(o, d) {
+    const R = Math.PI / 180, a = (24 - 11 * d) * R, K = Math.round(d * 1000); // K: 단계마다 clipPath id 를 달리한다(같은 id 가 문서에 여러 번이면 첫 정의만 쓰임)
+    const u = [-Math.cos(a), -Math.sin(a)], n = [Math.sin(a), -Math.cos(a)];      // u: 발→머리, n: 등 쪽
+    const add = (pt, v, k) => [pt[0] + v[0] * k, pt[1] + v[1] * k];
+    const f = (pt) => `${pt[0].toFixed(1)} ${pt[1].toFixed(1)}`;
+    const ANK = [-22, -16], HIP = add(ANK, u, 90), SH = add(HIP, u, 105);
+    const HAND = [-22 - 195 * Math.cos(24 * R) + 4, -12];                       // 손은 '위' 자세의 어깨 바로 아래에 고정
+    const ik = (s0, t, l1, l2) => {                                               // 팔꿈치는 발 쪽(+x)으로 접힌다
+      const dx = t[0] - s0[0], dy = t[1] - s0[1], D = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.5);
+      const base = Math.atan2(dy, dx), A = Math.acos((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D));
+      const e1 = [s0[0] + l1 * Math.cos(base + A), s0[1] + l1 * Math.sin(base + A)], e2 = [s0[0] + l1 * Math.cos(base - A), s0[1] + l1 * Math.sin(base - A)];
+      return e1[0] > e2[0] ? e1 : e2;
+    };
+    const capsule = (p1, p2, w, fill) => MODE === "sil"
+      ? `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${C.line}" stroke-width="${w + SW_SIL - 2}" stroke-linecap="round"/>`
+      : `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${C.line}" stroke-width="${w + SW_IN * 2}" stroke-linecap="round"/>` +
+        `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${fill}" stroke-width="${w}" stroke-linecap="round"/>`;
+    const armSide = (off, sleeve, far) => {
+      const s0 = add([SH[0] + off[0], SH[1] + off[1]], n, -6), t = [HAND[0] + off[0], HAND[1] + off[1]];
+      const el = ik(s0, t, 40, 56), cuff = [el[0] + (t[0] - el[0]) * 0.72, el[1] + (t[1] - el[1]) * 0.72];
+      let g = capsule(s0, el, 26, sleeve) + capsule(el, cuff, 30, sleeve);
+      g += `<ellipse cx="${t[0].toFixed(1)}" cy="${(t[1] + 2).toFixed(1)}" rx="17" ry="10" ${st(far ? "#E9C7AE" : C.skin)}/>`;
+      if (!far) g += art(`<line x1="${(cuff[0] - 14).toFixed(1)}" y1="${cuff[1].toFixed(1)}" x2="${(cuff[0] + 14).toFixed(1)}" y2="${cuff[1].toFixed(1)}" stroke="${C.star}" stroke-width="6" stroke-linecap="round"/>` +
+        ln(`M${f(add(s0, u, -4))} Q${f(add(el, n, 4))} ${f(el)}`, C.robeDark, 3));
+      return g;
+    };
+    const legSide = (off, pants, far) => {
+      const h = [HIP[0] + off[0], HIP[1] + off[1]], k = [ANK[0] + off[0], ANK[1] + off[1]];
+      return capsule(h, k, 24, pants) +
+        `<ellipse cx="${(k[0] + 8).toFixed(1)}" cy="${(k[1] + 6).toFixed(1)}" rx="12" ry="19" transform="rotate(-38 ${(k[0] + 8).toFixed(1)} ${(k[1] + 6).toFixed(1)})" ${st(far ? "#1F1F38" : C.boot)}/>`;
+    };
+    let g = "";
+    g += armSide([12, -3], C.robeDark, true) + legSide([12, -5], "#2E2E4C", true);   // 먼 쪽 팔·다리
+    g += legSide([0, 0], C.pants, false);
+    // 몸통(로브): 등선·배선, 엉덩이 쪽으로 늘어진 자락
+    const b1 = add(add(HIP, n, 26), u, -10), b2 = add(SH, n, 30), f2 = add(SH, n, -24), f1 = add(add(HIP, n, -30), u, -8), hem = add(add(HIP, n, -4), u, -30);
+    const TORSO = `M${f(b1)} Q${f(add(add(HIP, u, 52), n, 32))} ${f(b2)} Q${f(add(SH, u, 26))} ${f(f2)} Q${f(add(add(HIP, u, 52), n, -34))} ${f(f1)} Q${f(add(hem, n, -10))} ${f(hem)} Q${f(add(hem, n, 16))} ${f(b1)} Z`;
+    g += `<path d="${TORSO}" ${st(C.robe)}/>`;
+    if (o.shade) g += art(`<clipPath id="a2P${K}"><path d="${TORSO}"/></clipPath><g clip-path="url(#a2P${K})"><path d="M${f(add(HIP, n, -6))} L${f(add(SH, n, -4))} L${f(add(SH, n, -40))} L${f(add(HIP, n, -46))} Z" fill="#000" opacity="0.2"/></g>`);
+    const bl = add(HIP, u, 30);
+    g += art(`<line x1="${f(add(bl, n, 28)).split(" ")[0]}" y1="${f(add(bl, n, 28)).split(" ")[1]}" x2="${f(add(bl, n, -28)).split(" ")[0]}" y2="${f(add(bl, n, -28)).split(" ")[1]}" stroke="${C.line}" stroke-width="16" stroke-linecap="round"/>` +
+      `<line x1="${f(add(bl, n, 27)).split(" ")[0]}" y1="${f(add(bl, n, 27)).split(" ")[1]}" x2="${f(add(bl, n, -27)).split(" ")[0]}" y2="${f(add(bl, n, -27)).split(" ")[1]}" stroke="${C.star}" stroke-width="8" stroke-linecap="round"/>` +
+      ln(`M${f(add(add(HIP, u, 56), n, 18))} L${f(add(add(SH, u, -10), n, 20))} M${f(add(add(HIP, u, 60), n, -10))} L${f(add(add(SH, u, -14), n, -12))}`, C.robeDark, 3.5) +
+      `<g transform="translate(${f(add(add(HIP, u, 58), n, 4))}) rotate(${(-a / R).toFixed(1)})"><rect x="-14" y="-12" width="28" height="24" rx="3" fill="${C.robeLight}" stroke="${C.line}" stroke-width="4"/></g>` +
+      ln(`M${f(add(SH, n, 28))} Q${f(add(add(SH, u, 14), n, 8))} ${f(add(SH, n, -20))}`, C.star, 7));
+    g += armSide([0, 0], C.robe, false);
+    // 머리(옆모습): 어깨 앞·위. 얼굴은 왼쪽
+    const HC = add(add(SH, u, 78), n, 30), x = HC[0], y = HC[1];
+    g += capsule(add(SH, n, 6), add(add(SH, u, 40), n, 18), 30, C.skin);   // 목
+    const fx = FACES[o.expression] || FACES.neutral;
+    let hd = `<circle cx="${(x + 30).toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="15" ${st(C.skin)}/>`;   // 귀(뒤쪽)
+    hd += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="80" ${st(C.skin)}/>`;
+    if (o.shade) hd += art(`<clipPath id="a2Q${K}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="80"/></clipPath><path d="M${x - 80} ${y} a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0 Z M${x - 92} ${y - 14} a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0 Z" fill-rule="evenodd" fill="#000" opacity="0.15" clip-path="url(#a2Q${K})"/>`);
+    hd += `<path d="M${x - 62} ${y - 46} A82 82 0 0 1 ${x + 80} ${y + 18} Q${x + 60} ${y + 8} ${x + 50} ${y - 12} Q${x + 40} ${y + 2} ${x + 26} ${y - 22} Q${x + 8} ${y - 14} ${x - 8} ${y - 40} Q${x - 24} ${y - 28} ${x - 36} ${y - 50} Q${x - 48} ${y - 36} ${x - 62} ${y - 46} Z" ${st(C.hair)}/>`;
+    hd += art(ln(`M${x - 24} ${y - 70} Q${x + 14} ${y - 82} ${x + 46} ${y - 62}`, C.hairLight, 6));
+    if (MODE === "art") {
+      const ex = x - 40, ey = y + 2;
+      hd += `<ellipse cx="${ex + 8}" cy="${ey + 30}" rx="15" ry="9" fill="${C.cheek}" opacity="${fx.blush || 0.6}"/>`;
+      hd += `<g transform="translate(${ex} ${ey}) scale(0.82 1)">${fx.eye}</g>`;
+      hd += `<g transform="translate(${ex} ${ey + fx.browY + 240}) scale(0.82 1)">${browPath(fx.brow, fx.browW || 7)}</g>`;
+      hd += `<g transform="translate(${ex - 20} ${ey + 40}) scale(0.72) translate(0 204)">${mouthSvg(o.mouth === null || o.mouth === undefined ? fx.mouth : o.mouth)}</g>`;
+      if (fx.sweat || d > 0.6) hd += `<path d="M${x + 44} ${y - 40} q-9 15 0 20 q9 -5 0 -20 Z" fill="${C.tear}" stroke="${C.line}" stroke-width="3.5"/>`;
+      if (fx.streams || fx.tear) hd += `<path d="M${ex + 2} ${ey + 16} q-6 11 0 15 q6 -4 0 -15 Z" fill="${C.tear}" stroke="${C.line}" stroke-width="3"/>`;
+    }
+    // 모자(옆모습): 챙 + 뒤로 휘는 원뿔
+    const bx = x + 6, by = y - 64;
+    let hat = `<g transform="rotate(-8 ${bx} ${by})">`;
+    const CONE = `M${bx - 66} ${by} Q${bx - 40} ${by - 88} ${bx + 14} ${by - 124} Q${bx + 64} ${by - 142} ${bx + 98} ${by - 120} Q${bx + 56} ${by - 112} ${bx + 44} ${by - 78} Q${bx + 62} ${by - 38} ${bx + 74} ${by} Z`;
+    hat += `<path d="${CONE}" ${st(C.robe)}/>`;
+    if (o.shade) hat += art(`<clipPath id="a2C${K}"><path d="${CONE}"/></clipPath><path d="M${bx + 8} ${by} L${bx + 80} ${by} L${bx + 80} ${by - 150} L${bx + 18} ${by - 120} Z" fill="#000" opacity="0.18" clip-path="url(#a2C${K})"/>` + ln(`M${bx - 48} ${by - 26} Q${bx - 30} ${by - 82} ${bx + 4} ${by - 112}`, C.robeLight, 6));
+    hat += art(`<path d="M${bx - 70} ${by - 6} Q${bx} ${by - 18} ${bx + 76} ${by - 6} L${bx + 74} ${by - 20} Q${bx} ${by - 32} ${bx - 66} ${by - 20} Z" fill="${C.star}" stroke="${C.line}" stroke-width="4"/>` +
+      `<rect x="${bx - 30}" y="${by - 72}" width="22" height="20" rx="3" transform="rotate(12 ${bx - 19} ${by - 62})" fill="${C.robeLight}" stroke="${C.line}" stroke-width="4"/>`);
+    hat += `<ellipse cx="${bx}" cy="${by}" rx="118" ry="17" ${st(C.robe)}/>`;
+    hat += art(ln(`M${bx - 100} ${by - 4} Q${bx} ${by - 16} ${bx + 100} ${by - 4}`, C.robeLight, 4, 'opacity="0.85"'));
+    hat += `</g>`;
+    return g + hd + hat;
+  }
+
   // opts: expression, pose, p(0~1), mouth(null|0|1|2), wand, x, y, scale, flip, shade(기본 true)
   function svg(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, wand: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const wand = o.wand || o.pose === "cast" || o.pose === "carve";
-    MODE = "sil"; const sil = figure(o, q, wand);
-    MODE = "art"; const col = figure(o, q, wand);
+    MODE = "sil"; const sil = q.side ? pushupSide(o, q.d) : figure(o, q, wand);
+    MODE = "art"; const col = q.side ? pushupSide(o, q.d) : figure(o, q, wand);
     const sx = o.scale * (o.flip ? -1 : 1);
     return `<g transform="translate(${o.x + q.dx * o.scale} ${o.y + q.dy * o.scale}) scale(${sx} ${o.scale}) scale(${q.sx} ${q.sy}) rotate(${q.rot})">${sil}${col}</g>`;
   }
@@ -250,7 +327,7 @@
   function shadow(opts = {}) {
     const o = Object.assign({ pose: "stand", p: 0, x: 0, y: 0, scale: 1, flip: false }, opts);
     const q = pose(o.pose, clamp01(o.p));
-    if (o.pose === "pushup") return `<ellipse cx="${o.x - 120 * o.scale * (o.flip ? -1 : 1)}" cy="${o.y}" rx="${190 * o.scale}" ry="${14 * o.scale}" fill="#000" opacity="0.18"/>`;
+    if (o.pose === "pushup") return `<ellipse cx="${o.x - 150 * o.scale * (o.flip ? -1 : 1)}" cy="${o.y}" rx="${185 * o.scale}" ry="${13 * o.scale}" fill="#000" opacity="0.18"/>`;
     const k = 1 - Math.min(1, -Math.min(0, q.dy) / 200), wide = o.pose === "sit" ? 1.35 : o.pose === "crouch" ? 1.15 : 1;
     return `<ellipse cx="${o.x + q.dx * o.scale}" cy="${o.y}" rx="${90 * k * wide * o.scale}" ry="${14 * k * o.scale}" fill="#000" opacity="${0.18 * k}"/>`;
   }
