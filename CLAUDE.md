@@ -33,4 +33,4 @@
 ## 커밋
 
 - 에피소드 하나 = 커밋 하나 이상, 메시지는 `episode <id>: <단계>` 형식.
-- 게시가 끝난 편의 `final.mp4`는 보관하지 않는다. `ig-post.yml`이 게시 직후 `ig_publish.py purge`로 지운다(2026-10-30 영주 결정, 용량 관리). 대본·장면 코드·음성·커버·검수 기록은 남긴다.
+- 영상(`final.mp4`)은 저장소에 커밋하지 않는다(`.gitignore`, 2026-10-30 영주 결정). 제작 세션은 검수용으로만 렌더하고, 게시 날 `ig-post.yml`이 장면 코드·음성으로 다시 렌더·자동 검수 → 임시 브랜치 `ig-stage`(Cloudflare 미리보기 `ig-stage.reels-anime.pages.dev`)로 공개 → 게시 → 브랜치 삭제. main 기록에 영상이 남지 않는다. 확인용 렌더는 `render.yml`(Actions 아티팩트 7일).
