@@ -180,9 +180,9 @@
   }
 
   // opts: expression, pose, p(0~1 동작 위상; cast·carve는 지팡이 자동), mouth(null|0|1|2 립싱크), wand, x, y, scale, flip,
-  //       shade(셀 셰이딩 한 단계: 얼굴·로브·모자에 그림자 면. 2026-10-30 제안, 시트 승인 전까지 기본 false)
+  //       shade(셀 셰이딩 한 단계: 얼굴·로브·모자에 그림자 면. 2026-10-30 영주 승인, 기본 true; 끄려면 shade:false)
   function svg(opts = {}) {
-    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, wand: false, x: 0, y: 0, scale: 1, flip: false, shade: false }, opts);
+    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, wand: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const wand = o.wand || o.pose === "cast" || o.pose === "carve";
     const [nx, ny] = PIVOT.neck;

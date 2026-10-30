@@ -52,6 +52,9 @@
       `<circle cx="${-w * 0.34}" cy="${-h * 0.5}" r="4" fill="${light}"/>`;
   }
 
+  // 셀 셰이딩(2026-10-30 영주 승인, 기본 켜짐): 블롭 오른쪽 아래 그림자
+  const blobShade = (w, h) => { const hw = w / 2, d = `M${-hw} -6 C${-hw} ${-h * 0.72} ${-w * 0.3} ${-h} 0 ${-h} C${w * 0.3} ${-h} ${hw} ${-h * 0.72} ${hw} -6 Q0 8 ${-hw} -6 Z`;
+    return `<clipPath id="shM"><path d="${d}"/></clipPath><ellipse cx="${w * 0.28}" cy="${-h * 0.28}" rx="${w * 0.62}" ry="${h * 0.6}" fill="#000" opacity="0.14" clip-path="url(#shM)"/>`; };
   function face(expr, w, h, dark, gulp) {
     const ey = -h * 0.46, ex = w * 0.17, my = -h * 0.26;
     const eyeCol = dark ? C.darkEye : C.line;
@@ -82,13 +85,13 @@
 
   // opts: expression, pose, p(0~1), dark(검게 변한 상태), x, y, scale, flip
   function svg(opts = {}) {
-    const o = Object.assign({ expression: "neutral", pose: "idle", p: 0, dark: false, x: 0, y: 0, scale: 1, flip: false }, opts);
+    const o = Object.assign({ expression: "neutral", pose: "idle", p: 0, dark: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const w = W0 * q.sx, h = H0 * q.sy;
     const fill = o.dark ? C.darkBody : C.body, light = o.dark ? C.darkLight : C.bodyLight;
     const aura = o.dark ? `<ellipse cx="0" cy="${-h / 2}" rx="${w * 0.75}" ry="${h * 0.75}" fill="${C.darkEye}" opacity="0.12"/>` : "";
     return `<g transform="translate(${o.x} ${o.y + q.dy * o.scale}) scale(${o.scale * (o.flip ? -1 : 1)} ${o.scale}) rotate(${q.rot} 0 0)">` +
-      aura + blob(w, h, fill, light, o.dark ? C.darkLine : C.line) + face(o.expression, w, h, o.dark, q.gulp) + `</g>`;
+      aura + blob(w, h, fill, light, o.dark ? C.darkLine : C.line) + (o.shade ? blobShade(w, h) : "") + face(o.expression, w, h, o.dark, q.gulp) + `</g>`;
   }
 
   function shadow(opts = {}) {
