@@ -61,7 +61,8 @@
     return q;
   }
 
-  function leg(hx, lift) {
+  function leg(hx, lift) { return "<!--L-->" + legBase(hx, lift) + "<!--/L-->"; } // 다리는 얇은 외곽선(svg 래퍼)
+  function legBase(hx, lift) {
     return `<g transform="translate(0 ${-lift})">` +
       `<rect x="${hx - 12}" y="-154" width="24" height="140" rx="10" ${st(C.pants)}/>` +
       `<ellipse cx="${hx + (hx < 0 ? -6 : 6)}" cy="-12" rx="23" ry="13" ${st(C.boot)}/></g>`;
@@ -186,10 +187,16 @@
 
 
   // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
-  const OUTLINE = `<defs><filter id="chOL" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="7" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  // 다리는 따로(<!--L--> 표시) 얇게(+2.5) 감싼다 — 몸 전체를 한 번에 두껍게 하면 두 다리 사이 틈이 메워져 다리가 붙어 보인다.
+  const olf = (id, r) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
+    `<feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>` +
+    `<feMorphology in="a" operator="dilate" radius="${r}" result="d"/><feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
+    `<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  const OUTLINE = `<defs>${olf("chOL", 7)}${olf("chOL2", 2.5)}</defs>`;
   function svg(opts = {}) {
-    const raw = svgRaw(opts), i = raw.indexOf(">") + 1;
-    return raw.slice(0, i) + OUTLINE + `<g filter="url(#chOL)">` + raw.slice(i, raw.length - 4) + `</g></g>`;
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1, inner = raw.slice(i, raw.length - 4);
+    const out = inner.split(/<!--\/?L-->/).map((seg, k) => (seg ? `<g filter="url(#${k % 2 ? "chOL2" : "chOL"})">${seg}</g>` : "")).join("");
+    return raw.slice(0, i) + OUTLINE + out + `</g>`;
   }
 
   root.Marla = { svg, shadow, pose, COLORS: C, PIVOT, EXPRESSIONS, POSES, HEIGHT: 545, SCALE: K };
