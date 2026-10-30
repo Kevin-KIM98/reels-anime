@@ -26,5 +26,21 @@
     return s;
   }
 
-  root.SubtitleLayer = { svg, cueAt, STYLE };
+  // 회차·제목 띠: 훅 장면 위에 처음 2.6초만 겹친다(별도 타이틀 화면을 두면 2초 훅이 늦어지므로).
+  // episode.json {"number": 1, "title": "..."} 이 있을 때만. 화면 속 글자라 영어(channel.yaml on_screen_text_language).
+  const TITLE = { y: 212, cx: 470, show: 2.6, fadeIn: 0.25, fadeOut: 0.35 };
+  function title(meta, t) {
+    if (!meta || !meta.title || t > TITLE.show) return "";
+    const a = Math.min(1, t / TITLE.fadeIn, (TITLE.show - t) / TITLE.fadeOut);
+    const dy = (1 - Math.min(1, t / TITLE.fadeIn)) * -16;
+    const ep = `EP.${meta.number}`;
+    const pw = 40 + ep.length * 24;
+    return `<g opacity="${Math.max(0, a).toFixed(3)}" transform="translate(0 ${dy.toFixed(1)})">` +
+      `<rect x="${TITLE.cx - pw / 2}" y="${TITLE.y - 50}" width="${pw}" height="58" rx="29" fill="#FFD166" stroke="#22223B" stroke-width="5"/>` +
+      `<text x="${TITLE.cx}" y="${TITLE.y - 8}" font-family="Pretendard" font-weight="800" font-size="40" fill="#22223B" text-anchor="middle">${esc(ep)}</text>` +
+      `<text x="${TITLE.cx}" y="${TITLE.y + 66}" font-family="Pretendard" font-weight="800" font-size="52" fill="#FFFFFF" text-anchor="middle" ` +
+      `stroke="#22223B" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${esc(meta.title)}</text></g>`;
+  }
+
+  root.SubtitleLayer = { svg, cueAt, title, STYLE, TITLE };
 })(typeof window !== "undefined" ? window : globalThis);

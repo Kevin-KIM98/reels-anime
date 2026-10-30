@@ -15,10 +15,12 @@
 <script>
   const q = new URLSearchParams(location.search);
   const EP = "../episodes/" + q.get("ep") + "/";
-  let SUBS, MOUTH, SHOW_EN, current = null;
+  let SUBS, MOUTH, SHOW_EN, META = null, current = null;
 
   window.init = async (showEnglish) => {
     SUBS = await (await fetch(EP + "subtitles.json")).json();
+    const em = await fetch(EP + "episode.json");
+    META = em.ok ? await em.json() : null;
     MOUTH = await (await fetch(EP + "audio/mouth.json")).json();
     SHOW_EN = showEnglish;
     await document.fonts.load('700 56px "Pretendard"');
@@ -50,7 +52,7 @@
       cues: SUBS.cues.filter((c) => c.scene === sc.id).map((c) => ({ id: c.id, start: c.start - sc.start, end: c.end - sc.start })),
     };
     w.seek(Math.min(t, sc.end) - sc.start);
-    document.getElementById("subs").innerHTML = subtitles ? SubtitleLayer.svg(SUBS, t, SHOW_EN) : "";
+    document.getElementById("subs").innerHTML = subtitles ? SubtitleLayer.title(META, t) + SubtitleLayer.svg(SUBS, t, SHOW_EN) : "";
     return sc.id;
   };
 </script>
