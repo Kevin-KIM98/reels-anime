@@ -7,6 +7,7 @@
   wait <id>                     공개 URL 이 열릴 때까지 대기(최대 20분)
   post <id> [--kind auto] [--yes]   게시 → 대장에 done_status + 링크 기록
   unstage <id> [--yes]          게시 끝난 공개 파일 삭제
+  purge <id>                    게시 끝난 편의 원본 영상(.mp4) 삭제 — 저장소 용량 관리
 
 설정: tools/ig_config.json  /  비밀: 환경변수 IG_ACCESS_TOKEN·IG_USER_ID 또는 tools/.ig_env(.gitignore)
 """
@@ -194,6 +195,22 @@ def unstage(pid, yes):
         shutil.rmtree(d); print("삭제함 — 커밋·푸시")
 
 
+def purge(pid):
+    """게시 끝난 편의 영상 파일(.mp4·.mov)을 저장소에서 지운다 (2026-10-30 영주 결정: 게시 후 영상 보관 안 함)."""
+    xs = items(); it = find(xs, pid)
+    if it.get("status") != DONE:
+        sys.exit(f"아직 게시 전이라 지우지 않음: {pid} ({it.get('status')})")
+    gone = []
+    for rel in it.get("files") or []:
+        f = ROOT / rel
+        if f.suffix.lower() in (".mp4", ".mov") and f.exists():
+            f.unlink(); gone.append(rel)
+    if gone:
+        it["purged_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        save(xs)
+    print("삭제함: " + (", ".join(gone) if gone else "없음") + " — 커밋·푸시")
+
+
 def check():
     tok, uid = env()
     print(json.dumps(api("GET", uid, tok, fields="id,username,media_count"), ensure_ascii=False))
@@ -207,6 +224,7 @@ if __name__ == "__main__":
     w = sp.add_parser("wait"); w.add_argument("id")
     p = sp.add_parser("post"); p.add_argument("id"); p.add_argument("--kind", default="auto"); p.add_argument("--yes", action="store_true")
     u = sp.add_parser("unstage"); u.add_argument("id"); u.add_argument("--yes", action="store_true")
+    g = sp.add_parser("purge"); g.add_argument("id")
     a = ap.parse_args()
     {"check": check, "stage": lambda: stage(a.id, None if a.ratio == "none" else a.ratio), "wait": lambda: wait(a.id),
-     "post": lambda: post(a.id, a.kind, a.yes), "unstage": lambda: unstage(a.id, a.yes)}[a.c]()
+     "post": lambda: post(a.id, a.kind, a.yes), "unstage": lambda: unstage(a.id, a.yes), "purge": lambda: purge(a.id)}[a.c]()
