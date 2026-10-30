@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Adam v2 proposal sheet</title>
+<style>
+  html, body { margin: 0; background: #F4F1FB; }
+  svg { display: block; font-family: "DejaVu Sans", sans-serif; }
+</style>
+</head>
+<body>
+<svg id="sheet" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="../adam.js"></script>
+<script src="../adam_v2.js"></script>
+<script>
+  const A = window.AdamV2, A1 = window.Adam, C = A.COLORS;
+  const label = (x, y, text, size = 22, anchor = "middle", fill = C.line) =>
+    `<text x="${x}" y="${y}" font-size="${size}" font-weight="bold" fill="${fill}" text-anchor="${anchor}">${text}</text>`;
+  const crop = (x, y, w, h, vb, inner) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}">${inner}</svg>`;
+  const card = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#FFFFFF" stroke="#DDD6F3" stroke-width="3"/>`;
+  const STARS = [[80,180,3],[160,90,2],[250,150,4],[420,110,2],[540,170,3],[590,260,2],[110,330,2],[500,380,3],[70,520,2],[570,560,2]];
+
+  let s = "";
+  // 왼쪽: v1 vs v2 (같은 크기·위치)
+  s += `<defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34326A"/><stop offset="1" stop-color="#5E54A8"/></linearGradient></defs>`;
+  s += `<rect x="30" y="30" width="600" height="1020" rx="28" fill="url(#night)"/>`;
+  s += STARS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.star}" opacity="0.85"/>`).join("");
+  s += `<rect x="30" y="900" width="600" height="150" fill="#2A2850"/>`;
+  s += A1.shadow({ x: 180, y: 900, scale: 1.12 }) + A1.svg({ expression: "neutral", wand: true, x: 180, y: 900, scale: 1.12 });
+  s += A.shadow({ x: 470, y: 900, scale: 1.12 }) + A.svg({ expression: "neutral", wand: true, x: 470, y: 900, scale: 1.12 });
+  s += label(70, 92, "ADAM v2", 54, "start", "#FFFFFF");
+  s += label(72, 128, "proposal 2026-10-31 · same rig & colors", 20, "start", C.star);
+  s += label(180, 950, "v1 (current)", 22, "middle", "#CFC8F0");
+  s += label(470, 950, "v2 (proposal)", 22, "middle", C.star);
+  s += label(330, 992, "line weight · eyes · hair · folds · hands", 17, "middle", "#CFC8F0");
+  s += label(330, 1020, "elbow & knee joints · +4 expressions · +4 poses", 17, "middle", "#CFC8F0");
+
+  const RX = 670;
+  // 표정 10개
+  s += label(RX, 56, "EXPRESSIONS", 26, "start");
+  A.EXPRESSIONS.forEach((e, i) => {
+    const x = RX + i * 122;
+    s += card(x, 70, 114, 236);
+    s += crop(x + 3, 76, 108, 196, "-135 -480 270 360", A.svg({ expression: e }));
+    s += label(x + 57, 292, e, 15);
+  });
+
+  // 동작 13개 (7 + 6)
+  s += label(RX, 350, "POSES", 26, "start");
+  const poses = [["stand", 0, "neutral"], ["walk", 0.25, "neutral"], ["run", 0.125, "determined"], ["wave", 0.1, "happy"], ["look", 0.25, "surprised"], ["jump", 0.5, "happy"], ["enter", 0.6, "neutral"],
+                 ["cast", 0.6, "angry"], ["carve", 0.1, "angry"], ["sit", 0, "happy"], ["crouch", 0, "determined"], ["pushup", 0.5, "embarrassed"], ["pushup", 0, "determined"]];
+  poses.forEach(([name, p, expr], i) => {
+    const row = i < 7 ? 0 : 1, col = row ? i - 7 : i, x = RX + col * 174, y = row ? 618 : 364;
+    s += card(x, y, 166, 244);
+    let inner = `<line x1="-320" y1="0" x2="320" y2="0" stroke="#DDD6F3" stroke-width="6"/>` + A.shadow({ pose: name, p });
+    if (name === "enter") inner += `<path d="M-230 -120 h60 M-230 -200 h80 M-230 -280 h50" stroke="#C9BFEA" stroke-width="10" stroke-linecap="round"/>`;
+    if (name === "carve") inner += `<rect x="170" y="-420" width="60" height="420" fill="#C9A27E" stroke="${C.line}" stroke-width="6"/>`;
+    inner += A.svg({ pose: name, p, expression: expr });
+    const vb = name === "pushup" ? "-400 -380 520 420" : "-240 -640 480 680";
+    s += crop(x + 4, y + 6, 158, 206, vb, inner);
+    s += label(x + 83, y + 232, name === "pushup" ? (p ? "push-up ↓ (draft)" : "push-up ↑ (draft)") : name === "enter" ? "enter / exit" : name, 17);
+  });
+
+  // 립싱크 · 팔레트 · 관절
+  s += label(RX, 896, "LIP SYNC", 24, "start");
+  [0, 1, 2].forEach((m, i) => {
+    const x = RX + i * 132;
+    s += card(x, 908, 124, 146);
+    s += crop(x + 4, 912, 116, 112, "-110 -330 220 210", A.svg({ mouth: m }));
+    s += label(x + 62, 1044, "mouth " + m, 16);
+  });
+  const PX = RX + 420;
+  s += label(PX, 896, "PALETTE", 24, "start");
+  [["robe", C.robe], ["fold", C.robeDark], ["star", C.star], ["line", C.line], ["iris", C.iris], ["skin", C.skin], ["hair hl", C.hairLight], ["boot", C.boot]].forEach(([n, c], i) => {
+    const x = PX + (i % 4) * 112, y = 912 + Math.floor(i / 4) * 72;
+    s += `<rect x="${x}" y="${y}" width="40" height="40" rx="8" fill="${c}" stroke="${C.line}" stroke-width="3"/>`;
+    s += label(x + 48, y + 18, n, 15, "start");
+    s += `<text x="${x + 48}" y="${y + 37}" font-size="13" fill="#55537A">${c}</text>`;
+  });
+  const JX = RX + 880;
+  s += label(JX, 896, "JOINTS", 24, "start");
+  s += card(JX, 908, 340, 146);
+  const q = A.pose("crouch", 0);
+  let piv = A.svg({ pose: "crouch", expression: "determined", shade: false });
+  [[-44, -156], [44, -156], [-20, -66], [20, -66], [0, -170]].forEach(([x, y]) => { piv += `<circle cx="${x}" cy="${y + q.dy}" r="12" fill="#FF4D6D" stroke="#FFFFFF" stroke-width="4"/>`; });
+  s += crop(JX + 8, 912, 120, 138, "-170 -500 340 520", piv);
+  s += `<text x="${JX + 136}" y="946" font-size="16" fill="${C.line}">neck · shoulders · hips</text>`;
+  s += `<text x="${JX + 136}" y="970" font-size="16" font-weight="bold" fill="#FF4D6D">+ elbows · knees (new)</text>`;
+  s += `<text x="${JX + 136}" y="1004" font-size="14" fill="#55537A">code only (SVG)</text>`;
+  s += `<text x="${JX + 136}" y="1026" font-size="14" fill="#55537A">seek(t) deterministic</text>`;
+
+  document.getElementById("sheet").innerHTML = s;
+</script>
+</body>
+</html>
