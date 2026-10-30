@@ -71,11 +71,12 @@ jobs:
             # 영상이 저장소에 없으면(기본) 게시 직전에 렌더·자동 검수. 검수 실패면 게시하지 않는다.
             EP="episodes/$ID"; : > /tmp/out
             if [ -d "$EP/scenes" ] && [ ! -f "$EP/out/final.mp4" ]; then
-              if ! { python3 pipeline/render.py "$EP" && python3 pipeline/qa.py "$EP"; } >> /tmp/out 2>&1; then
+              # 게시 직전 재렌더 + 기술 검수 + 자체 점검 자동 항목(2026-10-31: 사람 승인 없이 자동 게시 — 이 관문을 못 넘으면 게시하지 않는다)
+              if ! { python3 pipeline/render.py "$EP" && python3 pipeline/qa.py "$EP" && python3 pipeline/selfcheck.py "$EP"; } >> /tmp/out 2>&1; then
                 cat /tmp/out; tail -15 /tmp/out > "$Q/$ID.error.txt"; failed=1
                 git checkout -- "$EP" 2>/dev/null || true; continue
               fi
-              git checkout -- "$EP/out/cover.jpg" "$EP/audio/mouth.json" "$EP/qa.json" 2>/dev/null || true   # 렌더 부산물은 커밋하지 않음
+              git checkout -- "$EP/out/cover.jpg" "$EP/audio/mouth.json" "$EP/qa.json" "$EP/selfcheck.json" 2>/dev/null || true   # 렌더·점검 부산물은 커밋하지 않음
             fi
             if python3 tools/ig_publish.py stage "$ID" --ratio "$R" >> /tmp/out 2>&1 && stage_push "$ID"; then
               if python3 tools/ig_publish.py wait "$ID" >> /tmp/out 2>&1 && python3 tools/ig_publish.py post "$ID" --kind "$K" --yes >> /tmp/out 2>&1; then

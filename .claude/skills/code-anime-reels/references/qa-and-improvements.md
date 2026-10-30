@@ -35,10 +35,18 @@ python3 pipeline/qa.py episodes/<id>      # → qa.json, frames/qa-S0N.png (장�
 python3 <skill>/scripts/analyze_episode.py episodes/<id>     # 단어 수·무음·반전 시점·배경 연속·scale·립싱크 누락 표
 ```
 
+## 자체 점검 (자동 게시 채널의 유일한 관문)
+
+```bash
+python3 pipeline/selfcheck.py episodes/<id>   # → selfcheck.json, frames/selfcheck-grid.png
+```
+
+자동 항목(qa.py 통과, VO 12단어, KO 16자·2줄, 캡션 형식, 해시태그 ≤5, episode.json, 대장 항목, 영상 미커밋)이 하나라도 실패하면 게시 금지. WARN(단어 수·무음·LEAD·HOLD·next·scale·립싱크·캡션 질문)은 고치거나 qa.json manual 에 이유를 적는다. 그다음 격자 PNG(첫 0.2·1초, 장면별 가운데, 반전 직전·직후, 마지막 0.5초)를 직접 열어 잘림·안전 영역·띠 겹침·시트 일치·그림 깨짐·동작 가독성·립싱크·반전 크기·자막을 항목별로 확인해 기록한다.
+
 ## 승인 → 게시
 
 - 수동 승인 채널: 대장 상태 '검수대기'로 두고 final.mp4·cover.jpg·캡션·검수 요약을 보낸다. "올려"면 '승인'.
-- 완전 자동 채널(reels-anime 2026-10-30부터): 자동 검수 + 육안 검수를 통과하면 '승인'(`approved_by: auto-qa`)으로 바꿔 main에 반영하고 보고만 한다. 사용자가 멈추라고 하면 '보류'.
+- 완전 자동 채널(reels-anime 2026-10-31부터 승인 절차 없음): 자체 점검(qa.py + selfcheck.py + 격자 육안)을 통과하면 '승인'(`approved_by: auto-qa`)으로 바꿔 main에 반영하고 보고만 한다. 사용자가 멈추라고 하면 '보류'.
 - `ig-post.yml`이 매일 정해진 시각에 '승인' 중 가장 오래된 1편을 렌더·검수·스테이지·게시하고 '발행완료'로 바꾼다. 하루 1편, 예비 cron 2개.
 
 ## 개선 루프 (docs/improvements.md)

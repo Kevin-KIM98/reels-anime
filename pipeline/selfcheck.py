@@ -1,0 +1,154 @@
+"""제작 후 자체 점검 → episodes/<id>/selfcheck.json + frames/selfcheck-grid.png (2026-10-31 영주 결정: 승인 절차 없이 자동 게시).
+
+사용법: python3 pipeline/selfcheck.py episodes/<id>
+전제: render.py 와 qa.py 를 먼저 돌렸다(out/final.mp4, qa.json).
+
+1) 자동 항목(실패 = 게시 금지): qa.json 통과, VO 12단어 이하, KO 한 줄 16자·2줄 이하, 캡션(영어 훅·한국어·질문 줄), 해시태그 ≤ 5,
+   episode.json(season·number·title), 대장 항목·주제 해시태그 2개, 영상 파일 미커밋
+2) 품질 경고(지침 위반 가능 — 고치거나 qa.json manual 에 이유를 적는다): 단어 수 > 75, 무음 < 4초, LEAD 없음, 마지막 HOLD < 1.0,
+   next 없음, 반전 직전 HOLD 없음, scale 종류 > 3, 립싱크 없는 말하는 장면, 캡션 질문 없음
+3) 육안 점검용 격자: 첫 0.2·1.0초, 장면별 가운데, 반전 직전·직후, 마지막 0.5초 프레임을 시각과 함께 한 장으로.
+   Claude 는 이 PNG 를 직접 열어 CLAUDE.md '자체 점검 체크리스트'를 확인하고 qa.json manual 에 기록한다.
+종료 코드 0 = 자동 항목 통과(경고는 있을 수 있음), 1 = 자동 항목 실패(게시 금지).
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FONT = ROOT / "assets/fonts/Pretendard-Bold.otf"
+SCALE_RE = re.compile(r"scale:\s*([0-9.]+)")
+LIP_RE = re.compile(r"mouth:\s*W\.lip")
+SVG_RE = re.compile(r"\.svg\(\{")
+
+
+def script_info(path):
+    vo, ko, holds, lead, scene = [], [], {}, 0.0, None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^## (S\d+)", line)
+        if m:
+            scene = m.group(1)
+        elif line.startswith("LEAD:") and scene is None:
+            lead = float(line[5:])
+        elif line.startswith("VO:"):
+            vo.append((scene, line[3:].strip()))
+        elif line.startswith("KO:"):
+            ko.append((scene, [x.strip() for x in line[3:].split(" / ")]))
+        elif line.startswith("HOLD:") and scene:
+            holds[scene] = float(line[5:])
+    return vo, ko, holds, lead
+
+
+def main(ep):
+    eid = ep.name
+    auto, warn = [], []
+
+    def a(name, ok, detail):
+        auto.append({"check": name, "pass": bool(ok), "detail": detail})
+
+    qa = json.loads((ep / "qa.json").read_text(encoding="utf-8")) if (ep / "qa.json").exists() else {"pass": False, "checks": []}
+    failed = [c["check"] for c in qa.get("checks", []) if not c["pass"]]
+    a("qa_py", qa.get("pass"), "qa.py 통과" if qa.get("pass") else f"실패: {failed or 'qa.json 없음'}")
+
+    vo, ko, holds, lead = script_info(ep / "script.md")
+    long_vo = [f"{s}: {len(t.split())}w" for s, t in vo if len(t.split()) > 12]
+    a("vo_12_words", not long_vo, "; ".join(long_vo) or f"{len(vo)}문장 모두 12단어 이하")
+    bad_ko = [f"{s}: {ln!r}" for s, ls in ko for ln in ls if len(ln) > 16] + [f"{s}: {len(ls)}줄" for s, ls in ko if len(ls) > 2]
+    a("ko_lines", not bad_ko, "; ".join(bad_ko) or "한 줄 16자·2줄 이하")
+
+    cap_path = ep / "caption.txt"
+    cap = cap_path.read_text(encoding="utf-8").strip() if cap_path.exists() else ""
+    lines = [ln for ln in cap.splitlines() if ln.strip()]
+    tags = re.findall(r"#\S+", cap)
+    body = [ln for ln in lines if not ln.startswith("#")]
+    a("caption_lines", len(body) >= 2 and re.search(r"[A-Za-z]", body[0] if body else "") and re.search(r"[가-힣]", body[1] if len(body) > 1 else ""),
+      f"본문 {len(body)}줄(영어 훅 + 한국어)" if body else "caption.txt 없음")
+    a("hashtags_max5", 0 < len(tags) <= 5, f"{len(tags)}개 {tags}")
+
+    meta = json.loads((ep / "episode.json").read_text(encoding="utf-8")) if (ep / "episode.json").exists() else {}
+    a("episode_json", all(k in meta for k in ("season", "number", "title")), json.dumps(meta, ensure_ascii=False))
+
+    posts = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))
+    entry = next((x for x in posts if x.get("id") == eid), None)
+    topic = re.findall(r"#\S+", entry.get("hashtags", "")) if entry else []
+    a("ledger_entry", entry is not None and entry.get("caption") and len(topic) == 2 and entry.get("kind") == "reel",
+      f"status={entry.get('status')} 주제태그={topic}" if entry else "posts.json 에 항목 없음")
+
+    tracked = subprocess.run(["git", "ls-files", str(ep.relative_to(ROOT))], cwd=ROOT, capture_output=True, text=True).stdout
+    a("no_video_committed", ".mp4" not in tracked, "mp4 미커밋" if ".mp4" not in tracked else "mp4 가 저장소에 있음")
+
+    # ---- 품질 경고 ----
+    subs = json.loads((ep / "subtitles.json").read_text(encoding="utf-8"))
+    man = json.loads((ep / "audio/manifest.json").read_text(encoding="utf-8"))
+    words = sum(len(t.split()) for _, t in vo)
+    audio = sum(float(f["seconds"]) for f in man.get("files", man))
+    total = subs["total"] + 0.4
+    silence = total - audio
+    scenes = subs["scenes"]
+    ids = [s["id"] for s in scenes]
+    twist = next((scenes[ids.index(s) + 1] for s in ids[:-1] if holds.get(s, 0) > 0), None)
+    scales, mute = set(), []
+    for sc in scenes:
+        src = (ep / "scenes" / f"{sc['id']}.html").read_text(encoding="utf-8")
+        scales |= {float(x) for x in SCALE_RE.findall(src)}
+        if SVG_RE.search(src) and not LIP_RE.search(src) and any(c["scene"] == sc["id"] for c in subs["cues"]):
+            mute.append(sc["id"])
+    if words > 75: warn.append(f"단어 {words} > 75 (지침 2)")
+    if silence < 3.95: warn.append(f"무음 {silence:.1f}s < 4s (지침 2)")
+    if lead <= 0: warn.append("LEAD 없음 (지침 5)")
+    if holds.get(ids[-1], 0) < 1.0: warn.append("마지막 HOLD < 1.0 (지침 5)")
+    if not meta.get("next"): warn.append("episode.json next 없음 (시즌 마지막 편이면 무시)")
+    if twist is None: warn.append("반전 직전 HOLD 없음 (지침 1)")
+    if len(scales) > 3: warn.append(f"scale {len(scales)}종 {sorted(scales)} (지침 4: 1.2/1.6/2.4)")
+    if mute: warn.append(f"립싱크 없는 말하는 장면 {mute}")
+    if body and not any("?" in ln for ln in body): warn.append("캡션에 질문 없음 (지침 6)")
+
+    # ---- 육안 점검용 격자 ----
+    mp4 = ep / "out/final.mp4"
+    grid = ep / "frames/selfcheck-grid.png"
+    times = [("first 0.2s", 0.2), ("first 1.0s", 1.0)] + [(f"{s['id']} mid", round((s["start"] + s["end"]) / 2, 2)) for s in scenes]
+    if twist:
+        times += [("before twist", round(twist["start"] - 0.25, 2)), ("after twist", round(twist["start"] + 0.35, 2))]
+    times += [("last 0.5s", round(total - 0.5, 2))]
+    if mp4.exists():
+        fdir = ep / "frames/selfcheck"
+        fdir.mkdir(parents=True, exist_ok=True)
+        for f in fdir.glob("*.png"):
+            f.unlink()
+        for k, (label, t) in enumerate(times):
+            txt = f"{label} {t:.2f}s".replace(":", "\\:")
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-vf",
+                                f"scale=360:640,drawtext=fontfile={FONT}:text='{txt}':fontsize=22:fontcolor=white:borderw=3:bordercolor=black:x=8:y=8",
+                                str(fdir / f"{k:02d}.png")], capture_output=True)
+            if r.returncode:  # drawtext 가 없는 ffmpeg(일부 CI) → 글자 없이
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=360:640",
+                                str(fdir / f"{k:02d}.png")], check=True)
+        cols = 6
+        rows = -(-len(times) // cols)
+        if subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob", "-i", str(fdir / "*.png"), "-filter_complex",
+                           f"tile={cols}x{rows}:padding=4:color=white", str(grid)], capture_output=True).returncode:
+            warn.append("격자 PNG 생성 실패(개별 프레임은 frames/selfcheck/ 에 있음)")
+    else:
+        a("final_mp4", False, "out/final.mp4 없음 — render.py 먼저")
+
+    ok = all(c["pass"] for c in auto)
+    out = {"episode": eid, "auto_pass": ok, "auto": auto, "warnings": warn,
+           "metrics": {"seconds": round(total, 2), "words": words, "silence": round(silence, 2), "lead": lead,
+                       "twist": {"scene": twist["id"], "pct": round(twist["start"] / subs["total"] * 100)} if twist else None,
+                       "scales": sorted(scales)},
+           "grid": str(grid.relative_to(ROOT)) if grid.exists() else None, "grid_times": times}
+    (ep / "selfcheck.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for c in auto:
+        print(("PASS " if c["pass"] else "FAIL ") + f"{c['check']}: {c['detail']}")
+    for w in warn:
+        print("WARN " + w)
+    print("SELFCHECK", "PASS" if ok else "FAIL", "— 이제 격자를 직접 열어 체크리스트 확인:", out["grid"])
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    sys.exit(main(Path(sys.argv[1]).resolve()))
