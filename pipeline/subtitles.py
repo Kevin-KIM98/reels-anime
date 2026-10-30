@@ -13,6 +13,17 @@ GAP = 0.15  # 문장 사이 간격(초), render.py와 같은 값
 SCENE_RE = re.compile(r"^## (S\d+)\s*\|")
 
 
+def options(script_path):
+    """대본 머리(첫 장면 전)의 `LEAD: 0.4` 같은 설정. lead = 첫 문장 앞 무음(초), 훅 그림이 먼저 보이게."""
+    o = {"lead": 0.0}
+    for line in Path(script_path).read_text(encoding="utf-8").splitlines():
+        if SCENE_RE.match(line):
+            break
+        if line.startswith("LEAD:"):
+            o["lead"] = float(line[5:])
+    return o
+
+
 def parse(script_path):
     sentences, scene, n = [], None, 0
     for line in Path(script_path).read_text(encoding="utf-8").splitlines():
@@ -52,8 +63,9 @@ def durations(manifest):
 
 def build(ep):
     sentences = parse(ep / "script.md")
+    lead = options(ep / "script.md")["lead"]
     lengths = durations(ep / "audio" / "manifest.json")
-    t, cues, scenes = 0.0, [], []
+    t, cues, scenes = lead, [], []
     for i, s in enumerate(sentences):
         if s["id"] not in lengths:
             sys.exit(f"no audio for {s['id']}")
@@ -62,13 +74,13 @@ def build(ep):
         if not scenes or scenes[-1]["id"] != s["scene"]:
             if scenes:
                 scenes[-1]["end"] = round(t, 3)
-            scenes.append({"id": s["scene"], "start": round(t, 3)})
+            scenes.append({"id": s["scene"], "start": 0.0 if not scenes else round(t, 3)})  # 첫 장면은 리드인부터
         d = lengths[s["id"]]
         cues.append({"id": s["id"], "scene": s["scene"], "start": round(t, 3), "end": round(t + d, 3), "en": s["vo"], "ko": s["ko"]})
         t += d + s.get("hold", 0.0)
     scenes[-1]["end"] = round(t, 3)
     out = ep / "subtitles.json"
-    data = {"total": round(t, 3), "gap": GAP, "audio_total": round(sum(lengths[s["id"]] for s in sentences), 3), "scenes": scenes, "cues": cues}
+    data = {"total": round(t, 3), "gap": GAP, "lead": lead, "audio_total": round(sum(lengths[s["id"]] for s in sentences), 3), "scenes": scenes, "cues": cues}
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{out}: {len(cues)} cues, total {t:.2f}s")
 

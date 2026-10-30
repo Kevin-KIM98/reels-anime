@@ -42,5 +42,21 @@
       `stroke="#22223B" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${esc(meta.title)}</text></g>`;
   }
 
-  root.SubtitleLayer = { svg, cueAt, title, STYLE, TITLE };
+  // 다음 편 예고 띠: episode.json 에 "next": "<다음 편 영어 제목>" 이 있을 때만, 영상 끝 1.0초(+끝 여유) 동안 제목 띠 자리에
+  // `NEXT · EP.N+1` + 제목을 띄운다(2026-10-30 1화 분석 → 매일 연재 팔로우 유도). 마지막 문장에 HOLD: 1.0 을 두어 말과 겹치지 않게 한다.
+  const NEXT = { show: 1.0, fadeIn: 0.25 };
+  function next(meta, t, total) {
+    if (!meta || !meta.next || total - t > NEXT.show) return "";
+    const a = Math.min(1, (NEXT.show - (total - t)) / NEXT.fadeIn);
+    const dy = (1 - a) * -16;
+    const ep = `NEXT · EP.${(meta.number || 0) + 1}`;
+    const pw = 48 + ep.length * 22;
+    return `<g opacity="${Math.max(0, a).toFixed(3)}" transform="translate(0 ${dy.toFixed(1)})">` +
+      `<rect x="${TITLE.cx - pw / 2}" y="${TITLE.y - 50}" width="${pw}" height="58" rx="29" fill="#FFD166" stroke="#22223B" stroke-width="5"/>` +
+      `<text x="${TITLE.cx}" y="${TITLE.y - 8}" font-family="Pretendard" font-weight="800" font-size="36" fill="#22223B" text-anchor="middle">${esc(ep)}</text>` +
+      `<text x="${TITLE.cx}" y="${TITLE.y + 66}" font-family="Pretendard" font-weight="800" font-size="52" fill="#FFFFFF" text-anchor="middle" ` +
+      `stroke="#22223B" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${esc(meta.next)}</text></g>`;
+  }
+
+  root.SubtitleLayer = { svg, cueAt, title, next, STYLE, TITLE, NEXT };
 })(typeof window !== "undefined" ? window : globalThis);
