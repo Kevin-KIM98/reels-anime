@@ -140,8 +140,9 @@
       `<ellipse cx="44" cy="-362" rx="12" ry="7" fill="${C.cheek}" opacity="0.6"/><ellipse cx="-44" cy="-362" rx="12" ry="7" fill="${C.cheek}" opacity="0.6"/>` +
       eyes +
       `<g transform="translate(${eyeX * 0.5} 0)">${pair(f.brow, 28, f.browY)}</g>` +
-      // 짧은 턱수염 → 입 → 콧수염 → 코 순서로 겹친다
-      `<path d="M-58 -350 Q-60 -300 0 -292 Q60 -300 58 -350 Q30 -330 0 -332 Q-30 -330 -58 -350 Z" ${st(C.hair, 'stroke-width="6"')}/>` +
+      // 역삼각형 턱수염(아래가 뾰족) → 입 → 콧수염 → 코 순서로 겹친다
+      `<path d="M-60 -352 Q-54 -306 -12 -270 L0 -248 L12 -270 Q54 -306 60 -352 Q30 -330 0 -332 Q-30 -330 -60 -352 Z" ${st(C.hair, 'stroke-width="6"')}/>` +
+      `<path d="M-24 -300 L-8 -276 M24 -300 L8 -276" stroke="#D9D9D2" stroke-width="4" stroke-linecap="round"/>` +
       mouthSvg(mouth === null || mouth === undefined ? f.mouth : mouth) +
       `<path d="M0 -352 Q-22 -362 -46 -350 Q-40 -338 -20 -340 Q-8 -342 0 -348 Q8 -342 20 -340 Q40 -338 46 -350 Q22 -362 0 -352 Z" ${st(C.hair, 'stroke-width="5"')}/>` +
       `<ellipse cx="0" cy="-366" rx="13" ry="11" ${st(C.skin, 'stroke-width="5"')}/>` +
