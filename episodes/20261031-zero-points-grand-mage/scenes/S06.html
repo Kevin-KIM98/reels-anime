@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S06 | Pause — 옆자리 아이 뒷모습, 손에 성냥. 마지막 0.5초 정지 + 손 줌인.
+window.seek = (t) => {
+  const d = W.ctx().dur, hold = d - 0.5, tt = Math.min(t, hold);
+  let s = W.defs2();
+  s += W.classroom(tt, { board: false, window: true, deskBack: false });
+  s += W.desk(-40, 1000, 1160);
+  s += W.candle(700, 1000, 2.0, tt).replace(/<path d="M0 -44[^>]*\/>/, "");
+  s += W.classmateBack(700, 1150, 1.35, W.seg(tt, 0.3, 1.0));
+  s += W.match(840, 760, 0.55, 0, tt);
+  s += Adam.shadow({ x: 240, y: 1150, scale: 1.6 });
+  s += Adam.svg({ expression: "surprised", pose: "look", p: 0.75, mouth: W.lip(null), x: 240, y: 1150, scale: 1.6 });
+  s += W.vignette(0.6);
+  const z = 1.0 + 0.4 * W.easeOut(W.seg(t, hold, d));
+  W.stage(W.camera(s, z, 820, 820));
+};
+window.seek(0);
+</script>
+</body>
+</html>

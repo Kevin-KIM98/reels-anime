@@ -1,0 +1,85 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.22s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.2 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "10 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.17s vs audio 26.17s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 1586"
+    }
+  ],
+  "manual": [
+    {
+      "check": "representative_frames",
+      "pass": true,
+      "detail": "캐릭터 v2로 재렌더(2026-10-31). S01~S10 + 반전 전후·처음·끝 18프레임 확인: 얼굴·글자 잘림 없음, 제목(0~2.6s)·예고(끝 1s) 띠와 겹침 없음, 캐릭터 색·비율 v2 시트와 일치"
+    },
+    {
+      "check": "safe_area",
+      "pass": true,
+      "detail": "칠판 글자 x<918, 시계 y>154, 시험지 x 470~930, 자막 띠에 몸 겹침 없음. S08 클로즈업(scale 2.4)에서 모자 끝이 화면 위 가장자리에 닿음(얼굴·글자 아님)"
+    },
+    {
+      "check": "subtitle_korean",
+      "pass": true,
+      "detail": "맞춤법·반말 통일, 숫자는 숫자로"
+    },
+    {
+      "check": "topic_overlap_14d",
+      "pass": true,
+      "detail": "1화(최강 주문·도토리)와 주제·훅·배경 다름"
+    },
+    {
+      "check": "improvements",
+      "pass": true,
+      "detail": "지침 1~7 적용: 63단어·무음 4.0s·반전 58%·scale 1.2/1.6/2.4·LEAD 0.4·HOLD 0.5/0.4/1.0·next 띠·캡션 질문·defs2/room2/classroom·glow·textGlow·vignette. 학당 장면 6개(17s) 같은 장소는 샷 구성·오후 색조로 대응"
+    },
+    {
+      "note": "발음 확인: 'Mana flow', 'ignition runes'. 새 캐릭터 없음(선생님 손·옆자리 뒷모습은 world.js 소품)."
+    }
+  ]
+}

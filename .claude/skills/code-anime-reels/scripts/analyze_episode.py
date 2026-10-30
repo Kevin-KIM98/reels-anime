@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SCALE_RE = re.compile(r"scale:\s*([0-9.]+)")
-BG_RE = re.compile(r"W\.(room|field|night|sky|city|interior|street|forest|space|[a-z]+Bg)\s*\(")
+BG_RE = re.compile(r"W\.((?:room|field|night|sky|city|interior|street|forest|space|classroom|cafe|office|market|castle|lab)[0-9]*|[a-z]+Bg)\s*\(")
 LIP_RE = re.compile(r"mouth:\s*W\.lip")
 SVG_RE = re.compile(r"\.svg\(\{")
 

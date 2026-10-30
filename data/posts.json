@@ -17,5 +17,21 @@
     "posted_at": "2026-10-30T21:49:09+0900",
     "memo": "API 게시 2026-10-30 21:49 media_id 17915870088514902",
     "purged_at": "2026-10-30T21:49:10+0900"
+  },
+  {
+    "id": "20261031-zero-points-grand-mage",
+    "title": "Zero Points, Grand Mage",
+    "status": "승인",
+    "created_at": "2026-10-31",
+    "qa_passed_at": "2026-10-31",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-10-31T08:37+09:00",
+    "caption": "A grand mage took a first-grade test. Score: 0.\n대마법사가 1학년 시험을 봤다. 0점.\n너라면 촛불, 어떻게 켰을래?",
+    "hashtags": "#마법학교 #첫수업",
+    "files": [
+      "episodes/20261031-zero-points-grand-mage/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

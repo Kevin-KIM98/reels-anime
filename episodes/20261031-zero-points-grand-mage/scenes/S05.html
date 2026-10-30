@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S05 | Time — 칠판 3개, 큰 시계 40 MIN, 촛불은 그대로, 땀 흘리는 Adam(1.2).
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2();
+  s += W.classroom(t, { boards: 3, boardY: 440, boardH: 400, window: false, deskBack: false, tint: "#F4A261", tintOpacity: 0.22 });  // 40분 뒤: 오후 햇빛
+  for (let i = 0; i < 3; i++) s += W.chalk(60 + i * 345, 500, [["∫∫∫ MANA", 34], ["RUNE Δθ", 34], ["RULE 7", 34], ["Q.E.D.", 34], ["(cont.)", 30]]);
+  // 시계
+  const k = W.pop(W.seg(t, 0.2, 0.6));
+  s += `<g transform="translate(540 262) scale(${k})">` + W.glow(0, 0, 130, "#FFF3C4", 0.5) + `<circle r="96" fill="#FFF8E7" stroke="#22223B" stroke-width="10"/><line x1="0" y1="0" x2="0" y2="-80" stroke="#22223B" stroke-width="10" stroke-linecap="round"/><line x1="0" y1="0" x2="${60 * Math.cos(t * 2.5)}" y2="${60 * Math.sin(t * 2.5)}" stroke="#E85D75" stroke-width="8" stroke-linecap="round"/><circle r="10" fill="#22223B"/></g>`;
+  s += W.textGlow(540, 412, "40 MIN", 64, W.P.gold, { opacity: k, glow: 0.5 * k });
+  // 책상 위 촛불(안 켜짐) + 0 FLAMES
+  s += W.desk(560, 1000, 600);
+  s += W.candle(760, 1000, 2.4, t).replace(/<path d="M0 -44[^>]*\/>/, "");
+  s += W.textGlow(760, 920, "0", 110, "#FF9F80", { opacity: W.seg(t, 1.6, 1.9), glow: 0.5 });
+  s += Adam.shadow({ x: 300, y: 1150, scale: 1.2 });
+  s += Adam.svg({ expression: "embarrassed", pose: "stand", mouth: W.lip(null), x: 300, y: 1150, scale: 1.2 });
+  s += W.vignette(0.65);
+  W.stage(W.camera(s, 1.0 + 0.03 * W.seg(t, 0, d), 540, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

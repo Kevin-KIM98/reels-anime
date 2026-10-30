@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S10 | Tail — 집 벽, 3,649 DAYS 와 눈금 하나 더. 끝 1초는 예고 띠(y<340 비움).
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2();
+  s += W.room2(t, { windowX: 2000, shelfX: 80, lanternX: 940 });
+  s += W.glow(760, 1000, 200, "#FFD166", 0.25);
+  const carve = (x, y, str, size) => `<text x="${x + 4}" y="${y + 4}" font-family="Pretendard" font-weight="800" font-size="${size}" fill="#3B2415" text-anchor="start" opacity="0.8">${str}</text>` + W.textGlow(x, y, str, size, "#FFD166", { anchor: "start", sw: 10 });
+  s += carve(600, 960, "3,649", 118) + carve(600, 1070, "DAYS", 96);
+  for (let g = 0; g < 4; g++) {
+    const gx = 610 + g * 80, on = g < 3 ? 1 : W.seg(t, 0.5, 0.8);
+    let dd = "";
+    for (let i = 0; i < (g < 3 ? 4 : 2); i++) dd += `M${gx + i * 14} 1100 v70 `;
+    if (g < 3) dd += `M${gx - 8} 1162 L${gx + 52} 1108`;
+    s += `<path d="${dd}" stroke="#3B2415" stroke-width="10" stroke-linecap="round" opacity="${on}"/><path d="${dd}" stroke="#FFD166" stroke-width="5" stroke-linecap="round" opacity="${(on * 0.9).toFixed(2)}"/>`;
+  }
+  s += Adam.shadow({ x: 300, y: 1160, scale: 1.6 });
+  s += Adam.svg({ expression: t < 1.0 ? "angry" : "happy", pose: t < 1.0 ? "carve" : "stand", p: (t / 1.2) % 1, wand: true, mouth: W.lip(null), x: 300, y: 1160, scale: 1.6 });
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1.0 + 0.03 * W.seg(t, 0, d), 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

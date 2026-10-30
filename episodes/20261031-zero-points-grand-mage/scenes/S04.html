@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S04 | Theory — 칠판이 공식으로 가득 찬다(글자 수가 늘어남), Adam 와이드(1.2)로 긁적긁적.
+window.seek = (t) => {
+  const d = W.ctx().dur, n = Math.round(260 * W.seg(t, 0, d - 0.3));
+  let s = W.defs2();
+  s += W.classroom(t, { boardY: 220, boardH: 760, window: false, deskBack: false, tint: "#F4A261", tintOpacity: 0.08 * W.seg(t, 0, d) }).replace('x="380" y="220" width="640"', 'x="380" y="220" width="520"').replace('x="366" y="206" width="668"', 'x="366" y="206" width="548"').replace('x="400" y="732" width="600"', 'x="400" y="732" width="480"');
+  const lines = [["MANA FLOW: m = ∫ ρ dx", 40], ["IGNIS RUNE: Δθ = 1.6 rad", 40], ["WICK 12°, HUMIDITY < 40%", 36], ["RULE 1: never aim at hair", 36], ["RULE 2: breathe out, not in", 36], ["RULE 3 · 4 · 5 · 6 · 7 ...", 36], ["WAX MELTS AT 54°C", 36], ["ADAM'S THEOREM (v.12)", 40], ["∴ flame = f(intent, mana)", 40], ["Q.E.D.", 50]];
+  s += W.chalk(405, 300, lines, n);
+  s += W.sparks(t, 300, 1100, 12, 160, "#F4F1E8");
+  s += Adam.shadow({ x: 260, y: 1150, scale: 1.2 });
+  s += Adam.svg({ expression: "angry", pose: "carve", p: (t / 0.9) % 1, mouth: W.lip(null), x: 260, y: 1150, scale: 1.2 });
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.0 + 0.06 * W.easeInOut(W.seg(t, 0, d)), 640, 700));
+};
+window.seek(0);
+</script>
+</body>
+</html>
