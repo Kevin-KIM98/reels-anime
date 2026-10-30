@@ -10,6 +10,7 @@
 - 표정 6개 `neutral, happy, surprised, sad, angry, embarrassed`(필요하면 `cry`, `sleepy` 추가), 동작 6개 이상 `stand, walk, wave, look, jump, enter, exit` + 장르 동작(`cast`, `carve`, `swing`, `guard`…).
 - 립싱크: `mouth`가 `null`이면 표정의 기본 입, `0/1/2`면 닫힘/반쯤/크게. 장면에서는 `W.lip(null)`을 넘기면 호스트가 준 음량 레벨이 자동으로 들어간다. 말하는 장면인데 `mouth: null`을 고정하면 입이 안 움직인다(1화에서 실제로 두 군데 빠졌다).
 - `shadow(opts)`: 발 밑 타원 그림자. 점프 높이에 따라 작아진다.
+- `shade: true`(선택): 셀 셰이딩 한 단계(얼굴 초승달·로브 오른쪽·모자 오른쪽·챙 아랫면, 능선 하이라이트). 같은 모양의 `clipPath`를 로컬 좌표로 넣어 인스턴스가 여럿이어도 id 충돌이 없다. 기본값은 false — 시트로 승인받은 뒤 켠다(`adam.example.js` 참고).
 - 외곽선 두께 8, 단색 면, `stroke-linejoin="round"`. 색은 `COLORS`에만 두고 장면에서 하드코딩하지 않는다.
 
 `assets/characters/adam.example.js`가 완전한 예시다(사람형). 슬라임·동물처럼 다른 형태는 같은 계약(순수 `svg(opts)`, `pose(name,p)`, `EXPRESSIONS/POSES`)만 지키면 된다. 다른 캐릭터 위에 얹는 펫은 `onHat(hostOpts, petOpts)`처럼 호스트의 x·y·scale을 받아 위치를 계산하는 함수를 둔다.

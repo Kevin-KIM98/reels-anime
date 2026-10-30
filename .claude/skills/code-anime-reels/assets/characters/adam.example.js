@@ -89,8 +89,14 @@
       `<circle cx="0" cy="70" r="13" ${st(C.skin)}/></g>`;
   }
 
-  function body() {
-    return `<path d="M-40 -174 L40 -174 L80 -62 Q0 -48 -80 -62 Z" ${st(C.robe)}/>` +
+  // 셀 셰이딩: 로브 오른쪽·목 아래 그림자 면 (clipPath 는 로컬 좌표라 인스턴스마다 같은 id 를 써도 된다)
+  const ROBE_D = "M-40 -174 L40 -174 L80 -62 Q0 -48 -80 -62 Z";
+  const robeShade = () =>
+    `<clipPath id="adR"><path d="${ROBE_D}"/></clipPath><g clip-path="url(#adR)">` +
+    `<path d="M14 -174 L40 -174 L80 -62 Q50 -50 14 -50 Z" fill="#000" opacity="0.2"/>` +
+    `<path d="M-40 -174 L40 -174 L48 -158 Q0 -146 -48 -158 Z" fill="#000" opacity="0.14"/></g>`;
+  function body(shade = false) {
+    return `<path d="${ROBE_D}" ${st(C.robe)}/>` + (shade ? robeShade() : "") +
       `<path d="M-74 -72 Q0 -60 74 -72" fill="none" stroke="${C.star}" stroke-width="7" stroke-linecap="round"/>` +
       `<rect x="-60" y="-118" width="120" height="12" rx="5" fill="${C.star}" stroke="${C.line}" stroke-width="5"/>` +
       `<path d="M-30 -174 L0 -146 L30 -174" fill="none" stroke="${C.star}" stroke-width="7" stroke-linejoin="round"/>` +
@@ -132,13 +138,17 @@
     throw new Error("unknown mouth: " + kind);
   }
 
-  function head(expr, mouth, eyeX) {
+  // 셀 셰이딩: 얼굴 오른쪽 아래 초승달 그림자(어두운 원 위에 왼쪽 위로 비킨 밝은 원)
+  const faceShade = () =>
+    `<clipPath id="adF"><circle cx="0" cy="-250" r="86"/></clipPath><g clip-path="url(#adF)">` +
+    `<circle cx="0" cy="-250" r="86" fill="#000" opacity="0.17"/><circle cx="-14" cy="-266" r="86" fill="${C.skin}"/></g>`;
+  function head(expr, mouth, eyeX, shade = false) {
     const f = FACES[expr];
     if (!f) throw new Error("unknown expression: " + expr);
     const blush = f.blush || 0.55;
     return (
       `<circle cx="-84" cy="-246" r="15" ${st(C.skin)}/><circle cx="84" cy="-246" r="15" ${st(C.skin)}/>` +
-      `<circle cx="0" cy="-250" r="86" ${st(C.skin)}/>` +
+      `<circle cx="0" cy="-250" r="86" ${st(C.skin)}/>` + (shade ? faceShade() : "") +
       // 머리카락(앞머리)
       `<path d="M-88 -246 C-96 -350 96 -350 88 -246 L74 -270 L58 -288 L40 -270 L20 -296 L0 -274 L-20 -296 L-40 -272 L-58 -290 L-74 -268 Z" ${st(C.hair)}/>` +
       `<ellipse cx="54" cy="-218" rx="15" ry="9" fill="${C.cheek}" opacity="${blush}"/><ellipse cx="-54" cy="-218" rx="15" ry="9" fill="${C.cheek}" opacity="${blush}"/>` +
@@ -147,31 +157,41 @@
       mouthSvg(mouth === null || mouth === undefined ? f.mouth : mouth) + `</g>` +
       (f.tear ? `<path d="M-38 -228 q-7 12 0 16 q7 -4 0 -16 Z" fill="#8FD3FF" stroke="${C.line}" stroke-width="3"/>` : "") +
       (f.sweat ? `<path d="M78 -300 q-11 18 0 24 q11 -6 0 -24 Z" fill="#8FD3FF" stroke="${C.line}" stroke-width="4"/>` : "") +
-      hat()
+      hat(shade)
     );
   }
 
-  function hat() {
+  const HAT_D = "M-76 -322 Q-58 -400 -12 -440 Q26 -472 72 -458 Q40 -436 30 -404 Q60 -362 76 -322 Z";
+  // 셀 셰이딩: 모자 오른쪽 그림자 + 왼쪽 능선 하이라이트, 챙 아랫면 그림자
+  const hatShade = () =>
+    `<clipPath id="adH"><path d="${HAT_D}"/></clipPath><g clip-path="url(#adH)">` +
+    `<path d="M6 -322 L76 -322 Q60 -362 30 -404 Q40 -436 72 -458 Q34 -446 6 -400 Z" fill="#000" opacity="0.2"/></g>` +
+    `<path d="M-58 -348 Q-44 -400 -10 -430" fill="none" stroke="${C.robeLight}" stroke-width="7" stroke-linecap="round" opacity="0.9"/>`;
+  const brimShade = (by) =>
+    `<clipPath id="adB"><ellipse cx="0" cy="${by}" rx="122" ry="22"/></clipPath><g clip-path="url(#adB)">` +
+    `<rect x="-130" y="${by}" width="260" height="30" fill="#000" opacity="0.22"/></g>`;
+  function hat(shade = false) {
     const [bx, by] = PIVOT.hatBrim;
     return `<g transform="rotate(-6 ${bx} ${by})">` +
-      `<path d="M-76 -322 Q-58 -400 -12 -440 Q26 -472 72 -458 Q40 -436 30 -404 Q60 -362 76 -322 Z" ${st(C.robe)}/>` +
+      `<path d="${HAT_D}" ${st(C.robe)}/>` + (shade ? hatShade() : "") +
       `<path d="M-72 -336 Q0 -350 72 -336" fill="none" stroke="${C.star}" stroke-width="10" stroke-linecap="round"/>` +
       `<rect x="-36" y="-392" width="24" height="22" rx="3" transform="rotate(10 -24 -381)" fill="${C.robeLight}" stroke="${C.line}" stroke-width="4"/>` +
-      `<ellipse cx="0" cy="${by}" rx="122" ry="22" ${st(C.robe)}/></g>`;
+      `<ellipse cx="0" cy="${by}" rx="122" ry="22" ${st(C.robe)}/>` + (shade ? brimShade(by) : "") + `</g>`;
   }
 
-  // opts: expression, pose, p(0~1 동작 위상; cast·carve는 지팡이 자동), mouth(null|0|1|2 립싱크), wand, x, y, scale, flip
+  // opts: expression, pose, p(0~1 동작 위상; cast·carve는 지팡이 자동), mouth(null|0|1|2 립싱크), wand, x, y, scale, flip,
+  //       shade(셀 셰이딩 한 단계: 얼굴·로브·모자에 그림자 면. 2026-10-30 제안, 시트 승인 전까지 기본 false)
   function svg(opts = {}) {
-    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, wand: false, x: 0, y: 0, scale: 1, flip: false }, opts);
+    const o = Object.assign({ expression: "neutral", pose: "stand", p: 0, mouth: null, wand: false, x: 0, y: 0, scale: 1, flip: false, shade: false }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const wand = o.wand || o.pose === "cast" || o.pose === "carve";
     const [nx, ny] = PIVOT.neck;
     const sx = o.scale * (o.flip ? -1 : 1);
     return `<g transform="translate(${o.x + q.dx * o.scale} ${o.y + q.dy * o.scale}) scale(${sx} ${o.scale}) scale(${q.sx} ${q.sy})">` +
       leg(PIVOT.hipL[0], q.liftL) + leg(PIVOT.hipR[0], q.liftR) +
-      body() +
+      body(o.shade) +
       arm(-1, q.armL, false) + arm(1, q.armR, wand) +
-      `<g transform="rotate(${q.head} ${nx} ${ny})">${head(o.expression, o.mouth, q.eyeX)}</g>` +
+      `<g transform="rotate(${q.head} ${nx} ${ny})">${head(o.expression, o.mouth, q.eyeX, o.shade)}</g>` +
       `</g>`;
   }
 
