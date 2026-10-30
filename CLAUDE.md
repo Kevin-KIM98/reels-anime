@@ -11,7 +11,7 @@
 
 ## 제작 순서 (작업지시서 4~8장)
 
-1. **아이디어**: `ideas/inbox.md` 우선 → 없으면 웹 검색(최근 7일) + `data/insights.csv` 성과 참고 → 후보 5개 점수 → 1위를 `episodes/<YYYYMMDD-slug>/brief.md`, 나머지는 `ideas/backlog.json`.
+1. **아이디어**: 시즌제로 간다. `docs/season-1.md`에서 상태 '예정'인 가장 앞 편을 만든다(유형·반전·떡밥 유지, 새 캐릭터는 시트 승인 후에만). `ideas/inbox.md`에 영주 아이디어가 있으면 그 편 대본에 녹이거나 영주에게 끼워 넣을지 묻는다. 웹 검색(최근 7일)·`data/insights.csv`는 훅·연출 참고용. 브리프는 `episodes/<YYYYMMDD-slug>/brief.md`.
 2. **대본·자막**: `script.md`에 `## S01 | 장면명` 아래 `VO:`(영어, 12단어 이하) / `KO:`(한글 자막, 한 줄 16자·2줄 이하) 짝으로 쓴다.
 3. **음성**: kokoro-narration 스킬, 문장별 파일(`S01-1`…). `manifest.json` 길이로 `subtitles.json`.
 4. **장면·렌더**: `characters/` 코드만 불러 쓴다. 장면은 `window.seek(t)`만 내보내고 시계·난수·CSS 자동 애니메이션 금지. 자막은 `pipeline/subtitle_layer.js`가 그린다. 1080×1920, 30fps, H.264+AAC, -14 LUFS, `-preset veryfast`.
