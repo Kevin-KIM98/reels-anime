@@ -7,7 +7,7 @@
     body: "#7FD6C2", bodyLight: "#B5EFE2", line: "#22223B", cheek: "#F4A7A0", white: "#FFFFFF", mouth: "#2F6B5E",
     darkBody: "#2C2A45", darkLight: "#4A4670", darkEye: "#FF4D6D", darkLine: "#8A80D6",
   };
-  const SW = 7;
+  const SW = 5; // 2026-10-31 v2: 안쪽 선 가늘게(바깥은 OUTLINE 필터)
   const W0 = 130, H0 = 105;
   const EXPRESSIONS = ["neutral", "happy", "surprised", "sad", "angry", "sleepy"];
   const POSES = ["idle", "bounce", "stretch", "flat", "gulp", "shake"];
@@ -54,11 +54,12 @@
 
   // 셀 셰이딩(2026-10-30 영주 승인, 기본 켜짐): 블롭 오른쪽 아래 그림자
   const blobShade = (w, h) => { const hw = w / 2, d = `M${-hw} -6 C${-hw} ${-h * 0.72} ${-w * 0.3} ${-h} 0 ${-h} C${w * 0.3} ${-h} ${hw} ${-h * 0.72} ${hw} -6 Q0 8 ${-hw} -6 Z`;
-    return `<clipPath id="shM"><path d="${d}"/></clipPath><ellipse cx="${w * 0.28}" cy="${-h * 0.28}" rx="${w * 0.62}" ry="${h * 0.6}" fill="#000" opacity="0.14" clip-path="url(#shM)"/>`; };
+    const id = `shM${Math.round(w)}_${Math.round(h)}`; // 모양이 동작마다 달라 id 도 크기별로(같은 id 면 첫 정의만 쓰여 그림자가 샌다)
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><ellipse cx="${w * 0.28}" cy="${-h * 0.28}" rx="${w * 0.62}" ry="${h * 0.6}" fill="#000" opacity="0.14" clip-path="url(#${id})"/>`; };
   function face(expr, w, h, dark, gulp) {
     const ey = -h * 0.46, ex = w * 0.17, my = -h * 0.26;
     const eyeCol = dark ? C.darkEye : C.line;
-    const dot = (rx = 7, ry = 9) => `<ellipse rx="${rx}" ry="${ry}" fill="${eyeCol}"/>` + (dark ? "" : `<circle cx="2.5" cy="-3.5" r="2.6" fill="${C.white}"/>`);
+    const dot = (rx = 7, ry = 9) => `<ellipse rx="${rx}" ry="${ry}" fill="${eyeCol}"/>` + (dark ? "" : `<circle cx="2.5" cy="-3.5" r="2.6" fill="${C.white}"/><circle cx="-2.4" cy="3.6" r="1.4" fill="${C.white}"/>`);
     const arc = (d) => `<path d="${d}" fill="none" stroke="${eyeCol}" stroke-width="5" stroke-linecap="round"/>`;
     const eyes = {
       neutral: dot(), happy: arc("M-8 3 Q0 -7 8 3"), surprised: `<circle r="10" fill="${C.white}" stroke="${eyeCol}" stroke-width="4"/><circle r="4.5" fill="${eyeCol}"/>`,
@@ -84,7 +85,7 @@
   }
 
   // opts: expression, pose, p(0~1), dark(검게 변한 상태), x, y, scale, flip
-  function svg(opts = {}) {
+  function svgRaw(opts = {}) {
     const o = Object.assign({ expression: "neutral", pose: "idle", p: 0, dark: false, x: 0, y: 0, scale: 1, flip: false, shade: true }, opts);
     const q = pose(o.pose, clamp01(o.p));
     const w = W0 * q.sx, h = H0 * q.sy;
@@ -106,6 +107,23 @@
     const a = Object.assign({ x: 0, y: 0, scale: 1, flip: false }, adam);
     const fx = a.flip ? -1 : 1;
     return svg(Object.assign({ scale: a.scale * 0.62 }, mochi, { x: a.x + fx * -14 * a.scale, y: a.y - 402 * a.scale }));
+  }
+
+
+  // 굵기가 다른 외곽선(2026-10-31 v2, 영주 승인): 안쪽 선은 SW 5, 바깥 실루엣은 필터로 7 더 굵게. 투명도 50% 미만(오라·방패 등)은 제외.
+  // 다리는 따로(<!--L--> 표시) 얇게(+2.5) 감싼다 — 몸 전체를 한 번에 두껍게 하면 두 다리 사이 틈이 메워져 다리가 붙어 보인다.
+  // 둥근 팽창: 알파 이진화 → 가우스 흐림(σ) → 낮은 문턱값(4%) → 선 색. 곧은 가장자리에서 약 1.75σ 바깥까지(σ 4 ≈ 7, σ 1.6 ≈ 2.8)
+  const T25 = "0 " + Array(24).fill(1).join(" ");
+  const olf = (id, sigma) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
+    `<feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>` +
+    `<feGaussianBlur in="a" stdDeviation="${sigma}" result="b"/><feComponentTransfer in="b" result="d"><feFuncA type="discrete" tableValues="${T25}"/></feComponentTransfer>` +
+    `<feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
+    `<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  const OUTLINE = `<defs>${olf("chOL", 4)}${olf("chOL2", 1.6)}</defs>`;
+  function svg(opts = {}) {
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1, inner = raw.slice(i, raw.length - 4);
+    const out = inner.split(/<!--\/?L-->/).map((seg, k) => (seg ? `<g filter="url(#${k % 2 ? "chOL2" : "chOL"})">${seg}</g>` : "")).join("");
+    return raw.slice(0, i) + OUTLINE + out + `</g>`;
   }
 
   root.Mochi = { svg, shadow, pose, onHat, COLORS: C, EXPRESSIONS, POSES, WIDTH: W0, HEIGHT: H0 };
