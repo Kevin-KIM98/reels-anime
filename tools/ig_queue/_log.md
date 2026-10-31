@@ -15,3 +15,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-01 00:41 · 20261031-zero-points-grand-mage · https://www.instagram.com/reel/DfKgI8_Epxk/
 - 2026-11-01 01:14 · 20261101-three-seconds-of-mana · https://www.instagram.com/reel/DfKj4lfD1d2/
 - 2026-11-01 01:19 · 20261101-the-kid-who-knew-the-rain · https://www.instagram.com/reel/DfKkgkMCEcq/
+- 2026-11-01 01:25 · 20261101-three-small-spells · https://www.instagram.com/reel/DfKlIQ1jH-i/
