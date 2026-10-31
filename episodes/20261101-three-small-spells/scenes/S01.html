@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S01 | Hook — 밤 숲길(와이드 1.2), 걸어가는 Adam, 오른쪽 덤불에서 붉은 눈. 위쪽은 제목 띠 자리.
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.forestPath(t);
+  s += W.bushEyes(820, 1120, 1.1, W.seg(t, 1.6, 2.2));
+  s += Adam.shadow({ pose: "walk", p: (t * 0.9) % 1, x: 420, y: 1150, scale: 1.2 });
+  s += Adam.svg({ expression: t < 2.2 ? "neutral" : "surprised", pose: t < 2.2 ? "walk" : "look", p: t < 2.2 ? (t * 0.9) % 1 : 0.75, mouth: W.lip(null), x: 420, y: 1150, scale: 1.2 });
+  s += W.vignette(0.9);
+  W.stage(W.camera(s, 1.0 + 0.06 * W.easeInOut(W.seg(t, 0, d)), 640, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

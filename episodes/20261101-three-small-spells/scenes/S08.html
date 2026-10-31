@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S08 | Fled — 숲길(달), 늑대 꼬리가 멀리 사라지고 Adam 은 무릎을 떨다 우쭐(와이드 1.2 → 표정 변화).
+window.seek = (t) => {
+  const d = W.ctx().dur, smug = t > 1.6;
+  let s = W.defs2() + W.forestPath(t);
+  s += W.wolf(760 + 420 * W.easeIn(W.seg(t, 0, 1.4)), 1040, 0.6, "flee", t, false);
+  const shake = smug ? 0 : Math.sin(t * 50) * 4;
+  s += Adam.shadow({ x: 420, y: 1150, scale: 1.6 }) + Adam.svg({ expression: smug ? "smug" : "embarrassed", pose: "stand", mouth: W.lip(null), x: 420 + shake, y: 1150, scale: 1.6 });
+  s += W.spellBadge(250, 330, 1, "SLIP", 0.8, "#8FD3FF") + W.spellBadge(540, 300, 2, "LIGHT", 0.8, "#FFD166") + W.spellBadge(830, 330, 3, "SOUND", 0.8, "#FF9F80");
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1.0 + 0.03 * W.seg(t, 0, d), 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

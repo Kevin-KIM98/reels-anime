@@ -69,5 +69,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-01T01:01+09:00",
     "qa_passed_at": "2026-11-01"
+  },
+  {
+    "id": "20261101-three-small-spells",
+    "title": "Three Small Spells",
+    "status": "승인",
+    "created_at": "2026-11-01",
+    "caption": "No big spells. Just three small ones, in the right order.\n큰 주문 없이, 작은 주문 셋으로 늑대를 쫓았다.\n너라면 어떤 작은 주문부터 쓸래?",
+    "hashtags": "#마법전투 #늑대",
+    "files": [
+      "episodes/20261101-three-small-spells/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-01T01:08+09:00",
+    "qa_passed_at": "2026-11-01"
   }
 ]

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S04 | Slip — 숲길(와이드 1.2): 지팡이를 휘두르자 길이 얼음판, 늑대가 미끄러져 뒹군다. 1 SLIP.
+window.seek = (t) => {
+  const d = W.ctx().dur, ice = W.easeOut(W.seg(t, 0.3, 0.8)), slip = t > 0.8;
+  let s = W.defs2() + W.forestPath(t);
+  s += W.icePatch(640, 1180, 300, ice);
+  s += W.wolf(slip ? 700 + 80 * W.seg(t, 0.8, 1.6) : 720, slip ? 1170 : 1160, 1.15, slip ? "slip" : "stand", t, true);
+  s += Adam.shadow({ x: 240, y: 1160, scale: 1.2 }) + Adam.svg({ expression: "determined", pose: "cast", p: W.seg(t, 0, 0.6), mouth: W.lip(null), x: 240, y: 1160, scale: 1.2 });
+  s += W.spellBadge(820, 360, 1, "SLIP", 1, "#8FD3FF");   // 오른쪽 안전 영역(x>918) 밖
+  s += W.sparks(t, 640, 1180, 10, 260, "#E6F7FF");
+  s += W.vignette(0.9);
+  W.stage(W.camera(s, 1.0, 540, 960, slip ? Math.sin(t * 70) * 6 * Math.max(0, 1 - (t - 0.8) / 0.4) : 0, 0));
+};
+window.seek(0);
+</script>
+</body>
+</html>

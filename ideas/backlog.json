@@ -1,30 +1,30 @@
 [
   {
-    "title": "Three Seconds of Mana",
-    "season_ep": 3,
-    "type": "D",
-    "source": "docs/season-1.md",
-    "added": "2026-10-31"
-  },
-  {
-    "title": "The Kid Who Knew the Rain",
-    "season_ep": 4,
-    "type": "T",
-    "source": "docs/season-1.md",
-    "added": "2026-10-31"
-  },
-  {
-    "title": "Three Small Spells",
-    "season_ep": 5,
-    "type": "A",
-    "source": "docs/season-1.md",
-    "added": "2026-10-31"
-  },
-  {
     "title": "The Wizard's Allowance",
     "season_ep": 6,
     "type": "C",
     "source": "docs/season-1.md",
-    "added": "2026-10-31"
+    "added": "2026-11-01"
+  },
+  {
+    "title": "Stars I Couldn't Save",
+    "season_ep": 7,
+    "type": "E",
+    "source": "docs/season-1.md",
+    "added": "2026-11-01"
+  },
+  {
+    "title": "The Future Sword Saint Cries",
+    "season_ep": 8,
+    "type": "C",
+    "source": "docs/season-1.md",
+    "added": "2026-11-01"
+  },
+  {
+    "title": "Recruiting Is Hard",
+    "season_ep": 9,
+    "type": "E",
+    "source": "docs/season-1.md",
+    "added": "2026-11-01"
   }
 ]

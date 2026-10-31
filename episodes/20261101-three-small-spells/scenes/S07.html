@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S07 | Twist — 일곱 살 입에서 용의 포효: 거대한 ROAR!(높이 15%↑)와 음파, 화면 흔들림. 마지막 0.4초 정지.
+window.seek = (t) => {
+  const d = W.ctx().dur, hold = d - 0.4, tt = Math.min(t, hold), k = W.pop(W.seg(tt, 0.05, 0.4));
+  let s = W.defs2() + W.forestPath(tt, { moon: false, top: "#1A0E1E", bottom: "#4A1E2E" });
+  s += W.soundWaves(200, 820, tt, 1, 6);
+  s += W.wolf(860, 1160, 1.0, "flee", tt, false);
+  s += Adam.shadow({ x: 200, y: 1160, scale: 1.6 }) + Adam.svg({ expression: "angry", pose: "stand", mouth: 2, x: 200, y: 1160, scale: 1.6 });
+  s += `<g transform="translate(610 360) scale(${k}) rotate(-4) translate(-610 -360)">` + W.textGlow(610, 410, "ROAR!", 186, "#FF9F80", { glow: 0.9, sw: 18 }) + `</g>`   // 모자 끝(x≈315) 오른쪽 위, 오른쪽 끝 x<900;
+  const sh = tt < hold ? Math.sin(tt * 90) * 14 * Math.max(0, 1 - tt / 1.6) : 0;
+  s += W.vignette(0.9);
+  W.stage(W.camera(s, 1.06 - 0.06 * W.easeOut(W.seg(t, hold, d)), 540, 900, sh, sh * 0.5));
+};
+window.seek(0);
+</script>
+</body>
+</html>

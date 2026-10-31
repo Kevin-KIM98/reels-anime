@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S02 | Wolf — 늑대 근접: 덤불에서 걸어 나온다. Adam 은 왼쪽 앞에서 겁먹음(미디엄 1.6).
+window.seek = (t) => {
+  const d = W.ctx().dur, k = W.easeOut(W.seg(t, 0, 0.9));
+  let s = W.defs2() + W.forestPath(t, { moon: false });
+  s += W.bushEyes(860, 1080, 1.0, 0);
+  s += W.wolf(1000 - 260 * k, 1150, 1.35, "stand", t, true);
+  s += Adam.shadow({ x: 260, y: 1160, scale: 1.6 }) + Adam.svg({ expression: "embarrassed", pose: "stand", mouth: W.lip(null), x: 260, y: 1160, scale: 1.6 });
+  const sh = Math.sin(t * 60) * 3;
+  s += W.vignette(1);
+  W.stage(W.camera(s, 1.04, 560, 1000, sh, 0));
+};
+window.seek(0);
+</script>
+</body>
+</html>

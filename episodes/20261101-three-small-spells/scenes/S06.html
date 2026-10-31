@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S06 | Sound — Adam 근접(미디엄 1.6), 숨을 크게 들이마신다. 3 SOUND. 마지막 0.5초 정지 + 입 쪽 줌인.
+window.seek = (t) => {
+  const d = W.ctx().dur, hold = d - 0.5, tt = Math.min(t, hold);
+  let s = W.defs2() + W.forestPath(tt, { moon: false });
+  s += `<rect width="1080" height="1920" fill="#0B0A1A" opacity="0.35"/>`;
+  s += W.manaInflow(tt, 540, 860, 1, 16, 380, "#FF9F80");
+  s += Adam.shadow({ x: 540, y: 1150, scale: 1.6 }) + Adam.svg({ expression: "determined", pose: "stand", mouth: tt > 0.6 ? 2 : W.lip(null), x: 540, y: 1150, scale: 1.6 });
+  s += W.spellBadge(820, 360, 3, "SOUND", 1 - W.seg(t, hold, hold + 0.15), "#FF9F80");   // 줌인 정지 동안 사라짐(가장자리 잘림 방지)
+  s += W.vignette(1);
+  const z = 1.0 + 0.4 * W.easeOut(W.seg(t, hold, d));
+  W.stage(W.camera(s, z, 540, 820));
+};
+window.seek(0);
+</script>
+</body>
+</html>
