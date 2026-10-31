@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../pipeline/scene.css">
+<style>html, body { width: 1080px; height: 1080px; }</style></head>
+<body>
+<!-- 인스타 프로필 사진 1080×1080. 원형으로 잘려도 얼굴·모자가 남도록 가운데 배치 -->
+<svg id="stage" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+<script src="../adam.example.js"></script>
+<script src="../world.js"></script>
+<script>
+  let s = W.sky("bg", W.P.nightTop, W.P.nightBottom) + W.stars(0.7, 1, 1080);
+  s += `<circle cx="540" cy="600" r="400" fill="${W.P.gold}" opacity="0.14"/>`;
+  s += Adam.svg({ expression: "happy", x: 540, y: 1250, scale: 2.3 });
+  document.getElementById("stage").innerHTML = s;
+</script>
+</body>
+</html>

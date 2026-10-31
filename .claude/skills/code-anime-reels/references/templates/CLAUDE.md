@@ -14,7 +14,7 @@
 1. **아이디어**: `docs/season-1.md`에서 상태 '예정'인 가장 앞 편(승인된 시즌 문서만). `ideas/inbox.md`의 사용자 아이디어는 우선. 제작 전에 `docs/improvements.md` '적용 중'을 읽고 따른다. 브리프는 `episodes/<YYYYMMDD-slug>/brief.md`.
 2. **대본·자막**: `script.md` — 맨 위 `LEAD: 0.4`, `## S01 | 장면명` 아래 `VO:`(영어 12단어 이하) / `KO:`(한글 한 줄 16자·2줄 이하) 짝, 반전 직전 `HOLD: 0.5`, 마지막 `HOLD: 1.0`.
 3. **음성**: kokoro-narration 스킬, 문장별 파일(`S01-1`…). `subtitles.py build`로 `subtitles.json`.
-4. **장면·렌더**: `characters/` 코드만 사용. `window.seek(t)`만 내보내고 시계·난수·CSS 애니메이션 금지. 자막은 `pipeline/subtitle_layer.js`가 그린다. `episode.json` `{"season","number","title","next"}`. 1080×1920, 30fps, H.264+AAC, -14 LUFS.
+4. **장면·렌더**: `characters/` 코드만 사용(캐릭터 v2 기준: 외곽선 바깥 굵게·안쪽 가늘게, 셀 셰이딩 `shade` 기본 켜짐). 배경·빛·글자는 `world.js` v2 도우미(`defs2`·장소 함수·`glow`·`textGlow`·`vignette`)로, 새 소품은 장면에 복붙하지 않고 `world.js` 함수로. `window.seek(t)`만 내보내고 시계·난수·CSS 애니메이션 금지. 자막은 `pipeline/subtitle_layer.js`가 그린다. `episode.json` `{"season","number","title","next"}`. 1080×1920, 30fps, H.264+AAC, -14 LUFS.
 5. **검수**: `pipeline/qa.py` + 대표 프레임 직접 확인. 실패 시 1회만 재렌더, 또 실패하면 멈추고 보고.
 6. **승인·게시**: <수동 승인("올려") 또는 자동 승인(auto-qa) 중 채널 규칙>. `ig-post.yml`이 정해진 시각에 '승인' 중 가장 오래된 1편을 게시.
 

@@ -13,12 +13,13 @@ description: 코드(SVG·HTML)로만 그리는 세로 숏폼 애니메이션(인
 | --- | --- |
 | 새 장르·새 채널 시작 (저장소 구조, 설정, 음성·폰트·인스타 연결) | `references/setup-new-channel.md` + `scripts/new_channel.py` |
 | 시즌 문서·에피소드 계획 | `references/setup-new-channel.md` 4장 + `references/templates/season.md` |
-| 캐릭터 코드·캐릭터 시트·승인 | `references/characters.md` |
+| 캐릭터 코드·캐릭터 시트·승인(계약) | `references/characters.md` |
+| **그림을 실제로 그리는 기준** — 캐릭터 v2(선·눈·손·관절·셀 셰이딩), 배경·빛·질감(world.js v2), 한 프레임의 층·자리·샷 크기, 시트·프로필·커버, 깨짐 점검표, 새 장르 적용 순서 | `references/visual-style.md` + `scripts/pose_grid.js` |
 | 대본(영어 VO + 한글 KO), 음성, 자막 시간표 | `references/script-and-subtitles.md` |
 | 장면 코드(seek(t)), 연출, 구도, 반전 | `references/scene-authoring.md` |
 | 렌더·자동 검수·대표 프레임 확인·개선 지침·주간 리포트 | `references/qa-and-improvements.md` + `scripts/analyze_episode.py` |
 
-`assets/`에는 그대로 복사해 쓰는 파일이 있다: `pipeline/`(render.py, qa.py, subtitles.py, subtitle_layer.js, host.html, frames.js, snapshot.js, scene.css), `characters/world.js`(배경·연출 도우미), `characters/adam.example.js`(캐릭터 모듈 예시)와 시트 예시, `workflows/`(render.yml, ig-post.yml, insights.yml, render-setup 액션), `tools/`(ig_publish.py, ig_insights.py, ig_config.json). 음성은 `kokoro-narration` 스킬, 인스타 연결은 `instagram-graph-publish` 스킬을 그대로 쓴다.
+`assets/`에는 그대로 복사해 쓰는 파일이 있다: `pipeline/`(render.py, qa.py, subtitles.py, subtitle_layer.js, host.html, frames.js, snapshot.js, scene.css), `characters/world.js`(배경·연출 도우미 v1+v2), `characters/adam.example.js`(메인 캐릭터 v2 예시)·`lina.example.js`(조연, 외곽선 필터 방식)·`mochi.example.js`(펫, onHat)와 시트·프로필 예시, `workflows/`(render.yml, ig-post.yml, insights.yml, render-setup 액션), `tools/`(ig_publish.py, ig_insights.py, ig_config.json). 음성은 `kokoro-narration` 스킬, 인스타 연결은 `instagram-graph-publish` 스킬을 그대로 쓴다.
 
 ## 전체 흐름 (매일 1편)
 
@@ -34,6 +35,7 @@ description: 코드(SVG·HTML)로만 그리는 세로 숏폼 애니메이션(인
 - **같은 t는 항상 같은 화면.** 장면은 `window.seek(t)` 하나만 내보내고 시계·난수·CSS 애니메이션을 쓰지 않는다. 렌더러가 1/30초씩 t를 옮겨 캡처하므로, 결정적이지 않으면 게시 날 재렌더 결과가 검수한 영상과 달라진다.
 - **문장 단위 음성 = 자막 시간.** VO 한 문장에 mp3 하나를 만들고 그 길이를 그대로 자막 시간으로 쓴다. 음성 인식 없이 타이밍이 정확하다.
 - **캐릭터는 한 모듈에만.** `characters/<name>.js`의 `svg(opts)`는 opts만으로 결정되는 순수 함수. 새 캐릭터는 시트 PNG를 만들어 사람이 승인한 뒤에만 등장시킨다(한 번 나온 디자인은 모든 편에 영향).
+- **그림체는 v2 기준으로 그린다**(2026-10-31): 바깥 외곽선 ≈10·안쪽 선 5, 눈동자 색 + 하이라이트 2개의 큰 눈, 벙어리장갑 손, 팔꿈치·무릎 관절, 셀 셰이딩 한 단계(`shade` 기본 켜짐), 배경은 `W.defs2()` + 겹이 있는 장소 함수 + `W.glow`·`W.textGlow`·`W.vignette`. 수치·코드는 `references/visual-style.md`. 그림은 전부 코드(SVG)이고 AI 이미지·영상 생성 도구는 쓰지 않는다(2026-10-30 결정).
 - **안전 영역.** 위 8%(y<154)·아래 20%(y>1536)·오른쪽 15%(x>918)에는 얼굴·글자를 두지 않는다. 자막 띠는 y 1180~1380. 플랫폼 UI가 가리는 자리다.
 - **하루 1편, 장면당 버전 하나.** 변형을 여러 개 만들지 않는다. 자동 검수 실패 시 1회만 재렌더, 또 실패하면 멈추고 보고.
 - **영상 파일은 저장소에 두지 않는다.** 게시 날 Actions가 같은 코드·음성으로 재렌더해 임시 브랜치(`ig-stage`)로만 공개하고 지운다. 검수용 렌더는 로컬 또는 `render.yml` 아티팩트.
@@ -43,7 +45,7 @@ description: 코드(SVG·HTML)로만 그리는 세로 숏폼 애니메이션(인
 
 1. `config/channel.yaml`: 계정, 대상, 주제 범위, 메인 캐릭터(이름·성격 한 줄·색 2~3개), 그림체, 목소리(`voice_id`·`speed`), 고정 해시태그 3개.
 2. `characters/world.js`의 팔레트 `P`와 장르 소품(판타지의 마법진·마왕 실루엣 → 무협의 검기·객잔, SF의 콘솔·우주선 등). 도우미(`seg/easeOut/camera/text/stars/burst/flash`)는 그대로.
-3. 메인 캐릭터 모듈 + 시트 → 승인. `world.js`는 `root.Adam || root.MainCharacter`에서 외곽선 색을 읽으므로 새 캐릭터는 `root.MainCharacter`로도 내보낸다.
+3. 메인 캐릭터 모듈 + 시트 → 승인(`visual-style.md` 8장 순서: 팔레트 → `lina.example.js`를 복사해 외곽선 필터 방식으로 → `scripts/pose_grid.js` 격자 점검 → 시트). `world.js`는 `root.Adam || root.MainCharacter`에서 외곽선 색을 읽으므로 새 캐릭터는 `root.MainCharacter`로도 내보낸다.
 4. `docs/season-1.md`: 시즌 로그라인, 시나리오 유형 표(장르에 맞게 6개), 등장인물 표(시트 상태), 30편 표(제목·유형·로그라인·반전·떡밥). 같은 유형을 이틀 연속 두지 않는다.
 5. `CLAUDE.md`(템플릿에서), `docs/improvements.md`(기본 지침 6개는 장르와 무관하게 시작값으로 둔다).
 
