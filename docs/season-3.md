@@ -29,8 +29,8 @@
 | --- | --- | --- | --- |
 | Adam · Lina · Mochi · Oren · Cedric | 시즌 1과 같음 | — | 승인 (시즌 1) |
 | Noct · Marla | 시즌 2와 같음 | — | 승인 (시즌 2) |
-| Wren | 9살 마을 편지 배달 아이. 세 번째 회귀자, 전생에서 Adam의 마지막 제자. 짧은 남색 단발, 귀에 꽂은 연필, 몸보다 큰 가죽 가방, 손가락 잉크 얼룩. 잉크로 글자를 써서 주문을 거는 '잉크 마법'. Adam을 "Teacher"라고 부른다 | 목도리 겨자 #E0A526 · 코트 짙은 청록 #2F5D62 · 잉크 남색 #2B3A67 · 가방 갈색 #8A5A3B | **시트 확인 대기** (2026-11-01 제작, `characters/wren.js` · 시트 `characters/sheets/wren-sheet.png`; 표정 8 · 동작 11: run·letter·write·catch 포함) |
-| Bramble | 왕립 마법학교 교장. 둥근 체형의 다정한 할머니 정원사, 은발 쪽머리에 나뭇잎 핀, 물뿌리개를 늘 들고 다니며 쓴 허브차를 권한다. 정체는 재의 합창단장(26화 공개, 그때는 흰 가면을 손에 든 모습) | 숄 이끼 #6A8D4E · 원피스 자두 #7A3E65 · 은발 #D9D4CC · 물뿌리개 구리 #B87333 | **시트 확인 대기** (2026-11-01 제작, `characters/bramble.js` · 시트 `characters/sheets/bramble-sheet.png`; 표정 7 · 동작 11: water·tea·mask·bell·clasp 포함) |
+| Wren | 9살 마을 편지 배달 아이. 세 번째 회귀자, 전생에서 Adam의 마지막 제자. 짧은 남색 단발, 귀에 꽂은 연필, 몸보다 큰 가죽 가방, 손가락 잉크 얼룩. 잉크로 글자를 써서 주문을 거는 '잉크 마법'. Adam을 "Teacher"라고 부른다 | 목도리 겨자 #E0A526 · 코트 짙은 청록 #2F5D62 · 잉크 남색 #2B3A67 · 가방 갈색 #8A5A3B | 승인 (2026-11-01, 시트 `characters/sheets/wren-sheet.png`, 코드 `characters/wren.js`; 표정 8 · 동작 11: run·letter·write·catch 포함) |
+| Bramble | 왕립 마법학교 교장. 둥근 체형의 다정한 할머니 정원사, 은발 쪽머리에 나뭇잎 핀, 물뿌리개를 늘 들고 다니며 쓴 허브차를 권한다. 정체는 재의 합창단장(26화 공개, 그때는 흰 가면을 손에 든 모습) | 숄 이끼 #6A8D4E · 원피스 자두 #7A3E65 · 은발 #D9D4CC · 물뿌리개 구리 #B87333 | 승인 (2026-11-01, 시트 `characters/sheets/bramble-sheet.png`, 코드 `characters/bramble.js`; 표정 7 · 동작 11: water·tea·mask·bell·clasp 포함) |
 | Cedric의 동생 | 침대에 누운 작은 아이 | — | 이불 실루엣과 작은 손만 그린다. 시트 불필요 |
 | 재의 합창단 · 검은 종 · 혜성 | 회색 로브·흰 가면 실루엣(시즌 2), 검은 종과 혜성 꼬리 | 회색 · 흰 가면 · 검정 · 은백 | `world.js` 소품이라 시트 불필요 |
 
