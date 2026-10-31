@@ -43,7 +43,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | 제작 20261029-strongest-spell-kid-size | The Strongest Spell, Kid Size | C | 일곱 살 몸으로 깨어나 최강 주문 'Star Fall'을 외운다 | 떨어진 건 도토리 한 알. 벽에 3,650일 |
 | 2 | 제작 20261031-zero-points-grand-mage | Zero Points, Grand Mage | C | 마을 학당 첫 수업, 대마법사 이론으로 칠판을 가득 채운다 | 문제는 '촛불 켜기'였다. 0점. 옆 아이는 성냥으로 만점 (18화에서 회수) |
-| 3 | 예정 | Three Seconds of Mana | D | 새벽 마나 호흡, 3초 만에 기절 | 깨어 보니 손끝에 반딧불만 한 빛. 첫 성장 |
+| 3 | 제작 20261101-three-seconds-of-mana | Three Seconds of Mana | D | 새벽 마나 호흡, 3초 만에 기절 | 깨어 보니 손끝에 반딧불만 한 빛. 첫 성장 |
 | 4 | 예정 | The Kid Who Knew the Rain | T | 내일 폭우를 알고 수확을 서두르자고 외치지만 아무도 안 믿는다 | 비가 온 뒤, 마을 사람들이 몰래 그 말대로 했었다. 옥수수 한 바구니 |
 | 5 | 예정 | Three Small Spells | A | 밤길에 늑대 그림자. 큰 주문은 못 쓴다 | 미끄럼·빛·소리, 작은 주문 셋을 순서대로 엮어 쫓아낸다 |
 | 6 | 예정 | The Wizard's Allowance | C | 마도서 살 돈을 벌려고 장터에서 마법 쇼 | 관객이 웃은 건 마법이 아니라 넘어지는 Adam. 그래도 동전이 쏟아진다 |

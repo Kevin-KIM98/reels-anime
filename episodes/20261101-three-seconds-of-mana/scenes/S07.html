@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S07 | Twist — 손끝 클로즈업. 반딧불만 한 빛이 커다랗게(빛 지름 화면 높이 15%↑). 마지막 0.4초 정지.
+window.seek = (t) => {
+  const d = W.ctx().dur, hold = d - 0.4, tt = Math.min(t, hold), L = W.easeOut(W.seg(tt, 0.05, 0.45));
+  let s = W.defs2() + W.field2(tt, 0.1, { top: "#3B5A9A", mid: "#E8956A", bottom: "#FFD6A0", hill: "#4A3E6E" });
+  s += `<rect width="1080" height="1920" fill="#2A1F3E" opacity="0.35"/>`;
+  s += W.bigHand(520, 900, 1.4, L, tt);
+  s += W.flash(0.7 * (1 - W.seg(tt, 0.05, 0.4)), "#FFF3C4");
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1.08 - 0.08 * W.easeOut(W.seg(t, hold, d)), 560, 880));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.44s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.0 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "9 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.24s vs audio 25.24s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 213"
+    }
+  ],
+  "manual": [
+    {
+      "check": "selfcheck_auto",
+      "pass": true,
+      "detail": "selfcheck.py 자동 항목 9개 통과(en_line_width 포함). WARN 립싱크 S02: 전생 회상 속 반투명 Adam 은 기억 이미지라 입을 움직이지 않음(내레이션은 현재의 Adam)"
+    },
+    {
+      "check": "representative_frames",
+      "pass": true,
+      "detail": "selfcheck-grid 확인: 얼굴·글자 잘림 없음(S01 영어 자막 폭 수정 후), 캐릭터 v2 시트와 일치, 다리·외곽선·그림자 깨짐 없음. 쓰러짐(S04)·누움(S06)은 오른쪽으로 넘어져 화면 안"
+    },
+    {
+      "check": "safe_area_bands",
+      "pass": true,
+      "detail": "제목 띠·예고 띠와 겹침 없음, 화면 글자(1·3·3 HOURS·00:03) x<918"
+    },
+    {
+      "check": "twist",
+      "pass": true,
+      "detail": "반전 S07: 손끝 빛 지름(빛 번짐 포함) 화면 높이 15% 이상, 직전 S06 HOLD 0.5 손 쪽 줌인, 직후 HOLD 0.4"
+    },
+    {
+      "check": "wall_date",
+      "pass": true,
+      "detail": "지침 8: 3,648 DAYS 갈색·y 390·눈금 4묶음, 배경 room2, 카메라 줌 없음, 모자 끝·예고 띠와 겹침 없음"
+    },
+    {
+      "check": "subtitle_korean",
+      "pass": true,
+      "detail": "맞춤법·반말 통일, 숫자는 숫자로"
+    },
+    {
+      "check": "topic_overlap_14d",
+      "pass": true,
+      "detail": "1화(최강 주문)·2화(학당 촛불)와 주제·훅·배경 다름"
+    },
+    {
+      "note": "발음 확인: 'mana', '3,648'."
+    }
+  ]
+}

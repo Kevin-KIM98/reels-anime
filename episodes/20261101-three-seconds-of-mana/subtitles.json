@@ -1,0 +1,154 @@
+{
+  "total": 29.04,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.24,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.84
+    },
+    {
+      "id": "S02",
+      "start": 3.84,
+      "end": 7.05
+    },
+    {
+      "id": "S03",
+      "start": 7.05,
+      "end": 8.98
+    },
+    {
+      "id": "S04",
+      "start": 8.98,
+      "end": 11.34
+    },
+    {
+      "id": "S05",
+      "start": 11.34,
+      "end": 14.44
+    },
+    {
+      "id": "S06",
+      "start": 14.44,
+      "end": 17.28
+    },
+    {
+      "id": "S07",
+      "start": 17.28,
+      "end": 20.94
+    },
+    {
+      "id": "S08",
+      "start": 20.94,
+      "end": 23.39
+    },
+    {
+      "id": "S09",
+      "start": 23.39,
+      "end": 29.04
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.69,
+      "en": "Day 3. Breathing practice. How hard can it be?",
+      "ko": [
+        "3일 차. 숨쉬기 수련.",
+        "얼마나 어렵겠어?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.84,
+      "end": 6.9,
+      "en": "In my old life, I held mana for 3 hours.",
+      "ko": [
+        "전생엔 마나를",
+        "세 시간도 버텼다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.05,
+      "end": 8.83,
+      "en": "Breathe in. One. Two.",
+      "ko": [
+        "들이쉬고.",
+        "하나. 둘."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 8.98,
+      "end": 10.89,
+      "en": "Three. And the world went black.",
+      "ko": [
+        "셋.",
+        "그리고 눈앞이 깜깜."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 11.34,
+      "end": 14.29,
+      "en": "3 seconds. A new record. The wrong kind.",
+      "ko": [
+        "3초. 신기록.",
+        "나쁜 쪽으로."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 14.44,
+      "end": 16.63,
+      "en": "When I woke up, something was glowing...",
+      "ko": [
+        "깨어 보니",
+        "뭔가 빛나고 있었다…"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 17.28,
+      "end": 20.39,
+      "en": "On my fingertip. A light, firefly-sized.",
+      "ko": [
+        "손끝에.",
+        "반딧불만 한 빛."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 20.94,
+      "end": 23.24,
+      "en": "Small. But yesterday, it was zero.",
+      "ko": [
+        "작다.",
+        "하지만 어제는 0이었다."
+      ]
+    },
+    {
+      "id": "S09-1",
+      "scene": "S09",
+      "start": 23.39,
+      "end": 28.04,
+      "en": "3,648 days left. I'll take every spark.",
+      "ko": [
+        "3,648일 남았다.",
+        "불꽃 하나도 소중하다."
+      ]
+    }
+  ]
+}

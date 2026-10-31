@@ -358,3 +358,55 @@
     (note ? `<text x="${x + 40}" y="${y + h - 50}" font-family="Pretendard" font-weight="700" font-size="46" fill="#E85D75" transform="rotate(-2 ${x + 40} ${y + h - 50})">${note}</text>` : "") +
     `</g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 3화 소품 (마나 수련): 모여드는 마나 입자·클로즈업 손·초시계. 전부 순수 함수. defs2() 필요. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  // 주변에서 중심으로 빨려 드는 마나 입자(들숨). k = 세기 0~1
+  W.manaInflow = (t, cx, cy, k = 1, n = 18, R = 420, color = "#B9A9F5") => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const ph = (t * 0.55 + i / n) % 1, a = i * 2.39996, r = R * (1 - ph);
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.75, rr = 5 + (i % 3) * 3;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr * 2.2}" fill="${color}" opacity="${(0.25 * k * ph).toFixed(3)}" filter="url(#blur6)"/>` +
+        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="${color}" opacity="${(0.85 * k * ph).toFixed(3)}"/>`;
+    }
+    return s;
+  };
+  // 클로즈업 벙어리장갑 손(아래에서 올라옴) + 손끝 위 작은 빛. x,y = 손끝, light 0~1, sc = 크기
+  W.bigHand = (x, y, sc = 1, light = 0, t = 0, robe = "#7B5CD6", star = "#FFD166", skin = "#FFE0C7") => {
+    const f = 1 + 0.06 * Math.sin(t * 7);
+    let s = `<g transform="translate(${x} ${y}) scale(${sc})">`;
+    // 소매(아래로 넓어짐) + 별빛 소맷단
+    s += `<path d="M-130 900 L-110 190 L120 190 L170 900 Z" fill="${robe}" stroke="${C.line}" stroke-width="12" stroke-linejoin="round"/>`;
+    s += `<path d="M-118 200 Q5 230 128 200" fill="none" stroke="${star}" stroke-width="16" stroke-linecap="round"/>`;
+    s += `<path d="M-40 300 Q-50 520 -60 820 M60 300 Q76 520 96 820" fill="none" stroke="#5E45B5" stroke-width="6" stroke-linecap="round"/>`;
+    // 세운 검지(주먹 뒤에서 위로)
+    s += `<rect x="-6" y="-150" width="58" height="190" rx="29" fill="${skin}" stroke="${C.line}" stroke-width="12"/>`;
+    s += `<path d="M8 -112 q14 -6 26 0" fill="none" stroke="#F4A7A0" stroke-width="6" stroke-linecap="round"/>`;
+    // 주먹 + 접힌 손가락 마디 + 엄지
+    s += `<path d="M-96 60 Q-104 -6 -50 -14 L54 -14 Q104 -10 104 60 Q106 170 4 182 Q-98 176 -96 60 Z" fill="${skin}" stroke="${C.line}" stroke-width="12" stroke-linejoin="round"/>`;
+    s += `<path d="M-84 30 Q-60 18 -40 30 M-40 30 Q-16 18 4 30" fill="none" stroke="${C.line}" stroke-width="7" stroke-linecap="round"/>`;
+    s += `<path d="M-92 90 Q-40 66 22 92 Q40 104 22 118 Q-30 126 -90 118" fill="${skin}" stroke="${C.line}" stroke-width="10" stroke-linejoin="round"/>`;
+    s += `<ellipse cx="60" cy="120" rx="18" ry="10" fill="#F4A7A0" opacity="0.6"/>`;
+    s += `</g>`;
+    if (light > 0) {
+      const L = light * f, lx = x + 23 * sc, ly = y - 200 * sc;   // 검지 끝 위
+      s += W.glow(lx, ly, 260 * L * sc, "#FFF3C4", 0.9 * light) +
+        `<circle cx="${lx}" cy="${ly}" r="${46 * L * sc}" fill="#FFF3C4" opacity="${(0.95 * light).toFixed(3)}"/>` +
+        `<circle cx="${lx}" cy="${ly}" r="${22 * L * sc}" fill="#FFFFFF" opacity="${light.toFixed(3)}"/>`;
+      for (let i = 0; i < 4; i++) {
+        const a = t * 1.3 + i * 1.57, r = 110 * sc * L;
+        s += `<g transform="translate(${(lx + Math.cos(a) * r).toFixed(1)} ${(ly + Math.sin(a) * r * 0.7).toFixed(1)}) scale(${(0.9 * sc).toFixed(2)})" opacity="${(0.8 * light).toFixed(2)}"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="${P.gold}"/></g>`;
+      }
+    }
+    return s;
+  };
+  // 초시계: 둥근 몸통 + 단추 + 숫자(textGlow)
+  W.stopwatch = (x, y, r, label, k = 1) =>
+    `<g transform="translate(${x} ${y}) scale(${k})">` + W.glow(0, 0, r * 1.5, "#FFF3C4", 0.25) +
+    `<rect x="-22" y="${-r - 46}" width="44" height="34" rx="8" fill="#B9A9F5" stroke="${C.line}" stroke-width="9"/>` +
+    `<circle r="${r}" fill="#FFF8E7" stroke="${C.line}" stroke-width="12"/><circle r="${r * 0.86}" fill="none" stroke="#B9A9F5" stroke-width="6"/>` +
+    `<path d="M0 0 L0 ${-r * 0.7}" stroke="#E85D75" stroke-width="10" stroke-linecap="round" transform="rotate(18)"/><circle r="12" fill="${C.line}"/></g>` +
+    W.textGlow(x, y + r + 130, label, 120, P.gold, { glow: 0.7 * k, opacity: k });
+})(typeof window !== "undefined" ? window : globalThis);

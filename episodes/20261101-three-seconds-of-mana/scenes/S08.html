@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S08 | Joy — 일출 들판, 반짝 눈으로 손을 든 Adam. 손 위에 작은 빛(와이드 1.2 → 가까움 1.6).
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.field2(t, 0.2, { top: "#3B5A9A", mid: "#E8956A", bottom: "#FFD6A0", hill: "#4A3E6E" });
+  s += W.glow(820, 1000, 300, "#FFD9A0", 0.6) + `<circle cx="820" cy="1030" r="100" fill="#FFE9A8" opacity="0.85"/>`;
+  s += `<path d="M0 1060 Q300 1000 600 1050 T1080 1030 V1920 H0 Z" fill="#4A3E6E" stroke="#22223B" stroke-width="8"/>`;
+  s += W.sparks(t, 430, 1150, 10, 220, "#FFE9A8");
+  s += Adam.shadow({ x: 430, y: 1150, scale: 1.6 });
+  s += Adam.svg({ expression: "sparkle", pose: "wave", p: 0.1, mouth: W.lip(null), x: 430, y: 1150, scale: 1.6 });
+  const hx = 504, hy = 790, lx = 680, ly = 610 + 10 * Math.sin(t * 3);   // 손(웨이브 자세) → 떠 있는 빛
+  s += `<path d="M${hx + 14} ${hy - 18} Q${lx - 40} ${hy - 20} ${lx - 8} ${ly + 20}" fill="none" stroke="#FFE9A8" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" opacity="0.9"/>`;
+  s += W.glow(lx, ly, 110, "#FFF3C4", 0.95) + `<circle cx="${lx}" cy="${ly}" r="22" fill="#FFF3C4"/><circle cx="${lx}" cy="${ly}" r="11" fill="#FFFFFF"/>`;
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, d), 500, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>
