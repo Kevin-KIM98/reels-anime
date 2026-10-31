@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pell character sheet</title>
+<style>
+  html, body { margin: 0; background: #F6F0E6; }
+  svg { display: block; font-family: "DejaVu Sans", sans-serif; }
+</style>
+</head>
+<body>
+<svg id="sheet" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="../adam.js"></script>
+<script src="../noct.js"></script>
+<script src="../wren.js"></script>
+<script src="../pell.js"></script>
+<script>
+  const P = window.Pell, R = window.Wren, A = window.Adam, N = window.Noct, C = P.COLORS;
+  const label = (x, y, text, size = 22, anchor = "middle", fill = C.line) =>
+    `<text x="${x}" y="${y}" font-size="${size}" font-weight="bold" fill="${fill}" text-anchor="${anchor}">${text}</text>`;
+  const crop = (x, y, w, h, vb, inner) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}">${inner}</svg>`;
+  const card = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#FFFFFF" stroke="#EBD9C4" stroke-width="3"/>`;
+  const SUB = "#8E3F2D";
+
+  let s = "";
+  // 왼쪽: 대표 정면 (옥수수 마을 해 질 녘 톤)
+  s += `<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8956B"/><stop offset="0.6" stop-color="#F6D48F"/><stop offset="1" stop-color="#FBEBC8"/></linearGradient></defs>`;
+  s += `<rect x="30" y="30" width="600" height="1020" rx="28" fill="url(#dawn)"/>`;
+  s += `<rect x="30" y="940" width="600" height="110" fill="#C9A86A"/><rect x="30" y="1022" width="600" height="28" fill="#C9A86A"/>`;
+  s += P.shadow({ x: 370, y: 940, scale: 1.55 });
+  s += P.svg({ expression: "sing", pose: "play", p: 0.62, x: 370, y: 940, scale: 1.55 });
+  s += label(70, 92, "PELL", 54, "start", "#FFFFFF");
+  s += label(72, 128, "age 10 · wandering little fiddler · shy", 22, "start", "#FFFFFF");
+  s += label(72, 158, "wrote the Choir's song · rain village (S1-4)", 22, "start", "#FFFFFF");
+  s += label(330, 1000, "height ≈ 370u (Adam 470u with hat)", 18, "middle", SUB);
+
+  const RX = 670;
+  s += label(RX, 62, "EXPRESSIONS", 26, "start");
+  const EW = 1220 / P.EXPRESSIONS.length;
+  P.EXPRESSIONS.forEach((e, i) => {
+    const x = RX + i * EW;
+    s += card(x, 78, EW - 10, 300);
+    s += crop(x + 4, 86, EW - 18, 236, "-150 -400 300 280", P.svg({ expression: e }));
+    s += label(x + (EW - 10) / 2, 358, e, 19);
+  });
+
+  s += label(RX, 425, "POSES", 26, "start");
+  const poses = [["stand", 0, "neutral"], ["walk", 0.25, "smile"], ["wave", 0.1, "embarrassed"], ["look", 0.25, "surprised"], ["jump", 0.5, "smile"],
+                 ["enter", 0.6, "neutral"], ["run", 0.15, "scared"], ["play", 0.6, "sing"], ["cower", 0.6, "scared"], ["thanks", 0.4, "smile"]];
+  const PW = 1220 / poses.length;
+  poses.forEach(([name, p, expr], i) => {
+    const x = RX + i * PW;
+    s += card(x, 441, PW - 8, 380);
+    let inner = `<line x1="-220" y1="0" x2="220" y2="0" stroke="#EBD9C4" stroke-width="6"/>` + P.shadow({ pose: name, p });
+    if (name === "enter" || name === "run") inner += `<path d="M-210 -120 h60 M-210 -200 h80 M-210 -280 h50" stroke="#EBD9C4" stroke-width="10" stroke-linecap="round"/>`;
+    inner += P.svg({ pose: name, p, expression: expr });
+    const vb = { play: "-220 -560 340 600", run: "-170 -500 340 540", enter: "-170 -500 340 540", jump: "-150 -600 300 640" }[name] || "-150 -500 300 540";
+    s += crop(x + 3, 451, PW - 14, 320, vb, inner);
+    s += label(x + (PW - 8) / 2, 800, name === "enter" ? "enter/exit" : name, 18);
+  });
+
+  s += label(RX, 872, "LIP SYNC", 26, "start");
+  [0, 1, 2].forEach((m, i) => {
+    const x = RX + i * 140;
+    s += card(x, 888, 128, 162);
+    s += crop(x + 4, 892, 120, 128, "-110 -350 220 230", P.svg({ mouth: m }));
+    s += label(x + 64, 1038, "mouth " + m, 18);
+  });
+
+  const PX = RX + 440;
+  s += label(PX, 872, "PALETTE", 26, "start");
+  [["vest", C.vest], ["shirt", C.shirt], ["hair", C.hair], ["fiddle", C.wood], ["husk", C.husk], ["eyes", C.eye]].forEach(([n, c], i) => {
+    const x = PX + (i % 3) * 130, y = 892 + Math.floor(i / 3) * 80;
+    s += `<rect x="${x}" y="${y}" width="44" height="44" rx="8" fill="${c}" stroke="${C.line}" stroke-width="3"/>`;
+    s += label(x + 52, y + 20, n, 17, "start");
+    s += `<text x="${x + 52}" y="${y + 42}" font-size="15" fill="${SUB}">${c}</text>`;
+  });
+
+  const JX = RX + 850;
+  s += label(JX, 872, "SIZE", 26, "start");
+  s += card(JX, 888, 370, 162);
+  s += crop(JX + 10, 893, 350, 152, "-400 -500 800 530",
+    `<line x1="-400" y1="0" x2="400" y2="0" stroke="#EBD9C4" stroke-width="6"/>` +
+    A.svg({ x: -290, expression: "happy" }) + P.svg({ x: -95, expression: "smile" }) + R.svg({ x: 110, expression: "smile" }) + N.svg({ x: 300, expression: "smile" }));
+
+  document.getElementById("sheet").innerHTML = s;
+</script>
+</body>
+</html>
