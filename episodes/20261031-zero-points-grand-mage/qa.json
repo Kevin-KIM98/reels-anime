@@ -49,24 +49,29 @@
     {
       "check": "no_blank_frames",
       "pass": true,
-      "detail": "60 samples, min variance 1094"
+      "detail": "60 samples, min variance 1092"
     }
   ],
   "manual": [
     {
       "check": "selfcheck_auto",
       "pass": true,
-      "detail": "selfcheck.py 자동 항목 8개 통과. WARN scale 4종(1.5): S10 벽 날짜 장면을 1화 S08 과 같게(영주 요청 2026-10-31) — 1화와 같은 scale 1.5 유지"
+      "detail": "selfcheck.py 자동 항목 8개 통과. WARN scale 4종(1.5): S10 벽 날짜 장면을 1화 S08 과 같게 하느라 1화와 같은 scale 1.5 유지(지침 8)"
+    },
+    {
+      "check": "home_background_matches_ep1",
+      "pass": true,
+      "detail": "영주 지적(2026-10-31) 반영: S09 가 room2(어두운 나무결·랜턴·선반·러그·비네트)여서 1화 Adam 방과 달랐음 → S09·S10 모두 1화와 같은 W.room. 1화 S08 프레임과 픽셀 비교: 벽·바닥 색 동일, 차이는 날짜 숫자·캐릭터 v2·자막·예고 띠뿐. 날짜 글자 위치도 1화와 같은 y 390"
     },
     {
       "check": "representative_frames",
       "pass": true,
-      "detail": "selfcheck-grid 15프레임 확인: 얼굴·글자 잘림 없음, 캐릭터 v2 시트와 일치, 다리·외곽선·그림자 깨짐 없음, 동작이 의도대로 읽힘, 말하는 장면 립싱크 있음"
+      "detail": "selfcheck-grid 15프레임 확인: 얼굴·글자 잘림 없음, 캐릭터 v2 시트와 일치, 다리·외곽선·그림자 깨짐 없음, 동작이 읽힘, 말하는 장면 립싱크 있음"
     },
     {
       "check": "safe_area_bands",
       "pass": true,
-      "detail": "제목 띠(0~2.6s)·예고 띠(끝 1s)와 겹침 없음. S10 날짜 글자는 1화보다 20 아래(y 410)로 두어 예고 띠·모자 끝과 여백. S08 클로즈업 모자 끝이 위 가장자리에 닿음(얼굴·글자 아님)"
+      "detail": "제목 띠·예고 띠와 겹침 없음(끝 1초 예고 띠와 날짜 글자 사이 약 16px). S08 클로즈업 모자 끝이 위 가장자리에 닿음(얼굴·글자 아님)"
     },
     {
       "check": "twist",
@@ -81,7 +86,7 @@
     {
       "check": "topic_overlap_14d",
       "pass": true,
-      "detail": "1화(최강 주문·도토리)와 주제·훅 다름. 벽 날짜 장면은 시리즈 고정 장면(의도된 반복)"
+      "detail": "1화와 주제·훅 다름. Adam 방·벽 날짜 장면은 시리즈 고정 장면(의도된 반복)"
     },
     {
       "note": "발음 확인: 'Mana flow', 'ignition runes'."
