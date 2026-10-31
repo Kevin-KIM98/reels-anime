@@ -6,10 +6,11 @@
 <script src="../../../characters/adam.js"></script>
 <script src="../../../characters/world.js"></script>
 <script>
-// S09 | Note — 공책에 메모를 쓴다. Adam 미디엄(1.6). Adam 의 방은 1화와 같은 배경(W.room, 밝은 나무 벽) — 2026-10-31 영주 요청
+// S09 | Note — 공책에 메모를 쓴다. Adam 미디엄(1.6).
 window.seek = (t) => {
   const d = W.ctx().dur, n = Math.round(40 * W.seg(t, 0.2, d - 0.4));
-  let s = W.room(t, { bed: false, windowX: 2000 });
+  let s = W.defs2();
+  s += W.room2(t, { windowX: 640, shelfX: 80, lanternX: 940 });
   // 공책
   s += `<g transform="rotate(-5 670 700)"><rect x="450" y="430" width="440" height="520" rx="10" fill="#FFF8E7" stroke="#22223B" stroke-width="8"/><line x1="450" y1="520" x2="890" y2="520" stroke="#E85D75" stroke-width="4"/>` +
     [1,2,3,4,5,6].map((i) => `<line x1="480" y1="${520 + i * 62}" x2="860" y2="${520 + i * 62}" stroke="#C9C0B0" stroke-width="3"/>`).join("") + `</g>`;
@@ -19,7 +20,8 @@ window.seek = (t) => {
   s += txt;
   s += Adam.shadow({ x: 250, y: 1150, scale: 1.6 });
   s += Adam.svg({ expression: "angry", pose: "carve", p: (t / 1.0) % 1, mouth: W.lip(null), x: 250, y: 1150, scale: 1.6 });
-  W.stage(s);
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, d), 540, 800));
 };
 window.seek(0);
 </script>
