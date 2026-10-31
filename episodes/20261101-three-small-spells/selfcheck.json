@@ -1,0 +1,127 @@
+{
+  "episode": "20261101-three-small-spells",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "9문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#마법전투', '#늑대']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 5, \"title\": \"Three Small Spells\", \"next\": \"The Wizard's Allowance\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#마법전투', '#늑대']"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S06', 'S07']"
+  ],
+  "metrics": {
+    "seconds": 28.97,
+    "words": 63,
+    "silence": 5.3,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 57
+    },
+    "scales": [
+      1.2,
+      1.6
+    ]
+  },
+  "grid": "episodes/20261101-three-small-spells/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      2.06
+    ],
+    [
+      "S02 mid",
+      5.62
+    ],
+    [
+      "S03 mid",
+      8.11
+    ],
+    [
+      "S04 mid",
+      10.55
+    ],
+    [
+      "S05 mid",
+      13.29
+    ],
+    [
+      "S06 mid",
+      15.48
+    ],
+    [
+      "S07 mid",
+      17.93
+    ],
+    [
+      "S08 mid",
+      21.22
+    ],
+    [
+      "S09 mid",
+      25.77
+    ],
+    [
+      "before twist",
+      16.14
+    ],
+    [
+      "after twist",
+      16.74
+    ],
+    [
+      "last 0.5s",
+      28.47
+    ]
+  ]
+}

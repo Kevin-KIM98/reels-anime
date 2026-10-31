@@ -1,0 +1,128 @@
+{
+  "episode": "20261101-three-seconds-of-mana",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "9문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#마나수련', '#첫성장']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 3, \"title\": \"Three Seconds of Mana\", \"next\": \"The Kid Who Knew the Rain\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#마나수련', '#첫성장']"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S02']"
+  ],
+  "metrics": {
+    "seconds": 29.44,
+    "words": 63,
+    "silence": 4.2,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 60
+    },
+    "scales": [
+      1.2,
+      1.6,
+      1.7
+    ]
+  },
+  "grid": "episodes/20261101-three-seconds-of-mana/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.92
+    ],
+    [
+      "S02 mid",
+      5.45
+    ],
+    [
+      "S03 mid",
+      8.02
+    ],
+    [
+      "S04 mid",
+      10.16
+    ],
+    [
+      "S05 mid",
+      12.89
+    ],
+    [
+      "S06 mid",
+      15.86
+    ],
+    [
+      "S07 mid",
+      19.11
+    ],
+    [
+      "S08 mid",
+      22.16
+    ],
+    [
+      "S09 mid",
+      26.21
+    ],
+    [
+      "before twist",
+      17.03
+    ],
+    [
+      "after twist",
+      17.63
+    ],
+    [
+      "last 0.5s",
+      28.94
+    ]
+  ]
+}

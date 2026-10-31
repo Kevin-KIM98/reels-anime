@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S03 | Plan — 어두운 생각 공간: 결의에 찬 Adam(미디엄 1.6), 머리 위로 작은 주문 배지 셋(모자에 가리지 않게 위쪽 줄).
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.sky("plan", "#141238", "#2E2A64") + W.stars2(t, 0.6, 1900);
+  s += W.glow(540, 700, 360, "#B9A9F5", 0.25);
+  s += W.spellBadge(200, 230, 1, "SLIP", W.pop(W.seg(t, 0.2, 0.5)), "#8FD3FF") + W.spellBadge(500, 230, 2, "LIGHT", W.pop(W.seg(t, 0.5, 0.8)), "#FFD166") + W.spellBadge(800, 230, 3, "SOUND", W.pop(W.seg(t, 0.8, 1.1)), "#FF9F80");
+  s += Adam.shadow({ x: 470, y: 1150, scale: 1.6 }) + Adam.svg({ expression: "determined", pose: "look", p: 0.25 + 0.15 * W.seg(t, 0.2, 1.1), mouth: W.lip(null), x: 470, y: 1150, scale: 1.6 });
+  s += W.vignette(0.9);
+  W.stage(W.camera(s, 1.0 + 0.03 * W.seg(t, 0, d), 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

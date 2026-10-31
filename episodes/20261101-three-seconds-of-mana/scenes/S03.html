@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S03 | Inhale — 들판(조금 밝아짐), 눈을 감고 마나를 들이쉰다. 마나 입자가 가슴으로 모인다. 1·2 카운트.
+window.seek = (t) => {
+  const d = W.ctx().dur, c1 = W.cueStart(0, 0);
+  let s = W.defs2() + W.field2(t, 0, { top: "#1D1B4A", mid: "#5A4A8E", bottom: "#D48A8E" });
+  s += W.manaInflow(t, 540, 930, W.seg(t, 0, 0.4), 22, 460);
+  s += W.glow(540, 930, 110 * W.seg(t, 0.2, d), "#B9A9F5", 0.6);
+  s += Adam.shadow({ pose: "sit", x: 540, y: 1150, scale: 1.6 });
+  s += Adam.svg({ expression: "determined", pose: "sit", p: 0.1, mouth: W.lip(null), x: 540, y: 1150, scale: 1.6 });
+  const n = t < c1 + d * 0.55 ? "1" : "2", k = W.pop(W.seg((t - c1) % (d * 0.55), 0.15, 0.4));
+  s += `<g transform="translate(860 480) scale(${k}) translate(-860 -480)">` + W.textGlow(860, 480, n, 150, W.P.white, { glow: 0.6 }) + `</g>`;
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1.0 + 0.05 * W.seg(t, 0, d), 540, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

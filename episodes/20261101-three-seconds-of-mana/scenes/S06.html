@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S06 | Wake — 일출. 누운 채 눈을 뜬다. 손 쪽에서 희미한 빛. 마지막 0.5초 정지 + 손 쪽 줌인.
+window.seek = (t) => {
+  const d = W.ctx().dur, hold = d - 0.5, tt = Math.min(t, hold);
+  let s = W.defs2() + W.field2(tt, 0.1, { top: "#3B5A9A", mid: "#E8956A", bottom: "#FFD6A0", hill: "#4A3E6E" });
+  s += W.glow(540, 1010, 360, "#FFD9A0", 0.7) + `<circle cx="540" cy="1040" r="120" fill="#FFE9A8" opacity="0.9"/>`;
+  s += `<path d="M0 1060 Q300 1000 600 1050 T1080 1030 V1920 H0 Z" fill="#4A3E6E" stroke="#22223B" stroke-width="8"/>`;
+  s += Adam.shadow({ pose: "sit", x: 520, y: 1150, scale: 1.7 });
+  s += `<g transform="translate(230 1150) rotate(90) translate(-230 -1150)">` + Adam.svg({ expression: tt < 0.8 ? "sad" : "surprised", pose: "sit", p: 0.1, mouth: W.lip(null), x: 230, y: 1150, scale: 1.2 }) + `</g>`;
+  const L = W.seg(tt, 0.9, hold), lx = 470, ly = 1010;   // 위로 올라간 손 근처
+  s += W.glow(lx, ly, 90 * L, "#FFF3C4", 0.9 * L) + `<circle cx="${lx}" cy="${ly}" r="${10 * L}" fill="#FFFFFF" opacity="${L}"/>`;
+  s += W.vignette(0.6);
+  const z = 1.0 + 0.4 * W.easeOut(W.seg(t, hold, d));
+  W.stage(W.camera(s, z, 470, 1010));
+};
+window.seek(0);
+</script>
+</body>
+</html>

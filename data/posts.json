@@ -37,5 +37,53 @@
     "posted_at": "2026-11-01T00:41:43+0900",
     "memo": "API 게시 2026-11-01 00:41 media_id 18123288502983652",
     "purged_at": "2026-11-01T00:41:44+0900"
+  },
+  {
+    "id": "20261101-three-seconds-of-mana",
+    "title": "Three Seconds of Mana",
+    "status": "승인",
+    "created_at": "2026-11-01",
+    "caption": "A grand mage tried breathing. He lasted 3 seconds.\n대마법사의 호흡 수련, 기록은 3초.\n너의 첫 성장은 뭐였어?",
+    "hashtags": "#마나수련 #첫성장",
+    "files": [
+      "episodes/20261101-three-seconds-of-mana/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-01T00:54+09:00",
+    "qa_passed_at": "2026-11-01"
+  },
+  {
+    "id": "20261101-the-kid-who-knew-the-rain",
+    "title": "The Kid Who Knew the Rain",
+    "status": "승인",
+    "created_at": "2026-11-01",
+    "caption": "I warned them about the storm. They laughed.\n폭풍을 알렸더니 다들 웃었다. 그런데.\n말 안 해도 믿어준 사람, 있어?",
+    "hashtags": "#시골마을 #수확",
+    "files": [
+      "episodes/20261101-the-kid-who-knew-the-rain/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-01T01:01+09:00",
+    "qa_passed_at": "2026-11-01"
+  },
+  {
+    "id": "20261101-three-small-spells",
+    "title": "Three Small Spells",
+    "status": "승인",
+    "created_at": "2026-11-01",
+    "caption": "No big spells. Just three small ones, in the right order.\n큰 주문 없이, 작은 주문 셋으로 늑대를 쫓았다.\n너라면 어떤 작은 주문부터 쓸래?",
+    "hashtags": "#마법전투 #늑대",
+    "files": [
+      "episodes/20261101-three-small-spells/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-01T01:08+09:00",
+    "qa_passed_at": "2026-11-01"
   }
 ]

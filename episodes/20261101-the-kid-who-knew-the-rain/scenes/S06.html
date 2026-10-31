@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S06 | Twist — 아침, 이미 다 거둔 밭. 커다란 옥수수 더미(높이 15%↑). 놀란 Adam(와이드 1.2). 마지막 0.4초 정지.
+window.seek = (t) => {
+  const d = W.ctx().dur, hold = d - 0.4, tt = Math.min(t, hold);
+  let s = W.defs2() + W.field2(tt, 0.1, { top: "#7FB8E8", mid: "#CFE6F5", bottom: "#FFF3DC", hill: "#7A8F4A" });
+  s += W.glow(860, 380, 200, "#FFF3C4", 0.6) + `<circle cx="860" cy="380" r="70" fill="#FFF3C4"/>`;
+  s += W.cornField(tt, 1110, 1);
+  const k = W.easeOut(W.seg(tt, 0.1, 0.5));
+  s += W.cornStack(300, 1110, 0.8 * k + 0.001) + W.cornStack(770, 1160, 1.6 * k + 0.001)   // 큰 더미 높이 320px(화면 17%);
+  s += W.flash(0.6 * (1 - W.seg(tt, 0, 0.3)), "#FFF8DC");
+  s += Adam.shadow({ x: 420, y: 1150, scale: 1.2 }) + Adam.svg({ expression: "surprised", pose: "look", p: 0.75, mouth: W.lip(null), x: 420, y: 1150, scale: 1.2 });
+  s += W.vignette(0.5);
+  W.stage(W.camera(s, 1.06 - 0.06 * W.easeOut(W.seg(t, hold, d)), 620, 1050));
+};
+window.seek(0);
+</script>
+</body>
+</html>

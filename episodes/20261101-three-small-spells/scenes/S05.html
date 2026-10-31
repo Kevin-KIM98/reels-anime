@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S05 | Light — 번쩍: 지팡이 끝 빛이 화면을 하얗게, 늑대가 눈을 감싸듯 움찔. 2 LIGHT.
+window.seek = (t) => {
+  const d = W.ctx().dur, f = Math.max(0, 1 - Math.abs(t - 0.5) / 0.35);
+  let s = W.defs2() + W.forestPath(t);
+  s += W.wolf(760, 1160, 1.15, "stand", t, true, 1 - 0.8 * W.seg(t, 0.4, 0.6));
+  s += Adam.shadow({ x: 260, y: 1160, scale: 1.6 }) + Adam.svg({ expression: "angry", pose: "cast", p: 0.6, mouth: W.lip(null), x: 260, y: 1160, scale: 1.6 });
+  s += W.glow(400, 600, 420 * (0.3 + f), "#FFFFFF", 0.9);
+  s += W.burst(400, 600, 300 + 400 * f, "#FFF8DC", 0.7 * f + 0.2, 16, t * 60);
+  s += W.flash(0.85 * f, "#FFFFFF");
+  s += W.spellBadge(820, 360, 2, "LIGHT", 1, "#FFD166");
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, d), 500, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

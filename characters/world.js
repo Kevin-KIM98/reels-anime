@@ -358,3 +358,204 @@
     (note ? `<text x="${x + 40}" y="${y + h - 50}" font-family="Pretendard" font-weight="700" font-size="46" fill="#E85D75" transform="rotate(-2 ${x + 40} ${y + h - 50})">${note}</text>` : "") +
     `</g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 3화 소품 (마나 수련): 모여드는 마나 입자·클로즈업 손·초시계. 전부 순수 함수. defs2() 필요. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  // 주변에서 중심으로 빨려 드는 마나 입자(들숨). k = 세기 0~1
+  W.manaInflow = (t, cx, cy, k = 1, n = 18, R = 420, color = "#B9A9F5") => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const ph = (t * 0.55 + i / n) % 1, a = i * 2.39996, r = R * (1 - ph);
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.75, rr = 5 + (i % 3) * 3;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr * 2.2}" fill="${color}" opacity="${(0.25 * k * ph).toFixed(3)}" filter="url(#blur6)"/>` +
+        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="${color}" opacity="${(0.85 * k * ph).toFixed(3)}"/>`;
+    }
+    return s;
+  };
+  // 클로즈업 벙어리장갑 손(아래에서 올라옴) + 손끝 위 작은 빛. x,y = 손끝, light 0~1, sc = 크기
+  W.bigHand = (x, y, sc = 1, light = 0, t = 0, robe = "#7B5CD6", star = "#FFD166", skin = "#FFE0C7") => {
+    const f = 1 + 0.06 * Math.sin(t * 7);
+    let s = `<g transform="translate(${x} ${y}) scale(${sc})">`;
+    // 소매(아래로 넓어짐) + 별빛 소맷단
+    s += `<path d="M-130 900 L-110 190 L120 190 L170 900 Z" fill="${robe}" stroke="${C.line}" stroke-width="12" stroke-linejoin="round"/>`;
+    s += `<path d="M-118 200 Q5 230 128 200" fill="none" stroke="${star}" stroke-width="16" stroke-linecap="round"/>`;
+    s += `<path d="M-40 300 Q-50 520 -60 820 M60 300 Q76 520 96 820" fill="none" stroke="#5E45B5" stroke-width="6" stroke-linecap="round"/>`;
+    // 세운 검지(주먹 뒤에서 위로)
+    s += `<rect x="-6" y="-150" width="58" height="190" rx="29" fill="${skin}" stroke="${C.line}" stroke-width="12"/>`;
+    s += `<path d="M8 -112 q14 -6 26 0" fill="none" stroke="#F4A7A0" stroke-width="6" stroke-linecap="round"/>`;
+    // 주먹 + 접힌 손가락 마디 + 엄지
+    s += `<path d="M-96 60 Q-104 -6 -50 -14 L54 -14 Q104 -10 104 60 Q106 170 4 182 Q-98 176 -96 60 Z" fill="${skin}" stroke="${C.line}" stroke-width="12" stroke-linejoin="round"/>`;
+    s += `<path d="M-84 30 Q-60 18 -40 30 M-40 30 Q-16 18 4 30" fill="none" stroke="${C.line}" stroke-width="7" stroke-linecap="round"/>`;
+    s += `<path d="M-92 90 Q-40 66 22 92 Q40 104 22 118 Q-30 126 -90 118" fill="${skin}" stroke="${C.line}" stroke-width="10" stroke-linejoin="round"/>`;
+    s += `<ellipse cx="60" cy="120" rx="18" ry="10" fill="#F4A7A0" opacity="0.6"/>`;
+    s += `</g>`;
+    if (light > 0) {
+      const L = light * f, lx = x + 23 * sc, ly = y - 200 * sc;   // 검지 끝 위
+      s += W.glow(lx, ly, 260 * L * sc, "#FFF3C4", 0.9 * light) +
+        `<circle cx="${lx}" cy="${ly}" r="${46 * L * sc}" fill="#FFF3C4" opacity="${(0.95 * light).toFixed(3)}"/>` +
+        `<circle cx="${lx}" cy="${ly}" r="${22 * L * sc}" fill="#FFFFFF" opacity="${light.toFixed(3)}"/>`;
+      for (let i = 0; i < 4; i++) {
+        const a = t * 1.3 + i * 1.57, r = 110 * sc * L;
+        s += `<g transform="translate(${(lx + Math.cos(a) * r).toFixed(1)} ${(ly + Math.sin(a) * r * 0.7).toFixed(1)}) scale(${(0.9 * sc).toFixed(2)})" opacity="${(0.8 * light).toFixed(2)}"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="${P.gold}"/></g>`;
+      }
+    }
+    return s;
+  };
+  // 초시계: 둥근 몸통 + 단추 + 숫자(textGlow)
+  W.stopwatch = (x, y, r, label, k = 1) =>
+    `<g transform="translate(${x} ${y}) scale(${k})">` + W.glow(0, 0, r * 1.5, "#FFF3C4", 0.25) +
+    `<rect x="-22" y="${-r - 46}" width="44" height="34" rx="8" fill="#B9A9F5" stroke="${C.line}" stroke-width="9"/>` +
+    `<circle r="${r}" fill="#FFF8E7" stroke="${C.line}" stroke-width="12"/><circle r="${r * 0.86}" fill="none" stroke="#B9A9F5" stroke-width="6"/>` +
+    `<path d="M0 0 L0 ${-r * 0.7}" stroke="#E85D75" stroke-width="10" stroke-linecap="round" transform="rotate(18)"/><circle r="12" fill="${C.line}"/></g>` +
+    W.textGlow(x, y + r + 130, label, 120, P.gold, { glow: 0.7 * k, opacity: k });
+})(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 4화 소품 (마을·수확·폭풍): 옥수수밭·마을 집·마을 사람 뒷모습(시트 불필요)·비·번개·오두막 문·옥수수 바구니. 순수 함수. defs2() 필요. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  // 옥수수 한 대: 줄기·잎·옥수수. h = 높이, cob 0~1(열매 보임)
+  const stalk = (x, y, h, sway, cob = 1, dark = 0) => {
+    const g = dark ? "#3E6B3A" : "#5E9A4A", g2 = dark ? "#2F5230" : "#4A8A3E", top = y - h, bx = x + sway;
+    let s = `<path d="M${x} ${y} Q${x + sway * 0.4} ${y - h * 0.5} ${bx} ${top}" fill="none" stroke="${C.line}" stroke-width="13" stroke-linecap="round"/>` +
+      `<path d="M${x} ${y} Q${x + sway * 0.4} ${y - h * 0.5} ${bx} ${top}" fill="none" stroke="${g}" stroke-width="7" stroke-linecap="round"/>`;
+    [[0.35, -1], [0.55, 1], [0.75, -1]].forEach(([k, sd]) => {
+      const lx = x + sway * k * 0.6, ly = y - h * k;
+      s += `<path d="M${lx} ${ly} q${sd * 40} ${-20} ${sd * 70} ${10}" fill="none" stroke="${C.line}" stroke-width="11" stroke-linecap="round"/><path d="M${lx} ${ly} q${sd * 40} ${-20} ${sd * 70} ${10}" fill="none" stroke="${g2}" stroke-width="5" stroke-linecap="round"/>`;
+    });
+    if (cob > 0) { const cx = x + sway * 0.55 + 14, cy = y - h * 0.62; s += `<ellipse cx="${cx}" cy="${cy}" rx="11" ry="24" fill="${P.gold}" stroke="${C.line}" stroke-width="5" opacity="${cob}"/><path d="M${cx - 12} ${cy + 18} q-6 -20 2 -36" fill="none" stroke="${g2}" stroke-width="6" stroke-linecap="round" opacity="${cob}"/>`; }
+    return s;
+  };
+  // 옥수수밭 줄(앞·뒤 2겹). harvested=1 이면 그루터기만
+  W.cornField = (t, y0 = 1110, harvested = 0, o = {}) => {
+    let s = "";
+    for (let row = 0; row < 2; row++) {
+      const y = y0 + row * 70, h = row ? 260 : 200, sc = row ? 1 : 0.8;
+      for (let i = 0; i < 9; i++) {
+        const x = 40 + i * 125 + (row ? 60 : 0), sway = 14 * Math.sin(t * 1.6 + i * 0.9 + row) * (o.wind || 1);
+        if (harvested) s += `<path d="M${x - 10} ${y} l6 -26 l6 26 M${x + 4} ${y} l8 -18" stroke="#8C6A3A" stroke-width="7" stroke-linecap="round"/>`;
+        else s += `<g transform="translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})">` + stalk(x, y, h, sway, 1, o.dark ? 1 : 0) + `</g>`;
+      }
+    }
+    return s;
+  };
+  // 시골 집 한 채(벽·지붕·창·굴뚝). w = 폭
+  W.house = (x, y, w = 220, wall = "#E3C9A8", roof = "#A0522D", lit = 0) => {
+    const h = w * 0.7;
+    return `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${wall}" stroke="${C.line}" stroke-width="8"/>` +
+      `<path d="M${x - 24} ${y - h} L${x + w / 2} ${y - h - w * 0.45} L${x + w + 24} ${y - h} Z" fill="${roof}" stroke="${C.line}" stroke-width="8" stroke-linejoin="round"/>` +
+      `<rect x="${x + w * 0.66}" y="${y - h - w * 0.42}" width="${w * 0.12}" height="${w * 0.26}" fill="#8C6A50" stroke="${C.line}" stroke-width="6"/>` +
+      `<rect x="${x + w * 0.14}" y="${y - h * 0.72}" width="${w * 0.24}" height="${w * 0.22}" fill="${lit ? "#FFD166" : "#5E54A8"}" stroke="${C.line}" stroke-width="6"/>` +
+      `<rect x="${x + w * 0.56}" y="${y - h * 0.62}" width="${w * 0.26}" height="${h * 0.62}" rx="6" fill="#8C5A3C" stroke="${C.line}" stroke-width="6"/>`;
+  };
+  // 마을 광장: 하늘(노을/낮) + 집 4채 + 흙바닥 + 우물
+  W.village = (t, o = {}) => {
+    let s = W.sky("vsky", o.top || "#F2A65A", o.bottom || "#FFE3B0");
+    s += W.glow(820, 520, 220, "#FFF3C4", 0.5);
+    s += `<path d="M0 900 Q270 840 540 880 T1080 860 V1920 H0 Z" fill="#B9A07A"/>`;
+    s += W.house(30, 1060, 230, "#E3C9A8", "#A0522D", o.lit) + W.house(300, 1020, 200, "#D9C3A0", "#7A5230", o.lit) + W.house(560, 1050, 240, "#E8D2B0", "#8C3A2D", o.lit) + W.house(840, 1030, 200, "#DCC4A2", "#6B4A3A", o.lit);
+    s += `<rect x="0" y="1060" width="1080" height="860" fill="#C9A87A"/><line x1="0" y1="1060" x2="1080" y2="1060" stroke="${C.line}" stroke-width="8"/>`;
+    for (let y = 1140; y < 1920; y += 110) s += `<path d="M0 ${y} Q540 ${y - 20} 1080 ${y}" fill="none" stroke="#B08D6A" stroke-width="5" opacity="0.7"/>`;
+    return s;
+  };
+  // 마을 사람 뒷모습(얼굴 없음): 어른 실루엣. laugh 0~1 이면 어깨가 들썩. hat = 밀짚모자
+  W.villagerBack = (x, y, s = 1, body = "#6B8F5A", hair = "#5A3D2B", laugh = 0, t = 0, hat = 0) => {
+    const b = laugh ? Math.abs(Math.sin(t * 14)) * 10 * laugh : 0;
+    let g = `<g transform="translate(${x} ${y}) scale(${s})">` +
+      `<rect x="-30" y="-120" width="26" height="120" rx="10" fill="#3A3A5C" stroke="${C.line}" stroke-width="8"/><rect x="4" y="-120" width="26" height="120" rx="10" fill="#3A3A5C" stroke="${C.line}" stroke-width="8"/>` +
+      `<g transform="translate(0 ${-b})"><path d="M-74 -120 L74 -120 L62 -300 Q0 -318 -62 -300 Z" fill="${body}" stroke="${C.line}" stroke-width="9" stroke-linejoin="round"/>` +
+      `<path d="M-62 -290 L-92 -150 M62 -290 L92 -150" stroke="${C.line}" stroke-width="30" stroke-linecap="round"/><path d="M-62 -290 L-92 -150 M62 -290 L92 -150" stroke="${body}" stroke-width="16" stroke-linecap="round"/>` +
+      `<circle cx="0" cy="-366" r="62" fill="#F2D2B6" stroke="${C.line}" stroke-width="9"/><path d="M-64 -366 C-70 -446 70 -446 64 -366 Q40 -350 0 -356 Q-40 -350 -64 -366 Z" fill="${hair}" stroke="${C.line}" stroke-width="9"/>`;
+    if (hat) g += `<ellipse cx="0" cy="-404" rx="104" ry="20" fill="#E8C66A" stroke="${C.line}" stroke-width="8"/><path d="M-52 -406 Q-48 -460 0 -462 Q48 -460 52 -406 Z" fill="#E8C66A" stroke="${C.line}" stroke-width="8"/>`;
+    return g + `</g></g>`;
+  };
+  // 비: 기울어진 빗줄기(결정적). k = 세기
+  W.rain = (t, k = 1, color = "#B9D6FF") => {
+    let s = "";
+    for (let i = 0; i < 90; i++) {
+      const x = (i * 137.5) % 1180 - 50, y = ((i * 211 + t * 1700) % 2100) - 100;
+      s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - 22).toFixed(0)}" y2="${(y + 70).toFixed(0)}" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="${(0.55 * k).toFixed(2)}"/>`;
+    }
+    return s;
+  };
+  // 번개: 지그재그 + 하늘 번쩍. k 0~1
+  W.lightning = (x, y, k = 1) => k <= 0 ? "" :
+    `<rect width="1080" height="1920" fill="#E6ECFF" opacity="${(0.35 * k).toFixed(2)}"/>` +
+    `<path d="M${x} ${y} l-60 160 l70 -10 l-80 220 l150 -260 l-70 10 l60 -120 Z" fill="#FFF8DC" stroke="${C.line}" stroke-width="6" opacity="${k}"/>` + W.glow(x, y + 180, 220, "#E6ECFF", 0.6 * k);
+  // 오두막 문 앞: 나무 벽 + 문 + 계단
+  W.cottageDoor = (t, o = {}) => {
+    let s = W.sky("dsky", "#BFE3FF", "#FFF3DC") + `<rect x="0" y="0" width="1080" height="1150" fill="url(#wood2)"/>`;
+    s += `<rect x="290" y="420" width="420" height="730" rx="14" fill="#8C5A3C" stroke="${C.line}" stroke-width="12"/>`;
+    s += `<path d="M330 460 V1110 M430 460 V1110 M530 460 V1110 M630 460 V1110" stroke="#6E4630" stroke-width="6"/><circle cx="660" cy="800" r="16" fill="${P.gold}" stroke="${C.line}" stroke-width="6"/>`;
+    s += `<rect x="250" y="1150" width="500" height="40" rx="6" fill="#A9805C" stroke="${C.line}" stroke-width="8"/><rect x="0" y="1190" width="1080" height="730" fill="#9C8B6A"/><line x1="0" y1="1190" x2="1080" y2="1190" stroke="${C.line}" stroke-width="8"/>`;
+    s += W.glow(900, 300, 260, "#FFF3C4", 0.35);
+    return s;
+  };
+  // 옥수수 바구니: 엮은 바구니 + 옥수수 여러 개 + 선택 쪽지
+  W.cornBasket = (x, y, sc = 1, note = "") => {
+    let s = `<g transform="translate(${x} ${y}) scale(${sc})">`;
+    [[-60, -150, -18], [-10, -170, 6], [44, -150, 22], [-34, -120, -8], [24, -122, 12]].forEach(([cx, cy, r]) => {
+      s += `<g transform="rotate(${r} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="26" ry="62" fill="${P.gold}" stroke="${C.line}" stroke-width="7"/>` +
+        `<path d="M${cx - 18} ${cy - 30} h36 M${cx - 22} ${cy} h44 M${cx - 18} ${cy + 30} h36" stroke="#E0A93A" stroke-width="5"/>` +
+        `<path d="M${cx - 30} ${cy + 50} q-14 -50 6 -90 M${cx + 30} ${cy + 50} q14 -50 -6 -90" fill="none" stroke="#5E9A4A" stroke-width="9" stroke-linecap="round"/></g>`;
+    });
+    s += `<path d="M-130 -110 L130 -110 L104 40 Q0 62 -104 40 Z" fill="#C9A27E" stroke="${C.line}" stroke-width="10" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 4; i++) s += `<path d="M${-122 + i * 4} ${-80 + i * 34} Q0 ${-66 + i * 34} ${122 - i * 4} ${-80 + i * 34}" fill="none" stroke="#A9805C" stroke-width="6"/>`;
+    s += `<path d="M-120 -110 Q0 -230 120 -110" fill="none" stroke="${C.line}" stroke-width="18" stroke-linecap="round"/><path d="M-120 -110 Q0 -230 120 -110" fill="none" stroke="#A9805C" stroke-width="9" stroke-linecap="round"/>`;
+    if (note) s += `<g transform="translate(70 -40) rotate(-8)"><rect x="0" y="-36" width="200" height="72" rx="6" fill="#FFF8E7" stroke="${C.line}" stroke-width="6"/><text x="100" y="12" font-family="Pretendard" font-weight="800" font-size="30" fill="${C.line}" text-anchor="middle">${note}</text></g>`;
+    return s + `</g>`;
+  };
+  // 거둔 옥수수 더미(천 덮개)
+  W.cornStack = (x, y, sc = 1) => `<g transform="translate(${x} ${y}) scale(${sc})">` +
+    `<path d="M-160 0 Q-150 -170 0 -200 Q150 -170 160 0 Z" fill="${P.gold}" stroke="${C.line}" stroke-width="10"/>` +
+    [-110, -55, 0, 55, 110].map((cx, i) => `<ellipse cx="${cx}" cy="${-60 - (i % 2) * 50}" rx="22" ry="48" transform="rotate(${(i - 2) * 12} ${cx} ${-60 - (i % 2) * 50})" fill="#FFD166" stroke="${C.line}" stroke-width="6"/>`).join("") +
+    `<path d="M-170 -60 Q0 -150 170 -60 L170 0 L-170 0 Z" fill="#B08D6A" stroke="${C.line}" stroke-width="10" opacity="0.92"/><path d="M-150 -40 h300" stroke="#8C6A50" stroke-width="6"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 5화 소품 (밤 숲길·늑대): 숲길·늑대 실루엣(시트 불필요, 붉은 눈)·얼음판·음파·주문 배지. 순수 함수. defs2() 필요. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  const tree = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-16" y="-120" width="32" height="130" fill="#2A2238" stroke="${C.line}" stroke-width="6"/>` +
+    `<path d="M0 -420 L110 -230 L60 -230 L140 -110 L-140 -110 L-60 -230 L-110 -230 Z" fill="${c}" stroke="${C.line}" stroke-width="8" stroke-linejoin="round"/></g>`;
+  // 밤 숲길: 하늘·달·뒤 나무 줄·앞 나무·흙길. o.moon=false 면 달 없음
+  W.forestPath = (t, o = {}) => {
+    let s = W.sky("fsky", o.top || "#0E0D24", o.bottom || "#2B2A5A") + W.stars2(t, 0.8, 800);
+    if (o.moon !== false) s += W.glow(780, 420, 160, "#FFF3C4", 0.5) + `<circle cx="780" cy="420" r="66" fill="#FFF3C4"/>`;
+    [[60, 1000, 0.9], [230, 960, 0.8], [420, 990, 0.85], [640, 950, 0.8], [860, 980, 0.9], [1020, 1000, 0.85]].forEach(([x, y, sc]) => { s += tree(x, y, sc, "#2E3B4E"); });
+    s += `<path d="M0 1000 Q540 960 1080 1000 V1920 H0 Z" fill="#1F2436"/>`;
+    s += `<path d="M380 1000 Q540 990 700 1000 L1000 1920 L80 1920 Z" fill="#5A4A3E" stroke="${C.line}" stroke-width="8"/>`;
+    s += `<path d="M420 1060 q40 -6 80 0 M600 1200 q50 -8 100 0 M300 1500 q60 -10 120 0 M720 1660 q60 -10 120 0" fill="none" stroke="#6E5C4E" stroke-width="6" stroke-linecap="round"/>`;
+    s += tree(-40, 1250, 1.4, "#24304A") + tree(1110, 1280, 1.5, "#24304A");
+    return s;
+  };
+  // 덤불 + 붉은 눈 두 개
+  W.bushEyes = (x, y, s = 1, eye = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-160 0 Q-170 -110 -80 -120 Q-40 -190 30 -150 Q110 -190 150 -110 Q200 -60 170 0 Z" fill="#1E2A3C" stroke="${C.line}" stroke-width="8"/>` +
+    (eye > 0 ? `<g opacity="${eye}">` + W.glow(-30, -70, 50, "#FF4D6D", 0.6) + `<path d="M-60 -80 L-20 -70 L-60 -60 Z M40 -80 L0 -70 L40 -60 Z" fill="#FF4D6D"/></g>` : "") + `</g>`;
+  // 늑대 실루엣(옆모습, 오른쪽을 보면 flip). pose: stand | slip(누운 회전) | flee(달림). 붉은 눈
+  W.wolf = (x, y, s = 1, pose = "stand", t = 0, flip = false, eye = 1) => {
+    const leg = (lx, a) => `<path d="M${lx} -70 l${Math.sin(a) * 26} 70" stroke="#141226" stroke-width="22" stroke-linecap="round"/>`;
+    const run = pose === "flee" ? t * 18 : 0;
+    let body = `<path d="M-170 -80 Q-150 -170 -40 -160 Q60 -175 120 -140 L170 -190 L190 -160 L200 -200 L215 -150 Q260 -130 270 -100 L230 -90 Q200 -70 150 -80 Q90 -60 -60 -60 Q-140 -50 -170 -80 Z" fill="#141226" stroke="#2E2B52" stroke-width="5"/>` +
+      `<path d="M-170 -90 Q-240 -130 -260 -60 Q-220 -90 -175 -70 Z" fill="#141226"/>` +
+      leg(-120, run) + leg(-70, -run) + leg(90, run + 1) + leg(140, -run - 1) +
+      `<g opacity="${eye}">` + W.glow(205, -140, 30, "#FF4D6D", 0.7) + `<path d="M196 -146 L222 -140 L198 -132 Z" fill="#FF4D6D"/></g>`;
+    let rot = pose === "slip" ? 28 + 6 * Math.sin(t * 20) : 0;
+    return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${rot})">${body}</g>`;
+  };
+  // 얼음판: 반투명 타원 + 빛 반사
+  W.icePatch = (x, y, w, k = 1) => k <= 0 ? "" : `<g opacity="${k}"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.18}" fill="#BFE8FF" stroke="#E6F7FF" stroke-width="6"/>` +
+    `<path d="M${x - w * 0.6} ${y - 6} l${w * 0.3} -10 M${x + w * 0.1} ${y + 8} l${w * 0.35} -12" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>` + W.glow(x, y, w * 0.7, "#BFE8FF", 0.35) + `</g>`;
+  // 음파 고리(입 쪽에서 퍼짐)
+  W.soundWaves = (x, y, t, k = 1, n = 5) => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const ph = (t * 1.6 + i / n) % 1, r = 60 + ph * 520;
+      s += `<path d="M${x + r * 0.2} ${y - r * 0.9} A${r} ${r} 0 0 1 ${x + r * 0.2} ${y + r * 0.9}" fill="none" stroke="#FFE9A8" stroke-width="${14 * (1 - ph) + 3}" stroke-linecap="round" opacity="${(k * (1 - ph)).toFixed(2)}"/>`;
+    }
+    return s;
+  };
+  // 주문 배지: 둥근 판 + 숫자 + 이름(금색 글자)
+  W.spellBadge = (x, y, n, label, on = 1, color = "#B9A9F5") => `<g opacity="${on}">` + W.glow(x, y, 90, color, 0.4 * on) +
+    `<circle cx="${x}" cy="${y}" r="62" fill="#2A2558" stroke="${color}" stroke-width="8"/>` +
+    W.text(x, y + 24, String(n), 70, P.gold, { sw: 10 }) + W.text(x, y + 120, label, 44, P.white, { sw: 8 }) + `</g>`;
+})(typeof window !== "undefined" ? window : globalThis);

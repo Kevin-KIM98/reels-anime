@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S01 | Hook — 새벽 들판, 양반다리로 앉은 대마법사(미디엄 1.6). 처음 2.6초 위쪽은 제목 띠 자리.
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.field2(t, 0, { top: "#14133A", mid: "#3A2F6E", bottom: "#B5728A" });
+  s += W.glow(820, 560, 70, "#FFF3C4", 0.6) + `<circle cx="820" cy="560" r="34" fill="#FFF3C4"/><circle cx="836" cy="550" r="30" fill="#2A2558"/>`;
+  s += `<ellipse cx="540" cy="1150" rx="230" ry="44" fill="#B9A9F5" opacity="0.18" filter="url(#blur18)"/>`;
+  s += Adam.shadow({ pose: "sit", x: 540, y: 1150, scale: 1.6 });
+  s += Adam.svg({ expression: t < 2.2 ? "neutral" : "smug", pose: "sit", p: t * 0.2, mouth: W.lip(null), x: 540, y: 1150, scale: 1.6 });
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1.0 + 0.04 * W.easeInOut(W.seg(t, 0, d)), 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

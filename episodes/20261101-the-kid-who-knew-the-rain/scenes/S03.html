@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S03 | Shout — 마을 광장, 나무 상자 위에서 손을 흔들며 외치는 Adam(미디엄 1.6). 마을 사람 뒷모습.
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.village(t);
+  s += W.villagerBack(170, 1840, 0.8, "#6B8F5A", "#5A3D2B", 0, t, 1) + W.villagerBack(890, 1860, 0.85, "#A0645A", "#3A2E3F", 0, t, 0)   // 머리가 자막 띠 아래;
+  s += `<rect x="370" y="1040" width="300" height="130" rx="8" fill="#A9805C" stroke="#22223B" stroke-width="9"/><path d="M370 1105 h300 M470 1040 v130 M570 1040 v130" stroke="#8C6A50" stroke-width="6"/>`;
+  s += Adam.shadow({ x: 520, y: 1040, scale: 1.6 });
+  s += Adam.svg({ expression: "angry", pose: "wave", p: (t * 1.2) % 1, mouth: W.lip(null), x: 520, y: 1040, scale: 1.6 });
+  s += W.textGlow(850, 470, "!", 150, W.P.white, { glow: 0.5, opacity: W.seg(t, 0.2, 0.4) });
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.0 + 0.03 * W.seg(t, 0, d), 540, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

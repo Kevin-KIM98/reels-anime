@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S07 | Secret — 집 문 앞, 옥수수 바구니와 'THANKS, KID' 쪽지. 문을 연 Adam(미디엄 1.6).
+window.seek = (t) => {
+  const d = W.ctx().dur, k = W.easeOut(W.seg(t, 0, 0.5));
+  let s = W.defs2() + W.cottageDoor(t);
+  s += Adam.shadow({ x: 330, y: 1160, scale: 1.6 }) + Adam.svg({ expression: t < 1.0 ? "surprised" : "sparkle", pose: "look", p: 0.25, mouth: W.lip(null), x: 330, y: 1160, scale: 1.6 });
+  s += W.cornBasket(700, 1150, 1.15, "THANKS, KID");
+  s += W.sparks(t, 700, 1100, 8, 140, "#FFE9A8");
+  s += W.vignette(0.5);
+  W.stage(W.camera(s, 1.04 - 0.04 * k, 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

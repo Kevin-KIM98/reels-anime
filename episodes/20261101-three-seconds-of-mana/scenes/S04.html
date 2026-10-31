@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S04 | Faint — "셋" 하고 옆으로 쿵. 몸이 발 쪽을 축으로 90도 쓰러지고, 어지럼 별, 끝에 암전.
+window.seek = (t) => {
+  const d = W.ctx().dur, f = W.easeIn(W.seg(t, 0.55, 1.05)), shake = t > 1.05 ? Math.sin(t * 80) * 12 * Math.max(0, 1 - (t - 1.05) / 0.3) : 0;
+  let s = W.defs2() + W.field2(t, 0, { top: "#1D1B4A", mid: "#5A4A8E", bottom: "#D48A8E" });
+  s += `<g transform="translate(560 860) scale(${W.pop(W.seg(t, 0.05, 0.35))}) translate(-560 -860)">` + W.textGlow(860, 480, "3", 170, W.P.white, { glow: 0.6 }) + `</g>`;
+  // 오른쪽으로 쿵(+90도, 발 쪽 축). 와이드 1.2라 누워도 머리가 x 820 안쪽
+  s += Adam.shadow({ pose: "sit", x: 400 + 120 * f, y: 1150, scale: 1.2 + 0.5 * f });
+  s += `<g transform="translate(250 1150) rotate(${90 * f}) translate(-250 -1150)">` + Adam.svg({ expression: f > 0.5 ? "embarrassed" : "surprised", pose: "sit", p: 0.1, mouth: W.lip(null), x: 250, y: 1150, scale: 1.2 }) + `</g>`;
+  if (t > 1.05) s += W.dizzy(560, 1010, 110, t);
+  s += `<rect width="1080" height="1920" fill="#000" opacity="${(0.92 * W.seg(t, d - 0.45, d)).toFixed(3)}"/>`;
+  W.stage(W.camera(s, 1.0, 540, 960, shake, 0));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "28.97s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.6 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "9 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 23.67s vs audio 23.67s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 930"
+    }
+  ],
+  "manual": [
+    {
+      "check": "selfcheck_auto",
+      "pass": true,
+      "detail": "selfcheck.py 자동 항목 9개 통과. WARN 립싱크 S06·S07: S06 은 숨을 크게 들이쉬며 입을 벌림(0.6초 뒤 mouth 2 고정, 그 전은 W.lip), S07 은 포효하느라 입을 크게 벌린 채(mouth 2) — 의도"
+    },
+    {
+      "check": "representative_frames",
+      "pass": true,
+      "detail": "selfcheck-grid 확인: 잘림 없음(S03 배지는 모자 위 줄로, S06 배지는 줌인 때 사라지게 수정), 캐릭터 v2 시트와 일치, 깨짐 없음"
+    },
+    {
+      "check": "safe_area_bands",
+      "pass": true,
+      "detail": "ROAR! x 312~894, 배지 x 820(오른쪽 15% 밖), 제목·예고 띠 겹침 없음, 자막 띠에 몸 겹침 없음"
+    },
+    {
+      "check": "twist",
+      "pass": true,
+      "detail": "반전 S07(57%): ROAR! 글자와 음파(반경 최대 580px)가 화면 높이 15% 이상, 직전 S06 HOLD 0.5 입 쪽 줌인, 직후 HOLD 0.4"
+    },
+    {
+      "check": "no_new_character",
+      "pass": true,
+      "detail": "늑대는 붉은 눈 실루엣 소품(world.js wolf), 시트 불필요"
+    },
+    {
+      "check": "wall_date",
+      "pass": true,
+      "detail": "지침 8: 3,646 DAYS 갈색·y 390·눈금 4묶음, 배경 room2, 줌 없음"
+    },
+    {
+      "check": "subtitle_korean",
+      "pass": true,
+      "detail": "맞춤법·반말 통일"
+    },
+    {
+      "check": "topic_overlap_14d",
+      "pass": true,
+      "detail": "1~4화와 주제·훅·배경 다름(밤 숲·늑대는 처음)"
+    },
+    {
+      "note": "발음 확인: 'dragon's roar', '3,646'."
+    }
+  ]
+}

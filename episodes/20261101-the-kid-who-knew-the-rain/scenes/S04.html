@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S04 | Laugh — 광장 근접: 마을 사람 셋이 웃으며 들썩, 'HA HA'. 상자 위 Adam 은 당황(와이드 1.2, 뒤쪽).
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.village(t, { top: "#E8955A" });
+  s += `<rect x="430" y="1000" width="220" height="96" rx="8" fill="#A9805C" stroke="#22223B" stroke-width="8"/>`;
+  s += Adam.shadow({ x: 540, y: 1000, scale: 1.2 }) + Adam.svg({ expression: "embarrassed", pose: "stand", mouth: W.lip(null), x: 540, y: 1000, scale: 1.2 });
+  s += W.villagerBack(220, 1880, 1.0, "#6B8F5A", "#5A3D2B", 1, t, 1) + W.villagerBack(850, 1890, 0.98, "#A0645A", "#3A2E3F", 1, t + 0.3, 0) + W.villagerBack(540, 1930, 0.95, "#5A7AA0", "#7A5230", 1, t + 0.6, 0)   // 머리가 자막 띠 아래;
+  const k = W.pop(W.seg(t, 0.2, 0.5));
+  s += `<g transform="translate(260 420) scale(${k}) rotate(-8) translate(-260 -420)">` + W.textGlow(260, 420, "HA HA", 96, W.P.white, { glow: 0.4 }) + `</g>`;
+  s += `<g transform="translate(800 520) scale(${W.pop(W.seg(t, 0.5, 0.8))}) rotate(8) translate(-800 -520)">` + W.textGlow(800, 520, "HA!", 84, W.P.gold, { glow: 0.4 }) + `</g>`;
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.0, 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

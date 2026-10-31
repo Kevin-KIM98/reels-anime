@@ -57,6 +57,15 @@ def main(ep):
     a("vo_12_words", not long_vo, "; ".join(long_vo) or f"{len(vo)}문장 모두 12단어 이하")
     bad_ko = [f"{s}: {ln!r}" for s, ls in ko for ln in ls if len(ln) > 16] + [f"{s}: {len(ls)}줄" for s, ls in ko if len(ls) > 2]
     a("ko_lines", not bad_ko, "; ".join(bad_ko) or "한 줄 16자·2줄 이하")
+    # 영어 자막 줄 폭(2026-11-01): 자막 가운데 x 470, 36px → 폭 880px 넘으면 왼쪽이 잘리거나 오른쪽 안전 영역(x>918)에 걸린다
+    try:
+        from PIL import ImageFont
+        fnt = ImageFont.truetype(str(FONT), 36)
+        width = lambda txt: fnt.getlength(txt)
+    except Exception:
+        width = lambda txt: len(txt) * 17.5
+    wide = [f"{s}: {width(t):.0f}px" for s, t in vo if width(t) > 880]
+    a("en_line_width", not wide, "; ".join(wide) or "영어 자막 줄 모두 880px 이하")
 
     cap_path = ep / "caption.txt"
     cap = cap_path.read_text(encoding="utf-8").strip() if cap_path.exists() else ""
@@ -88,7 +97,7 @@ def main(ep):
     silence = total - audio
     scenes = subs["scenes"]
     ids = [s["id"] for s in scenes]
-    twist = next((scenes[ids.index(s) + 1] for s in ids[:-1] if holds.get(s, 0) > 0), None)
+    twist = next((scenes[ids.index(s) + 1] for s in ids[:-1] if holds.get(s, 0) >= 0.5), None)   # 반전 직전 정지는 0.5초 이상(짧은 쉼표용 HOLD 와 구별)
     scales, mute = set(), []
     for sc in scenes:
         src = (ep / "scenes" / f"{sc['id']}.html").read_text(encoding="utf-8")
