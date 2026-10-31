@@ -12,3 +12,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
     stream|codec_name=h264|codec_type=video|duration=29.600000
     stream|codec_name=aac|codec_type=audio|sample_rate=48000|channels=2|duration=29.716042
     mean_volume: -17.5 dB / max_volume: -3.8 dB
+- 2026-11-01 00:41 · 20261031-zero-points-grand-mage · https://www.instagram.com/reel/DfKgI8_Epxk/
