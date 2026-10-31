@@ -18,7 +18,7 @@
 4. **장면·렌더**: `characters/` 코드만 불러 쓴다(셀 셰이딩 `shade` 기본 켜짐 2026-10-30, 캐릭터 v2 2026-10-31 영주 승인: Adam 표정 10·동작 13, 팔굽혀펴기는 `pose: "pushup"` 옆모습). 배경·빛·글자는 `world.js` v2 도우미(`defs2`·`field2`·`room2`·`glow`·`textGlow`·`vignette`, improvements 7번)를 쓴다. 장면은 `window.seek(t)`만 내보내고 시계·난수·CSS 자동 애니메이션 금지. 자막은 `pipeline/subtitle_layer.js`가 그린다. 편마다 `episodes/<id>/episode.json`(`{"season": S, "number": N, "title": "영어 제목", "next": "다음 편 영어 제목"}`)을 두면 처음 2.6초 동안 `SEASON S · EP.N` + 영어 제목 띠가 훅 위에 겹치고(2화부터, 2026-10-30 영주 승인, 한글 제목 없음), `next`가 있으면 끝 1초에 `NEXT · EP.N+1` 예고 띠가 뜬다(마지막 문장에 `HOLD: 1.0`). 1080×1920, 30fps, H.264+AAC, -14 LUFS, `-preset veryfast`.
 5. **자체 점검** (2026-10-31 영주 결정: 승인 절차 없이 자동 게시, 이 점검이 유일한 관문): `pipeline/qa.py` → `pipeline/selfcheck.py`(자동 항목 통과 필수, WARN 은 고치거나 이유 기록) → `frames/selfcheck-grid.png`를 직접 열어 작업지시서 7장 **자체 점검 체크리스트**(잘림·안전 영역·띠 겹침·캐릭터 시트 일치·그림 깨짐·동작이 읽히는지·립싱크·반전 크기·자막 맞춤법·14일 중복)를 항목별로 `qa.json` manual 에 기록. 미리보기 단계 수정은 제한 없음, 최종 렌더 후 재렌더는 1회, 또 실패하면 게시하지 않고 보고.
 6. **자동 승인·보고** (2026-10-31 영주 결정: 모든 영상 승인 절차 없음): 5번 자체 점검을 모두 통과하면 사람 승인을 기다리지 않고 대장 상태를 '승인'(`approved_by: auto-qa`, `approved_at` KST)으로 바꾸고 main에 반영한다. 영주에게는 `final.mp4`, `cover.jpg`, 캡션(영어 훅 1줄 + 한국어 1줄 + 질문 1줄 + 해시태그 5개 이하), 자체 점검 요약, 발음 확인 단어를 보고만 한다.
-7. **게시**: 매일 21:00 KST `ig-post.yml`이 '승인' 중 가장 오래된 1편을 instagram-graph-publish 스킬 방식으로 게시한다. 영주가 게시 전에 멈추라고 하면 그 편을 '보류'로 바꾼다.
+7. **게시**: 매일 21:00 KST `ig-post.yml`이 '승인' 중 가장 오래된 1편을 instagram-graph-publish 스킬 방식으로 게시한다. GitHub 예약 실행이 빠질 때를 대비해 예약 작업 'reels-anime 게시 보조 점검'(21:13·22:13)이 미게시면 `ig-post.yml`을 id 없이 실행한다(하루 1편 = 최근 16시간 기준, 2026-11-01). 영주가 게시 전에 멈추라고 하면 그 편을 '보류'로 바꾼다.
 
 ## 반드시 지킬 것
 
