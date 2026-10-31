@@ -39,7 +39,7 @@ python3 <skill>/scripts/new_channel.py <repo-dir> --stage-host <공개 호스트
 
 ## 3. 캐릭터
 
-`references/characters.md`대로 메인 캐릭터 모듈과 시트 PNG를 만들어 사용자 승인을 받는다. 조연은 시즌 문서에 '필요'로 적어 두고 등장 편 전에 미리 만들어 승인받는다.
+`references/characters.md`(계약)와 `references/visual-style.md`(그리는 기준, 8장 '새 장르 적용 순서')대로 메인 캐릭터 모듈과 시트 PNG를 만들어 사용자 승인을 받는다. 처음엔 `assets/characters/lina.example.js`(외곽선 필터 방식)를 복사해 고치는 것이 가장 빠르고, `scripts/pose_grid.js`로 격자를 먼저 본다. 조연은 시즌 문서에 '필요'로 적어 두고 등장 편 전에 미리 만들어 승인받는다.
 
 ## 4. 시즌 문서
 
