@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S01 | Hook — 노을 진 황금 옥수수밭(와이드 1.2). 위쪽은 제목 띠 자리.
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.field2(t, 0.35, { top: "#F2A65A", mid: "#FFC98A", bottom: "#FFE9C0", hill: "#7A8F4A" });
+  s += W.glow(820, 760, 260, "#FFF3C4", 0.6) + `<circle cx="820" cy="800" r="90" fill="#FFE9A8" opacity="0.9"/>`;
+  s += W.house(80, 1000, 150, "#E3C9A8", "#A0522D") + W.house(820, 990, 130, "#D9C3A0", "#7A5230");
+  s += W.cornField(t, 1100);
+  s += Adam.shadow({ x: 540, y: 1150, scale: 1.2 });
+  s += Adam.svg({ expression: t < 2.0 ? "determined" : "surprised", pose: "look", p: W.seg(t, 0, d), mouth: W.lip(null), x: 540, y: 1150, scale: 1.2 });
+  s += W.cornField(t + 3, 1720, 0, { dark: 1 });   // 앞줄 옥수수는 자막 띠 아래
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.0 + 0.05 * W.easeInOut(W.seg(t, 0, d)), 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -53,5 +53,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-01T00:54+09:00",
     "qa_passed_at": "2026-11-01"
+  },
+  {
+    "id": "20261101-the-kid-who-knew-the-rain",
+    "title": "The Kid Who Knew the Rain",
+    "status": "승인",
+    "created_at": "2026-11-01",
+    "caption": "I warned them about the storm. They laughed.\n폭풍을 알렸더니 다들 웃었다. 그런데.\n말 안 해도 믿어준 사람, 있어?",
+    "hashtags": "#시골마을 #수확",
+    "files": [
+      "episodes/20261101-the-kid-who-knew-the-rain/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-01T01:01+09:00",
+    "qa_passed_at": "2026-11-01"
   }
 ]

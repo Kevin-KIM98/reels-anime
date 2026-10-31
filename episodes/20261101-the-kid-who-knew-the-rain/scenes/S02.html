@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S02 | Memory — 전생: 물에 잠긴 밭, 쓰러진 옥수수, 잿빛 비.
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2() + W.sky("mem", "#2A2840", "#5A5878");
+  s += `<path d="M0 980 Q300 930 600 970 T1080 950 V1920 H0 Z" fill="#3E3A5A"/>`;
+  s += `<rect x="0" y="1060" width="1080" height="860" fill="#5E7A9A" opacity="0.85"/>`;
+  for (let i = 0; i < 8; i++) { const x = 60 + i * 135; s += `<path d="M${x} 1120 q60 -20 120 30" fill="none" stroke="#22223B" stroke-width="12" stroke-linecap="round"/><path d="M${x} 1120 q60 -20 120 30" fill="none" stroke="#5A6A4A" stroke-width="6" stroke-linecap="round"/>`; }
+  for (let y = 1100; y < 1500; y += 70) s += `<path d="M${(y * 3) % 200} ${y} q60 -10 120 0 t120 0" fill="none" stroke="#9AB8D8" stroke-width="5" opacity="0.6"/>`;
+  s += W.rain(t, 0.7, "#C8D4E8");
+  s += `<rect width="1080" height="1920" fill="#4A3A6A" opacity="0.18"/>` + W.vignette(1);
+  W.stage(W.camera(s, 1.05 - 0.05 * W.seg(t, 0, d), 540, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

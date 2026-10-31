@@ -410,3 +410,104 @@
     `<path d="M0 0 L0 ${-r * 0.7}" stroke="#E85D75" stroke-width="10" stroke-linecap="round" transform="rotate(18)"/><circle r="12" fill="${C.line}"/></g>` +
     W.textGlow(x, y + r + 130, label, 120, P.gold, { glow: 0.7 * k, opacity: k });
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 4화 소품 (마을·수확·폭풍): 옥수수밭·마을 집·마을 사람 뒷모습(시트 불필요)·비·번개·오두막 문·옥수수 바구니. 순수 함수. defs2() 필요. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  // 옥수수 한 대: 줄기·잎·옥수수. h = 높이, cob 0~1(열매 보임)
+  const stalk = (x, y, h, sway, cob = 1, dark = 0) => {
+    const g = dark ? "#3E6B3A" : "#5E9A4A", g2 = dark ? "#2F5230" : "#4A8A3E", top = y - h, bx = x + sway;
+    let s = `<path d="M${x} ${y} Q${x + sway * 0.4} ${y - h * 0.5} ${bx} ${top}" fill="none" stroke="${C.line}" stroke-width="13" stroke-linecap="round"/>` +
+      `<path d="M${x} ${y} Q${x + sway * 0.4} ${y - h * 0.5} ${bx} ${top}" fill="none" stroke="${g}" stroke-width="7" stroke-linecap="round"/>`;
+    [[0.35, -1], [0.55, 1], [0.75, -1]].forEach(([k, sd]) => {
+      const lx = x + sway * k * 0.6, ly = y - h * k;
+      s += `<path d="M${lx} ${ly} q${sd * 40} ${-20} ${sd * 70} ${10}" fill="none" stroke="${C.line}" stroke-width="11" stroke-linecap="round"/><path d="M${lx} ${ly} q${sd * 40} ${-20} ${sd * 70} ${10}" fill="none" stroke="${g2}" stroke-width="5" stroke-linecap="round"/>`;
+    });
+    if (cob > 0) { const cx = x + sway * 0.55 + 14, cy = y - h * 0.62; s += `<ellipse cx="${cx}" cy="${cy}" rx="11" ry="24" fill="${P.gold}" stroke="${C.line}" stroke-width="5" opacity="${cob}"/><path d="M${cx - 12} ${cy + 18} q-6 -20 2 -36" fill="none" stroke="${g2}" stroke-width="6" stroke-linecap="round" opacity="${cob}"/>`; }
+    return s;
+  };
+  // 옥수수밭 줄(앞·뒤 2겹). harvested=1 이면 그루터기만
+  W.cornField = (t, y0 = 1110, harvested = 0, o = {}) => {
+    let s = "";
+    for (let row = 0; row < 2; row++) {
+      const y = y0 + row * 70, h = row ? 260 : 200, sc = row ? 1 : 0.8;
+      for (let i = 0; i < 9; i++) {
+        const x = 40 + i * 125 + (row ? 60 : 0), sway = 14 * Math.sin(t * 1.6 + i * 0.9 + row) * (o.wind || 1);
+        if (harvested) s += `<path d="M${x - 10} ${y} l6 -26 l6 26 M${x + 4} ${y} l8 -18" stroke="#8C6A3A" stroke-width="7" stroke-linecap="round"/>`;
+        else s += `<g transform="translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})">` + stalk(x, y, h, sway, 1, o.dark ? 1 : 0) + `</g>`;
+      }
+    }
+    return s;
+  };
+  // 시골 집 한 채(벽·지붕·창·굴뚝). w = 폭
+  W.house = (x, y, w = 220, wall = "#E3C9A8", roof = "#A0522D", lit = 0) => {
+    const h = w * 0.7;
+    return `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${wall}" stroke="${C.line}" stroke-width="8"/>` +
+      `<path d="M${x - 24} ${y - h} L${x + w / 2} ${y - h - w * 0.45} L${x + w + 24} ${y - h} Z" fill="${roof}" stroke="${C.line}" stroke-width="8" stroke-linejoin="round"/>` +
+      `<rect x="${x + w * 0.66}" y="${y - h - w * 0.42}" width="${w * 0.12}" height="${w * 0.26}" fill="#8C6A50" stroke="${C.line}" stroke-width="6"/>` +
+      `<rect x="${x + w * 0.14}" y="${y - h * 0.72}" width="${w * 0.24}" height="${w * 0.22}" fill="${lit ? "#FFD166" : "#5E54A8"}" stroke="${C.line}" stroke-width="6"/>` +
+      `<rect x="${x + w * 0.56}" y="${y - h * 0.62}" width="${w * 0.26}" height="${h * 0.62}" rx="6" fill="#8C5A3C" stroke="${C.line}" stroke-width="6"/>`;
+  };
+  // 마을 광장: 하늘(노을/낮) + 집 4채 + 흙바닥 + 우물
+  W.village = (t, o = {}) => {
+    let s = W.sky("vsky", o.top || "#F2A65A", o.bottom || "#FFE3B0");
+    s += W.glow(820, 520, 220, "#FFF3C4", 0.5);
+    s += `<path d="M0 900 Q270 840 540 880 T1080 860 V1920 H0 Z" fill="#B9A07A"/>`;
+    s += W.house(30, 1060, 230, "#E3C9A8", "#A0522D", o.lit) + W.house(300, 1020, 200, "#D9C3A0", "#7A5230", o.lit) + W.house(560, 1050, 240, "#E8D2B0", "#8C3A2D", o.lit) + W.house(840, 1030, 200, "#DCC4A2", "#6B4A3A", o.lit);
+    s += `<rect x="0" y="1060" width="1080" height="860" fill="#C9A87A"/><line x1="0" y1="1060" x2="1080" y2="1060" stroke="${C.line}" stroke-width="8"/>`;
+    for (let y = 1140; y < 1920; y += 110) s += `<path d="M0 ${y} Q540 ${y - 20} 1080 ${y}" fill="none" stroke="#B08D6A" stroke-width="5" opacity="0.7"/>`;
+    return s;
+  };
+  // 마을 사람 뒷모습(얼굴 없음): 어른 실루엣. laugh 0~1 이면 어깨가 들썩. hat = 밀짚모자
+  W.villagerBack = (x, y, s = 1, body = "#6B8F5A", hair = "#5A3D2B", laugh = 0, t = 0, hat = 0) => {
+    const b = laugh ? Math.abs(Math.sin(t * 14)) * 10 * laugh : 0;
+    let g = `<g transform="translate(${x} ${y}) scale(${s})">` +
+      `<rect x="-30" y="-120" width="26" height="120" rx="10" fill="#3A3A5C" stroke="${C.line}" stroke-width="8"/><rect x="4" y="-120" width="26" height="120" rx="10" fill="#3A3A5C" stroke="${C.line}" stroke-width="8"/>` +
+      `<g transform="translate(0 ${-b})"><path d="M-74 -120 L74 -120 L62 -300 Q0 -318 -62 -300 Z" fill="${body}" stroke="${C.line}" stroke-width="9" stroke-linejoin="round"/>` +
+      `<path d="M-62 -290 L-92 -150 M62 -290 L92 -150" stroke="${C.line}" stroke-width="30" stroke-linecap="round"/><path d="M-62 -290 L-92 -150 M62 -290 L92 -150" stroke="${body}" stroke-width="16" stroke-linecap="round"/>` +
+      `<circle cx="0" cy="-366" r="62" fill="#F2D2B6" stroke="${C.line}" stroke-width="9"/><path d="M-64 -366 C-70 -446 70 -446 64 -366 Q40 -350 0 -356 Q-40 -350 -64 -366 Z" fill="${hair}" stroke="${C.line}" stroke-width="9"/>`;
+    if (hat) g += `<ellipse cx="0" cy="-404" rx="104" ry="20" fill="#E8C66A" stroke="${C.line}" stroke-width="8"/><path d="M-52 -406 Q-48 -460 0 -462 Q48 -460 52 -406 Z" fill="#E8C66A" stroke="${C.line}" stroke-width="8"/>`;
+    return g + `</g></g>`;
+  };
+  // 비: 기울어진 빗줄기(결정적). k = 세기
+  W.rain = (t, k = 1, color = "#B9D6FF") => {
+    let s = "";
+    for (let i = 0; i < 90; i++) {
+      const x = (i * 137.5) % 1180 - 50, y = ((i * 211 + t * 1700) % 2100) - 100;
+      s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - 22).toFixed(0)}" y2="${(y + 70).toFixed(0)}" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity="${(0.55 * k).toFixed(2)}"/>`;
+    }
+    return s;
+  };
+  // 번개: 지그재그 + 하늘 번쩍. k 0~1
+  W.lightning = (x, y, k = 1) => k <= 0 ? "" :
+    `<rect width="1080" height="1920" fill="#E6ECFF" opacity="${(0.35 * k).toFixed(2)}"/>` +
+    `<path d="M${x} ${y} l-60 160 l70 -10 l-80 220 l150 -260 l-70 10 l60 -120 Z" fill="#FFF8DC" stroke="${C.line}" stroke-width="6" opacity="${k}"/>` + W.glow(x, y + 180, 220, "#E6ECFF", 0.6 * k);
+  // 오두막 문 앞: 나무 벽 + 문 + 계단
+  W.cottageDoor = (t, o = {}) => {
+    let s = W.sky("dsky", "#BFE3FF", "#FFF3DC") + `<rect x="0" y="0" width="1080" height="1150" fill="url(#wood2)"/>`;
+    s += `<rect x="290" y="420" width="420" height="730" rx="14" fill="#8C5A3C" stroke="${C.line}" stroke-width="12"/>`;
+    s += `<path d="M330 460 V1110 M430 460 V1110 M530 460 V1110 M630 460 V1110" stroke="#6E4630" stroke-width="6"/><circle cx="660" cy="800" r="16" fill="${P.gold}" stroke="${C.line}" stroke-width="6"/>`;
+    s += `<rect x="250" y="1150" width="500" height="40" rx="6" fill="#A9805C" stroke="${C.line}" stroke-width="8"/><rect x="0" y="1190" width="1080" height="730" fill="#9C8B6A"/><line x1="0" y1="1190" x2="1080" y2="1190" stroke="${C.line}" stroke-width="8"/>`;
+    s += W.glow(900, 300, 260, "#FFF3C4", 0.35);
+    return s;
+  };
+  // 옥수수 바구니: 엮은 바구니 + 옥수수 여러 개 + 선택 쪽지
+  W.cornBasket = (x, y, sc = 1, note = "") => {
+    let s = `<g transform="translate(${x} ${y}) scale(${sc})">`;
+    [[-60, -150, -18], [-10, -170, 6], [44, -150, 22], [-34, -120, -8], [24, -122, 12]].forEach(([cx, cy, r]) => {
+      s += `<g transform="rotate(${r} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="26" ry="62" fill="${P.gold}" stroke="${C.line}" stroke-width="7"/>` +
+        `<path d="M${cx - 18} ${cy - 30} h36 M${cx - 22} ${cy} h44 M${cx - 18} ${cy + 30} h36" stroke="#E0A93A" stroke-width="5"/>` +
+        `<path d="M${cx - 30} ${cy + 50} q-14 -50 6 -90 M${cx + 30} ${cy + 50} q14 -50 -6 -90" fill="none" stroke="#5E9A4A" stroke-width="9" stroke-linecap="round"/></g>`;
+    });
+    s += `<path d="M-130 -110 L130 -110 L104 40 Q0 62 -104 40 Z" fill="#C9A27E" stroke="${C.line}" stroke-width="10" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 4; i++) s += `<path d="M${-122 + i * 4} ${-80 + i * 34} Q0 ${-66 + i * 34} ${122 - i * 4} ${-80 + i * 34}" fill="none" stroke="#A9805C" stroke-width="6"/>`;
+    s += `<path d="M-120 -110 Q0 -230 120 -110" fill="none" stroke="${C.line}" stroke-width="18" stroke-linecap="round"/><path d="M-120 -110 Q0 -230 120 -110" fill="none" stroke="#A9805C" stroke-width="9" stroke-linecap="round"/>`;
+    if (note) s += `<g transform="translate(70 -40) rotate(-8)"><rect x="0" y="-36" width="200" height="72" rx="6" fill="#FFF8E7" stroke="${C.line}" stroke-width="6"/><text x="100" y="12" font-family="Pretendard" font-weight="800" font-size="30" fill="${C.line}" text-anchor="middle">${note}</text></g>`;
+    return s + `</g>`;
+  };
+  // 거둔 옥수수 더미(천 덮개)
+  W.cornStack = (x, y, sc = 1) => `<g transform="translate(${x} ${y}) scale(${sc})">` +
+    `<path d="M-160 0 Q-150 -170 0 -200 Q150 -170 160 0 Z" fill="${P.gold}" stroke="${C.line}" stroke-width="10"/>` +
+    [-110, -55, 0, 55, 110].map((cx, i) => `<ellipse cx="${cx}" cy="${-60 - (i % 2) * 50}" rx="22" ry="48" transform="rotate(${(i - 2) * 12} ${cx} ${-60 - (i % 2) * 50})" fill="#FFD166" stroke="${C.line}" stroke-width="6"/>`).join("") +
+    `<path d="M-170 -60 Q0 -150 170 -60 L170 0 L-170 0 Z" fill="#B08D6A" stroke="${C.line}" stroke-width="10" opacity="0.92"/><path d="M-150 -40 h300" stroke="#8C6A50" stroke-width="6"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);
