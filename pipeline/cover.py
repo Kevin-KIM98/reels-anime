@@ -1,7 +1,8 @@
 """시리즈 커버(out/cover.jpg) — 2026-11-01 영주 승인. 6화부터 게시 때 cover_url 로 함께 올린다.
 
 프로필 격자가 몇 화인지 알아볼 수 있도록 모든 편이 같은 틀을 쓴다:
-  맨 위 `SEASON N · <시리즈 label>`(단편은 `POCKET SHORTS · <label>`, 금색) → 노란 `EP.N`(단편 `No.N`) 알약 → 영어 제목(흰 글자, 최대 2줄) + 노란 둥근 테두리.
+  맨 위 `SEASON N · <시리즈 label>`(단편은 `POCKET SHORTS · <label>`, 금색) → 노란 `EP.N`(단편 `No.N`) 알약 → 영어 제목(흰 글자, 최대 2줄) + 둥근 테두리.
+테두리 색은 config/series.json 의 cover_color(2026-11-01 영주 승인: 연재 노랑, Cozy Critters 분홍·Wuxia Tales 빨강·Tiny Fables 초록 — 프로필 격자에서 시리즈 구분).
 인스타 프로필 격자는 세로 영상의 가운데 3:4(1080x1440, y 240~1680)만 보이므로 글자와 테두리는 모두 그 안에 둔다.
 
 장면 고르기: episode.json 에 "cover_at"(초)이 있으면 그 프레임, 없으면 후보 시각 중
@@ -86,7 +87,8 @@ def compose(frame, meta, out):
     d.text((540, TOP + 194), ep, font=f_ep, fill=NAVY, anchor="mm")
     for i, line in enumerate(_wrap(d, meta["title"], f_t, 900)[:2]):
         d.text((540, TOP + 343 + i * 84), line, font=f_t, fill=WHITE, anchor="mm", stroke_width=10, stroke_fill=NAVY)
-    d.rounded_rectangle([20, TOP + 20, 1060, BOT - 20], radius=36, outline=GOLD, width=14)
+    border = sr.get("cover_color", "#FFD166").lstrip("#")
+    d.rounded_rectangle([20, TOP + 20, 1060, BOT - 20], radius=36, outline=tuple(int(border[i:i + 2], 16) for i in (0, 2, 4)), width=14)
     out.parent.mkdir(parents=True, exist_ok=True)
     im.convert("RGB").save(out, quality=92)
 
