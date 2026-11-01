@@ -23,4 +23,4 @@
 | --- | --- | --- | --- |
 | Cozy Critters | `docs/shorts/cozy-critters.md` | 귀여운 동물 일상, 소소한 반전 개그·뭉클함 | 제작 중 |
 | Wuxia Tales | `docs/shorts/wuxia-tales.md` | 무협·동양 판타지, 허를 찌르는 고수 반전 | 제작 중 |
-| Tiny Fables | `docs/shorts/tiny-fables.md` | 교훈 우화 코미디(토끼·거북이·다람쥐, '푹신' 그림체) | 초안 — 계획·시트 승인 대기 |
+| Tiny Fables | `docs/shorts/tiny-fables.md` | 교훈 우화 코미디(토끼·거북이·다람쥐, '푹신' 그림체) | 계획 승인, 시트 확인 대기 |
