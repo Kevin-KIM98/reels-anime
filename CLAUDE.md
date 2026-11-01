@@ -11,7 +11,7 @@
 
 ## 제작 순서 (작업지시서 4~8장)
 
-1. **아이디어**: 연재(night 레인)는 시즌제로 간다. 단편(noon 레인)은 `docs/shorts/README.md` 규칙대로 `config/series.json` 에서 `status: active` 인 단편 시리즈 중 `anthology_order` 로 직전 단편의 다음 시리즈의 아이디어 목록 '예정' 가장 앞 편을 만든다(`episode.json` 에 `series`·`lesson`, 교훈+코미디 공식과 끝 2.4초 TODAY'S LESSON 카드, 2026-11-01). `docs/season-1.md`에서 상태 '예정'인 가장 앞 편을 만든다(다 끝나면 `docs/season-2.md`, 그다음 `docs/season-3.md`·`docs/season-4.md` 순, 승인된 시즌 문서만 쓴다)(유형·반전·떡밥 유지, 새 캐릭터는 시트 승인 후에만). `ideas/inbox.md`에 영주 아이디어가 있으면 그 편 대본에 녹이거나 영주에게 끼워 넣을지 묻는다. 웹 검색(최근 7일)·`data/insights.csv`는 훅·연출 참고용. 브리프는 `episodes/<YYYYMMDD-slug>/brief.md`.
+1. **아이디어**: 연재(night 레인)는 시즌제로 간다. 단편(noon 레인)은 `docs/shorts/README.md` 규칙대로 `config/series.json` 에서 `status: active` 인 단편 시리즈 중 `anthology_order` 로 직전 단편의 다음 시리즈의 아이디어 목록 '예정' 가장 앞 편을 만든다(`episode.json` 에 `series`·`lesson`, 교훈+코미디 공식과 끝 2.4초 TODAY'S LESSON 카드, 2026-11-01). `docs/season-1.md`에서 상태 '예정'인 가장 앞 편을 만든다(다 끝나면 `docs/season-2.md`, 그다음 `docs/season-3.md`·`docs/season-4.md` 순, 승인된 시즌 문서만 쓴다)(유형·반전·떡밥 유지, 새 인물·동물이 필요하면 승인 없이 코드·시트를 자동 생성해 바로 쓰고 자동 게시, 2026-11-01 영주 결정). `ideas/inbox.md`에 영주 아이디어가 있으면 그 편 대본에 녹이거나 영주에게 끼워 넣을지 묻는다. 웹 검색(최근 7일)·`data/insights.csv`는 훅·연출 참고용. 브리프는 `episodes/<YYYYMMDD-slug>/brief.md`.
    - 제작 전에 `docs/improvements.md`의 '적용 중' 지침을 읽고 따른다(주간 리포트가 찾은 개선점, 2026-10-30 영주 결정).
 2. **대본·자막**: `script.md`에 `## S01 | 장면명` 아래 `VO:`(영어, 12단어 이하) / `KO:`(한글 자막, 한 줄 16자·2줄 이하) 짝으로 쓴다. 맨 위 `LEAD: 0.4`는 첫 문장 앞 무음(그림만), 문장 뒤 `HOLD: 초`는 그 장면 끝 정지.
 3. **음성**: kokoro-narration 스킬, 문장별 파일(`S01-1`…). `manifest.json` 길이로 `subtitles.json`.
