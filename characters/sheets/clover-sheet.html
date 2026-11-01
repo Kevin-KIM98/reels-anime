@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Clover character sheet</title>
+<style>
+  html, body { margin: 0; background: #F7EFE4; }
+  svg { display: block; font-family: "DejaVu Sans", sans-serif; }
+</style>
+</head>
+<body>
+<svg id="sheet" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="../adam.js"></script>
+<script src="../clover.js"></script>
+<script src="../moss.js"></script>
+<script src="../nutmeg.js"></script>
+<script>
+  const P = window.Clover, CL = window.Clover, MO = window.Moss, NU = window.Nutmeg, A = window.Adam, C = P.COLORS;
+  const label = (x, y, text, size = 22, anchor = "middle", fill = C.line) =>
+    `<text x="${x}" y="${y}" font-size="${size}" font-weight="bold" fill="${fill}" text-anchor="${anchor}">${text}</text>`;
+  const crop = (x, y, w, h, vb, inner) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}">${inner}</svg>`;
+  const card = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#FBEBD3" stroke="#E7CFAE" stroke-width="3"/>`;
+  const SUB = "#8E5A2E";
+
+  let s = "";
+  // 왼쪽: 대표 (Meadow Hollow 금빛 오후 톤)
+  s += `<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E2A6"/><stop offset="0.6" stop-color="#E6CF86"/><stop offset="1" stop-color="#C9C27A"/></linearGradient></defs>`;
+  s += `<rect x="30" y="30" width="600" height="1020" rx="28" fill="url(#dawn)"/>`;
+  s += `<rect x="30" y="940" width="600" height="110" fill="#A9A060"/><rect x="30" y="1022" width="600" height="28" fill="#A9A060"/>`;
+  s += P.shadow({ pose: "brag", x: 300, y: 940, scale: 2.3 });
+  s += P.svg({ pose: "brag", p: 0.6, expression: "proud", x: 300, y: 940, scale: 2.3 });
+  s += label(70, 92, "CLOVER", 54, "start", "#FFFFFF");
+  s += label(72, 128, "sandy bunny · fast · loves to brag", 22, "start", "#FFFFFF");
+  s += label(72, 158, "Tiny Fables · one folded ear · clover scarf", 22, "start", "#FFFFFF");
+  s += label(330, 1000, "height ≈ 250u standing, 280u sitting (Adam 470u)", 18, "middle", SUB);
+
+  const RX = 670;
+  s += label(RX, 62, "EXPRESSIONS", 26, "start");
+  const EW = 1220 / P.EXPRESSIONS.length;
+  P.EXPRESSIONS.forEach((e, i) => {
+    const x = RX + i * EW;
+    s += card(x, 78, EW - 10, 300);
+    s += crop(x + 4, 86, EW - 18, 236, "-120 -330 270 300", P.svg({ expression: e, pose: "sit" }));
+    s += label(x + (EW - 10) / 2, 358, e, 19);
+  });
+
+  s += label(RX, 425, "POSES", 26, "start");
+  const poses = [["stand", 0, "neutral"], ["walk", 0.25, "happy"], ["hop", 0.5, "happy"], ["run", 0.2, "surprised"], ["sit", 0, "happy"], ["wave", 0.2, "happy"], ["brag", 0.3, "proud"], ["jump", 0.5, "happy"], ["startle", 0.5, "surprised"], ["loaf", 0.3, "sleepy"]];
+  const PW = 1220 / poses.length;
+  poses.forEach(([name, p, expr], i) => {
+    const x = RX + i * PW;
+    s += card(x, 441, PW - 8, 380);
+    let inner = `<line x1="-260" y1="0" x2="260" y2="0" stroke="#E7CFAE" stroke-width="6"/>` + P.shadow({ pose: name, p });
+    if (name === "enter" || name === "run") inner += `<path d="M-210 -120 h60 M-210 -200 h80 M-210 -280 h50" stroke="#E7CFAE" stroke-width="10" stroke-linecap="round"/>`;
+    inner += P.svg({ pose: name, p, expression: expr });
+    const vb = { hop: "-110 -360 300 390", jump: "-110 -380 260 410", sit: "-100 -320 220 340", wave: "-100 -320 220 340", brag: "-100 -320 220 340", loaf: "-120 -260 260 280" }[name] || "-120 -290 250 310";
+    s += crop(x + 3, 451, PW - 14, 320, vb, inner);
+    s += label(x + (PW - 8) / 2, 800, name === "enter" ? "enter/exit" : name, 18);
+  });
+
+  s += label(RX, 872, "LIP SYNC", 26, "start");
+  [0, 1, 2].forEach((m, i) => {
+    const x = RX + i * 140;
+    s += card(x, 888, 128, 162);
+    s += crop(x + 4, 892, 120, 128, "-90 -250 180 130", P.svg({ mouth: m, pose: "sit" }));
+    s += label(x + 64, 1038, "mouth " + m, 18);
+  });
+
+  const PX = RX + 440;
+  s += label(PX, 872, "PALETTE", 26, "start");
+  [["fur", C.fur], ["belly", C.belly], ["eyes", C.iris], ["nose", C.nose], ["scarf", C.scarf], ["ear", "#F6B8B0"]].forEach(([n, c], i) => {
+    const x = PX + (i % 3) * 130, y = 892 + Math.floor(i / 3) * 80;
+    s += `<rect x="${x}" y="${y}" width="44" height="44" rx="8" fill="${c}" stroke="${C.line}" stroke-width="3"/>`;
+    s += label(x + 52, y + 20, n, 17, "start");
+    s += `<text x="${x + 52}" y="${y + 42}" font-size="15" fill="${SUB}">${c}</text>`;
+  });
+
+  const JX = RX + 850;
+  s += label(JX, 872, "SIZE", 26, "start");
+  s += card(JX, 888, 370, 162);
+  s += crop(JX + 10, 893, 350, 152, "-400 -500 800 530",
+    `<line x1="-400" y1="0" x2="400" y2="0" stroke="#E7CFAE" stroke-width="6"/>` +
+    A.svg({ x: -280, expression: "happy" }) + CL.svg({ x: -60, pose: "sit", expression: "happy" }) + MO.svg({ x: 110, expression: "happy" }) + NU.svg({ x: 300, expression: "happy", flip: true }));
+
+  document.getElementById("sheet").innerHTML = s;
+</script>
+</body>
+</html>
