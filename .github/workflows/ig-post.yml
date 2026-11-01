@@ -83,7 +83,7 @@ jobs:
                 cat /tmp/out; tail -15 /tmp/out > "$Q/$ID.error.txt"; failed=1
                 git checkout -- "$EP" 2>/dev/null || true; continue
               fi
-              git checkout -- "$EP/out/cover.jpg" "$EP/audio/mouth.json" "$EP/qa.json" "$EP/selfcheck.json" 2>/dev/null || true   # 렌더·점검 부산물은 커밋하지 않음
+              git checkout -- "$EP/audio/mouth.json" "$EP/qa.json" "$EP/selfcheck.json" 2>/dev/null || true   # 렌더·점검 부산물은 커밋하지 않음(cover.jpg 는 방금 만든 시리즈 커버를 게시에 쓰고 커밋한다)
             fi
             if python3 tools/ig_publish.py stage "$ID" --ratio "$R" >> /tmp/out 2>&1 && stage_push "$ID"; then
               if python3 tools/ig_publish.py wait "$ID" >> /tmp/out 2>&1 && python3 tools/ig_publish.py post "$ID" --kind "$K" --yes >> /tmp/out 2>&1; then

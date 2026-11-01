@@ -67,8 +67,23 @@ def find(xs, pid):
     sys.exit(f"대장에 id '{pid}' 가 없습니다: {LEDGER}")
 
 
+def ep_line(it):
+    """캡션 첫 줄 회차 표시(2026-11-01 영주 승인, 6화부터): episodes/<id>/episode.json → 'EP.6 · 제목'(시즌 2부터 'S2 EP.1 · 제목')."""
+    if not CFG.get("caption_episode_line"):
+        return ""
+    m = ROOT / "episodes" / it.get("id", "") / "episode.json"
+    if not m.exists():
+        return ""
+    e = json.loads(m.read_text(encoding="utf-8"))
+    s = int(e.get("season", 1))
+    return (f"S{s} " if s > 1 else "") + f"EP.{e['number']} · {e['title']}"
+
+
 def caption(it):
     cap = (it.get("caption") or "").strip()
+    head = ep_line(it)
+    if head and not cap.startswith(head):
+        cap = head + "\n" + cap
     tags, seen = [], set()
     for t in CFG.get("fixed_tags", []) + (it.get("hashtags") or "").split():
         if t.startswith("#") and t.lower() not in seen:
@@ -112,14 +127,23 @@ def stage(pid, ratio):
         else:
             sys.exit(f"지원하지 않는 형식: {rel}")
         print(f"  {rel} → {BASE}/{pid}/{dst.name}")
+        cov = src.parent / "cover.jpg"   # 릴스 커버(시리즈 커버, 2026-11-01): 영상 옆 cover.jpg 를 9:16 그대로
+        if ext in (".mp4", ".mov") and cov.exists() and CFG.get("reel_cover", True):
+            from PIL import Image
+            Image.open(cov).convert("RGB").save(d / "cover.jpg", "JPEG", quality=92)
+            print(f"  {cov.relative_to(ROOT)} → {BASE}/{pid}/cover.jpg (cover_url)")
     print("다음: 커밋·푸시 → wait → post")
 
 
 def urls(pid):
     d = STAGE / pid
-    fs = sorted(p.name for p in d.glob("*") if p.suffix in (".jpg", ".mp4")) if d.exists() else []
+    fs = sorted(p.name for p in d.glob("*") if p.suffix in (".jpg", ".mp4") and p.name != "cover.jpg") if d.exists() else []
     if not fs: sys.exit("stage 된 파일이 없습니다. stage → 커밋·푸시 먼저.")
     return [f"{BASE}/{pid}/{n}" for n in fs]
+
+
+def cover_url(pid):
+    return f"{BASE}/{pid}/cover.jpg" if (STAGE / pid / "cover.jpg").exists() else ""
 
 
 def public_ok(u):
@@ -132,7 +156,7 @@ def public_ok(u):
 
 
 def wait(pid, limit=1200):
-    us, t0 = urls(pid), time.time()
+    us, t0 = urls(pid) + ([cover_url(pid)] if cover_url(pid) else []), time.time()
     while time.time() - t0 < limit:
         if all(public_ok(u) for u in us):
             print(f"공개 확인 {int(time.time() - t0)}초"); return
@@ -166,7 +190,10 @@ def post(pid, kind, yes):
     if kind == "image":
         c = api("POST", f"{uid}/media", tok, image_url=us[0], caption=cap)
     elif kind == "reel":
-        c = api("POST", f"{uid}/media", tok, media_type="REELS", video_url=us[0], caption=cap, share_to_feed="true")
+        cu = cover_url(pid)
+        if cu and not public_ok(cu): sys.exit(f"커버 URL 이 아직 안 열림: {cu}")
+        c = api("POST", f"{uid}/media", tok, media_type="REELS", video_url=us[0], caption=cap, share_to_feed="true",
+                **({"cover_url": cu} if cu else {}))
     elif kind == "story":
         k = "video_url" if us[0].endswith(".mp4") else "image_url"
         c = api("POST", f"{uid}/media", tok, media_type="STORIES", **{k: us[0]})

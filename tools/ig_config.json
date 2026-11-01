@@ -1,3 +1,4 @@
 {"ledger": "data/posts.json", "stage_dir": "site/ig", "public_base": "https://ig-stage.reels-anime.pages.dev/ig",
  "fixed_tags": ["#판타지", "#회귀", "#fantasyanimation"], "max_tags": 5, "caption_suffix": "", "done_status": "발행완료",
- "default_ratio": "4:5", "ledger_indent": 2, "api_version": "v26.0"}
+ "default_ratio": "4:5", "ledger_indent": 2, "api_version": "v26.0",
+ "reel_cover": true, "caption_episode_line": true}
