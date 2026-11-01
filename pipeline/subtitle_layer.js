@@ -58,5 +58,32 @@
       `stroke="#22223B" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${esc(meta.next)}</text></g>`;
   }
 
-  root.SubtitleLayer = { svg, cueAt, title, next, STYLE, TITLE, NEXT };
+  // 교훈 카드(2026-11-01 영주 승인, 단편 교훈+코미디): episode.json 에 "lesson": "<영어 한 줄>" 이 있으면 영상 끝 2.4초 동안
+  // 화면 위쪽(y 약 430~690)에 `TODAY'S LESSON` 알약 + 교훈 글(최대 2줄)이 든 크림색 카드를 띄운다. 마지막 문장(교훈 내레이션)과 함께 나오고 HOLD 1.0 동안 남는다.
+  // 장면은 마지막 2.4초 동안 y 420~700 에 얼굴·중요 글자를 두지 않는다. 연재의 NEXT 띠(y 약 160~280)와는 자리가 겹치지 않는다.
+  const LESSON = { show: 2.4, fadeIn: 0.3, top: 440, cx: 470, w: 820, size: 46, lineH: 58, maxChars: 30 };
+  function wrapWords(str, max) {
+    const out = [];
+    let cur = "";
+    str.split(/\s+/).forEach((w) => { if (cur && (cur + " " + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; });
+    if (cur) out.push(cur);
+    return out.slice(0, 2);
+  }
+  function lesson(meta, t, total) {
+    if (!meta || !meta.lesson || total - t > LESSON.show) return "";
+    const k = Math.min(1, (LESSON.show - (total - t)) / LESSON.fadeIn);
+    const sc = 0.9 + 0.1 * (1 - Math.pow(1 - k, 3));
+    const lines = wrapWords(meta.lesson, LESSON.maxChars);
+    const h = 96 + lines.length * LESSON.lineH, x = LESSON.cx - LESSON.w / 2, y = LESSON.top;
+    let s = `<g opacity="${k.toFixed(3)}" transform="translate(${LESSON.cx} ${y + h / 2}) scale(${sc.toFixed(3)}) translate(${-LESSON.cx} ${-(y + h / 2)})">` +
+      `<rect x="${x}" y="${y}" width="${LESSON.w}" height="${h}" rx="34" fill="#FFF8EC" opacity="0.95" stroke="#22223B" stroke-width="6"/>` +
+      `<rect x="${LESSON.cx - 170}" y="${y - 30}" width="340" height="58" rx="29" fill="#FFD166" stroke="#22223B" stroke-width="5"/>` +
+      `<text x="${LESSON.cx}" y="${y + 10}" font-family="Pretendard" font-weight="800" font-size="32" fill="#22223B" text-anchor="middle">TODAY'S LESSON</text>`;
+    lines.forEach((ln, i) => {
+      s += `<text x="${LESSON.cx}" y="${y + 84 + i * LESSON.lineH}" font-family="Pretendard" font-weight="800" font-size="${LESSON.size}" fill="#22223B" text-anchor="middle">${esc(ln)}</text>`;
+    });
+    return s + `</g>`;
+  }
+
+  root.SubtitleLayer = { svg, cueAt, title, next, lesson, STYLE, TITLE, NEXT, LESSON };
 })(typeof window !== "undefined" ? window : globalThis);

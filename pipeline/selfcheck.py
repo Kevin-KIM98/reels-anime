@@ -102,6 +102,16 @@ def main(ep):
         csz = None
     a("series_cover", csz == (1080, 1920), f"out/cover.jpg {csz}" if csz else "out/cover.jpg 없음(render.py 가 만든다)")
 
+    # 교훈 카드(2026-11-01 영주 승인): 단편은 episode.json "lesson" 필수, 카드 안 2줄(한 줄 30자 안팎) 이내
+    if anth:
+        les = meta.get("lesson", "")
+        words, lines_, cur = les.split(), [], ""
+        for w in words:
+            if cur and len(cur + " " + w) > 30: lines_.append(cur); cur = w
+            else: cur = (cur + " " + w).strip()
+        if cur: lines_.append(cur)
+        a("lesson_card", bool(les) and len(lines_) <= 2, f"{len(lines_)}줄: {les!r}" if les else "episode.json 에 lesson 없음(단편은 교훈 카드 필수)")
+
     tracked = subprocess.run(["git", "ls-files", str(ep.relative_to(ROOT))], cwd=ROOT, capture_output=True, text=True).stdout
     a("no_video_committed", ".mp4" not in tracked, "mp4 미커밋" if ".mp4" not in tracked else "mp4 가 저장소에 있음")
 

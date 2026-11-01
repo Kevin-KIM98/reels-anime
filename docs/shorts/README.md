@@ -10,7 +10,8 @@
 - 제작·자막·음성·렌더·자체 점검·자동 게시 절차는 연재와 같다(작업지시서 4~8장, `docs/improvements.md` 적용 중 지침).
 - `episodes/<YYYYMMDD-slug>/episode.json`: `{"series": "<cozy-critters|wuxia-tales>", "number": N, "title": "영어 제목"}` — `number` 는 그 시리즈 안의 번호. `season`·`next` 없음(이어지는 편이 없으므로 끝 1초 예고 띠도 없다. 마지막 문장 `HOLD: 1.0` 은 여운으로 둔다).
 - 영상 처음 2.6초 띠는 `COZY CRITTERS · No.N`, 커버는 `POCKET SHORTS · COZY CRITTERS` + `No.N` + 제목(같은 노란 틀). 캡션 첫 줄은 게시 도구가 `Cozy Critters No.N · 제목`으로 붙인다. 고정 해시태그는 `config/series.json` 의 시리즈별 3개 + 편마다 주제 2개.
-- 장르 순서: noon 레인은 **직전 단편과 다른 시리즈**로 번갈아 만든다(Cozy Critters ↔ Wuxia Tales).
+- 장르 순서: noon 레인은 `config/series.json` 의 `anthology_order`(Cozy Critters → Wuxia Tales → Tiny Fables) 순서대로, 직전 단편의 **다음 active 시리즈**를 만든다(draft 는 건너뜀).
+- **교훈+코미디 공식(2026-11-01 영주 승인, 모든 단편)**: 훅(문제+질문) → 웃긴 시도 2~3번 → 반전 → 마지막 문장이 교훈 한 줄. 교훈은 설교하지 않고 짧고 웃기게. `episode.json` 에 `"lesson": "<영어 교훈>"`(카드 2줄·약 60자 이내, selfcheck `lesson_card`)을 넣으면 영상 끝 2.4초에 `TODAY'S LESSON` 카드(크림색, y 약 440~650)가 뜬다. 마지막 2.4초 장면은 y 420~700 에 얼굴·중요 글자를 두지 않는다. 마지막 문장 VO 는 'Lesson: …' 처럼 교훈을 말하고 HOLD 1.0.
 - 등장인물: 시리즈마다 승인된 고정 출연진(시트 승인)만 쓴다. 엑스트라는 실루엣·뒷모습·손만(시트 불필요). 새 고정 캐릭터는 시트 승인 후.
 - 단편은 매 편 독립이다. 앞 편을 몰라도 이해되게, 첫 문장에 상황+질문, 반전은 화면으로 보여 준다.
 - 화면 말투: 영어 VO(내레이터) + 한글 자막(반말). 동물 시리즈는 동물이 말하지 않는다(내레이터가 속마음을 읽어 주는 방식).
@@ -22,3 +23,4 @@
 | --- | --- | --- | --- |
 | Cozy Critters | `docs/shorts/cozy-critters.md` | 귀여운 동물 일상, 소소한 반전 개그·뭉클함 | 제작 중 |
 | Wuxia Tales | `docs/shorts/wuxia-tales.md` | 무협·동양 판타지, 허를 찌르는 고수 반전 | 제작 중 |
+| Tiny Fables | `docs/shorts/tiny-fables.md` | 교훈 우화 코미디(토끼·거북이·다람쥐, '푹신' 그림체) | 초안 — 계획·시트 승인 대기 |

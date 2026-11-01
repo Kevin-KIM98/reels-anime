@@ -18,15 +18,17 @@
 
 ## 아이디어 목록
 
-| # | 상태 | 제목 | 로그라인 | 반전 |
-| --- | --- | --- | --- | --- |
-| 1 | 예정 | The Sleeping Master | 산적들이 도관을 습격하고, Yun이 사부를 깨우려 애쓴다 | 사부는 자면서 뒤척인 것만으로 산적을 전부 쓰러뜨렸다 |
-| 2 | 예정 | One Thousand Steps | 무공을 배우려면 계단 천 개를 매일 오르라는 사부 | 계단 끝 찻집에서 사부가 매일 시킨 건 찻값 심부름 |
-| 3 | 예정 | The Sword That Bowed | 결투를 신청한 떠돌이 검객에게 Yun이 맞선다 | 상대 검이 먼저 고개를 숙인다. 사부가 아침에 찻잔으로 휘어 놓은 검 |
-| 4 | 예정 | Bamboo Leaf Duel | 떨어지는 대나무 잎 백 장을 베는 수련 | Yun은 하나도 못 벴는데, 사부 찻잔 위엔 잎 백 장이 가지런히 |
-| 5 | 예정 | The Teahouse Rumor | 찻집에서 "천하제일 고수가 이 마을에 산다"는 소문 | 손님들이 가리킨 건 늘 외상만 하는 졸린 노인, 사부 Gu |
-| 6 | 예정 | Lightness Skill | 경공을 배워 지붕 위를 달리고 싶은 Yun | 첫 성공은 사부의 호리병을 쫓다가. 본인은 모른다 |
-| 7 | 예정 | The Secret Manual | 사부의 비급서를 몰래 펼친 Yun | 비급서에 적힌 건 찻잎 우리는 법. 그대로 했더니 내공이 늘었다 |
-| 8 | 예정 | Rain Without Getting Wet | 빗속을 젖지 않고 걷는 사부 | 비법은 무공이 아니라 Yun이 몰래 받쳐 준 우산이었다 |
-| 9 | 예정 | The Challenger | 무림 고수가 사부에게 도전하러 산에 오른다 | 사부 대신 나간 Yun에게 지고, 고수는 제자로 들어오고 싶어 한다 |
-| 10 | 예정 | Master's Birthday | Yun이 사부 생일 선물로 첫 검무를 준비한다 | 엉망인 검무를 끝까지 본 사부가 처음으로 눈을 뜬다 |
+교훈+코미디 공식(2026-11-01 영주 승인): 웃긴 시도 2~3번 → 반전 → 마지막 문장이 교훈 한 줄. `episode.json` 의 `lesson` 에 교훈(영어, 카드 2줄·약 60자 이내)을 넣으면 끝 2.4초에 TODAY'S LESSON 카드가 뜬다.
+
+| # | 상태 | 제목 | 로그라인 | 반전 | 교훈 (TODAY'S LESSON 카드) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 예정 | The Sleeping Master | 산적들이 도관을 습격하고, Yun이 사부를 깨우려 애쓴다 | 사부는 자면서 뒤척인 것만으로 산적을 전부 쓰러뜨렸다 | Calm beats panic, even in your sleep. |
+| 2 | 예정 | One Thousand Steps | 무공을 배우려면 계단 천 개를 매일 오르라는 사부 | 계단 끝 찻집에서 사부가 매일 시킨 건 찻값 심부름 | The training was hidden in the chores. |
+| 3 | 예정 | The Sword That Bowed | 결투를 신청한 떠돌이 검객에게 Yun이 맞선다 | 상대 검이 먼저 고개를 숙인다. 사부가 아침에 찻잔으로 휘어 놓은 검 | True strength doesn't need to show off. |
+| 4 | 예정 | Bamboo Leaf Duel | 떨어지는 대나무 잎 백 장을 베는 수련 | Yun은 하나도 못 벴는데, 사부 찻잔 위엔 잎 백 장이 가지런히 | Stop chasing. Let it come to you. |
+| 5 | 예정 | The Teahouse Rumor | 찻집에서 "천하제일 고수가 이 마을에 산다"는 소문 | 손님들이 가리킨 건 늘 외상만 하는 졸린 노인, 사부 Gu | Don't judge a master by his naps. |
+| 6 | 예정 | Lightness Skill | 경공을 배워 지붕 위를 달리고 싶은 Yun | 첫 성공은 사부의 호리병을 쫓다가. 본인은 모른다 | You learn fastest when you forget to worry. |
+| 7 | 예정 | The Secret Manual | 사부의 비급서를 몰래 펼친 Yun | 비급서에 적힌 건 찻잎 우리는 법. 그대로 했더니 내공이 늘었다 | No secret. Just tea, patience, and every day. |
+| 8 | 예정 | Rain Without Getting Wet | 빗속을 젖지 않고 걷는 사부 | 비법은 무공이 아니라 Yun이 몰래 받쳐 준 우산이었다 | Even masters stay dry because someone holds the umbrella. |
+| 9 | 예정 | The Challenger | 무림 고수가 사부에게 도전하러 산에 오른다 | 사부 대신 나간 Yun에게 지고, 고수는 제자로 들어오고 싶어 한다 | Respect wins more than victory. |
+| 10 | 예정 | Master's Birthday | Yun이 사부 생일 선물로 첫 검무를 준비한다 | 엉망인 검무를 끝까지 본 사부가 처음으로 눈을 뜬다 | Effort is the best gift. |
