@@ -9,7 +9,7 @@
 
 - 제작·자막·음성·렌더·자체 점검·자동 게시 절차는 연재와 같다(작업지시서 4~8장, `docs/improvements.md` 적용 중 지침).
 - `episodes/<YYYYMMDD-slug>/episode.json`: `{"series": "<cozy-critters|wuxia-tales>", "number": N, "title": "영어 제목"}` — `number` 는 그 시리즈 안의 번호. `season`·`next` 없음(이어지는 편이 없으므로 끝 1초 예고 띠도 없다. 마지막 문장 `HOLD: 1.0` 은 여운으로 둔다).
-- 영상 처음 2.6초 띠는 `COZY CRITTERS · No.N`, 커버는 `POCKET SHORTS · COZY CRITTERS` + `No.N` + 제목(같은 노란 틀). 캡션 첫 줄은 게시 도구가 `Cozy Critters No.N · 제목`으로 붙인다. 고정 해시태그는 `config/series.json` 의 시리즈별 3개 + 편마다 주제 2개.
+- 영상 처음 2.6초 띠는 `COZY CRITTERS · No.N`, 커버는 `POCKET SHORTS · COZY CRITTERS` + `No.N` + 제목(같은 틀, 테두리 색만 시리즈별: Cozy Critters 분홍·Wuxia Tales 빨강·Tiny Fables 초록, `config/series.json` 의 `cover_color`, 2026-11-01 영주 승인). 캡션 첫 줄은 게시 도구가 `Cozy Critters No.N · 제목`으로 붙인다. 고정 해시태그는 `config/series.json` 의 시리즈별 3개 + 편마다 주제 2개.
 - 장르 순서: noon 레인은 `config/series.json` 의 `anthology_order`(Cozy Critters → Wuxia Tales → Tiny Fables) 순서대로, 직전 단편의 **다음 active 시리즈**를 만든다(draft 는 건너뜀).
 - **교훈+코미디 공식(2026-11-01 영주 승인, 모든 단편)**: 훅(문제+질문) → 웃긴 시도 2~3번 → 반전 → 마지막 문장이 교훈 한 줄. 교훈은 설교하지 않고 짧고 웃기게. `episode.json` 에 `"lesson": "<영어 교훈>"`(카드 2줄·약 60자 이내, selfcheck `lesson_card`)을 넣으면 영상 끝 2.4초에 `TODAY'S LESSON` 카드(크림색, y 약 440~650)가 뜬다. 마지막 2.4초 장면은 y 420~700 에 얼굴·중요 글자를 두지 않는다. 마지막 문장 VO 는 'Lesson: …' 처럼 교훈을 말하고 HOLD 1.0.
 - 등장인물: 시리즈마다 승인된 고정 출연진(시트 승인)만 쓴다. 엑스트라는 실루엣·뒷모습·손만(시트 불필요). 새 인물·동물(고정 출연진 포함)이 필요하면 영주 승인 없이 그 편 제작 중에 코드·시트를 만들어 바로 쓰고 자동 게시한다(2026-11-01 영주 결정, 작업지시서 6장 '새 캐릭터 자동 생성').
