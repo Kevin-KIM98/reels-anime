@@ -19,6 +19,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cover  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 TAIL = 0.4  # 마지막 문장 뒤 여유(초)
 TARGET_LUFS = -14.0
@@ -99,7 +102,7 @@ def serve():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
-    ap.add_argument("--cover-at", type=float, default=2.2, help="커버로 쓸 훅 장면 시각(초)")
+    ap.add_argument("--cover-at", type=float, default=2.2, help="커버 프레임 시각(초). 기본이면 후보 중 자동 선택(episode.json cover_at 이 우선)")
     ap.add_argument("--stills", help="영상 대신 이 시각들(쉼표 구분)의 프레임만 frames/에 PNG로 저장")
     args = ap.parse_args()
     ep = Path(args.episode).resolve()
@@ -141,7 +144,15 @@ def main():
         node.stdout.close()
         if node.wait() or enc.returncode:
             sys.exit(f"render failed: {enc.stderr.decode(errors='replace')[-2000:]}")
-        run(["node", str(ROOT / "pipeline/frames.js"), url, "still", str(args.cover_at), str(out / "cover.jpg"), "0", "0"])
+        # 시리즈 커버(2026-11-01 영주 승인): episode.json cover_at 또는 후보 시각 중 자동 선택 → EP 번호·제목·시즌 틀 합성
+        meta = json.loads((ep / "episode.json").read_text(encoding="utf-8")) if (ep / "episode.json").exists() else {}
+        times = [float(meta["cover_at"])] if "cover_at" in meta else ([args.cover_at] if args.cover_at != 2.2 else cover.CANDIDATES)
+        cands = []
+        for t in [t for t in times if t < total - 0.5]:
+            f = tmp / f"cover-{t:05.2f}.jpg"
+            run(["node", str(ROOT / "pipeline/frames.js"), url, "still", str(t), str(f), "0", "0"])
+            cands.append((t, f))
+        print(f"cover frame {cover.make(ep, cands, out / 'cover.jpg')}s")
         httpd.shutdown()
     print(f"{out / 'final.mp4'}: {frames} frames, {total:.2f}s")
     print(f"{out / 'cover.jpg'}")

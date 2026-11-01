@@ -85,6 +85,15 @@ def main(ep):
     a("ledger_entry", entry is not None and entry.get("caption") and len(topic) == 2 and entry.get("kind") == "reel",
       f"status={entry.get('status')} 주제태그={topic}" if entry else "posts.json 에 항목 없음")
 
+    # 시리즈 커버(2026-11-01 영주 승인): 게시 때 cover_url 로 올라가므로 out/cover.jpg 가 1080x1920 이어야 한다
+    cov = ep / "out/cover.jpg"
+    try:
+        from PIL import Image
+        csz = Image.open(cov).size if cov.exists() else None
+    except Exception:
+        csz = None
+    a("series_cover", csz == (1080, 1920), f"out/cover.jpg {csz}" if csz else "out/cover.jpg 없음(render.py 가 만든다)")
+
     tracked = subprocess.run(["git", "ls-files", str(ep.relative_to(ROOT))], cwd=ROOT, capture_output=True, text=True).stdout
     a("no_video_committed", ".mp4" not in tracked, "mp4 미커밋" if ".mp4" not in tracked else "mp4 가 저장소에 있음")
 
