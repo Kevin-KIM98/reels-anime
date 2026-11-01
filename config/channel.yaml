@@ -14,7 +14,7 @@ video:
 
 account_handle: "@pocket.fantasy"
 audience: "판타지 이야기를 즐기는 한국 20대"
-topic_scope: "판타지 소설풍 짧은 이야기 — 마법, 무협, 시간이동 등"
+topic_scope: "여러 장르 짧은 애니메이션 — 판타지 연재(Adam), 귀여운 동물 일상, 무협·동양 판타지 단편 (2026-11-01, 시리즈 목록은 config/series.json)"
 korean_speech_style: 반말            # 채널 전체 고정
 show_english_line_in_subtitle: true  # 한글 자막 위에 영어 문장 작게(36px) 표시
 
@@ -33,10 +33,10 @@ voice:
 
 music: none                          # none 또는 assets/music/ 안의 파일명 (사용 권리 있는 곡만)
 
-schedule:
-  posts_per_day: 1
-  post_time_kst: "21:00"
+schedule:                            # 2026-11-01 영주 결정: 하루 2편(레인당 1편, config/series.json lanes)
+  posts_per_day: 2
+  post_time_kst: ["12:30", "21:00"]  # noon 레인 단편 · night 레인 연재
 
 hashtags:
-  fixed: ["#판타지", "#회귀", "#fantasyanimation"]  # 나머지 2개는 편마다 주제태그
+  fixed: ["#판타지", "#회귀", "#fantasyanimation"]  # 기본값(Adam 연재). 시리즈별 고정 3개는 config/series.json fixed_tags 가 우선, 나머지 2개는 편마다 주제태그
   max_total: 5

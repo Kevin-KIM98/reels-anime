@@ -33,7 +33,7 @@
     if (!meta || !meta.title || t > TITLE.show) return "";
     const a = Math.min(1, t / TITLE.fadeIn, (TITLE.show - t) / TITLE.fadeOut);
     const dy = (1 - Math.min(1, t / TITLE.fadeIn)) * -16;
-    const ep = `SEASON ${meta.season || 1} · EP.${meta.number}`;
+    const ep = meta.kicker || `SEASON ${meta.season || 1} · EP.${meta.number}`;   // kicker: 단편 시리즈(host.html 이 series.json 으로 채움)
     const pw = 48 + ep.length * 22;
     return `<g opacity="${Math.max(0, a).toFixed(3)}" transform="translate(0 ${dy.toFixed(1)})">` +
       `<rect x="${TITLE.cx - pw / 2}" y="${TITLE.y - 50}" width="${pw}" height="58" rx="29" fill="#FFD166" stroke="#22223B" stroke-width="5"/>` +

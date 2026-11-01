@@ -67,14 +67,26 @@ def find(xs, pid):
     sys.exit(f"대장에 id '{pid}' 가 없습니다: {LEDGER}")
 
 
+def series_info(it):
+    """대장 항목 → (episode.json, config/series.json 의 시리즈). 여러 시리즈 채널(2026-11-01). 없으면 ({}, {})."""
+    m = ROOT / "episodes" / it.get("id", "") / "episode.json"
+    e = json.loads(m.read_text(encoding="utf-8")) if m.exists() else {}
+    f = ROOT / CFG.get("series_config", "config/series.json")
+    if not f.exists():
+        return e, {}
+    sc = json.loads(f.read_text(encoding="utf-8"))
+    return e, (sc["series"].get(e.get("series") or sc["default"], {}) if e else {})
+
+
 def ep_line(it):
-    """캡션 첫 줄 회차 표시(2026-11-01 영주 승인, 6화부터): episodes/<id>/episode.json → 'EP.6 · 제목'(시즌 2부터 'S2 EP.1 · 제목')."""
+    """캡션 첫 줄 회차 표시(2026-11-01 영주 승인, 6화부터): 연재 'EP.6 · 제목'(시즌 2부터 'S2 EP.1 · 제목'), 단편 'Cozy Critters No.3 · 제목'."""
     if not CFG.get("caption_episode_line"):
         return ""
-    m = ROOT / "episodes" / it.get("id", "") / "episode.json"
-    if not m.exists():
+    e, sr = series_info(it)
+    if not e:
         return ""
-    e = json.loads(m.read_text(encoding="utf-8"))
+    if sr.get("kind") == "anthology":
+        return f"{sr.get('name', '')} No.{e['number']} · {e['title']}".strip()
     s = int(e.get("season", 1))
     return (f"S{s} " if s > 1 else "") + f"EP.{e['number']} · {e['title']}"
 
@@ -85,7 +97,8 @@ def caption(it):
     if head and not cap.startswith(head):
         cap = head + "\n" + cap
     tags, seen = [], set()
-    for t in CFG.get("fixed_tags", []) + (it.get("hashtags") or "").split():
+    fixed = series_info(it)[1].get("fixed_tags") or CFG.get("fixed_tags", [])   # 시리즈별 고정 태그(없으면 ig_config)
+    for t in fixed + (it.get("hashtags") or "").split():
         if t.startswith("#") and t.lower() not in seen:
             seen.add(t.lower()); tags.append(t)
     mx = CFG.get("max_tags", 5)

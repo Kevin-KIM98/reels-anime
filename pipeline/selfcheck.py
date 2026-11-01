@@ -4,7 +4,7 @@
 전제: render.py 와 qa.py 를 먼저 돌렸다(out/final.mp4, qa.json).
 
 1) 자동 항목(실패 = 게시 금지): qa.json 통과, VO 12단어 이하, KO 한 줄 16자·2줄 이하, 캡션(영어 훅·한국어·질문 줄), 해시태그 ≤ 5,
-   episode.json(season·number·title), 대장 항목·주제 해시태그 2개, 영상 파일 미커밋
+   episode.json(연재 season·number·title / 단편 series·number·title), 대장 항목·주제 해시태그 2개, 영상 파일 미커밋
 2) 품질 경고(지침 위반 가능 — 고치거나 qa.json manual 에 이유를 적는다): 단어 수 > 75, 무음 < 4초, LEAD 없음, 마지막 HOLD < 1.0,
    next 없음, 반전 직전 HOLD 없음, scale 종류 > 3, 립싱크 없는 말하는 장면, 캡션 질문 없음
 3) 육안 점검용 격자: 첫 0.2·1.0초, 장면별 가운데, 반전 직전·직후, 마지막 0.5초 프레임을 시각과 함께 한 장으로.
@@ -77,7 +77,15 @@ def main(ep):
     a("hashtags_max5", 0 < len(tags) <= 5, f"{len(tags)}개 {tags}")
 
     meta = json.loads((ep / "episode.json").read_text(encoding="utf-8")) if (ep / "episode.json").exists() else {}
-    a("episode_json", all(k in meta for k in ("season", "number", "title")), json.dumps(meta, ensure_ascii=False))
+    # 여러 시리즈(2026-11-01): 연재(serial)는 season·number·title, 단편(anthology)은 series·number·title
+    try:
+        scfg = json.loads((ROOT / "config/series.json").read_text(encoding="utf-8"))
+        sr = scfg["series"].get(meta.get("series") or scfg["default"])
+    except Exception:
+        sr = {"kind": "serial", "status": "active"}
+    anth = bool(sr) and sr.get("kind") == "anthology"
+    need = ("series", "number", "title") if anth else ("season", "number", "title")
+    a("episode_json", sr is not None and all(k in meta for k in need), json.dumps(meta, ensure_ascii=False) + ("" if sr else " — config/series.json 에 없는 series"))
 
     posts = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))
     entry = next((x for x in posts if x.get("id") == eid), None)
@@ -117,7 +125,7 @@ def main(ep):
     if silence < 3.95: warn.append(f"무음 {silence:.1f}s < 4s (지침 2)")
     if lead <= 0: warn.append("LEAD 없음 (지침 5)")
     if holds.get(ids[-1], 0) < 1.0: warn.append("마지막 HOLD < 1.0 (지침 5)")
-    if not meta.get("next"): warn.append("episode.json next 없음 (시즌 마지막 편이면 무시)")
+    if not anth and not meta.get("next"): warn.append("episode.json next 없음 (시즌 마지막 편이면 무시)")
     if twist is None: warn.append("반전 직전 HOLD 없음 (지침 1)")
     if len(scales) > 3: warn.append(f"scale {len(scales)}종 {sorted(scales)} (지침 4: 1.2/1.6/2.4)")
     if mute: warn.append(f"립싱크 없는 말하는 장면 {mute}")

@@ -21,6 +21,12 @@
     SUBS = await (await fetch(EP + "subtitles.json")).json();
     const em = await fetch(EP + "episode.json");
     META = em.ok ? await em.json() : null;
+    // 여러 시리즈(2026-11-01): 단편(anthology)은 제목 띠를 `COZY CRITTERS · No.3` 처럼(연재는 SEASON S · EP.N 그대로)
+    try {
+      const SC = await (await fetch("../config/series.json")).json();
+      const sr = META && SC.series[META.series || SC.default];
+      if (sr && sr.kind === "anthology") META.kicker = `${sr.label} · No.${META.number}`;
+    } catch (e) { /* series.json 없으면 예전 방식 */ }
     MOUTH = await (await fetch(EP + "audio/mouth.json")).json();
     SHOW_EN = showEnglish;
     await document.fonts.load('700 56px "Pretendard"');
