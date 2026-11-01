@@ -113,5 +113,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-01T21:24+09:00",
     "qa_passed_at": "2026-11-01"
+  },
+  {
+    "id": "20261101-the-shortcut",
+    "title": "The Shortcut",
+    "status": "승인",
+    "created_at": "2026-11-01",
+    "caption": "A rabbit, a turtle, and one very bad shortcut.\n지름길로 간 토끼 Clover, 결승선엔 차가 기다리고 있었다.\n너도 지름길 갔다가 더 오래 걸린 적 있어?",
+    "hashtags": "#토끼 #거북이",
+    "files": [
+      "episodes/20261101-the-shortcut/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-01T21:51+09:00",
+    "qa_passed_at": "2026-11-01"
   }
 ]

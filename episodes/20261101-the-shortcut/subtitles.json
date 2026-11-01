@@ -1,0 +1,154 @@
+{
+  "total": 28.86,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.16,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.41
+    },
+    {
+      "id": "S02",
+      "start": 3.41,
+      "end": 6.97
+    },
+    {
+      "id": "S03",
+      "start": 6.97,
+      "end": 9.9
+    },
+    {
+      "id": "S04",
+      "start": 9.9,
+      "end": 12.48
+    },
+    {
+      "id": "S05",
+      "start": 12.48,
+      "end": 14.53
+    },
+    {
+      "id": "S06",
+      "start": 14.53,
+      "end": 17.95
+    },
+    {
+      "id": "S07",
+      "start": 17.95,
+      "end": 21.42
+    },
+    {
+      "id": "S08",
+      "start": 21.42,
+      "end": 25.13
+    },
+    {
+      "id": "S09",
+      "start": 25.13,
+      "end": 28.86
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.26,
+      "en": "A race to the old oak. Rabbit or turtle?",
+      "ko": [
+        "늙은 참나무까지 경주.",
+        "토끼냐, 거북이냐?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.41,
+      "end": 6.82,
+      "en": "Go! Clover zooms off. Moss takes one slow step.",
+      "ko": [
+        "출발! Clover는 쌩.",
+        "Moss는 느릿느릿 한 걸음."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.97,
+      "end": 9.55,
+      "en": "Then Clover spots a sign. Shortcut!",
+      "ko": [
+        "그때 보인 표지판.",
+        "지름길!"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 9.9,
+      "end": 12.33,
+      "en": "Shortcut, part one: thorny bushes.",
+      "ko": [
+        "지름길 1단계:",
+        "가시덤불."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 12.48,
+      "end": 14.38,
+      "en": "Part two: deep, sticky mud.",
+      "ko": [
+        "2단계:",
+        "끈적끈적 진흙탕."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 14.53,
+      "end": 17.3,
+      "en": "Part three: a pond. Rabbits don't swim.",
+      "ko": [
+        "3단계: 연못.",
+        "토끼는 수영 못 해."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 17.95,
+      "end": 20.87,
+      "en": "At last, the old oak. Moss is already there.",
+      "ko": [
+        "드디어 참나무.",
+        "Moss는 벌써 와 있다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 21.42,
+      "end": 24.98,
+      "en": "Moss even made tea. Two cups. One is for Clover.",
+      "ko": [
+        "차까지 끓여 놨다.",
+        "한 잔은 Clover 거."
+      ]
+    },
+    {
+      "id": "S09-1",
+      "scene": "S09",
+      "start": 25.13,
+      "end": 27.86,
+      "en": "Lesson: shortcuts often take the longest.",
+      "ko": [
+        "교훈: 지름길이",
+        "제일 오래 걸린다."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+// S05 | Mud — 진흙 늪. Clover(2.4)의 다리가 진흙에 쑥 빠지고 철퍽. 2단계 배지. 장소·하늘 색 바뀜.
+window.seek = (t) => {
+  let s = W.defs2() + W.mudFlat(t) + W.mudPoolBack(520, 1110, 760);
+  const sink = W.easeOut(W.seg(t, 0.1, 0.8)) * 70;
+  s += Clover.svg({ pose: "stand", expression: t < 0.6 ? "surprised" : "sad", x: 520, y: 1110 + sink, scale: 2.4 });
+  s += W.mudSplats(520, 1110 + sink, 2.2);
+  s += W.mudPool(520, 1110, 760, t);
+  const sp = W.seg(t, 0.15, 0.7);
+  if (sp > 0 && sp < 1) s += [0, 1, 2, 3, 4].map((i) => `<circle cx="${(520 + (i - 2) * 90 * (0.5 + sp)).toFixed(1)}" cy="${(1080 - Math.sin(Math.PI * sp) * (120 + i * 20)).toFixed(1)}" r="${16 - i}" fill="#6E4A2A" opacity="${(1 - sp).toFixed(2)}"/>`).join("");
+  s += W.stepBadge(170, 480, 2, W.seg(t, 0.05, 0.35));
+  s += W.vignette(0.75);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 2), 540, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

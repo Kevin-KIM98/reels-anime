@@ -1,0 +1,138 @@
+{
+  "episode": "20261101-the-shortcut",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "9문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#우화', '#교훈', '#fableanimation', '#토끼', '#거북이']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"tiny-fables\", \"number\": 1, \"title\": \"The Shortcut\", \"lesson\": \"Shortcuts often take the longest.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#토끼', '#거북이']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: 'Shortcuts often take the longest.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09']"
+  ],
+  "metrics": {
+    "seconds": 29.26,
+    "words": 66,
+    "silence": 4.1,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 62
+    },
+    "scales": [
+      1.2,
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261101-the-shortcut/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.71
+    ],
+    [
+      "S02 mid",
+      5.19
+    ],
+    [
+      "S03 mid",
+      8.44
+    ],
+    [
+      "S04 mid",
+      11.19
+    ],
+    [
+      "S05 mid",
+      13.5
+    ],
+    [
+      "S06 mid",
+      16.24
+    ],
+    [
+      "S07 mid",
+      19.69
+    ],
+    [
+      "S08 mid",
+      23.27
+    ],
+    [
+      "S09 mid",
+      26.99
+    ],
+    [
+      "before twist",
+      17.7
+    ],
+    [
+      "after twist",
+      18.3
+    ],
+    [
+      "last 0.5s",
+      28.76
+    ]
+  ]
+}

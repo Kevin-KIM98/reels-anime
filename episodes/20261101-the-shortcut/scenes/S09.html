@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+// S09 | Lesson — 해 질 녘(보랏빛 하늘·첫 별) 참나무 아래 나란히 앉아 차 마시는 둘, FINISH 깃발. 끝 2.4초 TODAY'S LESSON 카드 자리(y 420~700)에 얼굴 없음.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 1.8, horizon: 1020, oak: 540, oakY: 1060, oakS: 0.9, mush: false, id: "m9", sunX: 900 });
+  s += W.finishFlag(540, 1150, 0.85, t, 820);
+  s += W.glow(540, 1110, 240, "#FFC46B", 0.4);
+  s += W.teaSet(t, 480, 1150, 0.8, { cups: 0 });
+  s += Clover.shadow({ pose: "sit", x: 300, y: 1150, scale: 1.2 }) + Clover.svg({ pose: "sit", expression: "happy", x: 300, y: 1150, scale: 1.2 });
+  s += W.teaCup(390, 1150, 0.8, t);
+  s += Moss.shadow({ x: 790, y: 1150, scale: 1.2 }) + Moss.svg({ pose: t > 2.6 ? "sleep" : "stand", p: t * 0.4, expression: "sleepy", x: 790, y: 1150, scale: 1.2, flip: true });
+  s += W.teaCup(650, 1150, 0.8, t + 0.3);
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 4), 540, 1050));
+};
+window.seek(0);
+</script>
+</body>
+</html>
