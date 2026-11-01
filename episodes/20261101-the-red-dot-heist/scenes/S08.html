@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+const beanTail = (x, y, s, ang, k = 0.6) => { const th = (-30 + ang) * Math.PI / 180, tx = -2 * Math.cos(th) + 52 * Math.sin(th), ty = -2 * Math.sin(th) - 52 * Math.cos(th);
+  return [x - s * (-74 + tx * k), y + s * (-78 + ty * k)]; };
+// S08 | Chase — 와이드 1.6: 제 꼬리를 본 Bean이 빙글빙글 뒤쫓는다(방향 번갈아). 빨간 점은 바닥에서 원을 그린다. 놀란 Tofu.
+window.seek = (t) => {
+  const flip = Math.floor(t / 0.35) % 2 === 0, bx = 600 + Math.sin(t * 9) * 70;
+  let s = W.defs2() + W.cozyRoom(t + 24, { hour: 1, windowX: 600 });
+  s += W.redDot(600 + Math.cos(t * 9) * 220, 1230 + Math.sin(t * 9) * 40, 1, 11);
+  const [tx, ty] = flip ? beanTail(bx, 1170, 1.6, 24) : [bx - (beanTail(bx, 1170, 1.6, 24)[0] - bx), beanTail(bx, 1170, 1.6, 24)[1]];
+  s += Bean.shadow({ x: bx, y: 1170, scale: 1.6 }) + Bean.svg({ pose: "run", p: (t * 1.4) % 1, expression: t < 0.8 ? "surprised" : "excited", x: bx, y: 1170, scale: 1.6, flip });
+  s += W.laserToy(tx, ty, flip ? 210 : -30, 1.5);
+  s += Tofu.shadow({ pose: "sit", x: 190, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: "sit", expression: t < 1.6 ? "surprised" : "embarrassed", x: 190, y: 1150, scale: 1.6 });
+  s += W.vignette(0.8);
+  W.stage(s);
+};
+window.seek(0);
+</script>
+</body>
+</html>

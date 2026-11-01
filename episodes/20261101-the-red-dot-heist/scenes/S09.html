@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S09 | End — 노을 진 거실, 러그 위에 나란히 잠든 둘. 떨어진 장난감, 바닥에 빨간 점이 깜빡. CASE CLOSED 도장. 마지막 1초 여운.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t + 28, { hour: 1, sofa: true, sofaX: 860 });
+  s += W.laserToy(560, 1172, 4, 1.5, [610, 1240]) + W.redDot(610, 1240, 0.6 + 0.4 * Math.sin(t * 3), 10);
+  s += Tofu.shadow({ pose: "loaf", x: 330, y: 1160, scale: 1.6 }) + Tofu.svg({ pose: "loaf", p: (t * 0.3) % 1, x: 330, y: 1160, scale: 1.6 });
+  s += Bean.shadow({ pose: "sleep", x: 790, y: 1160, scale: 1.6 }) + Bean.svg({ pose: "sleep", p: (t * 0.3 + 0.5) % 1, x: 790, y: 1160, scale: 1.6, flip: true });
+  s += W.stamp(540, 640, "CASE CLOSED", W.seg(t, 0.4, 0.9), -8, 72);
+  s += W.vignette(0.85);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.6), 540, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

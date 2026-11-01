@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S04 | Suspect — 와이드 1.6: 꼬리 흔들며 걸어 들어오는 Bean, 오른쪽에 앉은 Tofu가 노려본다. Bean 뒤 벽에 빨간 점이 꼬리를 따라 흔들린다(단서). SUSPECT 표시.
+window.seek = (t) => {
+  const bx = W.lerp(-160, 400, W.easeOut(W.seg(t, 0, 2.0)));
+  let s = W.defs2() + W.cozyRoom(t + 9, { hour: 0.15, sofa: true, sofaX: 900, plantX: 60 });
+  s += W.redDot(bx - 250 + Math.sin(t * 9) * 26, 880 + Math.sin(t * 9 + 1) * 34, 0.85, 11);
+  s += Bean.shadow({ x: bx, y: 1160, scale: 1.6 }) + Bean.svg({ pose: t < 2.0 ? "walk" : "wag", p: (t * 1.1) % 1, expression: "happy", x: bx, y: 1160, scale: 1.6 });
+  s += Tofu.shadow({ pose: "sit", x: 830, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: "sit", expression: "hunt", x: 830, y: 1150, scale: 1.6, flip: true });
+  const k = W.seg(t, 1.6, 2.0);
+  if (k > 0) s += `<g opacity="${k}">` + W.text(bx + 20, 760, "SUSPECT", 78, W.P.gold, { sw: 12 }) + `<path d="M${bx + 20} 790 l0 60 m-22 -22 l22 22 l22 -22" fill="none" stroke="${W.P.gold}" stroke-width="10" stroke-linecap="round"/></g>`;
+  s += W.vignette(0.7);
+  W.stage(s);
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S05 | Stare — 미디엄 2.4: 왼쪽 노려보는 Tofu(화남) vs 오른쪽 해맑은 Bean. 카메라가 Tofu → Bean 으로 옮겨 간다.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t + 12, { hour: 0.3, windowX: 380 });
+  s += Tofu.shadow({ pose: "sit", x: 270, y: 1140, scale: 2.4 }) + Tofu.svg({ pose: "sit", expression: "angry", x: 270, y: 1140, scale: 2.4 });
+  s += Bean.shadow({ pose: "sit", x: 800, y: 1140, scale: 2.4 }) + Bean.svg({ pose: "sit", expression: "happy", x: 800, y: 1140, scale: 2.4, flip: true });
+  s += W.vignette(0.75);
+  const k = W.easeInOut(W.seg(t, 1.2, 2.0));
+  W.stage(W.camera(s, 1.08, W.lerp(380, 700, k), 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

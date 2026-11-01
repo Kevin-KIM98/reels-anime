@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S02 | Hunt — 사냥 자세(엉덩이 실룩), 벽 아래쪽 빨간 점을 노린다. 미디엄 2.4.
+window.seek = (t) => {
+  const dx = 830 + Math.sin(t * 3) * 30, dy = 1010 + Math.sin(t * 4.4) * 14;
+  let s = W.defs2() + W.cozyRoom(t + 3, { hour: 0.05, windowX: -60 });
+  s += W.redDot(dx, dy, 1, 13);
+  s += Tofu.shadow({ x: 330, y: 1140, scale: 2.4 }) + Tofu.svg({ pose: "pounce", p: (t * 0.7) % 0.38, expression: "hunt", x: 330, y: 1140, scale: 2.4 });
+  s += W.vignette(0.75);
+  W.stage(W.camera(s, 1.02 + 0.03 * W.seg(t, 0, 2.6), 560, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

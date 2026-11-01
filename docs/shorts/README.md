@@ -1,6 +1,6 @@
 # Pocket Shorts — 한 편 완결 단편 (noon 레인, 매일 12:30)
 
-> 상태: **계획 승인 (2026-11-01, 영주)**. 고정 출연진 시트 승인 전에는 단편을 제작·게시하지 않는다. 아래 두 시리즈 문서와 캐릭터 시트가 모두 승인되면 `config/series.json` 의 그 시리즈 `status` 를 `active` 로 바꾼다.
+> 상태: **승인·제작 중 (2026-11-01, 영주)**. 계획과 고정 출연진 시트(Yun·Gu·Tofu·Bean)가 모두 승인되어 `config/series.json` 의 두 시리즈가 `active` 다. 매일 '단편 제작' 예약 작업이 오전에 1편 만들고 12:30 에 게시된다.
 
 2026-11-01 영주 결정: 채널을 여러 장르 애니메이션을 보여 주는 채널로 넓힌다. 하루 2편 — 21:00 연재(Adam, night 레인) + 12:30 단편(noon 레인).
 단편은 매 편 30초 안에 시작·반전·끝이 나는 옴니버스다. 어느 편부터 봐도 된다.
@@ -20,5 +20,5 @@
 
 | 시리즈 | 문서 | 느낌 | 상태 |
 | --- | --- | --- | --- |
-| Cozy Critters | `docs/shorts/cozy-critters.md` | 귀여운 동물 일상, 소소한 반전 개그·뭉클함 | 계획 승인, 시트 대기 |
-| Wuxia Tales | `docs/shorts/wuxia-tales.md` | 무협·동양 판타지, 허를 찌르는 고수 반전 | 계획 승인, 시트 대기 |
+| Cozy Critters | `docs/shorts/cozy-critters.md` | 귀여운 동물 일상, 소소한 반전 개그·뭉클함 | 제작 중 |
+| Wuxia Tales | `docs/shorts/wuxia-tales.md` | 무협·동양 판타지, 허를 찌르는 고수 반전 | 제작 중 |
