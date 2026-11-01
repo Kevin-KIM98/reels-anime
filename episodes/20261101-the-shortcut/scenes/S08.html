@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+// S08 | Tea — 노을빛 흐린 빛망울 클로즈업(배경 바뀜). 그루터기 탁자. Moss(2.4, 오른쪽) 옆 찻주전자가 기울어 Clover(2.4, 앉음) 앞 잔을 채우고, Clover가 놀랐다가 웃는다.
+window.seek = (t) => {
+  let s = W.defs2() + W.fableSky(t, { hour: 1.25, horizon: 1100, sunX: 540, id: "s8" });
+  for (let i = 0; i < 10; i++) s += `<circle cx="${(i * 151) % 1080}" cy="${380 + (i * 97) % 520}" r="${40 + (i % 3) * 26}" fill="${["#FFC46B", "#FF8A6A", "#FFE3A0"][i % 3]}" opacity="0.35" filter="url(#blur18)"/>`;
+  s += `<rect x="0" y="1100" width="1080" height="820" fill="#7A6A4A"/><path d="M0 1100 Q540 1070 1080 1100 V1150 H0 Z" fill="#9A8A5A"/>`;
+  s += `<ellipse cx="540" cy="1120" rx="250" ry="38" fill="#8A5A34" stroke="#553820" stroke-width="6"/>`;  // 그루터기 탁자 윗면
+  const pour = W.seg(t, 0.4, 1.0) * (1 - W.seg(t, 2.6, 3.1));
+  s += W.teaSet(t, 640, 1120, 1.1, { cups: 0, pour, flip: true });
+  s += W.teaCup(430, 1120, 1.2, t);
+  s += Clover.svg({ pose: "sit", expression: t < 1.6 ? "surprised" : "happy", x: 180, y: 1150, scale: 2.4 });
+  s += Moss.svg({ pose: "stand", expression: "happy", x: 1010, y: 1150, scale: 2.4, flip: true });
+  s += W.grassFront(t, "#3A3A2A") + W.vignette(0.8);
+  W.stage(W.camera(s, 1.0 + 0.03 * W.seg(t, 0, 3.7), 540, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

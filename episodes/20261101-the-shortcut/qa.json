@@ -1,0 +1,117 @@
+{
+ "pass": true,
+ "checks": [
+  {
+   "check": "resolution",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "check": "fps",
+   "pass": true,
+   "detail": "30.00"
+  },
+  {
+   "check": "codec",
+   "pass": true,
+   "detail": "h264 + aac"
+  },
+  {
+   "check": "length",
+   "pass": true,
+   "detail": "29.26s (설정 30±2.0)"
+  },
+  {
+   "check": "loudness",
+   "pass": true,
+   "detail": "-14.2 LUFS"
+  },
+  {
+   "check": "no_clipping",
+   "pass": true,
+   "detail": "true peak -4.3 dBFS"
+  },
+  {
+   "check": "subtitle_lines",
+   "pass": true,
+   "detail": "9 cues OK"
+  },
+  {
+   "check": "subtitle_coverage",
+   "pass": true,
+   "detail": "every VO has KO"
+  },
+  {
+   "check": "subtitle_timing",
+   "pass": true,
+   "detail": "subs 25.16s vs audio 25.16s"
+  },
+  {
+   "check": "no_blank_frames",
+   "pass": true,
+   "detail": "58 samples, min variance 800"
+  }
+ ],
+ "manual": [
+  {
+   "check": "render_attempts",
+   "pass": true,
+   "detail": "미리보기 2회(1차: 자막 띠에 몸 겹침·진흙 웅덩이가 배처럼 보임·표지판 화살 방향·S07/S08 겹침 → 수정), 최종 렌더 1회 29.26s PASS, 재렌더 없음."
+  },
+  {
+   "check": "cut_safe_area",
+   "pass": true,
+   "detail": "격자 14칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴·글자 없음. 모든 장면 발 y 1150 위라 자막 띠(y 1180~1380)에 몸 겹침 없음. S07 줌인 때 Clover 몸 뒤쪽이 화면 왼쪽 밖으로 나가지만 얼굴은 화면 안(의도)."
+  },
+  {
+   "check": "bands",
+   "pass": true,
+   "detail": "처음 2.6초 TINY FABLES · No.1 띠, y 340 위 비움(하늘만). 끝 2.4초 TODAY'S LESSON 카드(y 440~650) 자리에 얼굴 없음, FINISH 깃발(y 약 850)과 겹침 없음."
+  },
+  {
+   "check": "sheet_match",
+   "pass": true,
+   "detail": "Clover(모래색 털·접힌 오른쪽 귀·클로버 스카프·호박색 눈)·Moss(연두 피부·이끼 등딱지·흰 꽃·졸린 눈) 시트와 같음. 새 캐릭터 없음."
+  },
+  {
+   "check": "artifacts",
+   "pass": true,
+   "detail": "다리 붙음·그림자 샘 없음. S06 물속 장면은 clipPath 로 수면 위만 보이게(귀만 둥둥, 의도)."
+  },
+  {
+   "check": "motion_readable",
+   "pass": true,
+   "detail": "자랑·질주·멈춰 보기·가시덤불 버둥·진흙에 빠짐·연잎 깡충→풍덩·흠뻑 젖은 도착·차 따르기·나란히 앉기가 읽힘."
+  },
+  {
+   "check": "twist_size",
+   "pass": true,
+   "detail": "S07 Moss(2.4, 높이 약 450px)+찻주전자·찻잔 둘, 화면 높이 15% 이상. 직전 S06 끝 HOLD 0.5+줌인(수면의 귀), 직후 HOLD 0.4 줌인."
+  },
+  {
+   "check": "on_screen_text",
+   "pass": true,
+   "detail": "GO!·SHORTCUT·1·2·3·?!·FINISH 금색+남색 외곽선, 읽힘."
+  },
+  {
+   "check": "subtitles",
+   "pass": true,
+   "detail": "한글 반말·맞춤법 확인('토끼는 수영 못 해', '한 잔은 Clover 거'), 줄 길이 기준 안."
+  },
+  {
+   "check": "lipsync_warn",
+   "pass": true,
+   "detail": "WARN '립싱크 없는 말하는 장면' 9개: 동물은 말하지 않고 내레이터가 읽는 시리즈 규칙(docs/shorts/README.md)이라 의도. Cozy Critters No.1 과 같음."
+  },
+  {
+   "check": "dup_14days",
+   "pass": true,
+   "detail": "최근 14일: Adam 연재 5편·Cozy Critters 고양이·강아지 레이저. 토끼·거북이 경주, 들판·연못 배경은 겹침 없음."
+  },
+  {
+   "check": "cover",
+   "pass": true,
+   "detail": "POCKET SHORTS · TINY FABLES, No.1, The Shortcut 읽힘, Clover·Moss 얼굴 가림 없음(자동 선택 1.2s)."
+  }
+ ]
+}

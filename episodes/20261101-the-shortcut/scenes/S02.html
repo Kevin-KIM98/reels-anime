@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+// S02 | Start — 낮은 시선 들판(참나무 없음, 하늘 조금 늦은 오후). GO! 와 함께 Clover(1.2) 질주로 화면 밖, 먼지 구름. Moss(1.2)는 한 걸음.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.25, horizon: 900, oak: false, id: "m2" });
+  const go = W.seg(t, 0.05, 0.35), run = W.seg(t, 0.35, 1.5);
+  const cx = 300 + W.easeIn(run) * 1000;
+  s += W.dustCloud(300 + run * 120, 1150, W.seg(t, 0.35, 1.9), 1.6);
+  if (cx < 1300) s += Clover.shadow({ pose: "run", p: t * 3, x: cx, y: 1150, scale: 1.2 }) + Clover.svg({ pose: t < 0.35 ? "stand" : "run", p: t * 3, expression: "proud", x: cx, y: 1150, scale: 1.2 });
+  const mp = W.seg(t, 0.8, 3.4), mx = 380 + mp * 40;
+  s += Moss.shadow({ x: mx, y: 1150, scale: 1.2 }) + Moss.svg({ pose: t > 0.8 ? "walk" : "stand", p: mp, expression: "neutral", x: mx, y: 1150, scale: 1.2 });
+  if (go > 0) s += `<g transform="translate(540 600) scale(${W.pop(go).toFixed(3)})">` + W.textGlow(0, 0, "GO!", 200, W.P.gold, { sw: 18, opacity: 1 - W.seg(t, 1.6, 2.2) }) + `</g>`;
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.02, 540, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>
