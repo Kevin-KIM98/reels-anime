@@ -15,6 +15,12 @@
   - **2026-10-30 변경(영주 결정)**: 완전 자동 게시. 자동 검수(7장)와 대표 프레임 확인을 통과하면 Claude가 '승인'(`approved_by: auto-qa`)으로 바꾸고 main에 반영한다. 영주에게는 결과를 보고만 하고, 영주가 멈추라고 하면 그 편을 '보류'로 바꾼다. 아래 8·10·12장의 "올려" 승인 설명은 이 변경을 따른다.
 - **추가 비용 없음**: 영어 음성은 무료 Kokoro TTS, 실행은 GitHub Actions 무료 사용량과 Claude 구독으로 해결한다.
 
+## 0. 여러 장르 채널 (2026-11-01 영주 결정)
+
+- 시리즈 목록은 `config/series.json`. 연재(serial, 시즌 문서·EP.N)와 단편(anthology, 한 편 완결·No.N)이 있고, 시리즈마다 게시 레인(noon 12:30 / night 21:00)·고정 해시태그·커버 이름이 정해져 있다.
+- 하루 2편: night 레인 = Adam 연재(매일 09:40 제작), noon 레인 = Pocket Shorts 단편(`docs/shorts/README.md`, Cozy Critters ↔ Wuxia Tales 번갈아). `ig-post.yml` 은 레인마다 '승인' 중 가장 오래된 1편을 게시한다(`tools/ig_lane.py`, 레인당 최근 16시간 1편).
+- 이 문서의 '하루 1편'은 '레인당 하루 1편'으로 읽는다. `status: draft` 인 시리즈는 제작·게시하지 않는다.
+
 ## 1. 전체 흐름
 
 ```

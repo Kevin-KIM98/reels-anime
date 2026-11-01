@@ -1,7 +1,7 @@
 """시리즈 커버(out/cover.jpg) — 2026-11-01 영주 승인. 6화부터 게시 때 cover_url 로 함께 올린다.
 
 프로필 격자가 몇 화인지 알아볼 수 있도록 모든 편이 같은 틀을 쓴다:
-  맨 위 `SEASON N · THE REBORN KID ARCHMAGE`(금색) → 노란 `EP.N` 알약 → 영어 제목(흰 글자, 최대 2줄) + 노란 둥근 테두리.
+  맨 위 `SEASON N · <시리즈 label>`(단편은 `POCKET SHORTS · <label>`, 금색) → 노란 `EP.N`(단편 `No.N`) 알약 → 영어 제목(흰 글자, 최대 2줄) + 노란 둥근 테두리.
 인스타 프로필 격자는 세로 영상의 가운데 3:4(1080x1440, y 240~1680)만 보이므로 글자와 테두리는 모두 그 안에 둔다.
 
 장면 고르기: episode.json 에 "cover_at"(초)이 있으면 그 프레임, 없으면 후보 시각 중
@@ -19,7 +19,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageStat
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "assets/fonts/Pretendard-ExtraBold.otf"
 NAVY, GOLD, WHITE = (34, 34, 59), (255, 209, 102), (255, 255, 255)
-SERIES = "THE REBORN KID ARCHMAGE"
+SERIES_CFG = ROOT / "config/series.json"
+
+
+def series_of(meta):
+    """episode.json → config/series.json 의 시리즈(없으면 default). 여러 장르 채널(2026-11-01)."""
+    try:
+        cfg = json.loads(SERIES_CFG.read_text(encoding="utf-8"))
+        return cfg["series"][meta.get("series") or cfg["default"]]
+    except Exception:
+        return {"label": "THE REBORN KID ARCHMAGE", "kind": "serial"}
 TOP, BOT = 240, 1680          # 프로필 격자(3:4)에 보이는 세로 범위
 TEXT_ZONE = (120, TOP + 30, 960, TOP + 440)    # 시즌 줄·EP 알약·제목 자리
 SUBJECT_ZONE = (140, TOP + 460, 940, BOT - 120)  # 캐릭터가 있으면 좋은 자리
@@ -63,12 +72,14 @@ def compose(frame, meta, out):
     d = ImageDraw.Draw(im)
     f_ep, f_t = (ImageFont.truetype(str(FONT), n) for n in (120, 68))
     # 시즌 줄: 프로필 격자 오른쪽 위의 릴스 ▶ 아이콘(격자 칸 x 약 82% 이후)에 가리지 않게 폭 640px 이하(가운데 x 220~860)
-    season = f"SEASON {meta.get('season', 1)}  ·  {SERIES}"
+    sr = series_of(meta)
+    anth = sr.get("kind") == "anthology"
+    season = f"POCKET SHORTS  ·  {sr['label']}" if anth else f"SEASON {meta.get('season', 1)}  ·  {sr['label']}"
     size = 40
     while size > 26 and _w(d, season, ImageFont.truetype(str(FONT), size)) > SEASON_MAXW:
         size -= 1
     d.text((540, TOP + 74), season, font=ImageFont.truetype(str(FONT), size), fill=GOLD, anchor="mm", stroke_width=6, stroke_fill=NAVY)
-    ep = f"EP.{meta['number']}"
+    ep = f"No.{meta['number']}" if anth else f"EP.{meta['number']}"
     w = _w(d, ep, f_ep)
     x0 = (1080 - w) // 2 - 44
     d.rounded_rectangle([x0, TOP + 118, x0 + w + 88, TOP + 268], radius=75, fill=GOLD, outline=NAVY, width=8)

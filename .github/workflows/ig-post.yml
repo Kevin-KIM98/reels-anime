@@ -3,13 +3,17 @@ on:
   push:
     branches: [main, "claude/**"]
     paths: ["tools/ig_queue/*.json"]
-  schedule:
-    - cron: "0 12 * * *"    # 매일 21:00 KST — '승인' 중 가장 오래된 1편
+  schedule:   # 하루 2편(2026-11-01): 레인마다 '승인' 중 가장 오래된 1편 — config/series.json lanes
+    - cron: "30 3 * * *"    # 12:30 KST noon 레인(Pocket Shorts 단편)
+    - cron: "0 4 * * *"     # 13:00 예비
+    - cron: "30 4 * * *"    # 13:30 예비
+    - cron: "0 12 * * *"    # 21:00 KST night 레인(연재 시리즈)
     - cron: "30 12 * * *"   # 21:30 예비 (GitHub 예약이 빠지거나 늦을 때)
-    - cron: "0 13 * * *"    # 22:00 예비 — 오늘 이미 게시했으면 아무것도 안 함(하루 1편)
-  workflow_dispatch:   # 수동·예비 실행. id 를 비우면 예약 실행과 똑같이 '승인' 중 가장 오래된 1편(16시간 안에 게시한 편이 있으면 건너뜀)
+    - cron: "0 13 * * *"    # 22:00 예비 — 그 레인에서 이미 게시했으면 아무것도 안 함(레인당 하루 1편)
+  workflow_dispatch:   # 수동·예비 실행. id 를 비우면 예약 실행과 똑같이 레인의 '승인' 중 가장 오래된 1편(그 레인에서 16시간 안에 게시했으면 건너뜀)
     inputs:
       id: {description: "ledger id (비우면 예약과 같은 자동 선택)", required: false, default: ""}
+      lane: {description: "noon | night (비우면 지금 시각: 17시 전 noon, 이후 night)", required: false, default: ""}
 concurrency: {group: ig-post, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
@@ -37,18 +41,11 @@ jobs:
           stage_drop() { git push -q origin --delete ig-stage 2>/dev/null || true; }
           Q=tools/ig_queue
           if [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -z "${{ github.event.inputs.id }}" ]; }; then
-            # 하루 1편: 달력 날짜가 아니라 '최근 16시간 안에 게시'로 판단(2026-11-01) — 늦게 게시된 편이 다음 날 21:00 편을 막지 않게
-            if python3 -c "
-          import json,datetime
-          now=datetime.datetime.now(datetime.timezone.utc)
-          def t(s):
-              try: return datetime.datetime.strptime(s,'%Y-%m-%dT%H:%M:%S%z')
-              except Exception: return None
-          exit(0 if any((d:=t(str(x.get('posted_at',''))) ) and (now-d).total_seconds()<16*3600 for x in json.load(open('data/posts.json'))) else 1)"; then
-              echo "최근 16시간 안에 게시함 — 하루 1편"; exit 0
-            fi
-            python3 -c "import json;xs=[x for x in json.load(open('data/posts.json')) if x.get('status')=='승인'];xs.sort(key=lambda x:x.get('approved_at',''));print(xs[0]['id'] if xs else '')" > /tmp/ids
-            [ -s /tmp/ids ] && [ -n "$(cat /tmp/ids)" ] || { echo "승인된 편 없음 — 게시 안 함"; exit 0; }
+            # 레인(시간대)당 하루 1편(2026-11-01 하루 2편): 달력 날짜가 아니라 '그 레인에서 최근 16시간 안에 게시'로 판단
+            LANE="${{ github.event.inputs.lane }}"; [ -n "$LANE" ] || LANE=$(python3 tools/ig_lane.py lane-now)
+            echo "레인 $LANE"
+            python3 tools/ig_lane.py pick "$LANE" > /tmp/ids
+            [ -s /tmp/ids ] && [ -n "$(cat /tmp/ids)" ] || { echo "레인 $LANE: 게시할 승인 편 없음(또는 이미 게시함)"; exit 0; }
           elif [ -n "${{ github.event.inputs.id }}" ]; then echo "${{ github.event.inputs.id }}" > /tmp/ids
           else ls $Q/*.json 2>/dev/null | xargs -r -n1 basename | sed 's/\.json$//' > /tmp/ids; fi
           failed=0
