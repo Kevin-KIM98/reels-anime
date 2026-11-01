@@ -24,6 +24,7 @@ TOP, BOT = 240, 1680          # 프로필 격자(3:4)에 보이는 세로 범위
 TEXT_ZONE = (120, TOP + 30, 960, TOP + 440)    # 시즌 줄·EP 알약·제목 자리
 SUBJECT_ZONE = (140, TOP + 460, 940, BOT - 120)  # 캐릭터가 있으면 좋은 자리
 CANDIDATES = [2.2, 3.0, 4.0, 5.0, 6.0, 1.2]
+SEASON_MAXW = 640   # 2026-11-01: 1~5화 격자에서 시즌 줄 끝이 ▶ 아이콘에 가려짐 → 폭 제한
 
 
 def _detail(im, box):
@@ -60,8 +61,13 @@ def compose(frame, meta, out):
         d.line([(0, y), (1080, y)], fill=(20, 20, 40, a))
     im = Image.alpha_composite(im, ov)
     d = ImageDraw.Draw(im)
-    f_s, f_ep, f_t = (ImageFont.truetype(str(FONT), n) for n in (40, 120, 68))
-    d.text((540, TOP + 74), f"SEASON {meta.get('season', 1)}  ·  {SERIES}", font=f_s, fill=GOLD, anchor="mm", stroke_width=6, stroke_fill=NAVY)
+    f_ep, f_t = (ImageFont.truetype(str(FONT), n) for n in (120, 68))
+    # 시즌 줄: 프로필 격자 오른쪽 위의 릴스 ▶ 아이콘(격자 칸 x 약 82% 이후)에 가리지 않게 폭 640px 이하(가운데 x 220~860)
+    season = f"SEASON {meta.get('season', 1)}  ·  {SERIES}"
+    size = 40
+    while size > 26 and _w(d, season, ImageFont.truetype(str(FONT), size)) > SEASON_MAXW:
+        size -= 1
+    d.text((540, TOP + 74), season, font=ImageFont.truetype(str(FONT), size), fill=GOLD, anchor="mm", stroke_width=6, stroke_fill=NAVY)
     ep = f"EP.{meta['number']}"
     w = _w(d, ep, f_ep)
     x0 = (1080 - w) // 2 - 44
