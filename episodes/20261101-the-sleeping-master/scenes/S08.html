@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S08 | Bow — 달 뜬 밤 마당. 쓰러져 별 보는 산적들(X 눈) 가운데 여전히 가부좌로 조는 사부(1.6), 오른쪽에서 Yun(1.6)이 포권.
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 1, id: "cy8", moonX: 300 });
+  [[330, 1040, 0.7], [930, 1040, 0.7], [160, 1150, 0.9], [640, 1150, 0.9]].forEach(([x, y, sc], i) => { s += W.bandit(x, y, sc, { pose: "down", t: t + i, flip: i % 2 === 1 }); });
+  s += Gu.shadow({ pose: "meditate", x: 430, y: 1150, scale: 1.6 }) + Gu.svg({ pose: "meditate", expression: "doze", x: 430, y: 1150, scale: 1.6 }) + W.zzz(t, 560, 720, 54);
+  s += Yun.shadow({ x: 820, y: 1150, scale: 1.6 }) + Yun.svg({ pose: t > 0.9 ? "salute" : "stand", p: W.seg(t, 0.9, 1.5), expression: t > 0.9 ? "happy" : "surprised", x: 820, y: 1150, scale: 1.6, flip: true });
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 2.6), 560, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

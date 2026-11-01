@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S02 | Guard — 노을 마당. 목검을 든 Yun(1.6), 무릎이 덜덜(빠른 떨림 + 땀). 뒤로 문 쪽 산적 그림자.
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 0.25 });
+  const shake = t > 1.2 ? Math.sin(t * 60) * 4 : 0;
+  s += Yun.shadow({ x: 540, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "guard", p: 0.5, expression: t < 1.2 ? "determined" : "embarrassed", x: 540 + shake, y: 1150, scale: 1.6 });
+  if (t > 1.2) s += [0, 1].map((i) => `<path d="M${500 + i * 80 + Math.sin(t * 40 + i) * 6} ${1090} q-14 10 0 22 m-24 -16 q-12 10 0 22" stroke="#22223B" stroke-width="4" fill="none" opacity="0.7"/>`).join("") + W.tears(650, 560, 2.2, t);
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1 + 0.1 * W.easeOut(W.seg(t, 1.0, 1.6)), 540, 1060));
+};
+window.seek(0);
+</script>
+</body>
+</html>

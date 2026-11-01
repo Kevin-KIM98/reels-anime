@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+const guRoll = (x, y, sc, rot, o = {}) => `<g transform="rotate(${rot} ${x} ${y - 40 * sc})">` + Gu.svg(Object.assign({ pose: "meditate", expression: "doze", x, y, scale: sc }, o)) + `</g>`;
+// S06 | Charge — 등불 켜진 밤 마당. 산적들이 문에서 달려 들어오고(멀리→가까이), 누워 자던 사부(1.6)가 또 뒤척. Yun(1.6) 뒤로 물러섬. 끝 0.5초 정지 + 사부에게 줌인(반전 직전).
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 0.85, id: "cy6" });
+  const B = [[300, 0], [460, 0.25], [620, 0.5], [780, 0.15], [900, 0.4]];
+  const k = W.easeIn(W.seg(t, 0.2, 3.2));
+  B.forEach(([x, ph], i) => { const y = 990 + k * 120 + (i % 2) * 20, sc = 0.55 + k * 0.4; s += W.bandit(540 + (x - 540) * (1 + k * 0.3), y, sc, { pose: "run", p: t * 1.6 + ph, flip: x > 540 }); });
+  const rot = -60 + 75 * W.easeInOut(W.seg(t, 2.3, 2.9)) - 15 * W.easeInOut(W.seg(t, 2.9, 3.2));
+  s += guRoll(560, 1150, 1.6, rot);
+  s += Yun.shadow({ x: 830, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "guard", p: 0.5, expression: "surprised", x: 830, y: 1150, scale: 1.6, flip: true });
+  s += W.vignette(0.8);
+  const z = W.easeOut(W.seg(t, 3.0, 3.5));
+  W.stage(W.camera(s, 1 + 0.3 * z, 640, 1140));
+};
+window.seek(0);
+</script>
+</body>
+</html>

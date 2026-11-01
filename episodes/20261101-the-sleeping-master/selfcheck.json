@@ -1,0 +1,138 @@
+{
+  "episode": "20261101-the-sleeping-master",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "9문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#무협', '#동양판타지', '#wuxia', '#사부', '#코믹애니']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"wuxia-tales\", \"number\": 1, \"title\": \"The Sleeping Master\", \"lesson\": \"Calm beats panic, even in your sleep.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#사부', '#코믹애니']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: 'Calm beats panic, even in your sleep.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S02', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09']"
+  ],
+  "metrics": {
+    "seconds": 29.92,
+    "words": 68,
+    "silence": 4.1,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 65
+    },
+    "scales": [
+      1.2,
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261101-the-sleeping-master/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.75
+    ],
+    [
+      "S02 mid",
+      5.05
+    ],
+    [
+      "S03 mid",
+      7.91
+    ],
+    [
+      "S04 mid",
+      10.82
+    ],
+    [
+      "S05 mid",
+      13.89
+    ],
+    [
+      "S06 mid",
+      17.28
+    ],
+    [
+      "S07 mid",
+      20.98
+    ],
+    [
+      "S08 mid",
+      24.08
+    ],
+    [
+      "S09 mid",
+      27.45
+    ],
+    [
+      "before twist",
+      18.96
+    ],
+    [
+      "after twist",
+      19.56
+    ],
+    [
+      "last 0.5s",
+      29.42
+    ]
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "total": 29.52,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.82,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "id": "S02",
+      "start": 3.5,
+      "end": 6.6
+    },
+    {
+      "id": "S03",
+      "start": 6.6,
+      "end": 9.22
+    },
+    {
+      "id": "S04",
+      "start": 9.22,
+      "end": 12.43
+    },
+    {
+      "id": "S05",
+      "start": 12.43,
+      "end": 15.35
+    },
+    {
+      "id": "S06",
+      "start": 15.35,
+      "end": 19.21
+    },
+    {
+      "id": "S07",
+      "start": 19.21,
+      "end": 22.76
+    },
+    {
+      "id": "S08",
+      "start": 22.76,
+      "end": 25.39
+    },
+    {
+      "id": "S09",
+      "start": 25.39,
+      "end": 29.52
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.35,
+      "en": "Bandits at the gate. And the master is asleep.",
+      "ko": [
+        "도관 문 앞에 산적들.",
+        "그런데 사부는 자는 중."
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.5,
+      "end": 6.45,
+      "en": "Yun raises her wooden sword. Her knees shake.",
+      "ko": [
+        "Yun이 목검을 든다.",
+        "무릎이 덜덜."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.6,
+      "end": 8.87,
+      "en": "Plan one: yell. Master! Wake up!",
+      "ko": [
+        "작전 1: 소리치기.",
+        "사부님! 일어나요!"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 9.22,
+      "end": 12.28,
+      "en": "Plan two: the giant gong. He snores louder.",
+      "ko": [
+        "작전 2: 큰 징.",
+        "코만 더 크게 곤다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 12.43,
+      "end": 15.2,
+      "en": "Plan three: shake him. He only rolls over.",
+      "ko": [
+        "작전 3: 흔들기.",
+        "돌아눕기만 한다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 15.35,
+      "end": 18.56,
+      "en": "The bandits charge. Master Gu rolls over again.",
+      "ko": [
+        "산적들이 덮친다.",
+        "사부가 또 돌아눕는다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 19.21,
+      "end": 22.21,
+      "en": "Elbow. Kick. Gourd. Every bandit down.",
+      "ko": [
+        "팔꿈치. 발차기. 호리병.",
+        "산적 전원 쓰러짐."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 22.76,
+      "end": 25.24,
+      "en": "He never woke up. Yun bows anyway.",
+      "ko": [
+        "사부는 끝내 안 깼다.",
+        "Yun은 그래도 인사한다."
+      ]
+    },
+    {
+      "id": "S09-1",
+      "scene": "S09",
+      "start": 25.39,
+      "end": 28.52,
+      "en": "Lesson: calm beats panic, even in your sleep.",
+      "ko": [
+        "교훈: 침착함이 이긴다.",
+        "잠결에도."
+      ]
+    }
+  ]
+}
