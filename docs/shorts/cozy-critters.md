@@ -1,6 +1,6 @@
 # Cozy Critters — 귀여운 동물 일상 단편
 
-> 상태: **계획 승인 (2026-11-01, 영주)**. 고정 출연진 시트 승인 전에는 제작하지 않는다.
+> 상태: **승인·제작 중 (2026-11-01, 영주)**. 계획·고정 출연진 시트 모두 승인. noon 레인에서 매일 번갈아 제작한다.
 
 `config/series.json`: `cozy-critters` · kind anthology · noon 레인 · 고정 태그 `#귀여운동물 #힐링애니 #cuteanimation`.
 무대: 할머니가 사는 작은 시골집과 마당(사람은 손·발·뒷모습만). 따뜻한 오후 햇살 톤.
@@ -11,8 +11,8 @@
 
 | 이름 | 설명 | 색 | 시트 |
 | --- | --- | --- | --- |
-| Tofu | 하얀 아기 고양이. 한쪽 귀 끝만 갈색, 큰 청록 눈, 꼬리가 짧고 둥글다. 호기심 많고 겁 많고 자존심 셈 | 흰 #FFF8F0 · 귀 끝 갈색 #B07A4A · 눈 청록 #3FB8A8 · 코 분홍 #F4A7A0 | **시트 확인 대기** (2026-11-01 제작, '푹신' 그림체, `characters/tofu.js` · 시트 `characters/sheets/tofu-sheet.png`; 표정 8 · 동작 13) |
-| Bean | 짧은 다리 갈색 강아지. 늘어진 귀, 혀를 내밀고 늘 신남, 뭐든 물어 온다 | 갈색 #C98B4A · 배·주둥이 크림 #FBE7C6 · 빨간 목줄 #D9534F | **시트 확인 대기** (2026-11-01 제작, '푹신' 그림체, `characters/bean.js` · 시트 `characters/sheets/bean-sheet.png`; 표정 8 · 동작 13, fetch 는 `hold`: bone·ball·stick·glasses) |
+| Tofu | 하얀 아기 고양이. 한쪽 귀 끝만 갈색, 큰 청록 눈, 꼬리가 짧고 둥글다. 호기심 많고 겁 많고 자존심 셈 | 흰 #FFF8F0 · 귀 끝 갈색 #B07A4A · 눈 청록 #3FB8A8 · 코 분홍 #F4A7A0 | 승인 (2026-11-01, 영주; '푹신' 그림체, `characters/tofu.js` · 시트 `characters/sheets/tofu-sheet.png`; 표정 8 · 동작 13) |
+| Bean | 짧은 다리 갈색 강아지. 늘어진 귀, 혀를 내밀고 늘 신남, 뭐든 물어 온다 | 갈색 #C98B4A · 배·주둥이 크림 #FBE7C6 · 빨간 목줄 #D9534F | 승인 (2026-11-01, 영주; '푹신' 그림체, `characters/bean.js` · 시트 `characters/sheets/bean-sheet.png`; 표정 8 · 동작 13, fetch 는 `hold`: bone·ball·stick·glasses) |
 | 할머니 | 손·발·앞치마 뒷모습만 | — | 실루엣이라 불필요 |
 
 피할 것: 리본 단 흰 고양이(유명 캐릭터), 뚱뚱한 주황 줄무늬 고양이, 유명 강아지 캐릭터의 특징(점박이 무늬·빨간 개집 등).

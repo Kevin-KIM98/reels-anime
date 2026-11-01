@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S03 | Miss — 와이드 1.6: 덮치기! 점은 위로 휙, Tofu는 벽에 쿵(깜짝·흔들림) → 민망.
+window.seek = (t) => {
+  const jump = W.seg(t, 0.25, 1.15), escaped = t > 0.6;
+  const dx = escaped ? W.lerp(760, 880, W.easeOut(W.seg(t, 0.6, 0.9))) : 760, dy = escaped ? W.lerp(1000, 600, W.easeOut(W.seg(t, 0.6, 0.9))) : 1000;
+  let s = W.defs2() + W.cozyRoom(t + 6, { hour: 0.1 });
+  s += W.redDot(dx, dy, 1, 12);
+  const landed = t > 1.15, bump = landed ? Math.max(0, 1 - (t - 1.15) / 0.5) : 0;
+  const tofu = landed ? Tofu.svg({ pose: "startle", p: 0.5, expression: t < 2.0 ? "surprised" : "embarrassed", x: 560, y: 1150, scale: 1.6, flip: true })
+    : Tofu.svg({ pose: "pounce", p: 0.4 + 0.6 * jump, expression: "hunt", x: 300, y: 1150, scale: 1.6 });
+  s += Tofu.shadow({ x: landed ? 560 : 300 + 256 * jump, y: 1150, scale: 1.6 }) + tofu;
+  if (landed && t < 2.1) for (let i = 0; i < 4; i++) { const a = t * 6 + i * 1.57; s += W.text(560 + Math.cos(a) * 90, 820 + Math.sin(a) * 26, "★", 40, W.P.gold, { sw: 6 }); }
+  s += W.vignette(0.75);
+  W.stage(W.camera(s, 1, 540, 960, Math.sin(t * 60) * 10 * bump, 0));
+};
+window.seek(0);
+</script>
+</body>
+</html>

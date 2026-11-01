@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+const beanTail = (x, y, s, ang, k = 0.6) => { const th = (-30 + ang) * Math.PI / 180, tx = -2 * Math.cos(th) + 52 * Math.sin(th), ty = -2 * Math.sin(th) - 52 * Math.cos(th);
+  return [x - s * (-74 + tx * k), y + s * (-78 + ty * k)]; };
+// S07 | Twist — 노을. Bean(3.2, 왼쪽을 봄)의 흔들리는 꼬리에 레이저 장난감이 걸려 있다. 빔이 벽의 빨간 점으로. 줌인 후 0.4초 정지. 반전 대상(장난감+금빛 고리) 화면 높이 15% 이상.
+window.seek = (t) => {
+  const p = (t * 0.22) % 1, ang = Math.sin(Math.PI * 2 * 6 * p) * 30, [tx, ty] = beanTail(500, 1140, 3.2, ang);
+  const wall = [250 + ang * 3, 640 + ang * 2];
+  let s = W.defs2() + W.cozyRoom(t + 20, { hour: 1 });
+  s += W.redDot(wall[0], wall[1], 1, 14);
+  s += Bean.shadow({ x: 500, y: 1140, scale: 3.2 }) + Bean.svg({ pose: "wag", p, expression: "happy", x: 500, y: 1140, scale: 3.2, flip: true });
+  s += W.laserToy(tx, ty, 200 + ang, 3.4, wall);
+  const k = W.seg(t, 0.5, 0.8);
+  if (k > 0) s += W.glow(tx, ty, 170, W.P.gold, 0.5 * k) + `<circle cx="${tx}" cy="${ty}" r="${150}" fill="none" stroke="${W.P.gold}" stroke-width="12" opacity="${k}"/>` + W.text(tx - 20, ty - 190, "!", 120, W.P.gold, { sw: 14 });
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1 + 0.14 * W.easeOut(W.seg(t, 0.2, 0.9)), 560, ty - 40));   // 얼굴(왼쪽)과 장난감(오른쪽)이 둘 다 화면 안
+};
+window.seek(0);
+</script>
+</body>
+</html>

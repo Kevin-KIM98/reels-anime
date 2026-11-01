@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Stakeout — 미디엄 2.4: 해가 기울어 창 빛이 한낮→노을. 식빵 자세로 지친 Tofu, 점이 이곳저곳 깜빡. 끝 0.6초 정지 + 줌인(반전 직전).
+window.seek = (t) => {
+  const d = W.ctx().dur, hr = W.seg(t, 0, 3.3), held = t > d - 0.6;
+  let s = W.defs2() + W.cozyRoom(t + 15, { hour: hr });
+  const spots = [[760, 760, 0.3, 0.9], [400, 980, 1.3, 1.9], [880, 1000, 2.3, 2.9]];
+  spots.forEach(([x, y, a, b]) => { s += W.redDot(x, y, Math.min(W.seg(t, a, a + 0.1), 1 - W.seg(t, b - 0.1, b)), 11); });
+  const lbl = t < 1.2 ? "NOON" : t < 2.4 ? "AFTERNOON" : "SUNSET";
+  s += W.text(540, 470, lbl, 70, W.P.gold, { sw: 12 });
+  s += Tofu.shadow({ pose: "loaf", x: 540, y: 1140, scale: 2.4 }) + Tofu.svg({ pose: "loaf", p: (t * 0.4) % 1, expression: held ? "surprised" : "sleepy", x: 540, y: 1140, scale: 2.4 });
+  s += W.vignette(0.8);
+  const z = held ? 1 + 0.22 * W.easeOut(W.seg(t, d - 0.6, d - 0.35)) : 1;
+  W.stage(W.camera(s, z, 600, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "episode": "20261101-the-red-dot-heist",
+  "auto_pass": false,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": false,
+      "detail": "실패: ['length']"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "9문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#귀여운동물', '#힐링애니', '#cuteanimation', '#고양이', '#강아지']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"cozy-critters\", \"number\": 1, \"title\": \"The Red Dot Heist\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#고양이', '#강아지']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09']"
+  ],
+  "metrics": {
+    "seconds": 32.01,
+    "words": 66,
+    "silence": 4.4,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 65
+    },
+    "scales": [
+      1.6,
+      2.4,
+      3.2
+    ]
+  },
+  "grid": "episodes/20261101-the-red-dot-heist/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.69
+    ],
+    [
+      "S02 mid",
+      4.71
+    ],
+    [
+      "S03 mid",
+      7.54
+    ],
+    [
+      "S04 mid",
+      10.87
+    ],
+    [
+      "S05 mid",
+      14.32
+    ],
+    [
+      "S06 mid",
+      18.25
+    ],
+    [
+      "S07 mid",
+      22.62
+    ],
+    [
+      "S08 mid",
+      26.29
+    ],
+    [
+      "S09 mid",
+      29.77
+    ],
+    [
+      "before twist",
+      20.33
+    ],
+    [
+      "after twist",
+      20.93
+    ],
+    [
+      "last 0.5s",
+      31.51
+    ]
+  ]
+}

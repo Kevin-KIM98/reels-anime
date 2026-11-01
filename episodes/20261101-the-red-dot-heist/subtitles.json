@@ -1,0 +1,154 @@
+{
+  "total": 31.41,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 27.61,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.37
+    },
+    {
+      "id": "S02",
+      "start": 3.37,
+      "end": 6.05
+    },
+    {
+      "id": "S03",
+      "start": 6.05,
+      "end": 8.93
+    },
+    {
+      "id": "S04",
+      "start": 8.93,
+      "end": 12.61
+    },
+    {
+      "id": "S05",
+      "start": 12.61,
+      "end": 15.73
+    },
+    {
+      "id": "S06",
+      "start": 15.73,
+      "end": 20.38
+    },
+    {
+      "id": "S07",
+      "start": 20.38,
+      "end": 24.46
+    },
+    {
+      "id": "S08",
+      "start": 24.46,
+      "end": 27.72
+    },
+    {
+      "id": "S09",
+      "start": 27.72,
+      "end": 31.41
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.22,
+      "en": "A red dot on the wall. Who keeps doing this?",
+      "ko": [
+        "벽에 빨간 점.",
+        "대체 누구 짓이야?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.37,
+      "end": 5.9,
+      "en": "Tofu takes position. Hunter mode.",
+      "ko": [
+        "Tofu, 자리 잡았다.",
+        "사냥 모드."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.05,
+      "end": 8.58,
+      "en": "Pounce! The dot slips away. Again.",
+      "ko": [
+        "덮쳐!",
+        "점은 또 빠져나갔다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 8.93,
+      "end": 12.46,
+      "en": "Prime suspect: Bean, wagging by, looking innocent.",
+      "ko": [
+        "용의자는 Bean.",
+        "꼬리 흔들며 모른 척."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 12.61,
+      "end": 15.48,
+      "en": "Bean only smiles. Bean always smiles.",
+      "ko": [
+        "Bean은 웃기만 한다.",
+        "언제나 웃는다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 15.73,
+      "end": 19.73,
+      "en": "Noon. Afternoon. Sunset. The dot always escapes.",
+      "ko": [
+        "점심, 오후, 노을.",
+        "점은 잡히지 않았다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.38,
+      "end": 23.91,
+      "en": "Then Tofu sees it. The toy. Stuck on Bean's tail.",
+      "ko": [
+        "그때 보였다.",
+        "Bean 꼬리에 걸린 장난감."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.46,
+      "end": 27.57,
+      "en": "Bean had no idea. Now Bean chases it too.",
+      "ko": [
+        "Bean도 몰랐다.",
+        "이제 Bean도 쫓는다."
+      ]
+    },
+    {
+      "id": "S09-1",
+      "scene": "S09",
+      "start": 27.72,
+      "end": 30.41,
+      "en": "Case closed. The dot wins. Again.",
+      "ko": [
+        "사건 종결.",
+        "이번에도 점의 승리."
+      ]
+    }
+  ]
+}

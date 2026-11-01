@@ -559,3 +559,75 @@
     `<circle cx="${x}" cy="${y}" r="62" fill="#2A2558" stroke="${color}" stroke-width="8"/>` +
     W.text(x, y + 24, String(n), 70, P.gold, { sw: 10 }) + W.text(x, y + 120, label, 44, P.white, { sw: 8 }) + `</g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Pocket Shorts · Cozy Critters 소품(2026-11-01): 할머니 집 거실 — '푹신' 그림체에 맞춘 부드러운 빛·흐린 빛망울. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", soft: "#7A5A44" };
+  const mix = (a, b, k) => { // #RRGGBB 두 색 섞기
+    const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+    const [x, y] = [h(a), h(b)];
+    return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, "0")).join("");
+  };
+  // 거실: 크림 줄무늬 벽지 + 나무 징두리 + 창문 햇살(hour 0 한낮 → 1 노을) + 마루 + 둥근 러그 + 화분 + 액자 + 떠다니는 먼지 빛망울
+  // o: hour(0~1), windowX(창 왼쪽 x, 기본 90), rugY(러그 중심 y, 기본 1470), sofa(true 면 오른쪽 소파)
+  W.cozyRoom = (t, o = {}) => {
+    const hr = o.hour || 0, wx = o.windowX === undefined ? 90 : o.windowX, ry = o.rugY || 1470;
+    const sun = mix("#FFF1C9", "#FF9A5A", hr), wall = mix("#F6E3C4", "#F2C9A0", hr * 0.8), stripe = mix("#EED6B0", "#E8B88E", hr * 0.8);
+    let s = `<defs><pattern id="wallp" width="90" height="200" patternUnits="userSpaceOnUse"><rect width="90" height="200" fill="${wall}"/><rect x="0" width="30" height="200" fill="${stripe}" opacity="0.6"/>` +
+      `<circle cx="60" cy="50" r="5" fill="#E9B7A8" opacity="0.6"/><circle cx="60" cy="150" r="5" fill="#B9D3A8" opacity="0.6"/></pattern>` +
+      `<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#C98F5A", "#B5703E", hr)}"/><stop offset="1" stop-color="${mix("#A8703F", "#8A4E28", hr)}"/></linearGradient>` +
+      `<radialGradient id="rugG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#F4B9B0"/><stop offset="1" stop-color="#D98A80"/></radialGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#wallp)"/>`;
+    s += `<rect width="1080" height="420" fill="#5A3A22" opacity="0.18" filter="url(#blur40)"/>`; // 천장 그늘
+    // 창문 + 하늘(시간대 색)
+    const sky1 = mix("#BFE3F7", "#FFB46B", hr), sky2 = mix("#E8F6FF", "#FF7F6B", hr);
+    s += `<defs><linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs>`;
+    s += `<rect x="${wx - 16}" y="314" width="352" height="432" rx="22" fill="#B9855A" stroke="${C.soft}" stroke-width="6"/>`;
+    s += `<rect x="${wx}" y="330" width="320" height="400" rx="14" fill="url(#winSky)"/>`;
+    s += `<circle cx="${wx + 230 - hr * 80}" cy="${430 + hr * 210}" r="${46}" fill="${mix("#FFF6D6", "#FF8A4A", hr)}" opacity="0.9" filter="url(#blur6)"/>`; // 해(노을이면 내려감)
+    s += `<path d="M${wx + 160} 330 V730 M${wx} 530 H${wx + 320}" stroke="#B9855A" stroke-width="12"/>`;
+    s += `<path d="M${wx - 30} 300 Q${wx + 40} 520 ${wx + 10} 760 L${wx - 40} 760 Z M${wx + 350} 300 Q${wx + 280} 520 ${wx + 310} 760 L${wx + 360} 760 Z" fill="#E8A7A0" opacity="0.85"/>`; // 커튼
+    // 액자 + 화분
+    s += `<rect x="640" y="420" width="190" height="150" rx="10" fill="#FFF3DC" stroke="#B9855A" stroke-width="10"/><path d="M660 550 L720 480 L760 520 L790 490 L812 550 Z" fill="#9CC8A0"/><circle cx="790" cy="460" r="14" fill="#FFD166"/>`;
+    // 징두리 + 걸레받이
+    s += `<rect x="0" y="900" width="1080" height="250" fill="${mix("#D9B48A", "#C99A6E", hr)}"/><rect x="0" y="900" width="1080" height="16" fill="#B9855A"/>`;
+    for (let x = 30; x < 1080; x += 150) s += `<rect x="${x}" y="950" width="120" height="160" rx="8" fill="none" stroke="#C49A6E" stroke-width="5"/>`;
+    s += `<rect x="0" y="1138" width="1080" height="18" fill="#9A6A44"/>`;
+    // 마루
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="url(#floorG)"/>`;
+    for (let y = 1220; y < 1920; y += 84) s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#8A5A34" stroke-width="3" opacity="0.6"/>`;
+    // 햇살 기둥(창에서 바닥으로, 노을이면 길고 오른쪽으로)
+    const bx = wx + 160 + hr * 260;
+    s += `<path d="M${wx + 20} 340 L${wx + 300} 340 L${bx + 360} 1520 L${bx - 120} 1520 Z" fill="${sun}" opacity="${(0.28 + 0.1 * hr).toFixed(2)}" filter="url(#blur18)"/>`;
+    s += `<path d="M${bx - 110} 1210 L${bx + 300} 1210 L${bx + 360} 1500 L${bx - 150} 1500 Z" fill="${sun}" opacity="0.32" filter="url(#blur18)"/>`;
+    // 러그
+    s += `<ellipse cx="540" cy="${ry}" rx="420" ry="110" fill="url(#rugG)"/><ellipse cx="540" cy="${ry}" rx="330" ry="78" fill="none" stroke="#FFF1E6" stroke-width="6" stroke-dasharray="18 14" opacity="0.8"/>`;
+    // 소파(선택)
+    if (o.sofa) s += `<g transform="translate(${o.sofaX || 840} 1150)"><rect x="-200" y="-230" width="400" height="200" rx="60" fill="#9CC8A0"/><rect x="-230" y="-120" width="460" height="120" rx="50" fill="#86B48A"/><rect x="-250" y="-200" width="70" height="200" rx="34" fill="#86B48A"/><rect x="180" y="-200" width="70" height="200" rx="34" fill="#86B48A"/></g>`;
+    // 화분(왼쪽 아래)
+    s += `<g transform="translate(${o.plantX || 960} 1150)"><path d="M-50 0 L-40 -90 L40 -90 L50 0 Z" fill="#D98A5A"/><path d="M0 -90 Q-60 -200 -20 -260 Q10 -180 0 -90 M0 -90 Q50 -210 90 -230 Q60 -150 0 -90 M0 -90 Q-90 -150 -110 -190 Q-40 -170 0 -90" fill="#7DB37A"/></g>`;
+    // 떠다니는 먼지 빛망울(결정적)
+    for (let i = 0; i < 14; i++) {
+      const ph = (t * 0.06 + i * 0.137) % 1, x = (i * 173 + Math.sin(t * 0.7 + i) * 30) % 1080, y = 380 + ((i * 251) % 900) - ph * 160, r = 6 + (i % 4) * 5;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${sun}" opacity="${(0.25 + 0.25 * Math.sin(ph * Math.PI)).toFixed(2)}" filter="url(#blur6)"/>`;
+    }
+    if (hr > 0) s += `<rect width="1080" height="1920" fill="#FF8A4A" opacity="${(0.12 * hr).toFixed(3)}"/>`;
+    return s;
+  };
+  // 빨간 레이저 점(빛나는 점 + 흐린 번짐)
+  W.redDot = (x, y, k = 1, r = 12) => k <= 0 ? "" : `<g opacity="${k}">` +
+    `<circle cx="${x}" cy="${y}" r="${r * 4}" fill="#FF2E3A" opacity="0.35" filter="url(#blur18)"/>` +
+    `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="#FF5A62" opacity="0.6" filter="url(#blur6)"/>` +
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="#FF2E3A"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.35}" fill="#FFD9DB"/></g>`;
+  // 레이저 장난감(작은 원통, 빨간 뚜껑). 빔: 장난감 끝에서 (tx,ty) 까지 반투명 빨간 선
+  W.laserToy = (x, y, rot = 0, s = 1, beam = null) => {
+    let b = "";
+    if (beam) b = `<line x1="${x}" y1="${y}" x2="${beam[0]}" y2="${beam[1]}" stroke="#FF2E3A" stroke-width="${6 * s}" opacity="0.35" filter="url(#blur6)"/><line x1="${x}" y1="${y}" x2="${beam[0]}" y2="${beam[1]}" stroke="#FF6A72" stroke-width="${2.5 * s}" opacity="0.8"/>`;
+    return b + `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-34" y="-11" width="62" height="22" rx="10" fill="#FFF3DC" stroke="${C.soft}" stroke-width="3"/>` +
+      `<rect x="20" y="-13" width="18" height="26" rx="6" fill="#E04848" stroke="${C.soft}" stroke-width="3"/><circle cx="38" cy="0" r="4" fill="#FF2E3A"/><rect x="-24" y="-6" width="14" height="12" rx="3" fill="#E8A7A0"/>` +
+      `<path d="M-34 -6 Q-48 -16 -52 0 Q-48 16 -34 6" fill="none" stroke="#9CC8A0" stroke-width="5" stroke-linecap="round"/></g>`; // 꼬리에 감긴 끈
+  };
+  // 도장 글자(사건 종결 등): 기울어진 테두리 상자 + 글자(금색·남색 외곽선, 지침 3)
+  W.stamp = (x, y, str, k = 1, rot = -8, size = 64) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${(0.6 + 0.4 * W.pop(k)).toFixed(3)})" opacity="${Math.min(1, k * 2).toFixed(2)}">` +
+    `<rect x="${-str.length * size * 0.36}" y="${-size * 0.95}" width="${str.length * size * 0.72}" height="${size * 1.35}" rx="16" fill="none" stroke="${P.gold}" stroke-width="10"/>` +
+    W.text(0, 0, str, size, P.gold, { sw: 10 }) + `</g>`;
+})(typeof window !== "undefined" ? window : globalThis);
