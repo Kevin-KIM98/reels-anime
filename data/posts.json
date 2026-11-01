@@ -128,6 +128,8 @@
     "url": "",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-01T21:51+09:00",
-    "qa_passed_at": "2026-11-01"
+    "qa_passed_at": "2026-11-01",
+    "queue_first": true,
+    "queue_note": "2026-11-01 영주 요청: 11/2 12:30 noon 레인에 Cozy Critters No.1 보다 먼저 게시"
   }
 ]

@@ -5,6 +5,7 @@
   python3 tools/ig_lane.py pick <lane>         그 레인에서 게시할 1편 id 를 출력(없으면 빈 출력)
                                                - 같은 레인에서 최근 16시간 안에 게시했으면 빈 출력(레인당 하루 1편)
                                                - '승인' 중 그 레인 시리즈의 가장 오래된(approved_at) 1편
+                                                 (대장 항목에 "queue_first": true 가 있으면 그 편이 먼저, 영주가 순서를 바꿀 때 2026-11-01)
 레인은 episodes/<id>/episode.json 의 series → config/series.json 의 lane. 시리즈가 없거나 모르면 default 시리즈의 레인.
 """
 import datetime, json, sys
@@ -36,7 +37,7 @@ def pick(lane):
         if d and (now - d).total_seconds() < 16 * 3600 and lane_of(x.get("id", "")) == lane:
             print(f"레인 {lane}: 최근 16시간 안에 게시함 — {x['id']}", file=sys.stderr)
             return ""
-    ok = sorted((x for x in xs if x.get("status") == "승인" and lane_of(x.get("id", "")) == lane), key=lambda x: x.get("approved_at", ""))
+    ok = sorted((x for x in xs if x.get("status") == "승인" and lane_of(x.get("id", "")) == lane), key=lambda x: (not x.get("queue_first"), x.get("approved_at", "")))
     return ok[0]["id"] if ok else ""
 
 
