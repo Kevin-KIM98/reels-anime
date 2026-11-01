@@ -3,10 +3,11 @@
 // 좌표: 원점 = 네 발 사이 바닥 가운데, 위쪽이 -y. 선 키(머리 꼭대기까지) 약 200 — 다리가 짧고 몸이 길다.
 // 상징: 갈색 털 + 크림 주둥이·배, 늘어진 귀, 늘 내민 혀, 빨간 목줄 + 금 방울, 살랑대는 꼬리. 말하지 않는다(입 0·1·2 는 '멍'용).
 // 피할 것: 점박이 무늬, 빨간 개집, 유명 강아지 캐릭터의 특징.
+// 그림체(2026-11-01 영주 승인 '푹신'): 굵은 외곽선 대신 털 그라데이션 + 털 가장자리(고정 seed feTurbulence) + 유리알 눈 + 역광. 얼굴·목줄은 털 필터 밖.
 (function (root) {
   const C = {
     fur: "#C98B4A", furShade: "#A8703A", cream: "#FBE7C6", ear: "#8E5A2E", nose: "#3A2A2A", collar: "#D9534F", tag: "#F2C94C",
-    eye: "#5A3A22", eyeLight: "#B07A4A", line: "#22223B", mouth: "#6B2A3A", tongue: "#F08A9A", cheek: "#F2A49A", white: "#FFFFFF",
+    eye: "#5A3A22", eyeLight: "#B07A4A", line: "#3A2E2E", mouth: "#6B2A3A", tongue: "#F08A9A", cheek: "#F2A49A", white: "#FFFFFF",
     z: "#8FB4FF", tear: "#8FD3FF", ball: "#7FD6C2", bone: "#FFF8EA",
   };
   const SW = 5;
@@ -16,6 +17,8 @@
   const TAU = Math.PI * 2;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const easeOut = (v) => 1 - (1 - v) * (1 - v);
+  const PF = `fill="url(#bnFurG)" stroke="#8E5A2E" stroke-width="2.5"`, PFAR = `fill="url(#bnFarG)" stroke="#7A4A26" stroke-width="2.5"`;
+  const PCR = `fill="url(#bnCreamG)" stroke="#CFAE7E" stroke-width="2.5"`, PEAR = `fill="url(#bnEarG)" stroke="#5E3A1E" stroke-width="2.5"`;
   const st = (fill, extra = "") => `fill="${fill}" stroke="${C.line}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round" ${extra}`;
 
   // 자세 종류: "stand" · "sit" · "beg"(뒷발로 서기) · "sleep"(엎드려 잠)
@@ -91,21 +94,25 @@
 
   function legSvg(x, top, g, far) {
     return "<!--L-->" + `<g transform="translate(${x} ${top - g.lift}) rotate(${g.ang})">` +
-      `<rect x="-11" y="-4" width="22" height="${g.len}" rx="10" ${st(far ? C.furShade : C.fur)}/>` +
-      `<ellipse cx="4" cy="${g.len - 4}" rx="14" ry="9" ${st(far ? C.furShade : C.cream)}/></g>` + "<!--/L-->";
+      `<rect x="-11" y="-4" width="22" height="${g.len}" rx="10" ${far ? PFAR : PF}/>` +
+      `<ellipse cx="4" cy="${g.len - 4}" rx="14" ry="9" ${far ? PFAR : PCR}/></g>` + "<!--/L-->";
   }
 
   function pair(svgR, x, y) {
     return `<g transform="translate(${x} ${y})">${svgR}</g><g transform="translate(${-x} ${y}) scale(-1 1)">${svgR}</g>`;
   }
-  const eye = (ry = 12) => `<ellipse rx="10" ry="${ry}" fill="${C.line}"/><ellipse cy="${(ry * 0.25).toFixed(1)}" rx="7.5" ry="${(ry * 0.6).toFixed(1)}" fill="${C.eye}"/><circle cx="3.5" cy="-4" r="4" fill="${C.white}"/><circle cx="-3" cy="4" r="1.8" fill="${C.white}"/>`;
-  const happyEye = `<path d="M-10 3 Q0 -8 10 3" fill="none" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/>`;
+  // 유리알 눈(갈색 홍채)
+  const eye = (ry = 15, pr = 0.44) => `<ellipse rx="${(ry * 0.86).toFixed(1)}" ry="${ry}" fill="#FFFFFF" stroke="#D9C2A6" stroke-width="1.5"/>` +
+    `<circle cy="2" r="${(ry * 0.74).toFixed(1)}" fill="url(#bnIris)"/><circle cy="3" r="${(ry * pr).toFixed(1)}" fill="url(#bnPup)"/>` +
+    `<ellipse cx="${(ry * 0.28).toFixed(1)}" cy="${(-ry * 0.32).toFixed(1)}" rx="${(ry * 0.25).toFixed(1)}" ry="${(ry * 0.19).toFixed(1)}" fill="#FFFFFF"/><circle cx="${(-ry * 0.3).toFixed(1)}" cy="${(ry * 0.42).toFixed(1)}" r="${(ry * 0.1).toFixed(1)}" fill="#FFFFFF" opacity="0.85"/>` +
+    `<path d="M${-ry} ${(-ry * 0.2).toFixed(1)} Q0 ${(-ry * 1.25).toFixed(1)} ${ry} ${(-ry * 0.2).toFixed(1)}" fill="none" stroke="${C.line}" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>`;
+  const happyEye = `<path d="M-11 3 Q0 -8 11 3" fill="none" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/>`;
   const FACES = {
     neutral: { eye: eye(), mouth: "tongue" },
     happy: { eye: happyEye, mouth: "pant", blush: 0.9 },
-    surprised: { eye: `<circle r="12" fill="${C.white}" stroke="${C.line}" stroke-width="4.5"/><circle r="5" fill="${C.line}"/>`, mouth: "o" },
-    sad: { eye: eye(14) + `<path d="M-12 -14 L10 -9" stroke="${C.line}" stroke-width="4" stroke-linecap="round"/>`, mouth: "frown", tear: true }, // 강아지 눈(크고 촉촉)
-    angry: { eye: `<path d="M-10 0 L10 -5 L9 6 Q0 10 -9 6 Z" fill="${C.line}"/>`, mouth: "growl" },
+    surprised: { eye: eye(16, 0.24), mouth: "o" },
+    sad: { eye: eye(17, 0.55) + `<path d="M-14 -8 Q0 -16 14 -12" fill="none" stroke="${C.line}" stroke-width="3.5" stroke-linecap="round"/>`, mouth: "frown", tear: true }, // 강아지 눈(크고 촉촉)
+    angry: { eye: eye(14, 0.36) + `<path d="M-14 -14 L14 -14 L14 -2 L-14 -10 Z" fill="#C98B4A"/><path d="M-14 -10 L14 -2" stroke="${C.line}" stroke-width="4" stroke-linecap="round"/>`, mouth: "growl" },
     embarrassed: { eye: `<path d="M8 -8 L-6 0 L8 8" fill="none" stroke="${C.line}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`, mouth: "wavy", sweat: true, blush: 1 },
     sleepy: { eye: `<path d="M-10 0 Q0 6 10 0" fill="none" stroke="${C.line}" stroke-width="5.5" stroke-linecap="round"/>`, mouth: "closed", blush: 0.6 },
     excited: { eye: `<path d="M0 -12 L3.4 -3.4 L12 0 L3.4 3.4 L0 12 L-3.4 3.4 L-12 0 L-3.4 -3.4 Z" fill="${C.tag}" stroke="${C.line}" stroke-width="3" stroke-linejoin="round"/>`, mouth: "pant", blush: 0.9 },
@@ -132,27 +139,29 @@
     if (kind === "glasses") return `<g transform="translate(0 36)"><circle cx="-16" cy="0" r="12" fill="#DDEBFF" stroke="${C.line}" stroke-width="4"/><circle cx="16" cy="0" r="12" fill="#DDEBFF" stroke="${C.line}" stroke-width="4"/><path d="M-4 0 L4 0" stroke="${C.line}" stroke-width="4"/></g>`;
     return `<g transform="translate(0 36)"><rect x="-26" y="-6" width="52" height="12" rx="6" ${st(C.bone)}/><circle cx="-28" cy="-6" r="8" ${st(C.bone, 'stroke-width="4"')}/><circle cx="-28" cy="6" r="8" ${st(C.bone, 'stroke-width="4"')}/><circle cx="28" cy="-6" r="8" ${st(C.bone, 'stroke-width="4"')}/><circle cx="28" cy="6" r="8" ${st(C.bone, 'stroke-width="4"')}/></g>`; // bone(기본)
   }
-  function head(expr, mouth, eyeX, ears, hold) {
-    const f = FACES[expr];
-    if (!f) throw new Error("unknown expression: " + expr);
-    const blush = f.blush || 0.55;
+  function headFur(ears) {
     const ear = (side) => { // 늘어진 귀: ears>0 펄럭 위로, <0 납작
       const a = side * (12 - ears * 30);
-      return `<g transform="translate(${side * 44} -30) rotate(${a})"><path d="M-14 -6 Q${side * 4} -14 16 -4 Q20 34 6 52 Q-12 56 -16 30 Z" ${st(C.ear)}/></g>`;
+      return `<g transform="translate(${side * 44} -30) rotate(${a})"><path d="M-14 -6 Q${side * 4} -14 16 -4 Q20 34 6 52 Q-12 56 -16 30 Z" ${PEAR}/></g>`;
     };
-    return ear(-1) + ear(1) +
-      `<ellipse cx="0" cy="0" rx="56" ry="50" ${st(C.fur)}/>` +
-      `<path d="M-14 -50 Q0 -36 14 -50" fill="none" stroke="${C.furShade}" stroke-width="5" stroke-linecap="round"/>` + // 이마 털
-      `<ellipse cx="0" cy="22" rx="30" ry="22" ${st(C.cream, 'stroke-width="4"')}/>` + // 주둥이
-      `<ellipse cx="-36" cy="12" rx="10" ry="6" fill="${C.cheek}" opacity="${blush}"/><ellipse cx="36" cy="12" rx="10" ry="6" fill="${C.cheek}" opacity="${blush}"/>` +
-      `<g transform="translate(${eyeX} 0)">` + pair(f.eye, 22, -10) +
-      `<ellipse cx="0" cy="10" rx="10" ry="7" fill="${C.nose}" stroke="${C.line}" stroke-width="3"/><circle cx="-3" cy="8" r="2.4" fill="${C.white}"/>` +
+    return ear(-1) + ear(1) + `<ellipse cx="0" cy="0" rx="58" ry="52" ${PF}/>` +
+      `<path d="M-14 -50 Q0 -36 14 -50" fill="none" stroke="#9A6532" stroke-width="5" stroke-linecap="round"/>` + // 이마 털
+      `<ellipse cx="0" cy="22" rx="31" ry="23" ${PCR}/>`; // 주둥이
+  }
+  function headFace(expr, mouth, eyeX, hold) {
+    const f = FACES[expr];
+    if (!f) throw new Error("unknown expression: " + expr);
+    const blush = f.blush || 0.6;
+    return `<ellipse cx="0" cy="0" rx="58" ry="52" fill="url(#bnRim)"/>` +
+      `<ellipse cx="-38" cy="14" rx="14" ry="8" fill="url(#bnBlush)" opacity="${blush}"/><ellipse cx="38" cy="14" rx="14" ry="8" fill="url(#bnBlush)" opacity="${blush}"/>` +
+      `<g transform="translate(${eyeX} 0)">` + pair(f.eye, 23, -12) +
+      `<ellipse cx="0" cy="10" rx="11" ry="7.5" fill="url(#bnNose)"/><ellipse cx="-3" cy="7.5" rx="3.5" ry="2" fill="#FFFFFF" opacity="0.8"/>` +
       (hold ? heldSvg(hold) : mouthSvg(mouth === null || mouth === undefined ? f.mouth : mouth)) + `</g>` +
-      (f.tear ? `<path d="M-24 2 q-6 10 0 14 q6 -4 0 -14 Z" fill="${C.tear}" stroke="${C.line}" stroke-width="3"/>` : "") +
-      (f.sweat ? `<path d="M48 -36 q-9 14 0 19 q9 -5 0 -19 Z" fill="${C.tear}" stroke="${C.line}" stroke-width="3.5"/>` : "");
+      (f.tear ? `<path d="M-26 4 q-6 10 0 14 q6 -4 0 -14 Z" fill="${C.tear}" opacity="0.9"/>` : "") +
+      (f.sweat ? `<path d="M50 -36 q-9 14 0 19 q9 -5 0 -19 Z" fill="${C.tear}" opacity="0.9"/>` : "");
   }
   // 살랑 꼬리(뒤쪽 위로 휜 가는 꼬리)
-  const tailSvg = (x, y, ang) => `<g transform="translate(${x} ${y}) rotate(${-30 + ang})"><path d="M0 0 Q-10 -30 -2 -52" fill="none" stroke="${C.line}" stroke-width="17" stroke-linecap="round"/><path d="M0 0 Q-10 -30 -2 -52" fill="none" stroke="${C.fur}" stroke-width="8" stroke-linecap="round"/><circle cx="-2" cy="-52" r="4" fill="${C.cream}"/></g>`;
+  const tailSvg = (x, y, ang) => `<g transform="translate(${x} ${y}) rotate(${-30 + ang})"><path d="M0 0 Q-10 -30 -2 -52" fill="none" stroke="#8E5A2E" stroke-width="16" stroke-linecap="round"/><path d="M0 0 Q-10 -30 -2 -52" fill="none" stroke="${C.fur}" stroke-width="10" stroke-linecap="round"/><circle cx="-2" cy="-52" r="4" fill="${C.cream}"/></g>`;
   const collarSvg = (x, y, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-36 -6 Q0 12 36 -6 L36 6 Q0 24 -36 6 Z" ${st(C.collar, 'stroke-width="4"')}/><circle cx="0" cy="18" r="8" ${st(C.tag, 'stroke-width="3.5"')}/></g>`;
 
   function zzSvg(t) {
@@ -180,8 +189,8 @@
       bodyPath = beg ? "M-40 -50 Q-46 -150 10 -150 Q48 -146 42 -60 Q40 -20 0 -18 Q-38 -20 -40 -50 Z" : "M-48 -50 Q-54 -116 4 -120 Q50 -116 46 -54 Q44 -18 0 -16 Q-46 -18 -48 -50 Z";
       s += tailSvg(-46, -18, q.tail);
       if (!beg) s += legSvg(14, -58, { lift: 0, ang: 0, len: 56 }, true);
-      s += `<path d="${bodyPath}" ${st(C.fur)}/><ellipse cx="10" cy="${beg ? -90 : -66}" rx="22" ry="${beg ? 44 : 30}" fill="${C.cream}"/>`;
-      s += `<ellipse cx="-22" cy="-30" rx="32" ry="26" ${st(C.fur)}/><ellipse cx="-2" cy="-8" rx="18" ry="9" ${st(C.cream)}/>`;
+      s += `<path d="${bodyPath}" ${PF}/><ellipse cx="10" cy="${beg ? -90 : -66}" rx="22" ry="${beg ? 44 : 30}" fill="${C.cream}"/>`;
+      s += `<ellipse cx="-22" cy="-30" rx="32" ry="26" ${PF}/><ellipse cx="-2" cy="-8" rx="18" ry="9" ${PCR}/>`;
       s += beg ? legSvg(26, -126, { lift: 0, ang: q.legs[0].ang, len: 34 }, false) + legSvg(12, -122, { lift: 0, ang: q.legs[0].ang + 8, len: 34 }, true)
         : legSvg(30, -58, { lift: 0, ang: 0, len: 56 }, false);
       collar = collarSvg(headAt[0] - 4, headAt[1] + 46, -6);
@@ -189,8 +198,8 @@
       headAt = [62, -54];
       bodyPath = "M-84 -32 Q-84 -66 -20 -68 Q50 -70 64 -36 Q66 -4 0 -4 Q-84 -4 -84 -32 Z";
       s += tailSvg(-80, -20, 70);
-      s += `<path d="${bodyPath}" ${st(C.fur)}/>`;
-      s += `<ellipse cx="96" cy="-8" rx="17" ry="9" ${st(C.cream)}/><ellipse cx="74" cy="-6" rx="17" ry="9" ${st(C.cream)}/>`;
+      s += `<path d="${bodyPath}" ${PF}/>`;
+      s += `<ellipse cx="96" cy="-8" rx="17" ry="9" ${PCR}/><ellipse cx="74" cy="-6" rx="17" ry="9" ${PCR}/>`;
       collar = "";
     } else {
       const sy = q.bodySy, legTop = -34;
@@ -198,19 +207,20 @@
       bodyPath = `M-78 ${-54 * sy} Q-78 ${-90 * sy} -20 ${-90 * sy} L28 ${-90 * sy} Q76 ${-90 * sy} 76 ${-54 * sy} Q76 ${-20 * sy} 28 ${-20 * sy} L-20 ${-20 * sy} Q-78 ${-20 * sy} -78 ${-54 * sy} Z`;
       s += legSvg(32, legTop, q.legs[1], true) + legSvg(-58, legTop, q.legs[3], true);
       s += tailSvg(-74, -78 * sy, q.tail);
-      s += `<path d="${bodyPath}" ${st(C.fur)}/><ellipse cx="8" cy="${-30 * sy}" rx="50" ry="9" fill="${C.cream}"/>`;
+      s += `<path d="${bodyPath}" ${PF}/><ellipse cx="8" cy="${-30 * sy}" rx="50" ry="9" fill="${C.cream}"/>`;
       s += legSvg(48, legTop, q.legs[0], false) + legSvg(-42, legTop, q.legs[2], false);
       const drop = 36 - q.legs[0].len;   // 다리가 짧아지면(cower) 몸을 낮춘다
       s = `<g transform="translate(0 ${drop})">${s}</g>`;
       headAt = [62, -112 + drop * 1.3];
       collar = collarSvg(headAt[0] - 6, headAt[1] + 46, -10);
     }
-    const shade = o.shade ? `<clipPath id="bnB"><path d="${bodyPath}"/></clipPath><g clip-path="url(#bnB)"><rect x="-100" y="-40" width="200" height="60" fill="#000" opacity="0.12"/></g>` : "";
-    const headSvg = `<g transform="translate(${headAt[0]} ${headAt[1]}) rotate(${q.head})">${head(expr, o.mouth, q.eyeX, q.ears, hold)}` +
-      (o.shade ? `<clipPath id="bnF"><ellipse rx="56" ry="50"/></clipPath><path d="M-56 0 a56 50 0 1 0 112 0 a56 50 0 1 0 -112 0 Z M-68 -12 a56 50 0 1 0 112 0 a56 50 0 1 0 -112 0 Z" fill-rule="evenodd" fill="#000" opacity="0.13" clip-path="url(#bnF)"/>` : "") + `</g>`;
+    // 털 층(몸) → 목줄 → 털 층(머리) → 얼굴. 털 가장자리 필터는 털 층에만.
+    const hT = `translate(${headAt[0]} ${headAt[1]}) rotate(${q.head})`;
+    const under = o.shade ? `<clipPath id="bnB"><path d="${bodyPath}"/></clipPath><g clip-path="url(#bnB)"><rect x="-100" y="-44" width="200" height="60" fill="#5A3A22" opacity="0.14"/></g>` : "";
     const sx = o.scale * (o.flip ? -1 : 1);
     return `<g transform="translate(${o.x + (q.dx + q.shake) * o.scale} ${o.y + q.dy * o.scale}) scale(${sx} ${o.scale})">` +
-      `<g transform="rotate(${q.rot} -50 0)">${s}${shade}${collar}${headSvg}</g>` + "<!--L-->" + zzSvg(q.zz) + "<!--/L-->" + `</g>`;
+      `<g transform="rotate(${q.rot} -50 0)"><g filter="url(#bnFur)">${s}${under}</g>${collar}` +
+      `<g filter="url(#bnFur)"><g transform="${hT}">${headFur(q.ears)}</g></g><g transform="${hT}">${headFace(expr, o.mouth, q.eyeX, hold)}</g></g>` + zzSvg(q.zz) + `</g>`;
   }
 
   function shadow(opts = {}) {
@@ -220,17 +230,21 @@
     return `<ellipse cx="${o.x + q.dx * o.scale}" cy="${o.y}" rx="${(q.kind === "sit" || q.kind === "beg" ? 70 : 100) * k * o.scale}" ry="${12 * k * o.scale}" fill="#000" opacity="${0.18 * k}"/>`;
   }
 
-  const T25 = "0 " + Array(24).fill(1).join(" ");
-  const olf = (id, sigma) => `<filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">` +
-    `<feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>` +
-    `<feGaussianBlur in="a" stdDeviation="${sigma}" result="b"/><feComponentTransfer in="b" result="d"><feFuncA type="discrete" tableValues="${T25}"/></feComponentTransfer>` +
-    `<feFlood flood-color="#22223B"/><feComposite in2="d" operator="in" result="o"/>` +
-    `<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  const OUTLINE = `<defs>${olf("chOL", 3)}${olf("chOL2", 1.4)}</defs>`;   // 동물은 몸이 작아 바깥선을 조금 가늘게
+  const DEFS = `<defs>` +
+    `<radialGradient id="bnFurG" cx="40%" cy="28%" r="78%"><stop offset="0" stop-color="#EDB878"/><stop offset="0.62" stop-color="#C98B4A"/><stop offset="1" stop-color="#8E5A2E"/></radialGradient>` +
+    `<radialGradient id="bnFarG" cx="40%" cy="28%" r="78%"><stop offset="0" stop-color="#C98B4A"/><stop offset="1" stop-color="#7A4A26"/></radialGradient>` +
+    `<radialGradient id="bnCreamG" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#E9CFA4"/></radialGradient>` +
+    `<radialGradient id="bnEarG" cx="40%" cy="25%" r="80%"><stop offset="0" stop-color="#A8703A"/><stop offset="1" stop-color="#5E3A1E"/></radialGradient>` +
+    `<radialGradient id="bnIris" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#D9A06A"/><stop offset="0.55" stop-color="#8A5A2B"/><stop offset="1" stop-color="#3E2614"/></radialGradient>` +
+    `<radialGradient id="bnPup" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#3A2A2A"/><stop offset="1" stop-color="#0E0A0A"/></radialGradient>` +
+    `<radialGradient id="bnNose" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#5A4646"/><stop offset="1" stop-color="#1A1212"/></radialGradient>` +
+    `<radialGradient id="bnBlush"><stop offset="0" stop-color="#FF8F80" stop-opacity="0.7"/><stop offset="1" stop-color="#FF8F80" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="bnRim"><stop offset="0.78" stop-color="#FFE7B8" stop-opacity="0"/><stop offset="1" stop-color="#FFE7B8" stop-opacity="0.35"/></radialGradient>` +
+    `<filter id="bnFur" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.33 0.17" numOctaves="2" seed="11" result="n"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
   function svg(opts = {}) {
-    const raw = svgRaw(opts), i = raw.indexOf(">") + 1, inner = raw.slice(i, raw.length - 4);
-    const out = inner.split(/<!--\/?L-->/).map((seg, k) => (seg ? `<g filter="url(#${k % 2 ? "chOL2" : "chOL"})">${seg}</g>` : "")).join("");
-    return raw.slice(0, i) + OUTLINE + out + `</g>`;
+    const raw = svgRaw(opts), i = raw.indexOf(">") + 1;
+    return raw.slice(0, i) + DEFS + raw.slice(i);
   }
 
   root.Bean = { svg, shadow, pose, COLORS: C, EXPRESSIONS, POSES, HEIGHT: 200 };
