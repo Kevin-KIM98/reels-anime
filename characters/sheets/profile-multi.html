@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../pipeline/scene.css">
+<style>html, body { width: 1080px; height: 1080px; margin: 0; }</style></head>
+<body>
+<!-- 인스타 프로필 사진 1080×1080(여러 장르 채널, 2026-11-01). 원형으로 잘려도 얼굴이 남도록 가운데 원 안(지름 약 900)에 모은다. -->
+<svg id="stage" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+<script src="../adam.js"></script>
+<script src="../yun.js"></script>
+<script src="../gu.js"></script>
+<script src="../tofu.js"></script>
+<script src="../bean.js"></script>
+<script>
+  let s = `<defs><radialGradient id="bg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#3A3070"/><stop offset="1" stop-color="#1B1838"/></radialGradient></defs>`;
+  s += `<rect width="1080" height="1080" fill="url(#bg)"/>`;
+  [[200, 230, 4], [860, 210, 5], [780, 330, 3], [300, 360, 3], [540, 150, 4], [930, 520, 3], [140, 560, 3]].forEach(([x, y, r]) =>
+    s += `<path transform="translate(${x} ${y})" d="M0 ${-r * 3} L${r} ${-r} L${r * 3} 0 L${r} ${r} L0 ${r * 3} L${-r} ${r} L${-r * 3} 0 L${-r} ${-r} Z" fill="#FFD166" opacity="0.9"/>`);
+  s += `<circle cx="540" cy="600" r="380" fill="#FFD166" opacity="0.10"/>`;
+  s += `<ellipse cx="540" cy="905" rx="420" ry="60" fill="#000" opacity="0.25"/>`;
+  s += Gu.svg({ expression: "smile", x: 250, y: 900, scale: 1.25 });
+  s += Yun.svg({ expression: "happy", pose: "wave", p: 0.1, x: 830, y: 900, scale: 1.3, flip: true });
+  s += Adam.svg({ expression: "happy", x: 540, y: 880, scale: 1.45 });
+  s += Bean.svg({ expression: "happy", pose: "sit", x: 360, y: 930, scale: 1.0 });
+  s += Tofu.svg({ expression: "happy", pose: "sit", x: 720, y: 930, scale: 1.0, flip: true });
+  document.getElementById("stage").innerHTML = s;
+</script>
+</body>
+</html>
