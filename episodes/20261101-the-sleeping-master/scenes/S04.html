@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S04 | Gong — 종각. Yun(1.6)이 목검으로 큰 징을 쾅(BONG!). 둥근 창 속 사부는 코만 더 크게(큰 Zzz). 작전 2 배지.
+window.seek = (t) => {
+  let s = W.defs2() + W.bellPavilion(t, { hour: 0.4 });
+  const hit = 0.55, sw = t > hit ? 10 * Math.exp(-(t - hit) * 2) * Math.sin((t - hit) * 12) : 0, ring = t > hit ? W.clamp((t - hit) / 1.6) : 0;
+  s += W.gong(620, 900, 1.0, sw, ring > 0 && ring < 1 ? ring : 0);
+  s += Yun.shadow({ x: 250, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "slash", p: W.seg(t, 0.1, 1.0), expression: "determined", x: 250, y: 1150, scale: 1.6 });
+  const bk = W.seg(t, hit, hit + 0.25);
+  if (bk > 0) s += `<g transform="translate(620 440) scale(${W.pop(bk).toFixed(3)}) rotate(-6)">` + W.textGlow(0, 0, "BONG!", 150, W.P.gold, { sw: 16, opacity: 1 - W.seg(t, 1.6, 2.0) }) + `</g>`;
+  // 둥근 창: 그래도 자는 사부, Zzz 가 더 커진다
+  const ik = W.seg(t, 1.6, 1.9);
+  if (ik > 0) s += `<g opacity="${ik.toFixed(2)}"><clipPath id="inset"><circle cx="740" cy="560" r="150"/></clipPath><circle cx="740" cy="560" r="160" fill="#22223B"/>` +
+    `<g clip-path="url(#inset)"><rect x="580" y="400" width="320" height="320" fill="#5E6A7E"/>` + Gu.svg({ pose: "meditate", expression: "doze", x: 740, y: 1000, scale: 1.6 }) + `</g><circle cx="740" cy="560" r="150" fill="none" stroke="${W.P.gold}" stroke-width="8"/>` + W.zzz(t, 620, 470, 40 + 50 * W.seg(t, 1.8, 3.1)) + `</g>`;
+  s += W.stepBadge(170, 480, 2, W.seg(t, 0.05, 0.35) * (1 - ik));
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.2), 560, 960, t > hit && t < hit + 0.3 ? Math.sin(t * 90) * 8 : 0, 0));
+};
+window.seek(0);
+</script>
+</body>
+</html>

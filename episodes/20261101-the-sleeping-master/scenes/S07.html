@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S07 | Twist — 붉은 집중선. 잠든 채 빙글 도는 사부(2.4): 팔꿈치·발차기·호리병, 산적들이 사방으로 날아간다(피·부상 없음, X 눈). 반전 대상 화면 높이 15% 이상. 끝 0.4초 정지(가부좌로 착지).
+window.seek = (t) => {
+  let s = W.defs2() + `<defs><radialGradient id="tw" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#F2B07A"/><stop offset="1" stop-color="#7A2A2A"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#tw)"/>`;
+  s += W.speedLines(t, 540, 900, "#FFF3DC", 40, 0.35);
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#3A2030" opacity="0.6"/>`;
+  const spin = W.seg(t, 0.1, 2.6), rot = 720 * W.easeInOut(spin);
+  const hits = [[0.45, -1, 760], [1.05, 1, 640], [1.65, -1, 840]];
+  hits.forEach(([ht, dir, yy], i) => {
+    const u = W.seg(t, ht, ht + 1.0);
+    const bx = 540 + dir * (180 + u * 900), by = yy - Math.sin(Math.PI * Math.min(u, 1)) * 320 + u * 120;
+    if (t < ht) s += W.bandit(540 + dir * 300, 1150, 0.95, { pose: "run", p: t * 1.6 + i, flip: dir > 0 });
+    else if (u < 1) s += W.bandit(bx, by + 300, 0.95, { pose: "fly", p: u, flip: dir > 0 });
+    const bk = W.seg(t, ht, ht + 0.3);
+    if (bk > 0 && bk < 1) s += W.burst(540 + dir * 230, 820, 120 + 120 * bk, W.P.gold, 1 - bk, 10, i * 20);
+  });
+  const settle = W.seg(t, 2.6, 2.8);
+  if (settle < 1) s += `<g transform="rotate(${rot} 540 860)">` + Gu.svg({ pose: "poke", p: (t * 2) % 1, expression: "doze", x: 540, y: 1150, scale: 2.4 }) + `</g>`;
+  else s += Gu.svg({ pose: "meditate", expression: "doze", x: 540, y: 1150, scale: 2.4 }) + W.zzz(t, 760, 520, 64);
+  if (spin > 0 && spin < 1) s += [0, 1].map((i) => `<path d="M${540 - 360} ${860 + i * 40} A360 ${200 - i * 40} 0 0 0 ${540 + 360} ${860 + i * 40}" stroke="#FFF3DC" stroke-width="${14 - i * 5}" fill="none" opacity="0.6" transform="rotate(${rot * 0.5 + i * 90} 540 860)"/>`).join("");
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1 + 0.06 * W.seg(t, 2.6, 3.5), 540, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>
