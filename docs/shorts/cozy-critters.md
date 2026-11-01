@@ -19,15 +19,17 @@
 
 ## 아이디어 목록
 
-| # | 상태 | 제목 | 로그라인 | 반전 |
-| --- | --- | --- | --- | --- |
-| 1 | 예정 | The Red Dot Heist | Tofu가 벽의 빨간 점을 잡으려 하루 종일 작전을 짠다 | 레이저를 쥔 건 Bean의 꼬리에 걸린 장난감. 둘 다 서로를 범인으로 안다 |
-| 2 | 예정 | Bath Day | 목욕 날, Bean이 집 안 곳곳에 숨는다 | 결국 욕조에 들어간 건 따라 숨던 Tofu 혼자 |
-| 3 | 예정 | The Box Is Mine | 새 택배 상자를 두고 Tofu와 Bean의 영토 전쟁 | 상자 안에 든 건 둘을 위한 새 방석 두 개 |
-| 4 | 예정 | Grandma's Knitting | Tofu가 털실 공을 사냥한다 | 다 풀린 털실로 할머니가 뜨던 건 Tofu의 작은 목도리 |
-| 5 | 예정 | First Snow | 처음 눈을 본 Tofu, 하늘에서 떨어지는 적을 막는다 | 눈사람 머리 위에 올라간 Tofu, 눈사람 모자가 된다 |
-| 6 | 예정 | The Midnight Fridge | 한밤중 Bean의 냉장고 침투 작전 | 냉장고 문을 연 건 Bean이 아니라 잠 못 든 할머니. 셋이 나눠 먹는 우유 |
-| 7 | 예정 | Mirror Rival | Tofu가 거울 속 '다른 고양이'와 결투한다 | 하루 종일 지고 나서 거울 앞에서 같이 잠든다 |
-| 8 | 예정 | Fetch, But Make It Weird | Bean이 공 대신 온갖 물건을 물어 온다 | 마지막으로 물어 온 건 할머니가 찾던 안경 |
-| 9 | 예정 | The Thunder Night | 천둥 치는 밤, 겁쟁이 Bean | 이불 속 Bean을 지키겠다고 앞에 선 Tofu도 사실 떨고 있다 |
-| 10 | 예정 | Birthday Cake Mission | 할머니 생일, 둘이 케이크를 '도와' 만든다 | 엉망이 된 케이크, 할머니는 그 위에 둘의 발자국을 그대로 굳혀 장식한다 |
+교훈+코미디 공식(2026-11-01 영주 승인): 웃긴 시도 2~3번 → 반전 → 마지막 문장이 교훈 한 줄. `episode.json` 의 `lesson` 에 교훈(영어, 카드 2줄·약 60자 이내)을 넣으면 끝 2.4초에 TODAY'S LESSON 카드가 뜬다.
+
+| # | 상태 | 제목 | 로그라인 | 반전 | 교훈 (TODAY'S LESSON 카드) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 제작 20261101-the-red-dot-heist | The Red Dot Heist | Tofu가 벽의 빨간 점을 잡으려 하루 종일 작전을 짠다 | 레이저를 쥔 건 Bean의 꼬리에 걸린 장난감. 둘 다 서로를 범인으로 안다 | Sometimes the trouble is stuck to your own tail. |
+| 2 | 예정 | Bath Day | 목욕 날, Bean이 집 안 곳곳에 숨는다 | 결국 욕조에 들어간 건 따라 숨던 Tofu 혼자 | Run from a small problem, and it follows you. |
+| 3 | 예정 | The Box Is Mine | 새 택배 상자를 두고 Tofu와 Bean의 영토 전쟁 | 상자 안에 든 건 둘을 위한 새 방석 두 개 | Fight over the box, and you miss the gift. |
+| 4 | 예정 | Grandma's Knitting | Tofu가 털실 공을 사냥한다 | 다 풀린 털실로 할머니가 뜨던 건 Tofu의 작은 목도리 | The thing you ruin might be made for you. |
+| 5 | 예정 | First Snow | 처음 눈을 본 Tofu, 하늘에서 떨어지는 적을 막는다 | 눈사람 머리 위에 올라간 Tofu, 눈사람 모자가 된다 | New things look scary until you sit on them. |
+| 6 | 예정 | The Midnight Fridge | 한밤중 Bean의 냉장고 침투 작전 | 냉장고 문을 연 건 Bean이 아니라 잠 못 든 할머니. 셋이 나눠 먹는 우유 | Snacks taste better shared than stolen. |
+| 7 | 예정 | Mirror Rival | Tofu가 거울 속 '다른 고양이'와 결투한다 | 하루 종일 지고 나서 거울 앞에서 같이 잠든다 | The toughest rival is the one in the mirror. |
+| 8 | 예정 | Fetch, But Make It Weird | Bean이 공 대신 온갖 물건을 물어 온다 | 마지막으로 물어 온 건 할머니가 찾던 안경 | Your mess can be someone's treasure. |
+| 9 | 예정 | The Thunder Night | 천둥 치는 밤, 겁쟁이 Bean | 이불 속 Bean을 지키겠다고 앞에 선 Tofu도 사실 떨고 있다 | Brave isn't fearless. It's staying anyway. |
+| 10 | 예정 | Birthday Cake Mission | 할머니 생일, 둘이 케이크를 '도와' 만든다 | 엉망이 된 케이크, 할머니는 그 위에 둘의 발자국을 그대로 굳혀 장식한다 | Love beats looking perfect. |

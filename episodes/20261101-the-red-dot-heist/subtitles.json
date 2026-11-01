@@ -1,8 +1,8 @@
 {
-  "total": 31.41,
+  "total": 30.57,
   "gap": 0.15,
   "lead": 0.4,
-  "audio_total": 27.61,
+  "audio_total": 26.77,
   "scenes": [
     {
       "id": "S01",
@@ -32,22 +32,22 @@
     {
       "id": "S06",
       "start": 15.73,
-      "end": 20.38
+      "end": 19.41
     },
     {
       "id": "S07",
-      "start": 20.38,
-      "end": 24.46
+      "start": 19.41,
+      "end": 23.49
     },
     {
       "id": "S08",
-      "start": 24.46,
-      "end": 27.72
+      "start": 23.49,
+      "end": 26.75
     },
     {
       "id": "S09",
-      "start": 27.72,
-      "end": 31.41
+      "start": 26.75,
+      "end": 30.57
     }
   ],
   "cues": [
@@ -110,18 +110,18 @@
       "id": "S06-1",
       "scene": "S06",
       "start": 15.73,
-      "end": 19.73,
-      "en": "Noon. Afternoon. Sunset. The dot always escapes.",
+      "end": 18.76,
+      "en": "Noon. Sunset. The dot always escapes.",
       "ko": [
-        "점심, 오후, 노을.",
-        "점은 잡히지 않았다."
+        "점심부터 노을까지.",
+        "점은 늘 빠져나갔다."
       ]
     },
     {
       "id": "S07-1",
       "scene": "S07",
-      "start": 20.38,
-      "end": 23.91,
+      "start": 19.41,
+      "end": 22.94,
       "en": "Then Tofu sees it. The toy. Stuck on Bean's tail.",
       "ko": [
         "그때 보였다.",
@@ -131,8 +131,8 @@
     {
       "id": "S08-1",
       "scene": "S08",
-      "start": 24.46,
-      "end": 27.57,
+      "start": 23.49,
+      "end": 26.6,
       "en": "Bean had no idea. Now Bean chases it too.",
       "ko": [
         "Bean도 몰랐다.",
@@ -142,12 +142,12 @@
     {
       "id": "S09-1",
       "scene": "S09",
-      "start": 27.72,
-      "end": 30.41,
-      "en": "Case closed. The dot wins. Again.",
+      "start": 26.75,
+      "end": 29.57,
+      "en": "Lesson: sometimes trouble is stuck to your tail.",
       "ko": [
-        "사건 종결.",
-        "이번에도 점의 승리."
+        "교훈: 가끔 범인은",
+        "내 꼬리에 붙어 있다."
       ]
     }
   ]

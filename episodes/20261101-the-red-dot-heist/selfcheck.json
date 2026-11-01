@@ -1,11 +1,11 @@
 {
   "episode": "20261101-the-red-dot-heist",
-  "auto_pass": false,
+  "auto_pass": true,
   "auto": [
     {
       "check": "qa_py",
-      "pass": false,
-      "detail": "실패: ['length']"
+      "pass": true,
+      "detail": "qa.py 통과"
     },
     {
       "check": "vo_12_words",
@@ -35,7 +35,7 @@
     {
       "check": "episode_json",
       "pass": true,
-      "detail": "{\"series\": \"cozy-critters\", \"number\": 1, \"title\": \"The Red Dot Heist\"}"
+      "detail": "{\"series\": \"cozy-critters\", \"number\": 1, \"title\": \"The Red Dot Heist\", \"lesson\": \"Sometimes the trouble is stuck to your own tail.\"}"
     },
     {
       "check": "ledger_entry",
@@ -48,6 +48,11 @@
       "detail": "out/cover.jpg (1080, 1920)"
     },
     {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: 'Sometimes the trouble is stuck to your own tail.'"
+    },
+    {
       "check": "no_video_committed",
       "pass": true,
       "detail": "mp4 미커밋"
@@ -57,13 +62,13 @@
     "립싱크 없는 말하는 장면 ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09']"
   ],
   "metrics": {
-    "seconds": 32.01,
-    "words": 66,
-    "silence": 4.4,
+    "seconds": 30.97,
+    "words": 67,
+    "silence": 4.2,
     "lead": 0.4,
     "twist": {
       "scene": "S07",
-      "pct": 65
+      "pct": 63
     },
     "scales": [
       1.6,
@@ -91,43 +96,43 @@
     ],
     [
       "S03 mid",
-      7.54
+      7.49
     ],
     [
       "S04 mid",
-      10.87
+      10.77
     ],
     [
       "S05 mid",
-      14.32
+      14.17
     ],
     [
       "S06 mid",
-      18.25
+      17.57
     ],
     [
       "S07 mid",
-      22.62
+      21.45
     ],
     [
       "S08 mid",
-      26.29
+      25.12
     ],
     [
       "S09 mid",
-      29.77
+      28.66
     ],
     [
       "before twist",
-      20.33
+      19.16
     ],
     [
       "after twist",
-      20.93
+      19.76
     ],
     [
       "last 0.5s",
-      31.51
+      30.47
     ]
   ]
 }

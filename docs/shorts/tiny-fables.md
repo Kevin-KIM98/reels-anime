@@ -1,0 +1,35 @@
+# Tiny Fables — 교훈 우화 코미디 단편
+
+> 상태: **초안 — 영주 확인 대기** (2026-11-01 작성). 영주가 '교훈+코미디 새 시리즈(B)'를 결정. 이 계획과 고정 출연진 시트가 승인되면 `config/series.json` 의 `tiny-fables` 를 `active` 로 바꾼다.
+
+`config/series.json`: `tiny-fables` · kind anthology · noon 레인 · 고정 태그 `#우화 #교훈 #fableanimation`.
+무대: 숲속 연못가 마을 Meadow Hollow — 금빛 오후 햇살, 버섯·통나무·클로버 들판·작은 연못. 그림체는 Cozy Critters 와 같은 '푹신' 그림체(털 그라데이션·털 가장자리·유리알 눈, 코드로만).
+공식: 우화처럼 짧은 문제 상황 → 셋 중 하나가 고집·자랑·조급함으로 웃기게 실패 2~3번 → 반전 → 마지막 문장이 교훈 한 줄(끝 2.4초 TODAY'S LESSON 카드). 이솝 같은 옛 우화(저작권 만료)를 비틀어 쓸 수 있지만, 현대 작품의 이야기·캐릭터는 쓰지 않는다. 동물은 말하지 않고 내레이터가 읽는다(Cozy Critters 와 같음).
+
+## 고정 출연진 (시트 필요)
+
+| 이름 | 설명 | 색 | 시트 |
+| --- | --- | --- | --- |
+| Clover | 모래색 아기 토끼. 한쪽 귀가 접혀 있다. 빠르고 자랑하기 좋아하고 성급하다. 목에 작은 클로버 잎 스카프 | 털 모래색 #E8CFA8 · 배·꼬리 흰색 · 스카프 클로버 초록 #7DBB5A · 눈 호박색 | **필요** |
+| Moss | 느릿느릿 아기 거북이. 등딱지에 이끼와 작은 흰 꽃이 자란다. 졸린 눈, 말없이 친절하다 | 피부 연두 #A8C98A · 등딱지 갈색 #8E6A44 · 이끼 #6A8D4E · 꽃 흰색 | **필요** |
+| Nutmeg | 붉은 다람쥐. 걱정 많은 계획가, 무엇이든 숨겨 두고 잊어버린다. 큰 꼬리를 우산처럼 쓴다 | 털 적갈색 #C2643A · 배 크림 · 꼬리 끝 밝은 주황 · 눈 짙은 갈색 | **필요** |
+| 그 밖의 숲 동물 | 실루엣·뒷모습 | — | 불필요 |
+
+피할 것: 파란 재킷 토끼·당근 문 회색 토끼·단순한 X 입 흰 토끼(유명 캐릭터), 빨간 스카프 거북이·바다거북 캐릭터, 송곳니 다람쥐가 도토리에 집착하는 모습·쌍둥이 줄무늬 다람쥐(유명 캐릭터).
+
+## 아이디어 목록
+
+교훈+코미디 공식(2026-11-01 영주 승인): 웃긴 시도 2~3번 → 반전 → 마지막 문장이 교훈 한 줄. `episode.json` 의 `lesson` 에 교훈(영어, 카드 2줄·약 60자 이내).
+
+| # | 상태 | 제목 | 로그라인 | 반전 | 교훈 (TODAY'S LESSON 카드) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 예정 | The Shortcut | Moss 와 경주하던 Clover 가 지름길로 간다 | 지름길은 덤불·진흙·연못. 결승선에서 Moss 가 차를 끓여 놓고 기다린다 | Shortcuts often take the longest. |
+| 2 | 예정 | Hidden Too Well | Nutmeg 가 겨울 도토리를 아무도 못 찾게 숨긴다 | 본인도 못 찾았다. 봄에 그 자리마다 작은 참나무 싹이 돋는다 | Some things you lose grow into something better. |
+| 3 | 예정 | Moss Is Late Again | 소풍 날, 다들 늦는 Moss 를 기다리다 지친다 | 늦게 온 Moss 등딱지 위에 모두가 깜빡한 케이크 | Slow and steady still brings the cake. |
+| 4 | 예정 | The Loudest Echo | Clover 가 동굴에 자랑을 외친다 | 메아리가 똑같이 자랑하자 화가 나서 더 크게 외친다 | What you send out comes back. |
+| 5 | 예정 | One Leaf Umbrella | 소나기, 큰 잎사귀 하나로 Clover 와 Nutmeg 가 서로에게 양보한다 | 서로 기울여 주다 둘 다 흠뻑. 등딱지 속 Moss 만 뽀송 | Share it together, not one at a time. |
+| 6 | 예정 | The Bragging Contest | 누가 최고인지 자랑 대회: 달리기 Clover, 나무 타기 Nutmeg | 마지막 종목 '낮잠'에서 Moss 압승 | Everyone is the best at something. |
+| 7 | 예정 | The Mushroom That Moved | 길 한가운데 커다란 '버섯'을 두고 둘이 다툰다 | 버섯은 이끼 낀 등딱지에 숨은 Moss 의 머리였다 | Look twice before you argue. |
+| 8 | 예정 | Counting Stars | Nutmeg 가 오늘 밤 안에 별을 전부 세겠다고 한다 | 세다 잠든 Nutmeg 위로 Moss 가 담요를 덮어 준다 | You don't have to finish everything tonight. |
+| 9 | 예정 | The Borrowed Carrot | Clover 가 Moss 의 당근을 '잠깐' 빌려 다 먹는다 | 미안해서 하루 종일 땅을 파 Moss 에게 당근밭을 선물한다 | Return a little more than you borrow. |
+| 10 | 예정 | The Race, Again | 다시 경주, 이번엔 Clover 가 확실히 앞선다 | 결승선 앞에서 Moss 를 기다렸다가 같이 들어간다 | Winning together beats winning alone. |

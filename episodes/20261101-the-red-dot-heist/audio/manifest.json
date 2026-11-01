@@ -1,7 +1,7 @@
 {
   "voice": "af_heart",
   "speed": 0.88,
-  "total_seconds": 27.61,
+  "total_seconds": 26.77,
   "files": [
     {
       "id": "S01-1",
@@ -36,8 +36,8 @@
     {
       "id": "S06-1",
       "file": "S06-1.mp3",
-      "seconds": 4.0,
-      "words": 7
+      "seconds": 3.03,
+      "words": 6
     },
     {
       "id": "S07-1",
@@ -54,8 +54,8 @@
     {
       "id": "S09-1",
       "file": "S09-1.mp3",
-      "seconds": 2.69,
-      "words": 6
+      "seconds": 2.82,
+      "words": 8
     }
   ]
 }

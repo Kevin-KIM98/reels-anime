@@ -58,7 +58,7 @@
       cues: SUBS.cues.filter((c) => c.scene === sc.id).map((c) => ({ id: c.id, start: c.start - sc.start, end: c.end - sc.start })),
     };
     w.seek(Math.min(t, sc.end) - sc.start);
-    document.getElementById("subs").innerHTML = subtitles ? SubtitleLayer.title(META, t) + SubtitleLayer.next(META, t, SUBS.total) + SubtitleLayer.svg(SUBS, t, SHOW_EN) : "";
+    document.getElementById("subs").innerHTML = subtitles ? SubtitleLayer.title(META, t) + SubtitleLayer.next(META, t, SUBS.total) + SubtitleLayer.lesson(META, t, SUBS.total) + SubtitleLayer.svg(SUBS, t, SHOW_EN) : "";
     return sc.id;
   };
 </script>
