@@ -13,7 +13,7 @@ on:
   workflow_dispatch:   # 수동·예비 실행. id 를 비우면 예약 실행과 똑같이 레인의 '승인' 중 가장 오래된 1편(그 레인에서 16시간 안에 게시했으면 건너뜀)
     inputs:
       id: {description: "ledger id (비우면 예약과 같은 자동 선택)", required: false, default: ""}
-      lane: {description: "noon | night (비우면 지금 시각: 17시 전 noon, 이후 night)", required: false, default: ""}
+      lane: {description: "noon | night (비우면 지금 시각: 09~17시 noon, 그 밖 night)", required: false, default: ""}
 concurrency: {group: ig-post, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
