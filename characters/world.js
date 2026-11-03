@@ -958,3 +958,140 @@
   // 'Zzz' 글자(금색·남색 외곽선, 지침 3)
   W.zzz = (t, x, y, size = 60) => [0, 1, 2].map((i) => { const ph = (t * 0.6 + i / 3) % 1; return W.text(x + i * size * 0.5 + ph * 30, y - i * size * 0.7 - ph * 60, "Z", size * (0.6 + 0.2 * i), P.gold, { sw: 8, opacity: Math.sin(Math.PI * ph).toFixed(2) }); }).join("");
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Tiny Fables 계절 소품(2026-11-04, No.2 Hidden Too Well): 가을 들판 → 눈 덮인 겨울 → 봄 새싹. Meadow Hollow 와 같은 '푹신' 부드러운 빛. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", soft: "#6E5236", bark: "#7A5434", barkDk: "#553820", dirt: "#6E4A2A", dirtDk: "#3E2A18", dirtHi: "#9A6E44" };
+  const mix = (a, b, k) => {
+    const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+    const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k));
+    return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join("");
+  };
+  // 계절 색표: 하늘 위·아래, 먼 언덕 2겹, 숲 띠, 땅 위·아래, 전경 풀, 빛망울
+  const SEASON = {
+    autumn: { sky: ["#F2B872", "#FFE9C2"], hill: ["#D9A66A", "#C98A50"], band: "#B4562E", g: ["#D9A75A", "#A8703A"], front: "#6E3A1E", mote: "#FFE2A8", leaf: ["#E0703A", "#F2A43A", "#C9452E", "#E8C24A"] },
+    winter: { sky: ["#9DB4D4", "#EAF0F8"], hill: ["#DCE6F2", "#C8D6EA"], band: "#8A9CB8", g: ["#F4F8FC", "#D6E2F0"], front: "#BFD0E6", mote: "#FFFFFF", leaf: [] },
+    spring: { sky: ["#8FD0F2", "#FFF4D2"], hill: ["#B4DCA0", "#8CC47A"], band: "#5FA458", g: ["#A6D878", "#6FB050"], front: "#3E7A36", mote: "#FFF6C9", leaf: ["#FFB8D0", "#FFFFFF", "#FFE08A"] },
+  };
+  // 계절 들판: o.season(autumn|winter|spring), o.hour(0 낮 → 1 노을), o.horizon, o.id, o.sunX, o.tree(x|false), o.treeY, o.treeS
+  W.seasonField = (t, o = {}) => {
+    const S = SEASON[o.season || "autumn"], h = o.hour || 0, hz = o.horizon || 980, id = o.id || "sf";
+    const dusk = (c) => mix(c, "#E0785A", h * 0.35);
+    let s = `<defs><linearGradient id="${id}Sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dusk(S.sky[0])}"/><stop offset="1" stop-color="${dusk(S.sky[1])}"/></linearGradient>` +
+      `<linearGradient id="${id}G" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dusk(S.g[0])}"/><stop offset="1" stop-color="${dusk(S.g[1])}"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#${id}Sky)"/>`;
+    const sx = o.sunX === undefined ? 780 : o.sunX, sy = hz - 360 + h * 220;
+    if (o.season !== "winter") s += W.glow(sx, sy, 230, mix("#FFF4C8", "#FF9A4A", h), 0.85) + `<circle cx="${sx}" cy="${sy}" r="68" fill="${mix("#FFF8DE", "#FFB46A", h)}" opacity="0.95"/>`;
+    else s += W.glow(sx, sy, 260, "#FFFFFF", 0.5);
+    s += `<path d="M0 ${hz - 90} Q220 ${hz - 200} 440 ${hz - 110} T840 ${hz - 130} T1080 ${hz - 100} V${hz + 40} H0 Z" fill="${dusk(S.hill[0])}" opacity="0.9"/>`;
+    s += `<path d="M0 ${hz - 40} Q280 ${hz - 130} 580 ${hz - 50} T1080 ${hz - 70} V${hz + 40} H0 Z" fill="${dusk(S.hill[1])}"/>`;
+    let f = "";
+    for (let i = 0; i < 14; i++) { const x = i * 84 - 20, r = 44 + (i * 37) % 30; f += `<circle cx="${x}" cy="${hz - 20 - (i * 53) % 34}" r="${r}"/>`; }
+    s += `<g fill="${dusk(S.band)}">${f}</g><rect x="0" y="${hz - 20}" width="1080" height="40" fill="${dusk(S.band)}"/>`;
+    if (o.season === "winter") s += `<g fill="#FFFFFF" opacity="0.85">${[0, 2, 4, 6, 8, 10, 12].map((i) => `<ellipse cx="${i * 84 - 20}" cy="${hz - 50 - (i * 53) % 34}" rx="${34 + (i * 37) % 20}" ry="16"/>`).join("")}</g>`;
+    if (o.tree !== undefined && o.tree !== false) s += W.seasonTree(o.tree, o.treeY || hz + 30, o.treeS || 0.6, o.season);
+    s += `<path d="M0 ${hz} Q540 ${hz - 30} 1080 ${hz} V1920 H0 Z" fill="url(#${id}G)"/>`;
+    // 땅 무늬(결정적 배치): 가을 낙엽 · 겨울 눈 언덕 그림자 · 봄 꽃과 클로버
+    for (let i = 0; i < 44; i++) {
+      const x = (i * 211) % 1080, y = hz + 40 + ((i * 137) % 900), r = 6 + (y - hz) / 70;
+      if (o.season === "autumn") s += `<path transform="translate(${x} ${y}) rotate(${(i * 47) % 180}) scale(${(r / 10).toFixed(2)})" d="M0 0 C6 -10 18 -10 22 0 C18 8 6 8 0 0 Z" fill="${S.leaf[i % 4]}" opacity="0.85"/>`;
+      else if (o.season === "winter") s += i % 3 ? "" : `<ellipse cx="${x}" cy="${y}" rx="${r * 6}" ry="${r * 1.1}" fill="#B8C8E0" opacity="0.45"/><ellipse cx="${x - r}" cy="${y - r * 0.6}" rx="${r * 4}" ry="${r * 0.6}" fill="#FFFFFF" opacity="0.8"/>`;
+      else s += i % 3 === 0 ? `<g transform="translate(${x} ${y})"><circle r="${r * 0.75}" fill="${S.leaf[i % 3]}"/><circle r="${r * 0.3}" fill="#FFD166"/></g>`
+        : `<g transform="translate(${x} ${y})" fill="#4E8A3E" opacity="0.7"><circle cx="${-r * 0.6}" r="${r * 0.6}"/><circle cx="${r * 0.6}" r="${r * 0.6}"/><circle cy="${-r * 0.7}" r="${r * 0.6}"/></g>`;
+    }
+    if (o.ground) s += o.ground;
+    // 빛망울
+    for (let i = 0; i < 12; i++) {
+      const ph = (t * 0.07 + i * 0.173) % 1, x = (i * 197 + Math.sin(t * 0.6 + i) * 26) % 1080, y = 360 + ((i * 263) % 760) - ph * 140;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${6 + (i % 4) * 5}" fill="${S.mote}" opacity="${(0.2 + 0.2 * Math.sin(ph * Math.PI)).toFixed(2)}" filter="url(#blur6)"/>`;
+    }
+    s += o.season === "winter" ? W.snowBank(t) : W.grassFront(t, dusk(S.front));
+    if (h > 0) s += `<rect width="1080" height="1920" fill="#FF8A4A" opacity="${(0.1 * h).toFixed(3)}"/>`;
+    return s;
+  };
+  // 계절 나무(Meadow Hollow 참나무와 같은 줄기): 가을 주황 잎 · 겨울 눈 쌓인 맨가지 · 봄 연두 잎 + 분홍 꽃
+  W.seasonTree = (x, y, s = 1, season = "autumn") => {
+    const trunk = `<path d="M-70 0 Q-40 -40 -44 -260 Q-46 -330 -110 -380 L-80 -400 Q-20 -360 -6 -300 Q10 -360 70 -400 L96 -380 Q40 -330 40 -260 Q36 -40 70 0 Q30 -12 0 -10 Q-30 -12 -70 0 Z" fill="${C.bark}" stroke="${C.barkDk}" stroke-width="6"/>` +
+      `<path d="M-20 -60 q-6 -80 4 -160 M18 -40 q8 -90 -2 -170" stroke="${C.barkDk}" stroke-width="5" fill="none" opacity="0.6"/>`;
+    const big = [[-230, -440, 150], [0, -560, 190], [220, -450, 160], [-120, -620, 140], [130, -640, 140], [-300, -560, 110], [300, -560, 110]];
+    const hi = [[-200, -480, 70], [30, -620, 90], [240, -500, 70], [-90, -660, 60], [150, -680, 60]];
+    let crown = "";
+    if (season === "winter") {
+      crown = `<path d="M-100 -380 L-200 -520 M-200 -520 L-260 -560 M-200 -520 L-190 -620 M80 -390 L190 -540 M190 -540 L280 -580 M190 -540 L170 -650 M0 -320 L10 -640" stroke="${C.bark}" stroke-width="22" stroke-linecap="round" fill="none"/>` +
+        `<path d="M-230 -540 q30 -20 60 0 M150 -560 q40 -24 80 0 M-30 -600 q40 -24 80 0" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" fill="none"/>`;
+    } else {
+      const leaf = season === "spring" ? "#7CC25E" : "#E0803A", leafDk = season === "spring" ? "#3E7A36" : "#9A4A22", leafHi = season === "spring" ? "#B4E28A" : "#F6C04A";
+      crown = big.map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${leaf}" stroke="${leafDk}" stroke-width="6"/>`).join("") +
+        hi.map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${leafHi}" opacity="0.55"/>`).join("");
+      if (season === "spring") crown += [[-240, -470], [-60, -640], [120, -560], [260, -470], [-150, -560], [40, -470], [200, -650]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="14" fill="#FFC6DA" stroke="#E08AA8" stroke-width="3"/>`).join("");
+    }
+    return `<g transform="translate(${x} ${y}) scale(${s})">${trunk}${crown}</g>`;
+  };
+  // 눈 쌓인 전경 둑(겨울 아래쪽 비우지 않기, 지침 4)
+  W.snowBank = (t) => {
+    let d = "M0 1920 V1760";
+    for (let x = 0; x <= 1080; x += 120) d += ` Q${x + 60} ${1700 - (x * 7) % 50} ${x + 120} 1760`;
+    return `<path d="${d} V1920 Z" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="6"/><path d="M0 1800 Q540 1770 1080 1800" stroke="#DCE6F2" stroke-width="10" fill="none" opacity="0.8"/>`;
+  };
+  // 떨어지는 낙엽(가을) · 내리는 눈(겨울) · 날리는 꽃잎(봄)
+  W.fallingLeaves = (t, n = 14, colors = ["#E0703A", "#F2A43A", "#C9452E", "#E8C24A"]) => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const ph = (t * (0.12 + (i % 4) * 0.02) + i * 0.137) % 1, x = (i * 173 + Math.sin(t * 1.3 + i) * 50) % 1080, y = -40 + ph * 1500;
+      s += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((t * 90 + i * 40) % 360).toFixed(1)}) scale(${(1 + (i % 3) * 0.4).toFixed(2)})" d="M0 0 C6 -10 18 -10 22 0 C18 8 6 8 0 0 Z" fill="${colors[i % colors.length]}" stroke="#7A3A1E" stroke-width="1.5" opacity="0.9"/>`;
+    }
+    return s;
+  };
+  W.snowfall = (t, n = 40, k = 1) => {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const ph = (t * (0.08 + (i % 5) * 0.015) + i * 0.071) % 1, x = (i * 137 + Math.sin(t * 0.9 + i) * 30) % 1080, y = -20 + ph * 1940, r = 4 + (i % 4) * 3;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#FFFFFF" opacity="${(0.85 * k).toFixed(2)}"/>`;
+    }
+    return s;
+  };
+  // 판 구멍(흙 구멍 + 옆 흙더미). snow 1 이면 눈 구멍(흰 테두리). (x,y)=구멍 가운데, s=크기
+  W.dirtHole = (x, y, s = 1, snow = 0, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) scale(${(s * W.pop(k)).toFixed(3)})">` +
+    `<path d="M70 0 Q110 -40 150 -10 Q170 10 120 16 Q90 18 70 0 Z" fill="${snow ? "#E6EEF8" : C.dirtHi}" stroke="${snow ? "#B8C8E0" : C.dirt}" stroke-width="4"/>` +
+    (snow ? `<circle cx="104" cy="-6" r="10" fill="${C.dirt}" opacity="0.7"/><circle cx="130" cy="2" r="7" fill="${C.dirt}" opacity="0.6"/>` : "") +
+    `<ellipse rx="70" ry="22" fill="${snow ? "#FFFFFF" : C.dirt}" stroke="${snow ? "#B8C8E0" : C.dirtDk}" stroke-width="5"/><ellipse cy="4" rx="54" ry="15" fill="${C.dirtDk}"/></g>`;
+  // 흙으로 덮은 자리(작은 흙 둔덕 + 잔가지 표시)
+  W.dirtMound = (x, y, s = 1, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) scale(${(s * W.pop(k)).toFixed(3)})"><path d="M-60 0 Q-40 -34 0 -36 Q40 -34 60 0 Z" fill="${C.dirtHi}" stroke="${C.dirt}" stroke-width="5"/>` +
+    `<path d="M-20 -24 q10 -6 18 2 M10 -18 q12 -8 22 0" stroke="${C.dirt}" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+  // 바위 · 속 빈 통나무(숨기는 자리)
+  W.rock = (x, y, s = 1, season = "autumn") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-150 0 Q-170 -90 -90 -140 Q-10 -190 80 -150 Q170 -110 160 0 Z" fill="#A8A29A" stroke="#5E5A56" stroke-width="7"/>` +
+    `<path d="M-90 -120 Q-30 -160 40 -140" stroke="#D6D0C6" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M-60 -40 q30 -14 60 4 M40 -70 q30 -10 50 6" stroke="#7E7A74" stroke-width="5" fill="none"/>` +
+    (season === "winter" ? `<path d="M-130 -110 Q-40 -200 90 -160 Q150 -130 150 -90 Q60 -150 -130 -110 Z" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="4"/>` : "") + `</g>`;
+  W.hollowLog = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-220" y="-150" width="400" height="150" rx="70" fill="${C.bark}" stroke="${C.barkDk}" stroke-width="7"/>` +
+    `<path d="M-180 -110 Q-40 -126 150 -108 M-170 -46 Q0 -60 150 -40" stroke="${C.barkDk}" stroke-width="5" fill="none" opacity="0.6"/>` +
+    `<ellipse cx="180" cy="-75" rx="58" ry="75" fill="#C99A62" stroke="${C.barkDk}" stroke-width="7"/><ellipse cx="180" cy="-75" rx="40" ry="56" fill="#2A1C10"/><ellipse cx="180" cy="-75" rx="20" ry="30" fill="none" stroke="#A87A48" stroke-width="4"/>` +
+    `<path d="M-120 -150 q10 -30 40 -26 q-10 20 -40 26 Z" fill="#6A9A4C"/></g>`;
+  // 도토리 더미
+  W.acornPile = (x, y, s = 1, n = 9) => {
+    const spots = [[-60, -20, -12], [0, -24, 8], [60, -20, 20], [-30, -64, -20], [30, -64, 14], [0, -104, 0], [-90, 6, 30], [90, 6, -24], [0, 10, 4]];
+    return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="40" rx="140" ry="18" fill="#000" opacity="0.15"/>` + spots.slice(0, n).map(([a, b, r]) => W.acorn(a, b, 0.9, r)).join("") + `</g>`;
+  };
+  // 보물 지도 종이(점선 길 + X 표시). tear(0~1): 반으로 찢어져 양쪽으로 날아간다
+  W.treasureMap = (x, y, s = 1, tear = 0, rot = -6) => {
+    const half = (side) => {
+      const k = W.easeOut(tear), dx = side * (8 + k * 160), dy = k * 120, r = side * k * 40;
+      const clip = side < 0 ? "M-130 -100 L6 -100 L-8 -60 L10 -20 L-6 20 L8 60 L-4 100 L-130 100 Z" : "M130 -100 L6 -100 L-8 -60 L10 -20 L-6 20 L8 60 L-4 100 L130 100 Z";
+      return `<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)}) rotate(${r.toFixed(1)})" opacity="${(1 - Math.max(0, tear - 0.6) * 2.5).toFixed(2)}"><clipPath id="tmap${side < 0 ? "L" : "R"}"><path d="${clip}"/></clipPath><g clip-path="url(#tmap${side < 0 ? "L" : "R"})">` +
+        `<rect x="-120" y="-90" width="240" height="180" rx="10" fill="#F4E2B8" stroke="#8E6A44" stroke-width="6"/>` +
+        `<path d="M-90 50 Q-50 -10 -10 30 T70 -40" stroke="#8E6A44" stroke-width="5" stroke-dasharray="12 10" fill="none"/>` +
+        `<path d="M58 -56 l26 26 M84 -56 l-26 26" stroke="#C9452E" stroke-width="9" stroke-linecap="round"/><circle cx="-80" cy="-50" r="12" fill="#7DBB5A"/><circle cx="-40" cy="-62" r="9" fill="#7DBB5A"/></g></g>`;
+    };
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${half(-1)}${half(1)}</g>`;
+  };
+  // 아기 참나무 새싹: 줄기 + 참나무 잎 4장 + 밑동의 빈 도토리 깍정이. k(0~1) 자라남, 키 약 300·s
+  W.sprout = (x, y, s = 1, k = 1, t = 0) => {
+    if (k <= 0) return "";
+    const g = W.easeOut(Math.min(1, k)), sw = Math.sin(t * 1.6 + x * 0.01) * 4 * g, hgt = 260 * g;
+    const leaf = (lx, ly, a, sc) => `<g transform="translate(${lx} ${ly}) rotate(${a}) scale(${(sc * W.pop(k)).toFixed(3)})"><path d="M0 0 C10 -14 4 -26 14 -34 C26 -30 22 -46 34 -50 C44 -42 50 -56 62 -52 C66 -38 78 -34 74 -20 C84 -10 78 2 64 4 C50 14 26 10 0 0 Z" fill="#7CC25E" stroke="#3E7A36" stroke-width="4"/><path d="M4 -2 Q36 -18 66 -24" stroke="#3E7A36" stroke-width="3" fill="none"/></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">` +
+      `<ellipse cy="6" rx="70" ry="14" fill="#000" opacity="0.15"/><path d="M-50 4 Q-30 -18 0 -20 Q30 -18 50 4 Z" fill="${C.dirtHi}" stroke="${C.dirt}" stroke-width="4"/>` +
+      `<path d="M-26 0 Q-26 -26 0 -28 Q26 -26 26 0 Q0 8 -26 0 Z" fill="#7A5230" stroke="${C.line}" stroke-width="4" transform="translate(-34 -4) rotate(-24)"/>` +
+      `<path d="M0 -10 Q${sw * 0.5} ${-hgt * 0.5} ${sw} ${-hgt}" stroke="#5E8A3A" stroke-width="12" fill="none" stroke-linecap="round"/>` +
+      (k > 0.3 ? leaf(sw * 0.6, -hgt * 0.55, -150, 1.1) + leaf(sw * 0.6, -hgt * 0.55, -30, 1.1) : "") +
+      (k > 0.5 ? leaf(sw, -hgt, -120, 1.25) + leaf(sw, -hgt, -60, 1.25) : "") + `</g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S04 | No map — 가을 노을, 참나무 아래. 뿌듯한 Nutmeg(2.4 클로즈업, 발 y 1150)가 보물 지도를 찢어 날려 버린다.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "autumn", hour: 1, horizon: 1020, sunX: 820, tree: 240, treeY: 1060, treeS: 0.8, id: "a4" });
+  const tear = W.seg(t, 1.1, 1.9);
+  s += Nutmeg.shadow({ x: 470, y: 1150, scale: 2.4 }) + Nutmeg.svg({ pose: tear > 0 ? "wave" : "stand", p: t * 0.6, expression: tear > 0 ? "happy" : "neutral", x: 470, y: 1150, scale: 2.4 });
+  s += W.treasureMap(720, 900, 1.15, tear, -8);
+  if (tear > 0.2 && tear < 1) s += W.burst(720, 900, 140 * tear, W.P.gold, 1 - tear, 10);
+  s += W.fallingLeaves(t + 9, 10);
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 2.8), 560, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

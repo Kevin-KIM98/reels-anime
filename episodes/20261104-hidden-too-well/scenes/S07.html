@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S07 | Twist — 봄 아침. 구멍 자리마다 아기 참나무 새싹이 쑥쑥. 가운데 큰 새싹(높이 약 420px, 화면의 22%) 줌인 정지 0.4초+(지침 1). 놀란 Nutmeg(1.6).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.03, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.seasonField(tt, { season: "spring", hour: 0, horizon: 940, sunX: 780, tree: 900, treeY: 960, treeS: 0.45, id: "p7" });
+  const small = [[140, 1060, 0.45], [300, 1010, 0.35], [760, 1020, 0.4], [960, 1070, 0.5], [120, 1300, 0.7], [960, 1320, 0.75], [260, 1500, 0.8], [840, 1520, 0.85]];
+  small.forEach(([x, y, k], i) => { s += W.sprout(x, y, k, W.seg(tt, 0.9 + i * 0.1, 1.5 + i * 0.1), tt); });
+  s += W.sprout(620, 1170, 1.45, W.seg(tt, 0.2, 1.0), tt);
+  s += Nutmeg.shadow({ x: 340, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: tt < 0.5 ? "stand" : "startle", p: tt - 0.5, expression: tt < 0.5 ? "neutral" : tt < 2.2 ? "surprised" : "happy", x: 340, y: 1150, scale: 1.6 });
+  s += W.fallingLeaves(tt, 10, ["#FFB8D0", "#FFFFFF", "#FFD6E4"]);
+  if (tt > 1.0) s += W.text(860, 700, "!", 150, W.P.gold, { sw: 16, opacity: W.seg(tt, 1.0, 1.2) });
+  s += W.vignette(0.55);
+  const z = W.easeOut(W.seg(t, 0.9, 1.6));
+  W.stage(W.camera(s, 1 + 0.2 * z, 580, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

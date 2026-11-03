@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S08 | Forest — 봄 오후, 새싹이 자라 작은 참나무 숲. Nutmeg(1.2)가 사이를 깡충깡충. 금색 99.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "spring", hour: 0.3, horizon: 900, sunX: 240, tree: 200, treeY: 920, treeS: 0.5, id: "p8" });
+  const grove = [[90, 1000, 0.5], [230, 980, 0.45], [380, 1010, 0.5], [700, 990, 0.45], [860, 1005, 0.5], [1000, 985, 0.45],
+    [140, 1180, 0.75], [940, 1190, 0.8], [60, 1420, 0.95], [330, 1460, 1.0], [760, 1450, 1.0], [1010, 1480, 0.95]];
+  grove.forEach(([x, y, k]) => { s += W.sprout(x, y, k, 1, t); });
+  const hx = 300 + 480 * W.seg(t, 0.2, 3.4);
+  s += Nutmeg.shadow({ pose: "jump", x: hx, y: 1150, scale: 1.2 }) + Nutmeg.svg({ pose: "jump", p: (t * 1.4) % 1, expression: "happy", x: hx, y: 1150, scale: 1.2 });
+  s += W.textGlow(540, 640, "99", 190, W.P.gold, { sw: 16 });
+  s += W.fallingLeaves(t + 4, 10, ["#FFB8D0", "#FFFFFF", "#FFD6E4"]);
+  s += W.vignette(0.55);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.8), 540, 1100));
+};
+window.seek(0);
+</script>
+</body>
+</html>

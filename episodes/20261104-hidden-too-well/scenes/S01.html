@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S01 | Hook — 가을 들판(오후), 낙엽이 진다. 도토리 더미 옆에서 걱정하는 Nutmeg(1.6). 처음 2.6초 y 340 위 비움(No.2 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "autumn", hour: 0.15, tree: 860, treeY: 1010, treeS: 0.45, id: "a1" });
+  s += W.acornPile(650, 1150, 1.15);
+  const look = t > 1.8;
+  s += Nutmeg.shadow({ x: 380, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: look ? "worry" : "look", p: t * 0.5, expression: look ? "worried" : "neutral", x: 380, y: 1150, scale: 1.6 });
+  s += W.fallingLeaves(t, 14);
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1 + 0.05 * W.seg(t, 0, 3.7), 520, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

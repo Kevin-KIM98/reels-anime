@@ -1,0 +1,154 @@
+{
+  "total": 31.23,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 27.53,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.76
+    },
+    {
+      "id": "S02",
+      "start": 3.76,
+      "end": 7.15
+    },
+    {
+      "id": "S03",
+      "start": 7.15,
+      "end": 10.01
+    },
+    {
+      "id": "S04",
+      "start": 10.01,
+      "end": 12.85
+    },
+    {
+      "id": "S05",
+      "start": 12.85,
+      "end": 16.11
+    },
+    {
+      "id": "S06",
+      "start": 16.11,
+      "end": 19.71
+    },
+    {
+      "id": "S07",
+      "start": 19.71,
+      "end": 23.42
+    },
+    {
+      "id": "S08",
+      "start": 23.42,
+      "end": 27.23
+    },
+    {
+      "id": "S09",
+      "start": 27.23,
+      "end": 31.23
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.61,
+      "en": "Winter is near. Where will Nutmeg hide the acorns?",
+      "ko": [
+        "곧 겨울. Nutmeg는",
+        "도토리를 어디 숨길까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.76,
+      "end": 7.0,
+      "en": "Spot one: under a mushroom. Nobody looks there.",
+      "ko": [
+        "첫 번째: 버섯 밑.",
+        "아무도 안 보겠지."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.15,
+      "end": 9.66,
+      "en": "Spot two, three, four... 99!",
+      "ko": [
+        "두 번째, 세 번째…",
+        "아흔아홉 번째!"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.01,
+      "end": 12.7,
+      "en": "No map, of course. Maps can be stolen.",
+      "ko": [
+        "지도는 당연히 없지.",
+        "도둑맞으면 안 되니까."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 12.85,
+      "end": 15.96,
+      "en": "Then winter came. Nutmeg dug and dug. Nothing.",
+      "ko": [
+        "그리고 겨울.",
+        "파고 또 팠다. 없다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 16.11,
+      "end": 19.06,
+      "en": "Hidden so well, even Nutmeg can't find them.",
+      "ko": [
+        "너무 잘 숨겨서",
+        "본인도 못 찾는다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 19.71,
+      "end": 22.87,
+      "en": "Spring came. Tiny oak trees popped up everywhere!",
+      "ko": [
+        "봄이 왔다. 여기저기",
+        "아기 참나무가 쑥!"
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 23.42,
+      "end": 27.08,
+      "en": "99 lost acorns. 99 new trees.",
+      "ko": [
+        "잃어버린 도토리 99개.",
+        "새 참나무 99그루."
+      ]
+    },
+    {
+      "id": "S09-1",
+      "scene": "S09",
+      "start": 27.23,
+      "end": 30.23,
+      "en": "Lesson: lost things can grow into something better.",
+      "ko": [
+        "교훈: 잃어버린 게",
+        "더 좋은 걸로 자라기도 해."
+      ]
+    }
+  ]
+}

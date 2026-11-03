@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S06 | Lost — 해 질 녘 눈밭이 구멍투성이. 울상 Nutmeg(2.4 클로즈업, 발 y 1150), 끝 0.5초 줌인 정지(반전 직전, 지침 1).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.55, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.seasonField(tt, { season: "winter", hour: 0.9, horizon: 1000, sunX: 860, id: "w6" });
+  const holes = [[150, 1240, 0.7], [880, 1260, 0.75], [300, 1420, 0.85], [760, 1440, 0.9], [120, 1560, 0.8], [960, 1580, 0.85], [540, 1610, 0.95], [420, 1090, 0.5], [700, 1080, 0.5], [960, 1100, 0.5]];
+  holes.forEach(([x, y, k], i) => { s += W.dirtHole(x, y, k, 1, W.seg(tt, 0.1 + i * 0.12, 0.35 + i * 0.12)); });
+  s += Nutmeg.shadow({ x: 540, y: 1150, scale: 2.4 }) + Nutmeg.svg({ pose: "worry", p: tt * 0.5, expression: "sad", x: 540, y: 1150, scale: 2.4 });
+  s += W.tears(470, 640, 2.4, tt) + W.tears(610, 640, 2.4, tt + 0.3);
+  s += W.snowfall(tt, 30, 0.8);
+  s += W.vignette(0.85);
+  const z = W.easeOut(W.seg(t, dur - 1.1, dur - 0.5));
+  W.stage(W.camera(s, 1 + 0.18 * z, 540, 760));
+};
+window.seek(0);
+</script>
+</body>
+</html>

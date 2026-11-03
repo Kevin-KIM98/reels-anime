@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S09 | Lesson — 봄 노을, 작은 참나무 숲 옆에 앉아 도토리를 갉작이는 Nutmeg(1.2). 끝 2.4초 TODAY'S LESSON 카드 자리(y 420~700)에 얼굴·글자 없음.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "spring", hour: 1, horizon: 1020, sunX: 300, id: "p9" });
+  [[120, 1110, 0.6], [270, 1080, 0.5], [800, 1080, 0.5], [950, 1110, 0.6], [80, 1380, 0.9], [990, 1400, 0.9], [220, 1560, 1.0], [860, 1580, 1.0]].forEach(([x, y, k]) => { s += W.sprout(x, y, k, 1, t); });
+  s += W.glow(540, 1100, 240, "#FFC46B", 0.4);
+  s += Nutmeg.shadow({ x: 540, y: 1150, scale: 1.2 }) + Nutmeg.svg({ pose: t < 1.4 ? "sit" : "eat", p: t * 0.5, expression: "happy", x: 540, y: 1150, scale: 1.2 });
+  s += W.vignette(0.75);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 4), 540, 1050));
+};
+window.seek(0);
+</script>
+</body>
+</html>
