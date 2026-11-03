@@ -4,16 +4,20 @@ on:
     branches: [main, "claude/**"]
     paths: ["tools/ig_queue/*.json"]
   schedule:   # 하루 2편(2026-11-01): 레인마다 '승인' 중 가장 오래된 1편 — config/series.json lanes
-    - cron: "30 3 * * *"    # 12:30 KST noon 레인(Pocket Shorts 단편)
-    - cron: "0 4 * * *"     # 13:00 예비
-    - cron: "30 4 * * *"    # 13:30 예비
-    - cron: "0 12 * * *"    # 21:00 KST night 레인(연재 시리즈)
-    - cron: "30 12 * * *"   # 21:30 예비 (GitHub 예약이 빠지거나 늦을 때)
-    - cron: "0 13 * * *"    # 22:00 예비 — 그 레인에서 이미 게시했으면 아무것도 안 함(레인당 하루 1편)
-  workflow_dispatch:   # 수동·예비 실행. id 를 비우면 예약 실행과 똑같이 레인의 '승인' 중 가장 오래된 1편(그 레인에서 16시간 안에 게시했으면 건너뜀)
+    # 2026-11-03: GitHub 예약이 8~9시간 늦게 도착해도 되도록 레인은 실행 시각이 아니라 슬롯으로 판단(tools/ig_lane.py due).
+    # 정각·30분은 GitHub 혼잡 시간이라 피한다. 어느 실행이든 밀린 레인(슬롯 뒤 12시간 안)을 게시한다.
+    - cron: "37 3 * * *"    # 12:37 KST noon 레인(Pocket Shorts 단편)
+    - cron: "11 4 * * *"    # 13:11 예비
+    - cron: "47 5 * * *"    # 14:47 예비
+    - cron: "17 8 * * *"    # 17:17 예비(noon 늦은 게시)
+    - cron: "7 12 * * *"    # 21:07 KST night 레인(연재 시리즈)
+    - cron: "41 12 * * *"   # 21:41 예비
+    - cron: "19 14 * * *"   # 23:19 예비 — 그 슬롯에서 이미 게시한 레인은 아무것도 안 함(레인당 하루 1편)
+    - cron: "23 17 * * *"   # 02:23 예비(night 늦은 게시)
+  workflow_dispatch:   # 수동·예비 실행. id 를 비우면 예약 실행과 똑같이 밀린 레인마다 '승인' 중 가장 오래된 1편(이번 슬롯에 이미 게시한 레인은 건너뜀)
     inputs:
       id: {description: "ledger id (비우면 예약과 같은 자동 선택)", required: false, default: ""}
-      lane: {description: "noon | night (비우면 지금 시각: 09~17시 noon, 그 밖 night)", required: false, default: ""}
+      lane: {description: "noon | night (비우면 밀린 레인 모두 — tools/ig_lane.py due)", required: false, default: ""}
 concurrency: {group: ig-post, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
@@ -41,11 +45,11 @@ jobs:
           stage_drop() { git push -q origin --delete ig-stage 2>/dev/null || true; }
           Q=tools/ig_queue
           if [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -z "${{ github.event.inputs.id }}" ]; }; then
-            # 레인(시간대)당 하루 1편(2026-11-01 하루 2편): 달력 날짜가 아니라 '그 레인에서 최근 16시간 안에 게시'로 판단
-            LANE="${{ github.event.inputs.lane }}"; [ -n "$LANE" ] || LANE=$(python3 tools/ig_lane.py lane-now)
-            echo "레인 $LANE"
-            python3 tools/ig_lane.py pick "$LANE" > /tmp/ids
-            [ -s /tmp/ids ] && [ -n "$(cat /tmp/ids)" ] || { echo "레인 $LANE: 게시할 승인 편 없음(또는 이미 게시함)"; exit 0; }
+            # 레인(시간대)당 하루 1편: 실행 시각이 아니라 레인마다 가장 최근 슬롯 기준(2026-11-03, 늦게 도착한 예약도 맞는 레인으로)
+            LANE="${{ github.event.inputs.lane }}"
+            if [ -n "$LANE" ]; then python3 tools/ig_lane.py pick "$LANE" > /tmp/ids
+            else python3 tools/ig_lane.py due > /tmp/ids; fi
+            [ -s /tmp/ids ] && [ -n "$(cat /tmp/ids)" ] || { echo "게시할 승인 편 없음(또는 이번 슬롯에 이미 게시함)"; exit 0; }
           elif [ -n "${{ github.event.inputs.id }}" ]; then echo "${{ github.event.inputs.id }}" > /tmp/ids
           else ls $Q/*.json 2>/dev/null | xargs -r -n1 basename | sed 's/\.json$//' > /tmp/ids; fi
           failed=0
