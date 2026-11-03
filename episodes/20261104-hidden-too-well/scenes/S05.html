@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S05 | Winter — 눈 덮인 들판(흐린 낮), 눈이 내린다. 배고픈 Nutmeg(1.6)가 눈을 파지만 구멍은 텅 비었다.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0, horizon: 960, sunX: 300, tree: 860, treeY: 990, treeS: 0.5, id: "w5" });
+  s += W.rock(180, 1180, 0.8, "winter");
+  const dig = t < 2.0;
+  s += W.dirtHole(660, 1165, 0.95, 1, W.seg(t, 0.3, 0.8));
+  s += Nutmeg.shadow({ pose: dig ? "dig" : "stand", x: 470, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: dig ? "dig" : "startle", p: dig ? t : t - 2.0, expression: dig ? "worried" : "surprised", x: 470, y: 1150, scale: 1.6 });
+  if (dig) s += [0, 1, 2, 3].map((i) => { const ph = (t * 1.8 + i * 0.25) % 1; return `<circle cx="${(600 - ph * 160 - i * 20).toFixed(1)}" cy="${(1120 - Math.sin(ph * Math.PI) * 140).toFixed(1)}" r="${12 + i * 3}" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="3" opacity="${(1 - ph).toFixed(2)}"/>`; }).join("");
+  if (t > 2.2) s += W.text(700, 900, "?", 130, W.P.gold, { sw: 14, opacity: W.seg(t, 2.2, 2.4) });
+  s += W.snowfall(t, 44);
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.2), 560, 1050));
+};
+window.seek(0);
+</script>
+</body>
+</html>
