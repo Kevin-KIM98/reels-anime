@@ -101,7 +101,7 @@
   {
     "id": "20261101-the-red-dot-heist",
     "title": "The Red Dot Heist",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-01",
     "caption": "A red dot. A cat on a mission. A dog with a secret.\n벽의 빨간 점을 쫓는 Tofu, 범인은 따로 있었다.\n너희 집 고양이도 빨간 점에 진심이야?",
     "hashtags": "#고양이 #강아지",
@@ -109,10 +109,14 @@
       "episodes/20261101-the-red-dot-heist/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfR3wo5Cg5w/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-01T21:24+09:00",
-    "qa_passed_at": "2026-11-01"
+    "qa_passed_at": "2026-11-01",
+    "media_id": "18124008544948562",
+    "posted_at": "2026-11-03T21:23:09+0900",
+    "memo": "API 게시 2026-11-03 21:23 media_id 18124008544948562",
+    "purged_at": "2026-11-03T21:23:11+0900"
   },
   {
     "id": "20261101-the-shortcut",
