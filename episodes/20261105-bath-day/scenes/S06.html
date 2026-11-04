@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Twist — 거품 욕조 속 흠뻑 젖은 Tofu(2.4) 클로즈업(반전 대상, 욕조+Tofu 높이 약 560px). 문가엔 뽀송한 Bean(1.6)이 꼬리 흔든다. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.06, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.bathroom(tt, { steam: 0.8, tubX: 600 });
+  s += Tofu.svg({ pose: "startle", p: Math.min(1, tt * 0.8), expression: tt < 1.2 ? "surprised" : "angry", x: 600, y: 960, scale: 2.4 });
+  s += W.tubFront(600, 1150, 1, tt, 1.2);
+  s += W.splashDrops(tt, 600, 640, 1.6, 1 - W.seg(tt, 0.8, 1.4));
+  s += W.bubblesUp(tt, 600, 700, 6, 1);
+  s += Bean.shadow({ x: 150, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "wag", p: tt, expression: "happy", x: 150, y: 1150, scale: 1.6 });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, 0, 0.6));
+  W.stage(W.camera(s, 1.12 - 0.08 * z, 600, 820));
+};
+window.seek(0);
+</script>
+</body>
+</html>

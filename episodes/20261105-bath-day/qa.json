@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.29s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.14s vs audio 26.14s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "61 samples, min variance 1396"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 3회(1차: 커튼 덩어리·꼬리가 안 보임, 할머니 손이 Tofu 얼굴을 가림, 수건이 네모 상자처럼 보임, 바구니 아래로 Bean 발이 비침 → 음영·위치·수건 모양 수정), 최종 렌더 1회 30.29s qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴·글자 없음(S02 Bean 엉덩이만 오른쪽 끝, 의도). 모든 장면 발 y 1150 이라 자막 띠(y 1180~1380)에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 COZY CRITTERS · No.2 띠 자리는 타일 벽만. 끝 2.4초 TODAY'S LESSON 카드(y 440~650) 자리는 노을 창만, Tofu·Bean 머리 y 약 800."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Tofu(흰 털·한쪽 귀 끝 갈색·청록 눈·짧은 꼬리)·Bean(갈색·늘어진 귀·크림 주둥이·빨간 목줄) 시트와 같음. 할머니는 손(소매)만. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·그림자 샘 없음. 욕조 앞면이 Tofu 아랫몸을 가리는 겹침 정상."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "문가에서 움찔·소파 뒤 엉덩이·등받이 위로 빼꼼·커튼 덩어리 들썩·바구니로 풍덩·바구니 위 식빵·손에 잡힘·거품 속 깜짝→화남·수건 두르고 노려봄·나란히 잠이 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN 은 의도: Cozy Critters 동물은 말하지 않고 내레이터가 속마음을 읽는다(docs/shorts/README.md)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 거품 욕조 속 Tofu(2.4, 욕조 포함 높이 약 560px), 반전 직후 0.35초에 바로 보임, 끝 0.4초 정지. 직전 S05 끝 0.5초 손·Tofu 줌인 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "? (금색+남색 외곽선)와 교훈 카드만, 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(물소리 들린다·괜히 따라 숨는다·삐죽·진작 빠져나갔다·뽀송뽀송·원한만). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 단편: 빨간 점·지름길 경주·잠자는 사부·다람쥐 도토리. 목욕·숨바꼭질은 처음, 욕실·빨래 바구니 배경도 새로움."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: POCKET SHORTS · COZY CRITTERS, No.2 알약, Bath Day 읽힘, 분홍 테두리. 소파 위로 빼꼼한 Tofu 얼굴을 제목이 가리지 않음."
+    }
+  ]
+}

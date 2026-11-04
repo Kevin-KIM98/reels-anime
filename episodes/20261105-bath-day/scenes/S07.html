@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S07 | Towel — 늦은 오후 복도(거실 끝, 창 왼쪽). 분홍 수건에 싸여 부푼 Tofu(2.4)가 노려보고, 오른쪽 문가에서 Bean(1.6)이 꼬리 흔들며 엿본다.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.75, windowX: 60, plantX: 980, rugY: 1500 });
+  s += Tofu.shadow({ x: 420, y: 1150, scale: 2.4 }) + Tofu.svg({ pose: "sit", expression: t < 1.6 ? "embarrassed" : "angry", x: 420, y: 1150, scale: 2.4 });
+  s += W.towelWrap(420, 1150, 1.9);
+  s += W.drips(t, 420, 1150, 1.4);
+  s += Bean.shadow({ x: 830, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "wag", p: t, expression: "happy", x: 830, y: 1150, scale: 1.6, flip: true });
+  s += W.vignette(0.65);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.5), 540, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

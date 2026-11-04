@@ -1190,3 +1190,76 @@
   // 웃음 글자(HA!) 들썩
   W.laughText = (t, x, y, k = 1, size = 90) => k <= 0 ? "" : [0, 1, 2].map((i) => { const b = Math.abs(Math.sin(t * 9 + i * 1.3)) * 18; return W.text(x + (i - 1) * size * 1.6, y - b - (i % 2) * 40, "HA!", size, P.white, { sw: 12, opacity: Math.min(1, k * 1.5).toFixed(2), transform: `rotate(${(i - 1) * 10} ${x + (i - 1) * size * 1.6} ${y})` }); }).join("");
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Cozy Critters No.2 Bath Day (2026-11-05): 할머니 집 욕실·빨래 바구니·커튼 숨기·할머니 손(손만)·거품. '푹신' 그림체 톤. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { soft: "#7A5A44", tile: "#DDEFF2", tileLn: "#B8D6DC", tub: "#FFFFFF", tubSh: "#D6E6EA", foot: "#C9A27E", skin: "#F2CBB0", skinSh: "#D9A88A", sleeve: "#B9A0D8" };
+  // 욕실: 하늘색 타일 벽 + 창(햇살) + 수건걸이 + 다리 달린 욕조(거품) + 나무 바닥 + 김. o.steam(0~1), o.bubbles(true), o.tubX(540), o.hour
+  W.bathroom = (t, o = {}) => {
+    const tx = o.tubX === undefined ? 540 : o.tubX;
+    let s = `<defs><pattern id="tileP" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="${C.tile}"/><path d="M0 0 H90 V90" fill="none" stroke="${C.tileLn}" stroke-width="5"/><circle cx="45" cy="45" r="6" fill="#FFFFFF" opacity="0.5"/></pattern>` +
+      `<linearGradient id="bfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99A6E"/><stop offset="1" stop-color="#A8784C"/></linearGradient>` +
+      `<linearGradient id="tubG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.75" stop-color="#F2F8FA"/><stop offset="1" stop-color="${C.tubSh}"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#tileP)"/><rect width="1080" height="420" fill="#3A5A6A" opacity="0.15" filter="url(#blur40)"/>`;
+    s += `<rect x="700" y="300" width="260" height="300" rx="20" fill="#B9855A"/><rect x="716" y="316" width="228" height="268" rx="12" fill="#CDEBFA"/><path d="M830 316 V584 M716 450 H944" stroke="#B9855A" stroke-width="10"/>`;
+    s += `<path d="M716 316 L944 316 L1080 1300 L560 1300 Z" fill="#FFF6D6" opacity="0.18" filter="url(#blur18)"/>`;
+    s += `<rect x="90" y="520" width="240" height="14" rx="7" fill="#B9855A"/><path d="M120 534 h180 v190 q-90 20 -180 0 Z" fill="#F4B9B0"/><path d="M120 690 q90 16 180 0" stroke="#FFF1E6" stroke-width="8" fill="none"/>`;
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="url(#bfl)"/>`;
+    for (let y = 1220; y < 1920; y += 84) s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#8A5A34" stroke-width="3" opacity="0.5"/>`;
+    s += `<ellipse cx="${tx}" cy="1500" rx="300" ry="60" fill="#F4C8C0" opacity="0.9"/>`;
+    s += W.tubBack(tx, 1150, 1);
+    if (o.steam) for (let i = 0; i < 5; i++) { const ph = (t * 0.25 + i * 0.2) % 1; s += `<circle cx="${tx - 200 + i * 100 + Math.sin(t + i) * 20}" cy="${820 - ph * 360}" r="${50 + ph * 50}" fill="#FFFFFF" opacity="${(0.3 * o.steam * Math.sin(ph * Math.PI)).toFixed(2)}" filter="url(#blur18)"/>`; }
+    return s;
+  };
+  // 욕조 뒷면(안쪽 물) / 앞면(테두리+다리+거품). 동물은 둘 사이에 그린다. (x,y)=욕조 바닥 가운데, s=크기
+  W.tubBack = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-300" rx="330" ry="54" fill="#E6F2F5"/><ellipse cx="0" cy="-292" rx="300" ry="40" fill="#9FD8EA"/></g>`;
+  W.tubFront = (x, y, s = 1, t = 0, bubbles = 1) => {
+    let b = "";
+    if (bubbles > 0) for (let i = 0; i < 16; i++) { const bx = -290 + i * 38 + (i % 3) * 6, by = -300 - (i % 4) * 22 - Math.abs(Math.sin(t * 1.5 + i)) * 6, r = 26 + (i * 7) % 18; b += `<circle cx="${bx}" cy="${by}" r="${(r * bubbles).toFixed(1)}" fill="#FFFFFF" stroke="#CFE6EE" stroke-width="3"/><circle cx="${bx - r * 0.3}" cy="${by - r * 0.3}" r="${(r * 0.22 * bubbles).toFixed(1)}" fill="#E8F8FF"/>`; }
+    return `<g transform="translate(${x} ${y}) scale(${s})">${b}<path d="M-340 -300 Q-350 -40 -220 -20 L220 -20 Q350 -40 340 -300 Z" fill="url(#tubG)" stroke="${C.tubSh}" stroke-width="6"/>` +
+      `<rect x="-350" y="-316" width="700" height="30" rx="15" fill="#FFFFFF" stroke="${C.tubSh}" stroke-width="5"/>` +
+      `<path d="M-240 -20 q-20 20 -10 20 h40 q6 -10 -10 -20 Z M240 -20 q20 20 10 20 h-40 q-6 -10 10 -20 Z" fill="${C.foot}" stroke="${C.soft}" stroke-width="4"/>` +
+      `<path d="M-260 -250 Q-270 -120 -200 -70" stroke="#FFFFFF" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.8"/></g>`;
+  };
+  // 떠다니는 거품 방울(위로)
+  W.bubblesUp = (t, x, y, n = 8, k = 1) => { let s = ""; for (let i = 0; i < n; i++) { const ph = (t * 0.4 + i / n) % 1, bx = x + Math.sin(t * 1.2 + i * 2) * 60 + (i - n / 2) * 30, by = y - ph * 500, r = 12 + (i % 3) * 8; s += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r}" fill="#FFFFFF" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="3" opacity="${(k * Math.sin(ph * Math.PI)).toFixed(2)}"/><circle cx="${(bx - r * 0.35).toFixed(1)}" cy="${(by - r * 0.35).toFixed(1)}" r="${r * 0.25}" fill="#FFFFFF" opacity="${(k * 0.8 * Math.sin(ph * Math.PI)).toFixed(2)}"/>`; } return s; };
+  // 빨래 바구니(앞면만: 동물을 바구니 안에 넣으려면 동물 다음에 그린다). (x,y)=바닥 가운데
+  W.laundryBasket = (x, y, s = 1, clothes = true) => {
+    let w = "";
+    for (let i = 0; i < 7; i++) w += `<path d="M${-170 + i * 50} -250 L${-150 + i * 50} 0" stroke="#B98A4A" stroke-width="6"/>`;
+    for (let j = 0; j < 5; j++) w += `<path d="M-180 ${-220 + j * 48} Q0 ${-210 + j * 48} 180 ${-220 + j * 48}" stroke="#9A6E34" stroke-width="7" fill="none"/>`;
+    const cl = clothes ? `<path d="M-150 -250 Q-120 -310 -60 -290 Q-10 -330 40 -290 Q100 -320 150 -260 Z" fill="#B9D3E8"/><path d="M-40 -280 q30 -40 80 -20 q-10 30 -80 20 Z" fill="#F4B9B0"/><path d="M60 -262 q20 50 60 40" stroke="#FFF3DC" stroke-width="22" fill="none" stroke-linecap="round"/>` : "";
+    return `<g transform="translate(${x} ${y}) scale(${s})">${cl}<path d="M-190 -260 L190 -260 L160 0 L-160 0 Z" fill="#D9AE6A" stroke="#8A6030" stroke-width="7"/>${w}<rect x="-200" y="-276" width="400" height="30" rx="14" fill="#C99A52" stroke="#8A6030" stroke-width="6"/></g>`;
+  };
+  // 커튼 숨기: 바닥까지 닿는 긴 커튼 + 볼록한 덩어리 n개(0~2) + 아래로 삐죽 나온 꼬리(Tofu 짧고 둥근 흰 꼬리 / Bean 갈색 꼬리)
+  W.curtainHide = (t, x, y, lumps = 2, tails = 2) => {
+    let s = `<g transform="translate(${x} ${y})">`;
+    s += `<rect x="-300" y="-900" width="600" height="20" rx="10" fill="#B9855A"/>`;
+    let d = "M-280 -880";
+    for (let i = 0; i <= 6; i++) d += ` Q${-280 + i * 95 + 47} -700 ${-280 + i * 95} -880`;
+    const bulge = (cx, w) => `<ellipse cx="${cx + 8}" cy="-160" rx="${w}" ry="164" fill="#C9787A" opacity="0.55"/><ellipse cx="${cx}" cy="-170" rx="${w}" ry="160" fill="#EFB4AC"/><ellipse cx="${cx - w * 0.3}" cy="-230" rx="${w * 0.35}" ry="70" fill="#FFD6CE" opacity="0.8"/>`;
+    s += `<path d="M-290 -880 L290 -880 L300 0 L-300 0 Z" fill="#E8A7A0"/>`;
+    if (lumps > 0) s += bulge(-120 + Math.sin(t * 2) * 3, 120);
+    if (lumps > 1) s += bulge(120 + Math.sin(t * 2.6 + 1) * 3, 100);
+    for (let i = 0; i < 6; i++) s += `<path d="M${-250 + i * 100} -870 Q${-262 + i * 100} -420 ${-250 + i * 100} 0" stroke="#D98A80" stroke-width="10" fill="none" opacity="0.7"/>`;
+    if (tails > 0) { const w = Math.sin(t * 9) * 12; s += `<path d="M-130 -10 q${-50 + w} 40 ${-100 + w} 14" stroke="#C98B4A" stroke-width="40" stroke-linecap="round" fill="none"/><path d="M-130 -16 q${-50 + w} 36 ${-96 + w} 10" stroke="#E0A86A" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.7"/>`; }
+    if (tails > 1) { const w = Math.sin(t * 3) * 6; s += `<circle cx="${150 + w}" cy="-14" r="40" fill="#FFF8F0" stroke="#E8DCD0" stroke-width="4"/><circle cx="${140 + w}" cy="-26" r="14" fill="#FFFFFF"/>`; }
+    return s + `</g>`;
+  };
+  // 할머니 손(소매 + 손, 손만). (x,y)=손바닥 가운데, dir: 1 오른쪽에서 왼쪽으로 뻗음, -1 반대. k(0~1) 뻗기. towel 이면 분홍 수건을 든다
+  W.grandmaHands = (x, y, k = 1, dir = 1, towel = false) => {
+    const off = (1 - W.easeOut(Math.min(1, k))) * 520 * dir;
+    const hand = (dy) => `<g transform="translate(0 ${dy})"><rect x="0" y="-46" width="560" height="92" rx="44" fill="${C.sleeve}"/><path d="M20 -40 q30 -20 60 0 v80 q-30 20 -60 0 Z" fill="#FFFFFF" opacity="0.7"/>` +
+      `<ellipse cx="-30" cy="0" rx="62" ry="50" fill="${C.skin}" stroke="${C.skinSh}" stroke-width="4"/><path d="M-80 -24 q-30 -6 -36 10 q6 12 34 8 M-84 4 q-34 0 -38 16 q8 12 38 4 M-80 28 q-28 8 -28 22 q12 8 32 -8" fill="${C.skin}" stroke="${C.skinSh}" stroke-width="4"/></g>`;
+    const tw = towel ? `<path d="M-160 -120 Q-60 -150 40 -110 L60 120 Q-40 150 -140 120 Z" fill="#F4B9B0" stroke="#D98A80" stroke-width="5"/><path d="M-150 90 Q-50 120 50 90" stroke="#FFF1E6" stroke-width="10" fill="none"/>` : "";
+    return `<g transform="translate(${(x + off).toFixed(1)} ${y}) scale(${dir} 1)">${tw}${hand(-80)}${hand(80)}</g>`;
+  };
+  // 큰 소파(동물 앞에 그려 가린다). (x,y)=바닥 가운데
+  W.bigSofa = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="300" ry="24" fill="#000" opacity="0.12"/><rect x="-250" y="-300" width="500" height="230" rx="70" fill="#9CC8A0"/><rect x="-280" y="-160" width="560" height="150" rx="60" fill="#86B48A"/>` +
+    `<rect x="-310" y="-250" width="86" height="250" rx="40" fill="#86B48A"/><rect x="224" y="-250" width="86" height="250" rx="40" fill="#86B48A"/><path d="M-200 -270 Q0 -290 200 -270" stroke="#B8DCBA" stroke-width="10" fill="none" opacity="0.7"/>` +
+    `<rect x="-230" y="-20" width="20" height="26" rx="6" fill="#7A5A44"/><rect x="210" y="-20" width="20" height="26" rx="6" fill="#7A5A44"/></g>`;
+  // 수건 두르기(동물 위에 겹침): 분홍 수건이 어깨~몸을 감싼다. (x,y)=발 위치, s=scale
+  W.towelWrap = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-42 -150 Q0 -162 42 -150 Q92 -86 86 -8 Q0 10 -86 -8 Q-92 -86 -42 -150 Z" fill="#F4B9B0" stroke="#D98A80" stroke-width="4"/>` +
+    `<path d="M-42 -150 Q0 -128 42 -150 Q20 -118 0 -120 Q-20 -118 -42 -150 Z" fill="#F8CFC8"/><path d="M-80 -36 Q0 -22 80 -36" stroke="#FFF1E6" stroke-width="6" fill="none"/><path d="M-10 -120 Q-30 -60 -20 -10" stroke="#E8A098" stroke-width="5" fill="none" opacity="0.7"/></g>`;
+  // 젖은 물방울 튀김(동물 위에 겹침)
+  W.splashDrops = (t, x, y, s = 1, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) scale(${s})" opacity="${Math.min(1, k).toFixed(2)}">` + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = -Math.PI * (0.1 + i * 0.8 / 7), r = 120 + 80 * ((t * 1.3 + i * 0.3) % 1); return `<path transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) rotate(${(a * 57.3 + 90).toFixed(0)})" d="M0 -16 q-10 16 0 22 q10 -6 0 -22 Z" fill="#8FD3FF" stroke="#4E9AC0" stroke-width="2"/>`; }).join("") + `</g>`;
+})(typeof window !== "undefined" ? window : globalThis);
