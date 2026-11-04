@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S04 | Spot 3 — 하늘색 타일 세탁 구석(욕실 문 옆). Bean(1.6)이 빨래 바구니로 풍덩 → 귀만, Tofu(1.6)가 그 위에 식빵 자세로 올라앉는다.
+window.seek = (t) => {
+  let s = W.defs2() + W.bathroom(t, { steam: 0, tubX: 2400 });
+  const jump = W.seg(t, 0.2, 1.2), bx = 200 + 340 * jump, by = 1150 - Math.sin(Math.PI * jump) * 300 + (jump >= 1 ? 120 : 0);
+  if (jump < 1) s += Bean.svg({ pose: "jump", p: jump, expression: "excited", x: bx, y: by, scale: 1.6 });
+  else s += Bean.svg({ pose: "sit", expression: "happy", x: 540, y: 1140, scale: 1.6 });
+  s += W.laundryBasket(540, 1150, 1.3, true);
+  const tk = W.easeOut(W.seg(t, 1.6, 2.4)), tx = 900 - 360 * tk, ty = 790 - Math.sin(Math.PI * tk) * 120 + (1 - tk) * 360;
+  s += Tofu.svg({ pose: tk < 1 ? "jump" : "loaf", p: tk, expression: tk < 1 ? "neutral" : "happy", x: tx, y: ty, scale: 1.6 });
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.02, 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

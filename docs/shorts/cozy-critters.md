@@ -24,7 +24,7 @@
 | # | 상태 | 제목 | 로그라인 | 반전 | 교훈 (TODAY'S LESSON 카드) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 제작 20261101-the-red-dot-heist | The Red Dot Heist | Tofu가 벽의 빨간 점을 잡으려 하루 종일 작전을 짠다 | 레이저를 쥔 건 Bean의 꼬리에 걸린 장난감. 둘 다 서로를 범인으로 안다 | Sometimes the trouble is stuck to your own tail. |
-| 2 | 예정 | Bath Day | 목욕 날, Bean이 집 안 곳곳에 숨는다 | 결국 욕조에 들어간 건 따라 숨던 Tofu 혼자 | Run from a small problem, and it follows you. |
+| 2 | 제작 20261105-bath-day | Bath Day | 목욕 날, Bean이 집 안 곳곳에 숨는다 | 결국 욕조에 들어간 건 따라 숨던 Tofu 혼자 | Run from a small problem, and it follows you. |
 | 3 | 예정 | The Box Is Mine | 새 택배 상자를 두고 Tofu와 Bean의 영토 전쟁 | 상자 안에 든 건 둘을 위한 새 방석 두 개 | Fight over the box, and you miss the gift. |
 | 4 | 예정 | Grandma's Knitting | Tofu가 털실 공을 사냥한다 | 다 풀린 털실로 할머니가 뜨던 건 Tofu의 작은 목도리 | The thing you ruin might be made for you. |
 | 5 | 예정 | First Snow | 처음 눈을 본 Tofu, 하늘에서 떨어지는 적을 막는다 | 눈사람 머리 위에 올라간 Tofu, 눈사람 모자가 된다 | New things look scary until you sit on them. |

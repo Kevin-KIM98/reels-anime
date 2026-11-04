@@ -1,0 +1,138 @@
+{
+  "total": 29.89,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.14,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.74
+    },
+    {
+      "id": "S02",
+      "start": 3.74,
+      "end": 7.94
+    },
+    {
+      "id": "S03",
+      "start": 7.94,
+      "end": 11.48
+    },
+    {
+      "id": "S04",
+      "start": 11.48,
+      "end": 15.57
+    },
+    {
+      "id": "S05",
+      "start": 15.57,
+      "end": 19.12
+    },
+    {
+      "id": "S06",
+      "start": 19.12,
+      "end": 22.18
+    },
+    {
+      "id": "S07",
+      "start": 22.18,
+      "end": 25.73
+    },
+    {
+      "id": "S08",
+      "start": 25.73,
+      "end": 29.89
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.59,
+      "en": "Bath day. Bean hears water. Where will Bean hide?",
+      "ko": [
+        "목욕 날, 물소리 들린다.",
+        "Bean은 어디 숨을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.74,
+      "end": 7.79,
+      "en": "Spot one: behind the sofa. Tofu joins, just because.",
+      "ko": [
+        "첫 번째: 소파 뒤.",
+        "Tofu도 괜히 따라 숨는다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.94,
+      "end": 11.13,
+      "en": "Spot two: the long curtain. Two tails stick out.",
+      "ko": [
+        "두 번째: 커튼 뒤.",
+        "꼬리 두 개가 삐죽."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.48,
+      "end": 15.22,
+      "en": "Spot three: the laundry basket. Tofu sits on top.",
+      "ko": [
+        "세 번째: 빨래 바구니.",
+        "Tofu는 그 위에 앉았다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.57,
+      "end": 18.47,
+      "en": "Then Grandma's hands reach in. Got one!",
+      "ko": [
+        "그때 할머니 손이 쑥.",
+        "하나 잡았다!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.12,
+      "end": 21.63,
+      "en": "It's Tofu. Bean slipped out long ago.",
+      "ko": [
+        "잡힌 건 Tofu.",
+        "Bean은 진작 빠져나갔다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.18,
+      "end": 25.58,
+      "en": "Bean stays dry. Tofu gets bubbles, and a grudge.",
+      "ko": [
+        "Bean은 뽀송뽀송.",
+        "Tofu는 거품과 원한만."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.73,
+      "end": 28.89,
+      "en": "Lesson: run from small trouble, and it follows you.",
+      "ko": [
+        "교훈: 작은 문제를 피하면",
+        "그 문제가 따라온다."
+      ]
+    }
+  ]
+}

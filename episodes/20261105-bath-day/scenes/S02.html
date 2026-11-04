@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S02 | Spot 1 — 한낮 거실(창 오른쪽). 소파 오른쪽 끝으로 엉덩이·꼬리만 삐죽 나온 Bean(1.6), 소파 등받이 위로 고개만 내민 Tofu(1.6).
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.15, windowX: 680, plantX: 110 });
+  s += Bean.shadow({ x: 800, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "wag", p: t, expression: "happy", x: 800, y: 1150, scale: 1.6, flip: true });
+  const up = W.easeOut(W.seg(t, 1.4, 2.0));
+  s += Tofu.svg({ pose: "look", p: t * 0.5, expression: up > 0.5 ? "hunt" : "neutral", x: 470, y: 1180 - 160 * up, scale: 1.6 });
+  s += W.bigSofa(500, 1150, 1.05);
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 4.2), 560, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>
