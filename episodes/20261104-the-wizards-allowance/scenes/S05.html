@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S05 | Silence — 관객 뒤에서 본 상자 무대(오후 빛). 조용…, Adam(1.6)이 로브 자락을 밟고 휘청 — 끝 0.5초 줌인 정지(반전 직전, 지침 1).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.52, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.market(tt, { hour: 0.55, horizon: 1040, sunX: 300, id: "m5" });
+  s += W.crateStage(540, 1150, 1.0);
+  const trip = W.seg(tt, 1.7, dur - 0.5), ang = -30 * W.easeIn(trip);
+  s += Adam.shadow({ x: 540, y: 1032, scale: 1.6 });
+  s += `<g transform="rotate(${ang.toFixed(1)} 560 1030)">` + Adam.svg({ expression: tt < 1.7 ? "embarrassed" : "surprised", pose: tt < 1.7 ? "stand" : "walk", p: tt * 0.5, wand: true, mouth: W.lip(null), x: 540, y: 1030, scale: 1.6 }) + `</g>`;
+  if (tt < 1.6) s += W.text(820, 640, "...", 110, W.P.white, { sw: 12, opacity: W.seg(tt, 0.2, 0.5) });
+  [[90, "#6B8F5A", "#5A3D2B", 1], [300, "#8C5A8C", "#2E2A3A", 0], [780, "#5A7AA8", "#8C5A3C", 1], [990, "#A8705A", "#3A2E2E", 0]].forEach(([x, b, h, hat]) => { s += W.villagerBack(x, 1950, 1.0, b, h, 0, tt, hat); });
+  s += W.vignette(0.7);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.camera(s, 1 + 0.2 * z, 540, 860));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.71s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.0 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 27.56s vs audio 27.56s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 1234"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 3회(1차: S01 Adam 자막 띠·아래 안전 영역 침범, S03 줌으로 모자 잘림, S06 누운 Adam 화면 왼쪽 밖·얼굴이 그릇에 가림 → 위치·회전축 수정), 최종 렌더 1차 qa·selfcheck PASS, 격자에서 S03 'pff...' 글자가 연기에 가려 위치만 옮겨 재렌더 1회(31.71s) PASS."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음. S03(2.4 클로즈업, 발 y 1150) 모자 끝이 위 8% 안에 걸리지만 얼굴·글자는 아님(의도). 오른쪽 15%에는 S06 누운 Adam 발만. 자막 띠(y 1180~1380)에 캐릭터 몸 겹침 없음(관객 뒷모습은 화면 맨 아래 y 1470 아래)."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 SEASON 1 · EP.6 띠 자리는 책방 나무 벽만. 끝 1초 NEXT · EP.7 띠 아래로 3,645 DAYS(1화 양식 y 390)가 5화와 같은 위치, 겹침 없음."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Adam v2(보라 로브·패치 모자·별빛 노랑 띠·남색 외곽선·눈동자) 시트와 같음. 관객은 엑스트라 뒷모습. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·네모 끝·그림자 샘 없음. 누운 자세는 Adam 전체 회전(얼굴 보임)."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "가격표 보고 울상·상자 무대에서 손 흔들기·지팡이 치켜들기·사과 1cm 부양·휘청·벌러덩·일부러 넘어졌다 일어나기·눈금 긋기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "Adam 이 나오는 장면 모두 mouth: W.lip(null) — 1인칭 내레이션에 맞춰 입이 움직임."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 동전 가득한 그릇(폭 약 440px, 높이 약 300px)과 누운 Adam·HA! 크게. 직전 S05 끝 0.5초 휘청 줌인 정지, S06 끝 0.4초 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "50·MAGIC SHOW·1cm·HA!·3,645 DAYS 읽힘(금색/흰색 + 남색 외곽선, 벽 날짜만 지침 8 갈색). pff...·tok 은 작은 효과음."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(50닢·쥐 죽은 듯·빵 터졌다·몇 번이고·3,645일). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 연재: 별똥별·학당 0점·마나 호흡·비 예언·늑대. 장터·마술 쇼·돈 벌기는 처음, 배경(책방·장터)도 새로움. 단편(고양이·경주·사부·다람쥐)과도 겹치지 않음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: SEASON 1 · THE REBORN KID ARCHMAGE, EP.6 알약, The Wizard's Allowance 읽힘, 노랑 테두리. 제목이 모자 끝만 살짝 덮고 얼굴은 가리지 않음."
+    }
+  ]
+}
