@@ -15,7 +15,7 @@ window.seek = (t) => {
   s += Adam.svg({ expression: t < 1.1 ? "determined" : t < 2.0 ? "surprised" : "embarrassed", pose: "cast", p: Math.min(1, t / 1.1), wand: true, mouth: W.lip(null), x: 470, y: 1150, scale: 2.4 });
   if (t > 0.6 && t < 1.15) s += W.glow(640, 420, 80 * W.seg(t, 0.6, 1.1), W.P.gold, 0.9);
   s += W.puff(650, 430, fizz, 1.3);
-  if (t > 1.6) s += W.text(800, 330, "pff...", 72, W.P.white, { sw: 10, opacity: W.seg(t, 1.6, 1.9) });
+  if (t > 1.6) s += W.text(860, 640, "pff...", 72, W.P.white, { sw: 10, opacity: W.seg(t, 1.6, 1.9) });
   s += W.vignette(0.6);
   W.stage(s);
 };
