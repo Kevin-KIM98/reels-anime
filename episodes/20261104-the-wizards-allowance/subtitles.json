@@ -1,0 +1,138 @@
+{
+  "total": 31.31,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 27.56,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.52
+    },
+    {
+      "id": "S02",
+      "start": 4.52,
+      "end": 7.62
+    },
+    {
+      "id": "S03",
+      "start": 7.62,
+      "end": 11.0
+    },
+    {
+      "id": "S04",
+      "start": 11.0,
+      "end": 14.21
+    },
+    {
+      "id": "S05",
+      "start": 14.21,
+      "end": 17.73
+    },
+    {
+      "id": "S06",
+      "start": 17.73,
+      "end": 21.49
+    },
+    {
+      "id": "S07",
+      "start": 21.49,
+      "end": 24.69
+    },
+    {
+      "id": "S08",
+      "start": 24.69,
+      "end": 31.31
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.37,
+      "en": "Day 6. A real spellbook. 50 coins. I have zero.",
+      "ko": [
+        "6일 차. 진짜 마도서.",
+        "50닢인데 나는 0닢."
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.52,
+      "end": 7.47,
+      "en": "Easy. A grand mage can run a magic show.",
+      "ko": [
+        "쉽지. 대마법사가",
+        "마술 쇼쯤이야."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.62,
+      "end": 10.65,
+      "en": "Trick one: fireworks. I got a puff of smoke.",
+      "ko": [
+        "첫 번째, 불꽃놀이.",
+        "나온 건 연기 한 줌."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.0,
+      "end": 14.06,
+      "en": "Trick two: a floating apple. One centimeter up.",
+      "ko": [
+        "두 번째, 사과 띄우기.",
+        "딱 1센티 떴다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.21,
+      "end": 17.08,
+      "en": "Dead silence. Then I tripped on my own robe.",
+      "ko": [
+        "쥐 죽은 듯 조용.",
+        "그때 로브를 밟았다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.73,
+      "end": 20.94,
+      "en": "The crowd exploded laughing. Coins rained down!",
+      "ko": [
+        "관객이 빵 터졌다.",
+        "동전이 쏟아진다!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.49,
+      "end": 24.34,
+      "en": "So I fell again. And again. On purpose.",
+      "ko": [
+        "그래서 또 넘어졌다.",
+        "일부러, 몇 번이고."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.69,
+      "end": 30.31,
+      "en": "3,645 days left. 50 coins. Zero magic.",
+      "ko": [
+        "3,645일 남았다.",
+        "50닢. 마법은 0."
+      ]
+    }
+  ]
+}

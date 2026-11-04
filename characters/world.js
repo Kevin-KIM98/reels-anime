@@ -1095,3 +1095,98 @@
       (k > 0.5 ? leaf(sw, -hgt, -120, 1.25) + leaf(sw, -hgt, -60, 1.25) : "") + `</g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== 시즌 1 6화 The Wizard's Allowance (2026-11-04): 마을 장터 — 줄무늬 차양 노점·깃발 줄·돌바닥·책방 진열장·동전. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", coin: "#FFD166", coinDk: "#C9902E", stone: "#C9B79A", stoneDk: "#A8957A" };
+  // 장터 광장: o.hour(0 한낮 → 1 늦은 오후), o.stalls(true), o.horizon(기본 1000)
+  W.market = (t, o = {}) => {
+    const h = o.hour || 0, hz = o.horizon || 1000, id = o.id || "mk";
+    const mix = (a, b, k) => { const f = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [f(a), f(b)]; return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * Math.min(1, Math.max(0, k))).toString(16).padStart(2, "0")).join(""); };
+    let s = `<defs><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#7CC4EC", "#F29A5A", h)}"/><stop offset="1" stop-color="${mix("#E8F4F0", "#FFE0A8", h)}"/></linearGradient>` +
+      `<pattern id="${id}C" width="120" height="70" patternUnits="userSpaceOnUse"><rect width="120" height="70" fill="${C.stone}"/><path d="M0 35 H120 M60 0 V35 M0 35 V70 M120 35 V70" stroke="${C.stoneDk}" stroke-width="5"/><ellipse cx="30" cy="16" rx="16" ry="5" fill="#E3D4BA" opacity="0.6"/><ellipse cx="92" cy="52" rx="16" ry="5" fill="#E3D4BA" opacity="0.6"/></pattern></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#${id}S)"/>` + W.glow(o.sunX === undefined ? 820 : o.sunX, 420 + h * 200, 220, mix("#FFF6D8", "#FFB46A", h), 0.7);
+    // 먼 지붕들
+    s += `<g fill="${mix("#B98A6A", "#9A6A5A", h)}" stroke="${C.line}" stroke-width="6">` + [[-40, 260], [210, 220], [440, 280], [700, 230], [930, 260]].map(([x, w]) => `<path d="M${x} ${hz - 40} L${x + w / 2} ${hz - 200 - (x % 3) * 20} L${x + w} ${hz - 40} Z"/>`).join("") + `</g>`;
+    s += `<rect x="0" y="${hz - 60}" width="1080" height="80" fill="${mix("#E3C9A8", "#D8B090", h)}" stroke="${C.line}" stroke-width="6"/>`;
+    if (o.stalls !== false) s += W.stall(150, hz + 40, 1, "#E86A5A", t) + W.stall(930, hz + 40, 1, "#5A9ADB", t + 1);
+    s += `<rect x="0" y="${hz + 30}" width="1080" height="${1920 - hz}" fill="url(#${id}C)"/><rect x="0" y="${hz + 30}" width="1080" height="${1920 - hz}" fill="#000" opacity="0.06"/>`;
+    s += `<line x1="0" y1="${hz + 30}" x2="1080" y2="${hz + 30}" stroke="${C.line}" stroke-width="7"/>`;
+    s += W.bunting(t, 260, o.flags);
+    if (h > 0) s += `<rect width="1080" height="1920" fill="#FF8A4A" opacity="${(0.1 * h).toFixed(3)}"/>`;
+    return s;
+  };
+  // 노점: 기둥 + 줄무늬 차양 + 판매대 + 과일 바구니
+  W.stall = (x, y, s = 1, color = "#E86A5A", t = 0) => {
+    let st = "";
+    for (let i = 0; i < 6; i++) st += `<path d="M${-180 + i * 60} -330 h60 v70 q-30 ${18 + Math.sin(t * 2 + i) * 4} -60 0 Z" fill="${i % 2 ? "#FFF8EE" : color}" stroke="${C.line}" stroke-width="5"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-170" y="-330" width="16" height="330" fill="#8C6A50" stroke="${C.line}" stroke-width="5"/><rect x="154" y="-330" width="16" height="330" fill="#8C6A50" stroke="${C.line}" stroke-width="5"/>` +
+      `<path d="M-200 -330 L200 -330 L180 -380 L-180 -380 Z" fill="${color}" stroke="${C.line}" stroke-width="5"/>${st}` +
+      `<rect x="-190" y="-130" width="380" height="130" fill="#B98A5E" stroke="${C.line}" stroke-width="6"/><path d="M-190 -90 H190 M-190 -50 H190" stroke="#9A6E44" stroke-width="4"/>` +
+      [[-110, "#E8504A"], [-30, "#F2A43A"], [50, "#7DBB5A"], [120, "#E8504A"]].map(([bx, c]) => `<ellipse cx="${bx}" cy="-140" rx="34" ry="14" fill="#8C5A3C" stroke="${C.line}" stroke-width="4"/><circle cx="${bx - 12}" cy="-154" r="13" fill="${c}" stroke="${C.line}" stroke-width="3"/><circle cx="${bx + 10}" cy="-156" r="13" fill="${c}" stroke="${C.line}" stroke-width="3"/>`).join("") + `</g>`;
+  };
+  // 깃발 줄(삼각기)
+  W.bunting = (t, y = 260, on = true) => {
+    if (on === false) return "";
+    let s = `<path d="M-20 ${y} Q540 ${y + 90} 1100 ${y}" fill="none" stroke="${C.line}" stroke-width="4"/>`;
+    const cols = ["#E86A5A", "#FFD166", "#5A9ADB", "#7DBB5A"];
+    for (let i = 0; i < 14; i++) { const u = (i + 0.5) / 14, x = -20 + u * 1120, yy = y + 90 * 4 * u * (1 - u) * 0.5 + 4, sw = Math.sin(t * 2.4 + i) * 5; s += `<path d="M${x - 26} ${yy} L${x + 26} ${yy} L${x + sw} ${yy + 56} Z" fill="${cols[i % 4]}" stroke="${C.line}" stroke-width="4" stroke-linejoin="round"/>`; }
+    return s;
+  };
+  // 책방 진열장: 창틀 + 유리 반사 + 선반 위 빛나는 마도서 + 가격표(금색 글자, 지침 3)
+  W.bookWindow = (t, o = {}) => {
+    let s = `<rect width="1080" height="1920" fill="url(#wood2)"/><rect width="1080" height="1920" fill="#3A2A20" opacity="0.25"/>`;
+    s += `<rect x="90" y="300" width="900" height="900" rx="26" fill="#6E4A32" stroke="${C.line}" stroke-width="10"/>`;
+    s += `<rect x="130" y="340" width="820" height="820" rx="14" fill="#2E2340"/>`;
+    s += W.glow(540, 700, 300, "#B9A9F5", 0.55 + 0.1 * Math.sin(t * 2));
+    s += `<rect x="150" y="900" width="780" height="34" fill="#8C6A50" stroke="${C.line}" stroke-width="6"/>`;
+    [[210, 70, "#8C3A2D"], [290, 56, "#3E6A8A"], [800, 60, "#5A7A3A"], [870, 50, "#8C5A2D"]].forEach(([x, w, c], i) => { s += `<rect x="${x}" y="${900 - 180 - (i % 2) * 30}" width="${w}" height="${180 + (i % 2) * 30}" rx="6" fill="${c}" stroke="${C.line}" stroke-width="6"/><rect x="${x + 10}" y="${900 - 150}" width="${w - 20}" height="12" fill="#FFD166" opacity="0.7"/>`; });
+    // 마도서(가운데, 비스듬히 세움)
+    s += `<g transform="translate(540 900) rotate(-6)"><rect x="-150" y="-330" width="300" height="330" rx="14" fill="#5B3FA8" stroke="${C.line}" stroke-width="9"/><rect x="-150" y="-330" width="40" height="330" rx="10" fill="#3E2A7A"/>` +
+      `<circle cx="20" cy="-170" r="70" fill="none" stroke="#FFD166" stroke-width="8"/><path d="M20 -230 L36 -186 L82 -186 L45 -158 L58 -114 L20 -140 L-18 -114 L-5 -158 L-42 -186 L4 -186 Z" fill="#FFD166" stroke="${C.line}" stroke-width="4"/>` +
+      `<rect x="-120" y="-300" width="260" height="10" fill="#FFD166" opacity="0.6"/><rect x="-120" y="-40" width="260" height="10" fill="#FFD166" opacity="0.6"/></g>`;
+    // 가격표(끈에 매달림)
+    const sw = Math.sin(t * 2.2) * 4;
+    s += `<g transform="translate(700 960) rotate(${8 + sw})"><path d="M-60 -40 L-110 -110" stroke="#E3C9A8" stroke-width="5"/><path d="M-80 -40 L120 -40 L150 0 L120 40 L-80 40 Z" fill="#FFF3DC" stroke="${C.line}" stroke-width="6"/><circle cx="-62" cy="0" r="9" fill="${C.line}"/>` + W.text(36, 20, "50", 64, P.gold, { sw: 10 }) + `</g>`;
+    // 유리 반사
+    s += `<path d="M160 360 L330 360 L160 640 Z" fill="#FFFFFF" opacity="0.12"/><path d="M380 360 L430 360 L160 820 L160 740 Z" fill="#FFFFFF" opacity="0.08"/>`;
+    s += `<rect x="90" y="1200" width="900" height="40" fill="#5A3D2B" stroke="${C.line}" stroke-width="8"/>`;
+    s += `<rect x="0" y="1240" width="1080" height="680" fill="url(#mkbwC)"/>`;
+    s += `<defs><pattern id="mkbwC" width="120" height="70" patternUnits="userSpaceOnUse"><rect width="120" height="70" fill="${C.stone}"/><path d="M0 35 H120 M60 0 V35 M0 35 V70 M120 35 V70" stroke="${C.stoneDk}" stroke-width="5"/></pattern></defs>`;
+    return s;
+  };
+  // 동전: 금색 원 + 테두리 + 별 각인. tilt(0~1) 납작하게 돌기
+  W.coin = (x, y, s = 1, tilt = 0) => {
+    const sx = Math.max(0.15, Math.abs(Math.cos(tilt * Math.PI)));
+    return `<g transform="translate(${x.toFixed ? x.toFixed(1) : x} ${y.toFixed ? y.toFixed(1) : y}) scale(${(s * sx).toFixed(3)} ${s})"><circle r="26" fill="${C.coin}" stroke="${C.line}" stroke-width="5"/><circle r="17" fill="none" stroke="${C.coinDk}" stroke-width="4"/><path d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z" fill="${C.coinDk}"/><ellipse cx="-9" cy="-11" rx="7" ry="4" fill="#FFF3C4" opacity="0.8"/></g>`;
+  };
+  // 쏟아지는 동전: k(0~1) 진행, (x0,y0) 떨어질 곳, n 개
+  W.coinRain = (t, k, x0 = 540, y0 = 1100, n = 18, spread = 460) => {
+    if (k <= 0) return "";
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const st = (i * 0.37) % 1 * 0.6, u = W.clamp((k - st) / 0.4);
+      if (u <= 0) continue;
+      const fx = x0 + (((i * 173) % 100) / 100 - 0.5) * spread, sx = fx + (i % 2 ? 1 : -1) * (300 + (i * 61) % 200);
+      const x = W.lerp(sx, fx, u), y = W.lerp(200 + (i * 47) % 300, y0 - (i % 4) * 14, u) - Math.sin(Math.PI * u) * 260;
+      s += W.coin(x, y, 0.9 + (i % 3) * 0.2, t * 2 + i * 0.3);
+    }
+    return s;
+  };
+  // 동전 그릇(나무 그릇 + 쌓인 동전). fill(0~1)
+  W.coinBowl = (x, y, s = 1, fill = 0) => {
+    let c = "";
+    const n = Math.round(fill * 14);
+    for (let i = 0; i < n; i++) c += W.coin(-80 + (i % 5) * 40 + (Math.floor(i / 5) % 2) * 20, -40 - Math.floor(i / 5) * 26, 0.8, 0.1 + (i % 3) * 0.12);
+    return `<g transform="translate(${x} ${y}) scale(${s})">${c}<path d="M-130 -50 Q-120 20 0 24 Q120 20 130 -50 Z" fill="#9A6E44" stroke="${C.line}" stroke-width="7"/><path d="M-110 -30 Q0 -10 110 -30" stroke="#B98A5E" stroke-width="6" fill="none"/></g>`;
+  };
+  // 나무 상자 무대 + MAGIC SHOW 팻말
+  W.crateStage = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-150" y="-120" width="300" height="120" fill="#B98A5E" stroke="${C.line}" stroke-width="8"/><path d="M-150 -120 L150 0 M150 -120 L-150 0" stroke="#8C6A50" stroke-width="10"/><rect x="-150" y="-120" width="300" height="120" fill="none" stroke="${C.line}" stroke-width="8"/></g>`;
+  W.showSign = (x, y, s = 1, rot = -4) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-12" y="-40" width="24" height="300" fill="#8C6A50" stroke="${C.line}" stroke-width="6"/><rect x="-170" y="-170" width="340" height="150" rx="14" fill="#5B3FA8" stroke="${C.line}" stroke-width="8"/>` +
+    W.text(0, -110, "MAGIC", 62, P.gold, { sw: 10 }) + W.text(0, -48, "SHOW", 62, P.gold, { sw: 10 }) + `</g>`;
+  // 사과(공중부양용)
+  W.apple = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -30 C-40 -50 -60 -10 -50 20 C-40 52 -10 56 0 44 C10 56 40 52 50 20 C60 -10 40 -50 0 -30 Z" fill="#E8504A" stroke="${C.line}" stroke-width="6"/><path d="M0 -30 q2 -20 10 -30" stroke="#5A3D2B" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8 -46 q22 -14 34 4 q-20 8 -34 -4 Z" fill="#7DBB5A" stroke="${C.line}" stroke-width="4"/><ellipse cx="-24" cy="-6" rx="9" ry="14" fill="#FFB0A0" opacity="0.7"/></g>`;
+  // 피식 연기
+  W.puff = (x, y, k, s = 1) => k <= 0 || k >= 1 ? "" : `<g transform="translate(${x} ${y - k * 120} ) scale(${(s * (0.6 + k)).toFixed(3)})" opacity="${(1 - k).toFixed(2)}" fill="#C9C3D8" stroke="#8A84A0" stroke-width="4"><circle cx="-30" r="34"/><circle cx="20" cy="-20" r="40"/><circle cx="40" cy="20" r="28"/><circle cx="-10" cy="24" r="30"/></g>`;
+  // 웃음 글자(HA!) 들썩
+  W.laughText = (t, x, y, k = 1, size = 90) => k <= 0 ? "" : [0, 1, 2].map((i) => { const b = Math.abs(Math.sin(t * 9 + i * 1.3)) * 18; return W.text(x + (i - 1) * size * 1.6, y - b - (i % 2) * 40, "HA!", size, P.white, { sw: 12, opacity: Math.min(1, k * 1.5).toFixed(2), transform: `rotate(${(i - 1) * 10} ${x + (i - 1) * size * 1.6} ${y})` }); }).join("");
+})(typeof window !== "undefined" ? window : globalThis);

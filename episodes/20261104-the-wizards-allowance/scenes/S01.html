@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S01 | Hook — 책방 진열장(나무 벽 + 유리), 빛나는 마도서와 금색 50 가격표. 빈 주머니를 뒤집어 보이는 Adam(1.2). 처음 2.6초 y 340 위 비움(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.bookWindow(t);
+  const sad = t > 2.6;
+  s += Adam.shadow({ x: 230, y: 1150, scale: 1.2 });
+  s += Adam.svg({ expression: t < 1.4 ? "sparkle" : sad ? "sad" : "surprised", pose: t < 1.4 ? "look" : "stand", p: (t * 0.5) % 1, wand: false, mouth: W.lip(null), x: 230, y: 1150, scale: 1.2 });
+  // 빈 주머니(뒤집힌 천) + 먼지 한 톨
+  if (sad) { const k = W.seg(t, 2.6, 2.9); s += `<g transform="translate(350 ${960 - 20 * k})" opacity="${k}"><path d="M-40 0 Q-46 60 0 70 Q46 60 40 0 Z" fill="#E8DCC8" stroke="#22223B" stroke-width="6"/><circle cx="0" cy="${90 + 30 * W.seg(t, 2.9, 3.6)}" r="6" fill="#9A8A7A"/></g>`; }
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1 + 0.05 * W.seg(t, 0, 4.5), 600, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

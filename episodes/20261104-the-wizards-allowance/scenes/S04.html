@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S04 | Trick 2 — 과일 노점 정면(빨강 차양). Adam(1.6) 주문, 사과가 아주 조금 떴다가 툭. 1cm 자(금색 글자).
+window.seek = (t) => {
+  let s = W.defs2() + W.market(t, { hour: 0.4, stalls: false, horizon: 960, sunX: 900, flags: false, id: "m4" });
+  s += W.stall(560, 1160, 1.7, "#E86A5A", t);
+  const lift = t < 1.0 ? 0 : t < 2.4 ? 14 * W.easeOut(W.seg(t, 1.0, 1.6)) + Math.sin(t * 20) * 2 : 14 * (1 - W.easeIn(W.seg(t, 2.4, 2.6)));
+  s += W.glow(760, 860, 90, "#B9A9F5", 0.6 * W.seg(t, 0.8, 1.2) * (t < 2.4 ? 1 : 0));
+  s += W.apple(760, 880 - lift, 1.6);
+  if (t > 1.4 && t < 2.5) s += `<path d="M860 ${880 + 70} v-${(lift + 10).toFixed(1)}" stroke="#FFD166" stroke-width="6"/>` + W.text(960, 900, "1cm", 64, W.P.gold, { sw: 10, opacity: W.seg(t, 1.4, 1.6) });
+  if (t > 2.55) s += W.text(760, 760, "tok", 64, W.P.white, { sw: 10, opacity: 1 - W.seg(t, 2.9, 3.2) });
+  s += Adam.shadow({ x: 260, y: 1150, scale: 1.6 });
+  s += Adam.svg({ expression: t < 1.6 ? "determined" : t < 2.5 ? "sparkle" : "embarrassed", pose: "cast", p: Math.min(1, t / 0.9), wand: true, mouth: W.lip(null), x: 260, y: 1150, scale: 1.6 });
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.02, 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

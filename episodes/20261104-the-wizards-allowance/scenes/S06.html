@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S06 | Twist — 바닥 시점. 벌러덩 넘어진 Adam(1.2, 누운 자세), 관객 폭소 HA!, 동전이 쏟아져 나무 그릇(반전 대상, 높이 약 320px)에 쌓인다. 끝 0.4초+ 줌인 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.76, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.market(tt, { hour: 0.65, horizon: 900, sunX: 760, flags: true, id: "m6" });
+  [[100, "#6B8F5A", "#5A3D2B", 1], [300, "#8C5A8C", "#2E2A3A", 0], [800, "#5A7AA8", "#8C5A3C", 1], [990, "#A8705A", "#3A2E2E", 0]].forEach(([x, b, h, hat]) => { s += W.villagerBack(x, 1060, 0.75, b, h, 1, tt, hat); });
+  s += W.laughText(tt, 540, 560, W.seg(tt, 0.15, 0.45), 96);
+  s += `<ellipse cx="760" cy="1150" rx="300" ry="22" fill="#000" opacity="0.15"/>`;
+  s += `<g transform="rotate(-84 1000 1050)">` + Adam.svg({ expression: tt < 1.4 ? "cry" : "surprised", pose: "stand", p: 0, wand: false, mouth: W.lip(null), x: 1000, y: 1050, scale: 1.2 }) + `</g>`;
+  const k = W.seg(tt, 0.4, 2.6);
+  s += W.coinBowl(245, 1150, 1.7, k);
+  s += W.coinRain(tt, k, 245, 1080, 20, 220);
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, 0.2, 1.0));
+  W.stage(W.camera(s, 1 + 0.12 * z, 540, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

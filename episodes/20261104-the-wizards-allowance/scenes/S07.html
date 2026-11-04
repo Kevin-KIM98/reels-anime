@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S07 | Again — 늦은 오후 노을 장터, 일부러 또 넘어지는 Adam(1.2) 두 번, 그릇이 넘치게 차오른다.
+window.seek = (t) => {
+  let s = W.defs2() + W.market(t, { hour: 0.95, horizon: 1000, sunX: 160, id: "m7" });
+  s += W.crateStage(400, 1150, 0.9);
+  const cyc = (t % 1.4) / 1.4, ang = cyc < 0.5 ? -80 * W.easeIn(cyc / 0.5) : -80 * (1 - W.easeOut((cyc - 0.5) / 0.5));
+  s += Adam.shadow({ x: 400, y: 1044, scale: 1.2 });
+  s += `<g transform="rotate(${ang.toFixed(1)} 420 1042)">` + Adam.svg({ expression: cyc < 0.6 ? "smug" : "happy", pose: "stand", p: 0, wand: false, mouth: W.lip(null), x: 400, y: 1042, scale: 1.2 }) + `</g>`;
+  s += W.coinBowl(760, 1160, 1.6, 0.7 + 0.3 * W.seg(t, 0, 2.8));
+  s += W.coinRain(t, (t % 1.4) / 1.4, 760, 1100, 8, 200);
+  s += W.laughText(t, 620, 600, 1, 80);
+  [[120, "#6B8F5A", "#5A3D2B", 1], [980, "#A8705A", "#3A2E2E", 0]].forEach(([x, b, h, hat]) => { s += W.villagerBack(x, 1950, 1.0, b, h, 1, t, hat); });
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1.03, 540, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>
