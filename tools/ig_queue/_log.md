@@ -19,3 +19,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-02 02:51 · 20261101-the-shortcut · https://www.instagram.com/reel/DfNTx9KkaDo/
 - 2026-11-03 21:23 · 20261101-the-red-dot-heist · https://www.instagram.com/reel/DfR3wo5Cg5w/
 - 2026-11-04 13:20 · 20261101-the-sleeping-master · https://www.instagram.com/reel/DfTlUEFDroZ/
+- 2026-11-04 21:10 · 20261104-the-wizards-allowance · https://www.instagram.com/reel/DfUbJD0DU0g/

@@ -179,7 +179,7 @@
   {
     "id": "20261104-the-wizards-allowance",
     "title": "The Wizard's Allowance",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-04",
     "caption": "A grand mage put on a magic show. The magic flopped. The falls didn't.\n대마법사의 마술 쇼, 돈을 번 건 마법이 아니라 넘어지기였다.\n너라면 50닢, 어떻게 벌래?",
     "hashtags": "#마술쇼 #장터",
@@ -187,9 +187,13 @@
       "episodes/20261104-the-wizards-allowance/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfUbJD0DU0g/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-04T09:54+09:00",
-    "qa_passed_at": "2026-11-04"
+    "qa_passed_at": "2026-11-04",
+    "media_id": "17877286086586411",
+    "posted_at": "2026-11-04T21:10:27+0900",
+    "memo": "API 게시 2026-11-04 21:10 media_id 17877286086586411",
+    "purged_at": "2026-11-04T21:10:28+0900"
   }
 ]
