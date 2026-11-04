@@ -199,7 +199,7 @@
   {
     "id": "20261105-bath-day",
     "title": "Bath Day",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-05",
     "caption": "Bath day. One dog hid. One cat copied. Guess who got the bath.\n목욕 날 숨바꼭질, 따라 숨은 Tofu만 욕조에 들어갔다.\n너희 집 댕냥이도 목욕 날엔 숨어?",
     "hashtags": "#목욕 #숨바꼭질",
@@ -207,6 +207,9 @@
       "episodes/20261105-bath-day/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-05T08:26+09:00",
+    "qa_passed_at": "2026-11-05"
   }
 ]

@@ -1,0 +1,133 @@
+{
+  "episode": "20261105-bath-day",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#귀여운동물', '#힐링애니', '#cuteanimation', '#목욕', '#숨바꼭질']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"cozy-critters\", \"number\": 2, \"title\": \"Bath Day\", \"lesson\": \"Run from a small problem, and it follows you.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#목욕', '#숨바꼭질']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: 'Run from a small problem, and it follows you.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S01', 'S02', 'S04', 'S05', 'S06', 'S07', 'S08']"
+  ],
+  "metrics": {
+    "seconds": 30.29,
+    "words": 68,
+    "silence": 4.15,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 64
+    },
+    "scales": [
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261105-bath-day/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.87
+    ],
+    [
+      "S02 mid",
+      5.84
+    ],
+    [
+      "S03 mid",
+      9.71
+    ],
+    [
+      "S04 mid",
+      13.53
+    ],
+    [
+      "S05 mid",
+      17.34
+    ],
+    [
+      "S06 mid",
+      20.65
+    ],
+    [
+      "S07 mid",
+      23.95
+    ],
+    [
+      "S08 mid",
+      27.81
+    ],
+    [
+      "before twist",
+      18.87
+    ],
+    [
+      "after twist",
+      19.47
+    ],
+    [
+      "last 0.5s",
+      29.79
+    ]
+  ]
+}
