@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S04 | Memory — 전생 기억: 붉은 전쟁 하늘, 땅에 꽂힌 부러진 검 실루엣, 하늘의 별 하나가 꺼진다.
+window.seek = (t) => {
+  let s = W.defs2() + W.memoryWar(t, { swordX: 600 });
+  const f = 1 - W.seg(t, 1.0, 2.4);
+  s += W.glow(540, 520, 60, "#FFF3C4", 0.8 * f) + `<g transform="translate(540 520) scale(${(2.2 * f).toFixed(2)})" opacity="${f.toFixed(2)}"><path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#FFF3C4"/></g>`;
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.06 - 0.04 * W.seg(t, 0, 3.3), 540, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

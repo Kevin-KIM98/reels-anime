@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S05 | Small — 지붕 위(달 왼쪽) 클로즈업. 넓은 하늘 아래 작은 Adam(1.2, 발 y 1150), 손끝에 반딧불만 한 빛(3화 성장). 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.6, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.roofNight(tt, { ridge: 1160, moonX: 180, chimney: false, id: "r5" });
+  s += Adam.shadow({ x: 540, y: 1150, scale: 1.2 });
+  s += Adam.svg({ expression: tt < 1.8 ? "sad" : "determined", pose: "cast", p: Math.min(1, tt / 1.5), wand: false, mouth: W.lip(null), x: 540, y: 1150, scale: 1.2 });
+  const lk = W.seg(tt, 1.0, 1.6);
+  s += W.glow(640, 835, 60, "#FFF3C4", 0.9 * lk) + `<circle cx="640" cy="835" r="${(10 * lk).toFixed(1)}" fill="#FFFDE8"/>`;
+  s += W.vignette(0.8);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.camera(s, 1 + 0.25 * z, 560, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

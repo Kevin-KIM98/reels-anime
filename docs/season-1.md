@@ -47,7 +47,7 @@
 | 4 | 제작 20261101-the-kid-who-knew-the-rain | The Kid Who Knew the Rain | T | 내일 폭우를 알고 수확을 서두르자고 외치지만 아무도 안 믿는다 | 비가 온 뒤, 마을 사람들이 몰래 그 말대로 했었다. 옥수수 한 바구니 |
 | 5 | 제작 20261101-three-small-spells | Three Small Spells | A | 밤길에 늑대 그림자. 큰 주문은 못 쓴다 | 미끄럼·빛·소리, 작은 주문 셋을 순서대로 엮어 쫓아낸다 |
 | 6 | 제작 20261104-the-wizards-allowance | The Wizard's Allowance | C | 마도서 살 돈을 벌려고 장터에서 마법 쇼 | 관객이 웃은 건 마법이 아니라 넘어지는 Adam. 그래도 동전이 쏟아진다 |
-| 7 | 예정 | Stars I Couldn't Save | E | 밤하늘 별마다 지키지 못한 전생 동료를 떠올린다 | 옆 마을에 그 동료가 아직 어린아이로 산다는 소문 → Arc 2 |
+| 7 | 제작 20261105-stars-i-couldnt-save | Stars I Couldn't Save | E | 밤하늘 별마다 지키지 못한 전생 동료를 떠올린다 | 옆 마을에 그 동료가 아직 어린아이로 산다는 소문 → Arc 2 |
 
 ### Arc 2 — First Companions (8~14화) · Lina, Mochi
 

@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.48s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.3 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.03s vs audio 25.03s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 291"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(1차: 검 별자리 손잡이에 사선이 생김, S05 2.4 클로즈업에서 모자 끝 잘림 → 별자리 좌표 수정, S05 를 넓은 하늘 아래 작은 Adam(1.2)으로), 최종 렌더 1회 29.48s qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴·글자 없음(달은 배경). 모든 장면 발 y 1150 이라 자막 띠(y 1180~1380)에 몸 겹침 없음. 아래쪽은 기와·돌길로 채움."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 SEASON 1 · EP.7 띠 자리는 밤하늘·별만. 끝 1초 NEXT · EP.8 띠 아래 3,644 DAYS(1화 양식 y 390)가 5·6화와 같은 위치, 겹침 없음."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Adam v2(보라 로브·패치 모자·별빛 노랑 띠·남색 외곽선·눈동자) 시트와 같음. 마을 사람은 엑스트라 뒷모습, 창 속 아이는 얼굴 없는 그림자. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·네모 끝·그림자 샘 없음. 창 그림자는 clipPath 로 창 안에서만."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "지붕에 앉아 올려다보기·눈물·별이 이어지는 별자리·빛줄기·꺼지는 별·손끝 빛 들기·지나가며 수군대기·막대기 휘두르는 그림자·눈금 긋기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "Adam 이 나오는 장면(S01·S05·S08) 모두 mouth: W.lip(null). S02~S04·S06·S07 은 Adam 없는 화면(별자리·기억·골목·창)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 등불 든 마을 사람 둘(높이 약 450px) 크게, 직전 S05 끝 0.5초 줌인 정지, S06 끝 0.4초 정지. 이어지는 S07 창(높이 약 530px) 속 아이 그림자로 소문을 화면에 보여 줌."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "3,644 DAYS(지침 8 갈색 양식) 읽힘. 그 밖에 화면 글자 없음('...' 점만)."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(오늘따라·검성이었다·못 지켰다·몸도 작은데·울보 꼬마가·휘두른대·3,644일). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 연재: 별똥별·학당 0점·마나 호흡·비 예언·늑대·장터 마술 쇼. 지붕 위 밤·별자리·전생 기억은 처음(1화 별똥별은 주문, 이번엔 회상). 단편과도 겹치지 않음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: SEASON 1 · THE REBORN KID ARCHMAGE, EP.7 알약, Stars I Couldn't Save 읽힘, 노랑 테두리. 제목이 모자 끝만 덮고 눈물 흘리는 얼굴은 가리지 않음."
+    }
+  ]
+}
