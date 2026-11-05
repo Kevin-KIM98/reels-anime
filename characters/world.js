@@ -1332,3 +1332,58 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Wuxia Tales No.2 One Thousand Steps (2026-11-06): 산 계단(멀리·가까이)·꼭대기 찻집. 먹색 산 + 옥색·주홍 포인트. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", ink: "#2B2735", red: "#A8452E", redHi: "#C9583A", stone: "#C9C3B5", stoneDk: "#9E978A", stoneHi: "#E2DDD0", jade: "#4FA58E", wood: "#8C5A3C", woodDk: "#5E3A26" };
+  const tint = (o) => o.morning ? `<rect width="1080" height="1920" fill="#CFEAF2" opacity="0.42"/>` : "";
+  // 멀리 본 산 계단: 산 + 지그재그 돌계단이 안개 속 봉우리 꼭대기 찻집까지. o.hour, o.morning, o.rain, o.snow, o.id
+  W.mtStairs = (t, o = {}) => {
+    const h = o.hour || 0;
+    let s = W.wxSky(t, { hour: h, id: o.id || "ms", base: 980, moonX: 860 }) + tint(o);
+    s += `<path d="M180 1920 Q300 1200 540 700 Q620 520 700 440 Q780 520 860 700 Q1000 1100 1100 1920 Z" fill="#6E6676" stroke="${C.line}" stroke-width="6"/>`;
+    const pts = [[540, 1900], [700, 1600], [480, 1360], [660, 1120], [560, 920], [660, 740], [620, 600], [700, 470]];
+    let d = `M${pts[0][0]} ${pts[0][1]}`; pts.slice(1).forEach(([x, y]) => { d += ` L${x} ${y}`; });
+    s += `<path d="${d}" stroke="${C.stoneDk}" stroke-width="70" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" stroke="${C.stone}" stroke-width="54" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], n = 7; for (let j = 1; j < n; j++) { const u = j / n, x = x1 + (x2 - x1) * u, y = y1 + (y2 - y1) * u, w = 26 - i * 2; s += `<line x1="${x - w}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${C.stoneDk}" stroke-width="3"/>`; } }
+    s += `<g transform="translate(700 470) scale(0.5)">` + W.wxRoof(0, -40, 260, 1, h) + `<rect x="-100" y="-40" width="200" height="90" fill="${C.wood}" stroke="${C.line}" stroke-width="6"/><rect x="-30" y="-20" width="60" height="70" fill="#FFD98A"/></g>`;
+    s += W.pineTree(150, 1500, 1.1, h) + W.pineTree(960, 1380, 0.9, h);
+    for (let k = 0; k < 3; k++) s += `<rect x="-80" y="${820 + k * 260 + Math.sin(t * 0.5 + k) * 10}" width="1240" height="90" fill="#F4EDE0" opacity="${0.45 - k * 0.08}" filter="url(#blur18)"/>`;
+    if (o.rain) s += W.rain(t, 0.9, "#D6E6F2");
+    if (o.snow) s += W.snowfall(t, 46, 0.9);
+    return s;
+  };
+  // 가까이 본 계단: 왼쪽 아래 → 오른쪽 위로 이어지는 큰 돌계단 + 난간 기둥 + 이끼. o.hour, o.morning, o.rain, o.snow, o.shift(계단 흐름 오프셋)
+  W.stairClose = (t, o = {}) => {
+    const h = o.hour || 0;
+    let s = W.wxSky(t, { hour: h, id: o.id || "sc", base: 900, moonX: 200 }) + tint(o);
+    const sh = (o.shift || 0) % 1;
+    for (let i = -2; i < 12; i++) {
+      const k = i + sh, x = -120 + k * 130, y = 1500 - k * 90;
+      s += `<path d="M${x} ${y} L${x + 520} ${y} L${x + 520} ${y + 92} L${x} ${y + 92} Z" fill="${C.stoneDk}" stroke="${C.line}" stroke-width="5"/><path d="M${x} ${y} L${x + 520} ${y} L${x + 470} ${y - 30} L${x - 50} ${y - 30} Z" fill="${C.stone}" stroke="${C.line}" stroke-width="5"/>`;
+      s += `<path d="M${x + 30} ${y - 10} q40 -10 80 0" stroke="#7A9A6A" stroke-width="8" fill="none" opacity="0.7"/>`;
+      if (i % 3 === 0) s += `<rect x="${x + 500}" y="${y - 170}" width="26" height="170" rx="6" fill="${C.redHi}" stroke="${C.line}" stroke-width="5"/>`;
+    }
+    s += `<rect x="0" y="1600" width="1080" height="320" fill="#3E3A48"/><rect x="0" y="1560" width="1080" height="120" fill="#F4EDE0" opacity="0.35" filter="url(#blur18)"/>`;
+    if (o.rain) s += W.rain(t, 1, "#D6E6F2");
+    if (o.snow) s += W.snowfall(t, 46, 1);
+    return s;
+  };
+  // 꼭대기 찻집: 구름 바다 배경 + 처마·기둥 + 'TEA' 깃발(금색·남색 외곽선) + 찻장·차통 + 나무 난간 + 마루. o.hour
+  W.teahouse = (t, o = {}) => {
+    const h = o.hour || 0;
+    let s = W.wxSky(t, { hour: h, id: o.id || "th", base: 1060, moonX: o.moonX === undefined ? 820 : o.moonX }) + tint(o);
+    for (let k = 0; k < 4; k++) s += `<rect x="-80" y="${860 + k * 70 + Math.sin(t * 0.4 + k) * 8}" width="1240" height="80" fill="#F8F2E6" opacity="${0.55 - k * 0.08}" filter="url(#blur18)"/>`;
+    s += `<rect x="0" y="0" width="1080" height="120" fill="${C.woodDk}"/>` + W.wxRoof(540, 150, 1160, 1, h);
+    [60, 1020].forEach((x) => { s += `<rect x="${x - 26}" y="140" width="52" height="1010" fill="${C.redHi}" stroke="${C.line}" stroke-width="6"/>`; });
+    const sw = Math.sin(t * 1.8) * 4;
+    s += `<g transform="translate(930 260) rotate(${sw})"><path d="M-6 0 V40" stroke="${C.line}" stroke-width="4"/><path d="M-60 40 L60 40 L54 300 Q0 316 -54 300 Z" fill="${C.jade}" stroke="${C.line}" stroke-width="6"/>` + W.text(0, 190, "TEA", 64, P.gold, { sw: 10 }) + `</g>`;
+    s += `<rect x="90" y="760" width="300" height="390" fill="${C.wood}" stroke="${C.line}" stroke-width="7"/><path d="M90 890 H390 M90 1020 H390" stroke="${C.woodDk}" stroke-width="8"/>`;
+    [[140, 830, "#C9583A"], [230, 830, "#4FA58E"], [320, 830, "#E2B04A"], [150, 960, "#4FA58E"], [250, 960, "#C9583A"], [330, 960, "#8C8FA3"]].forEach(([x, y, c]) => { s += `<path d="M${x - 30} ${y + 50} L${x - 26} ${y - 20} Q${x} ${y - 36} ${x + 26} ${y - 20} L${x + 30} ${y + 50} Z" fill="${c}" stroke="${C.line}" stroke-width="5"/><rect x="${x - 18}" y="${y - 44}" width="36" height="14" rx="4" fill="${C.ink}"/>`; });
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="#A8784C"/>`;
+    for (let y = 1210; y < 1920; y += 80) s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#8A5A34" stroke-width="4" opacity="0.6"/>`;
+    s += `<rect x="420" y="1040" width="560" height="22" fill="${C.woodDk}" stroke="${C.line}" stroke-width="5"/>`;
+    for (let x = 440; x < 980; x += 70) s += `<rect x="${x}" y="1062" width="14" height="88" fill="${C.wood}" stroke="${C.line}" stroke-width="3"/>`;
+    s += W.lantern(470, 300, 1.0, h > 0.5 ? 1 : 0.3, t) + W.lantern(720, 300, 1.0, h > 0.5 ? 1 : 0.3, t);
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

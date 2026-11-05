@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S08 | Lesson — 밤 찻집 난간(등불), 나란히 차 마시는 Yun(1.2)과 사부 Gu(1.2). 끝 2.4초 TODAY'S LESSON 카드 자리(y 420~700)에 얼굴 없음(머리 y 약 720 아래).
+window.seek = (t) => {
+  let s = W.defs2() + W.teahouse(t, { hour: 0.9, moonX: 700, id: "h8" });
+  s += Yun.shadow({ x: 430, y: 1175, scale: 1.2 }) + Yun.svg({ pose: "stand", p: 0, expression: "happy", sword: true, x: 430, y: 1175, scale: 1.2 });
+  s += W.teaCup(520, 960, 0.9, t);
+  s += Gu.shadow({ x: 690, y: 1175, scale: 1.2 }) + Gu.svg({ pose: "sip", p: t * 0.4, expression: t < 2.0 ? "smile" : "doze", x: 690, y: 1175, scale: 1.2, flip: true });
+  s += W.vignette(0.8);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.6), 540, 1050));
+};
+window.seek(0);
+</script>
+</body>
+</html>
