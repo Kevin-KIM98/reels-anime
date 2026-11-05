@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S03 | Saint — 청록빛 새벽 같은 하늘. 검 별자리가 금빛으로 커지며 빛줄기가 하늘을 가른다(전생의 검성).
+window.seek = (t) => {
+  let s = W.defs2() + W.roofNight(t, { ridge: 2400, moonX: 2000, chimney: false, top: "#0B1C33", mid: "#18406A", bottom: "#2E6A8A", id: "r3" });
+  const k = W.easeOut(W.seg(t, 0.2, 1.6));
+  s += W.glow(540, 760, 380, "#FFD166", 0.35 * k);
+  s += W.constellation(t, W.swordStars(540, 760, 1.5 + 0.3 * k), 1, k > 0.5 ? "#FFD166" : "#FFF3C4");
+  const sw = W.seg(t, 1.2, 2.2);
+  if (sw > 0 && sw < 1) s += `<path d="M${-100 + sw * 1300} 200 L${100 + sw * 1300} 200 L${-300 + sw * 1300} 1300 L${-500 + sw * 1300} 1300 Z" fill="#FFF3C4" opacity="${(0.35 * Math.sin(Math.PI * sw)).toFixed(2)}" filter="url(#blur18)"/>`;
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1.02, 540, 800));
+};
+window.seek(0);
+</script>
+</body>
+</html>

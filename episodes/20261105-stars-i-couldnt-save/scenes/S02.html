@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script>
+// S02 | Sword — 하늘만(지붕은 화면 아래 끝). 별들이 하나씩 이어져 검 모양 별자리가 된다(크기 약 640px).
+window.seek = (t) => {
+  let s = W.defs2() + W.roofNight(t, { ridge: 1760, moonX: 2000, chimney: false, top: "#10102C", mid: "#22205A", bottom: "#3A3488", id: "r2" });
+  s += W.constellation(t, W.swordStars(540, 820, 1.5), W.easeInOut(W.seg(t, 0.2, 2.4)), "#FFF3C4");
+  s += W.vignette(0.7);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.2), 540, 820));
+};
+window.seek(0);
+</script>
+</body>
+</html>

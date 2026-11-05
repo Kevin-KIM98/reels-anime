@@ -1263,3 +1263,72 @@
   // 젖은 물방울 튀김(동물 위에 겹침)
   W.splashDrops = (t, x, y, s = 1, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) scale(${s})" opacity="${Math.min(1, k).toFixed(2)}">` + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = -Math.PI * (0.1 + i * 0.8 / 7), r = 120 + 80 * ((t * 1.3 + i * 0.3) % 1); return `<path transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) rotate(${(a * 57.3 + 90).toFixed(0)})" d="M0 -16 q-10 16 0 22 q10 -6 0 -22 Z" fill="#8FD3FF" stroke="#4E9AC0" stroke-width="2"/>`; }).join("") + `</g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== 시즌 1 7화 Stars I Couldn't Save (2026-11-05): 밤 지붕 위·별자리·전생 기억(붉은 하늘)·옆 마을의 불 켜진 창. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", tile: "#5A3A4A", tileHi: "#7A5060", star: "#FFF3C4" };
+  // 밤 지붕: 깊은 밤하늘(별·달) + 먼 마을 불빛 + 앞쪽 기와지붕(위 모서리 y = ridge). o.ridge(1150), o.moonX
+  W.roofNight = (t, o = {}) => {
+    const ridge = o.ridge || 1150, id = o.id || "rn";
+    let s = `<defs><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.top || "#141333"}"/><stop offset="0.6" stop-color="${o.mid || "#2A2760"}"/><stop offset="1" stop-color="${o.bottom || "#4A4398"}"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#${id}S)"/>` + W.stars2(t, 1, 1000) + W.stars2(t + 3, 0.6, 900).replace(/translate\((\d+)/g, (m, a) => `translate(${(+a + 47) % 1080}`);
+    const mx = o.moonX === undefined ? 860 : o.moonX;
+    if (mx < 1080) s += W.glow(mx, 330, 160, "#FFF3C4", 0.6) + `<circle cx="${mx}" cy="330" r="64" fill="#FFF6D8"/><circle cx="${mx + 26}" cy="316" r="58" fill="${o.top || "#141333"}" opacity="0.92"/>`;
+    // 먼 언덕 + 마을 불빛
+    s += `<path d="M0 ${ridge - 130} Q270 ${ridge - 230} 560 ${ridge - 150} T1080 ${ridge - 170} V1920 H0 Z" fill="#232050"/>`;
+    for (let i = 0; i < 9; i++) { const x = 60 + i * 120 + (i % 3) * 14, y = ridge - 160 + (i * 37) % 50; s += `<rect x="${x}" y="${y}" width="14" height="12" fill="#FFD166" opacity="${(0.6 + 0.3 * Math.sin(t * 1.5 + i)).toFixed(2)}"/>`; }
+    // 기와지붕(앞)
+    s += `<path d="M-40 ${ridge} L1120 ${ridge - 40} L1120 1920 L-40 1920 Z" fill="${C.tile}" stroke="${C.line}" stroke-width="8"/>`;
+    for (let r = 0; r < 9; r++) { const y = ridge + 60 + r * 90; let d = ""; for (let x = -40; x < 1120; x += 90) d += `M${x} ${y - (x + 40) * 0.037} q45 30 90 0 `; s += `<path d="${d}" stroke="${C.tileHi}" stroke-width="7" fill="none" opacity="0.8"/>`; }
+    s += `<rect x="-40" y="${ridge - 22}" width="1160" height="26" fill="#3E2A36" stroke="${C.line}" stroke-width="6" transform="rotate(-2.1 540 ${ridge})"/>`;
+    if (o.chimney !== false) s += `<rect x="860" y="${ridge - 230}" width="110" height="200" fill="#8C5A3C" stroke="${C.line}" stroke-width="8"/><rect x="845" y="${ridge - 250}" width="140" height="34" fill="#6E4430" stroke="${C.line}" stroke-width="7"/>`;
+    return s;
+  };
+  // 별자리: pts=[[x,y],...] 순서대로 이어 긋기. k(0~1) 그리는 진행, color
+  W.constellation = (t, pts, k = 1, color = "#FFF3C4") => {
+    if (k <= 0) return "";
+    const n = pts.length, upto = k * (n - 1);
+    let s = "";
+    for (let i = 0; i < n - 1; i++) {
+      const u = Math.min(1, Math.max(0, upto - i)); if (u <= 0) break;
+      const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      s += `<line x1="${x1}" y1="${y1}" x2="${(x1 + (x2 - x1) * u).toFixed(1)}" y2="${(y1 + (y2 - y1) * u).toFixed(1)}" stroke="${color}" stroke-width="5" stroke-linecap="round" opacity="0.75"/>`;
+    }
+    pts.forEach(([x, y], i) => { if (i <= upto + 0.01) { const tw = 0.7 + 0.3 * Math.sin(t * 3 + i); s += W.glow(x, y, 34, color, 0.6 * tw) + `<g transform="translate(${x} ${y}) scale(${(1.4 * tw).toFixed(2)})"><path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="${color}"/></g>`; } });
+    return s;
+  };
+  // 검 모양 별자리 좌표(칼끝 위). (cx,cy)=가운데, s=크기
+  W.swordStars = (cx, cy, s = 1) => [[0, -260], [0, -120], [0, 40], [-90, 40], [0, 40], [90, 40], [0, 40], [0, 140], [0, 200]].map(([x, y]) => [cx + x * s, cy + y * s]);
+  // 전생 기억: 붉은 전쟁 하늘 + 불씨 + 땅에 꽂힌 부러진 검(실루엣) + 흐린 가장자리
+  W.memoryWar = (t, o = {}) => {
+    let s = `<defs><linearGradient id="mwS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.warTop}"/><stop offset="1" stop-color="${P.warBottom}"/></linearGradient><radialGradient id="mwV" cx="0.5" cy="0.45" r="0.7"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1A0A14" stop-opacity="0.85"/></radialGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#mwS)"/>`;
+    s += `<path d="M0 1150 Q300 1080 540 1130 T1080 1100 V1920 H0 Z" fill="#2A1420" stroke="${C.line}" stroke-width="8"/>`;
+    for (let i = 0; i < 22; i++) { const ph = (t * 0.3 + i * 0.13) % 1, x = (i * 151 + Math.sin(t + i) * 30) % 1080, y = 1300 - ph * 1100; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${4 + (i % 3) * 3}" fill="#FF8A4A" opacity="${(0.8 * Math.sin(ph * Math.PI)).toFixed(2)}"/>`; }
+    const sx = o.swordX || 620;
+    s += `<g transform="translate(${sx} 1150) rotate(12)"><rect x="-14" y="-420" width="28" height="380" fill="#1A1020"/><path d="M-14 -420 L0 -470 L14 -420 Z" fill="#1A1020"/><rect x="-80" y="-50" width="160" height="26" rx="10" fill="#1A1020"/><rect x="-12" y="-24" width="24" height="90" rx="8" fill="#1A1020"/>` +
+      `<path d="M-14 -300 L14 -330" stroke="#FF8A4A" stroke-width="4"/></g>`;
+    s += `<rect width="1080" height="1920" fill="url(#mwV)"/>`;
+    return s;
+  };
+  // 옆 마을 집의 불 켜진 창: 창 안에 막대기를 휘두르는 아이 실루엣(얼굴 없음, 양 갈래 머리). swing(0~1) 휘두르기. (x,y)=창 가운데, s=크기
+  W.litWindow = (t, x, y, s = 1, swing = 0) => {
+    const a = -70 + 140 * W.easeInOut(Math.min(1, Math.max(0, swing)));
+    const kid = `<g transform="translate(0 150)"><path d="M-46 0 L46 0 L36 -150 Q0 -162 -36 -150 Z" fill="#3A2440"/><circle cx="0" cy="-196" r="50" fill="#3A2440"/>` +
+      `<circle cx="-56" cy="-208" r="22" fill="#3A2440"/><circle cx="56" cy="-208" r="22" fill="#3A2440"/>` +
+      `<g transform="translate(30 -130) rotate(${a.toFixed(1)})"><rect x="-8" y="-6" width="16" height="70" rx="8" fill="#3A2440"/><rect x="-5" y="40" width="10" height="200" rx="5" fill="#3A2440"/></g></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">` + W.glow(0, 0, 260, "#FFC46B", 0.5) +
+      `<rect x="-190" y="-230" width="380" height="460" rx="16" fill="#8C5A3C" stroke="${C.line}" stroke-width="10"/><rect x="-166" y="-206" width="332" height="412" rx="8" fill="#FFD98A"/>` +
+      `<clipPath id="lwClip"><rect x="-166" y="-206" width="332" height="412" rx="8"/></clipPath><g clip-path="url(#lwClip)">${kid}</g>` +
+      `<path d="M0 -206 V206 M-166 0 H166" stroke="#8C5A3C" stroke-width="12"/><rect x="-210" y="226" width="420" height="30" rx="8" fill="#6E4430" stroke="${C.line}" stroke-width="7"/></g>`;
+  };
+  // 밤 마을 골목: 어두운 집 벽 + 돌길 + 달빛
+  W.nightLane = (t, o = {}) => {
+    let s = W.roofNight(t, { ridge: 2400, moonX: o.moonX === undefined ? 200 : o.moonX, chimney: false, id: o.id || "nl" });
+    s += `<rect x="0" y="560" width="1080" height="600" fill="#3A3058" stroke="${C.line}" stroke-width="8"/>`;
+    for (let x = 0; x < 1080; x += 135) s += `<line x1="${x}" y1="560" x2="${x}" y2="1160" stroke="#2E2648" stroke-width="5"/>`;
+    s += `<path d="M-30 560 L540 380 L1110 560 Z" fill="#2A2238" stroke="${C.line}" stroke-width="8"/>`;
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="#4A4068"/>`;
+    for (let y = 1200; y < 1920; y += 70) for (let x = (y / 70 % 2) * 60; x < 1080; x += 120) s += `<rect x="${x}" y="${y}" width="110" height="60" rx="14" fill="#5A5078" opacity="0.8"/>`;
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
