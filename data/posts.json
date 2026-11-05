@@ -163,7 +163,7 @@
   {
     "id": "20261104-hidden-too-well",
     "title": "Hidden Too Well",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-04",
     "caption": "A squirrel hid 99 acorns too well. Then spring came.\n도토리를 너무 잘 숨긴 다람쥐 Nutmeg, 봄이 되자 생긴 일.\n너도 숨겨 놓고 잊어버린 물건 있어?",
     "hashtags": "#다람쥐 #도토리",
@@ -171,10 +171,14 @@
       "episodes/20261104-hidden-too-well/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfWKGVxikBg/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-04T08:32+09:00",
-    "qa_passed_at": "2026-11-04"
+    "qa_passed_at": "2026-11-04",
+    "media_id": "18108477511980921",
+    "posted_at": "2026-11-05T13:20:06+0900",
+    "memo": "API 게시 2026-11-05 13:20 media_id 18108477511980921",
+    "purged_at": "2026-11-05T13:20:07+0900"
   },
   {
     "id": "20261104-the-wizards-allowance",
