@@ -21,3 +21,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-04 13:20 · 20261101-the-sleeping-master · https://www.instagram.com/reel/DfTlUEFDroZ/
 - 2026-11-04 21:10 · 20261104-the-wizards-allowance · https://www.instagram.com/reel/DfUbJD0DU0g/
 - 2026-11-05 13:20 · 20261104-hidden-too-well · https://www.instagram.com/reel/DfWKGVxikBg/
+- 2026-11-05 21:22 · 20261105-stars-i-couldnt-save · https://www.instagram.com/reel/DfXBRnvjxx8/

@@ -219,7 +219,7 @@
   {
     "id": "20261105-stars-i-couldnt-save",
     "title": "Stars I Couldn't Save",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-05",
     "caption": "Every star is a friend I couldn't save. Then I heard a rumor.\n지키지 못한 전생 동료, 옆 마을에 울보 꼬마로 살고 있다?\n너라면 다시 만나면 무슨 말부터 할래?",
     "hashtags": "#별자리 #검성",
@@ -227,9 +227,13 @@
       "episodes/20261105-stars-i-couldnt-save/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfXBRnvjxx8/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-05T09:47+09:00",
-    "qa_passed_at": "2026-11-05"
+    "qa_passed_at": "2026-11-05",
+    "media_id": "18077173589468612",
+    "posted_at": "2026-11-05T21:22:12+0900",
+    "memo": "API 게시 2026-11-05 21:22 media_id 18077173589468612",
+    "purged_at": "2026-11-05T21:22:13+0900"
   }
 ]
