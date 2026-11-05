@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.64s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.1 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.39s vs audio 25.39s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 1254"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(1차: S02·S04 Yun 이 계단 옆 허공에 서 보임 → 계단 위로 이동), 최종 렌더 1회 29.64s qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴·글자 없음(TEA 깃발은 x 약 930 이지만 배경 간판). 모든 장면 발 y 1150~1175 라 자막 띠(y 1180~1380)에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 WUXIA TALES · No.2 띠 자리는 하늘·안개만. 끝 2.4초 TODAY'S LESSON 카드(y 440~650) 자리는 등불·하늘만, Yun 머리 y 약 720·Gu 약 780."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Yun(옥색 무복·주홍 허리띠·높이 묶은 머리·옥색 머리끈·목검)·사부 Gu(회색 도포·작은 상투·감은 눈·호리병) 시트와 같음. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·그림자 샘 없음. 찻잔·동전 겹침 정상."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "올려다보기·위를 가리키기·헉헉 오르기·동전 건네기·비·눈 속 오르기·폭발해 외치기·찻잔 받기·열 칸 도약·나란히 차 마시기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "S05 Yun 외침만 mouth: W.lip(null). 나머지 립싱크 WARN 은 의도: 내레이터가 상황과 사부의 말을 전한다(인물 대사 아님)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 찻잔을 받아 낸 Yun(1.6, 높이 약 600px) — 받은 뒤 줌인 1.35배, 끝 0.4초 정지. 직전 S05 끝 0.5초 Yun 줌인 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "TEA·DAY 30·DAY 60·!?·10! 모두 금색+남색 외곽선으로 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(사부 왈·헉헉대며·차 사 와라·심부름·배워요?!·안 샜다·단숨에). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 단편: 빨간 점·지름길·잠자는 사부(산적)·도토리·목욕. 계단 수련·찻집 심부름은 처음, 산 계단·꼭대기 찻집 배경도 새로움."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: POCKET SHORTS · WUXIA TALES, No.2 알약, One Thousand Steps 읽힘, 빨강 테두리. 제목이 Yun 머리 위만 덮고 얼굴은 가리지 않음."
+    }
+  ]
+}
