@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S04 | Days — 앞 절반: 비 오는 계단(오후) + 금색 30, 뒤 절반: 눈 오는 계단(저녁) + 금색 60. Yun(1.2)이 계속 오른다.
+window.seek = (t) => {
+  const d = W.ctx().dur || 4.25, snow = t > d * 0.5;
+  let s = W.defs2() + W.stairClose(t, { hour: snow ? 0.5 : 0.3, rain: !snow, snow, shift: t * 0.5, id: snow ? "c4b" : "c4a" });
+  const bob = Math.abs(Math.sin(t * 5)) * 12;
+  s += Yun.shadow({ x: 640, y: 1150, scale: 1.2 }) + Yun.svg({ pose: "walk", p: t * 0.9, expression: snow ? "determined" : "sad", sword: true, x: 640, y: 1150 - bob, scale: 1.2 });
+  const st = snow ? d * 0.5 : 0.1, k = W.pop(W.seg(t, st, st + 0.3));
+  s += `<g transform="translate(540 560) scale(${k.toFixed(3)})">` + W.text(0, 70, snow ? "DAY 60" : "DAY 30", 150, W.P.gold, { sw: 16 }) + `</g>`;
+  s += W.vignette(0.65);
+  W.stage(s);
+};
+window.seek(0);
+</script>
+</body>
+</html>

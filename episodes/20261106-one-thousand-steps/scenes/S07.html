@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S07 | Leap — 해 질 녘 돌계단. Yun(1.6)이 계단 열 칸을 단숨에 뛰어오른다(포물선 + 집중선). 위쪽 계단에서 사부 Gu(1.2)가 홀짝.
+window.seek = (t) => {
+  let s = W.defs2() + W.stairClose(t, { hour: 0.75, id: "c7" });
+  s += Gu.shadow({ x: 900, y: 740, scale: 1.2 }) + Gu.svg({ pose: "sip", p: t * 0.5, expression: "smile", x: 900, y: 740, scale: 1.2, flip: true });
+  const j = W.easeInOut(W.seg(t, 0.4, 1.6)), x = W.lerp(220, 620, j), y = W.lerp(1150, 920, j) - Math.sin(Math.PI * j) * 260;
+  if (j > 0 && j < 1) s += W.speedLines(t, x, y - 300, "#FFF3DC", 24, 0.35);
+  s += Yun.shadow({ x, y: W.lerp(1150, 920, j), scale: 1.6 }) + Yun.svg({ pose: j > 0 && j < 1 ? "jump" : "stand", p: j, expression: j < 1 ? "determined" : "happy", sword: true, x, y, scale: 1.6 });
+  if (j >= 1) s += W.text(860, 560, "10!", 110, W.P.gold, { sw: 14, opacity: W.seg(t, 1.6, 1.8) });
+  s += W.vignette(0.65);
+  W.stage(W.camera(s, 1.02, 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

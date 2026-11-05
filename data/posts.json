@@ -235,5 +235,18 @@
     "posted_at": "2026-11-05T21:22:12+0900",
     "memo": "API 게시 2026-11-05 21:22 media_id 18077173589468612",
     "purged_at": "2026-11-05T21:22:13+0900"
+  },
+  {
+    "id": "20261106-one-thousand-steps",
+    "title": "One Thousand Steps",
+    "status": "제작중",
+    "created_at": "2026-11-06",
+    "caption": "1,000 steps a day, just to buy the master's tea. Or was it?\n무공 대신 매일 찻값 심부름, 그게 진짜 수련이었다.\n너도 하기 싫던 일이 실력이 된 적 있어?",
+    "hashtags": "#수련 #사부",
+    "files": [
+      "episodes/20261106-one-thousand-steps/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

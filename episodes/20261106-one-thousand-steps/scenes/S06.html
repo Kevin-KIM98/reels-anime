@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S06 | Twist — 사부가 가득 찬 찻잔을 휙! 포물선으로 날아온 찻잔을 Yun(1.6)이 받아 낸다(받는 자세). 한 방울도 안 샘. 받은 뒤 찻잔·Yun 쪽으로 줌인, 끝 0.4초 정지(반전 대상 Yun+찻잔 높이 약 600px).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.16, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.teahouse(tt, { hour: 0.65, id: "h6" });
+  s += Gu.shadow({ x: 850, y: 1150, scale: 1.6 }) + Gu.svg({ pose: tt < 0.6 ? "sip" : "wave", p: Math.min(1, tt), expression: tt < 1.4 ? "open" : "smile", x: 850, y: 1150, scale: 1.6, flip: true });
+  const fly = W.seg(tt, 0.4, 1.2), caught = tt >= 1.2;
+  s += Yun.shadow({ x: 330, y: 1150, scale: 1.6 }) + Yun.svg({ pose: caught ? "guard" : "stand", p: 0.5, expression: caught ? (tt < 2.2 ? "surprised" : "happy") : "angry", sword: false, x: 330, y: 1150, scale: 1.6 });
+  const cx = caught ? 430 : W.lerp(770, 430, fly), cy = caught ? 760 : W.lerp(780, 760, fly) - Math.sin(Math.PI * fly) * 300;
+  if (fly > 0) s += W.teaCup(cx, cy, 1.3, tt) + (fly < 1 ? `<path d="M${cx + 60} ${cy - 30} q60 -10 120 10" stroke="#FFFFFF" stroke-width="6" fill="none" opacity="0.6"/>` : "");
+  if (caught && tt < 2.0) s += W.speedLines(tt, 430, 760, "#FFF3DC", 30, 0.5 * (1 - W.seg(tt, 1.2, 2.0)));
+  s += W.vignette(0.65);
+  const z = W.easeOut(W.seg(t, 1.2, 1.9));
+  W.stage(W.camera(s, 1 + 0.35 * z, 400, 800));
+};
+window.seek(0);
+</script>
+</body>
+</html>

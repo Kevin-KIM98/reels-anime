@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S02 | Day 1 — 가까이 본 돌계단(아침). 계단이 아래로 흐르고 Yun(1.6)이 헉헉대며 오른다, 땀방울.
+window.seek = (t) => {
+  let s = W.defs2() + W.stairClose(t, { hour: 0.15, morning: true, shift: t * 0.45, id: "c2" });
+  const bob = Math.abs(Math.sin(t * 5)) * 16;
+  s += Yun.shadow({ x: 640, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "walk", p: t * 0.9, expression: t < 1.6 ? "embarrassed" : "cry", sword: true, x: 640, y: 1150 - bob, scale: 1.6 });
+  s += W.drips(t, 680, 760, 1.2);
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.02, 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

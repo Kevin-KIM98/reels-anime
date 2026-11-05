@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S01 | Hook — 안개 낀 아침 산, 봉우리 찻집까지 지그재그 돌계단. 계단 아래 Yun(1.2)이 올려다보고, 사부 Gu(1.2)가 위를 콕 가리킨다. 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.mtStairs(t, { hour: 0.05, morning: true, id: "m1" });
+  s += Yun.shadow({ x: 560, y: 1150, scale: 1.2 }) + Yun.svg({ pose: "look", p: t * 0.5, expression: t < 2.2 ? "determined" : "surprised", sword: true, x: 560, y: 1150, scale: 1.2 });
+  s += Gu.shadow({ x: 800, y: 1150, scale: 1.2 }) + Gu.svg({ pose: t > 1.4 ? "poke" : "stand", p: Math.min(1, (t - 1.4) / 0.6), expression: "smile", x: 800, y: 1150, scale: 1.2, flip: true });
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1 + 0.05 * W.seg(t, 0, 4.7), 620, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>
