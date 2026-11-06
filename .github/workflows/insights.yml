@@ -19,9 +19,10 @@ jobs:
         with: {python-version: "3.11"}
       - name: collect
         run: |
-          python3 tools/ig_insights.py
+          # 수집 중 오류가 나도 그때까지 모은 줄은 커밋한 뒤 실패로 끝낸다(2026-11-06)
+          rc=0; python3 tools/ig_insights.py || rc=$?
           git config user.name "ig-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/insights.csv
-          git commit -q -m "insights: $(date '+%Y-%m-%d')" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+          git commit -q -m "insights: $(date '+%Y-%m-%d')" || exit $rc
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit $rc; sleep 5; done; exit 1
