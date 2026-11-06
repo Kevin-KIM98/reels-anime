@@ -80,7 +80,7 @@ characters/               캐릭터·팔레트 코드 (모든 장면이 공유)
 assets/fonts/             한글 자막 폰트 (Pretendard 또는 Noto Sans KR)
 assets/music/             영주가 제공한 배경음악
 pipeline/                 render.py, qa.py, subtitles.py 등 반복 스크립트
-data/posts.json           발행 대장 (상태: 제작중→검수대기→승인→발행완료)
+data/posts.json           발행 대장 (상태: 제작중→검수대기→승인→발행완료, 그 밖에 보류·삭제됨(게시 뒤 인스타에서 지워짐, 성과 수집 제외))
 data/insights.csv         게시물별 성과 기록
 tools/ig_publish.py       인스타 게시 도구 (instagram-graph-publish 스킬)
 tools/ig_queue/           게시 요청 파일 + _log.md
