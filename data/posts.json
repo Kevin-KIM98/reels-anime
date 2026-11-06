@@ -234,7 +234,7 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-07T05:50+09:00",
     "qa_passed_at": "2026-11-05",
-    "memo": "API 게시 2026-11-05 21:22 media_id 18077173589468612 / 2026-11-07 영주 확인: 인스타에서 릴스 삭제됨(insights API code 100/subcode 33). 성과 수집 대상에서 제외, 게시 기록(posted_at·media_id·url)은 보존 / 2026-11-07 영주 요청: 재게시. 장면 코드·음성 그대로 재렌더 → qa.py·selfcheck.py 통과·격자 육안 확인(처음 승인본과 같음). night 레인 다음 슬롯(11-07 21:00)에 queue_first 로 먼저 게시, 이전 게시 기록은 previous_posts / API 게시 2026-11-07 05:35 media_id 17971931246961214",
+    "memo": "API 게시 2026-11-05 21:22 media_id 18077173589468612 / 2026-11-07 영주 확인: 인스타에서 릴스 삭제됨(insights API code 100/subcode 33). 성과 수집 대상에서 제외, 게시 기록(posted_at·media_id·url)은 보존 / 2026-11-07 영주 요청: 재게시. 장면 코드·음성 그대로 재렌더 → qa.py·selfcheck.py 통과·격자 육안 확인(처음 승인본과 같음). 영주 요청으로 11-07 05:35 즉시 게시(ig-post.yml id 지정 실행), 이전 게시 기록은 previous_posts / API 게시 2026-11-07 05:35 media_id 17971931246961214",
     "previous_posts": [
       {
         "url": "https://www.instagram.com/reel/DfXBRnvjxx8/",
@@ -245,7 +245,6 @@
         "status": "삭제됨"
       }
     ],
-    "queue_first": true,
     "url": "https://www.instagram.com/reel/Dfaei5jlXX9/",
     "media_id": "17971931246961214",
     "posted_at": "2026-11-07T05:35:38+0900",
