@@ -16,7 +16,7 @@ window.seek = (t) => {
   const hop = Math.abs(Math.sin(t * 4.5)) * 40;
   s += Clover.shadow({ x: 420, y: 1150, scale: 2.4 }) + Clover.svg({ pose: t < 1.6 ? "hop" : "look", p: (t * 1.5) % 1, expression: t < 1.6 ? "neutral" : "embarrassed", x: 420, y: 1150 - (t < 1.6 ? hop : 0), scale: 2.4 });
   s += W.vignette(0.55);
-  W.stage(W.camera(s, 1.02, 540, 960));
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.25));
 };
 window.seek(0);
 </script>

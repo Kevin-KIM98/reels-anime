@@ -18,7 +18,7 @@ window.seek = (t) => {
   s += Moss.shadow({ x: 540, y: 1150, scale: 1.6 }) + Moss.svg({ pose: t > 2.4 ? "sleep" : "stand", p: t * 0.4, expression: t > 2.4 ? "sleepy" : "happy", x: 540, y: 1150, scale: 1.6 });
   s += Nutmeg.shadow({ pose: "eat", x: 830, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "eat", p: t * 0.5, expression: "happy", x: 830, y: 1150, scale: 1.6, flip: true });
   s += W.vignette(0.8);
-  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.7), 540, 1050));
+  W.stage(W.bloom(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.7), 540, 1050), 0.3));
 };
 window.seek(0);
 </script>

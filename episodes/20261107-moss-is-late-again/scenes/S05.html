@@ -20,7 +20,7 @@ window.seek = (t) => {
   s += Nutmeg.shadow({ pose: "sit", x: 840, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "sit", expression: tt < 2.6 ? "sad" : "surprised", x: 840, y: 1150, scale: 1.6, flip: true });
   s += W.vignette(0.65);
   const z = W.easeOut(W.seg(t, dur - 1.1, dur - 0.5));
-  W.stage(W.camera(s, 1 + 0.3 * z, 660, 1000));
+  W.stage(W.bloom(W.camera(s, 1 + 0.3 * z, 660, 1000), 0.3));
 };
 window.seek(0);
 </script>

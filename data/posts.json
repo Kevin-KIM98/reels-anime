@@ -289,7 +289,7 @@
   {
     "id": "20261107-moss-is-late-again",
     "title": "Moss Is Late Again",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-07",
     "caption": "Everyone waited for the slowest friend. Then they saw the shell.\n소풍 날 또 늦은 Moss, 등딱지 위엔 모두가 깜빡한 케이크가.\n너희 무리에도 늘 늦지만 꼭 챙겨 오는 친구 있어?",
     "hashtags": "#거북이 #소풍",
@@ -297,6 +297,9 @@
       "episodes/20261107-moss-is-late-again/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-07T08:33+09:00",
+    "qa_passed_at": "2026-11-07"
   }
 ]

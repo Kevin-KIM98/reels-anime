@@ -18,7 +18,7 @@ window.seek = (t) => {
   s += W.sparks(tt, 370, 720, 10, 160);
   s += W.vignette(0.6);
   const z = W.easeOut(W.seg(t, 0, 0.6));
-  W.stage(W.camera(s, 1.12 - 0.1 * z, 480, 860));
+  W.stage(W.bloom(W.camera(s, 1.12 - 0.1 * z, 480, 860), 0.3));
 };
 window.seek(0);
 </script>

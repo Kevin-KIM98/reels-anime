@@ -17,7 +17,7 @@ window.seek = (t) => {
   s += Nutmeg.shadow({ pose: "sit", x: 700, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: t < 1.6 ? "sit" : "look", p: t * 0.5, expression: t < 1.6 ? "happy" : "worried", x: 700, y: 1150, scale: 1.6, flip: true });
   s += W.text(500, 980, "?", 130, W.P.gold, { sw: 14, opacity: W.seg(t, 1.2, 1.5) });
   s += W.vignette(0.55);
-  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.5), 520, 1000));
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.5), 520, 1000), 0.25));
 };
 window.seek(0);
 </script>
