@@ -6,7 +6,7 @@
 1) 자동 항목(실패 = 게시 금지): qa.json 통과, VO 12단어 이하, KO 한 줄 16자·2줄 이하, 캡션(영어 훅·한국어·질문 줄), 해시태그 ≤ 5,
    episode.json(연재 season·number·title / 단편 series·number·title), 대장 항목·주제 해시태그 2개, 영상 파일 미커밋
 2) 품질 경고(지침 위반 가능 — 고치거나 qa.json manual 에 이유를 적는다): 단어 수 > 75, 무음 < 4초, LEAD 없음, 마지막 HOLD < 1.0,
-   next 없음, 반전 직전 HOLD 없음, scale 종류 > 3, 립싱크 없는 말하는 장면, 캡션 질문 없음
+   next 없음, 반전 직전 HOLD 없음, scale 종류 > 3, 립싱크 없는 말하는 장면, 캡션 질문 없음, 블룸 없는 장면(11-07 이후 편)
 3) 육안 점검용 격자: 첫 0.2·1.0초, 장면별 가운데, 반전 직전·직후, 마지막 0.5초 프레임을 시각과 함께 한 장으로.
    Claude 는 이 PNG 를 직접 열어 CLAUDE.md '자체 점검 체크리스트'를 확인하고 qa.json manual 에 기록한다.
 종료 코드 0 = 자동 항목 통과(경고는 있을 수 있음), 1 = 자동 항목 실패(게시 금지).
@@ -125,10 +125,12 @@ def main(ep):
     scenes = subs["scenes"]
     ids = [s["id"] for s in scenes]
     twist = next((scenes[ids.index(s) + 1] for s in ids[:-1] if holds.get(s, 0) >= 0.5), None)   # 반전 직전 정지는 0.5초 이상(짧은 쉼표용 HOLD 와 구별)
-    scales, mute = set(), []
+    scales, mute, nobloom = set(), [], []
     for sc in scenes:
         src = (ep / "scenes" / f"{sc['id']}.html").read_text(encoding="utf-8")
         scales |= {float(x) for x in SCALE_RE.findall(src)}
+        if "W.bloom(" not in src:
+            nobloom.append(sc["id"])
         if SVG_RE.search(src) and not LIP_RE.search(src) and any(c["scene"] == sc["id"] for c in subs["cues"]):
             mute.append(sc["id"])
     if words > 75: warn.append(f"단어 {words} > 75 (지침 2)")
@@ -139,7 +141,8 @@ def main(ep):
     if twist is None: warn.append("반전 직전 HOLD 없음 (지침 1)")
     if len(scales) > 3: warn.append(f"scale {len(scales)}종 {sorted(scales)} (지침 4: 1.2/1.6/2.4)")
     if mute: warn.append(f"립싱크 없는 말하는 장면 {mute}")
-    if body and not any("?" in ln for ln in body): warn.append("캡션에 질문 없음 (지침 6)")
+    if body and not any("?" in ln for ln in body): warn.append("캡션에 질문 없음 (CLAUDE.md 6번 캡션 형식)")
+    if nobloom and eid[:8] >= "20261107": warn.append(f"후광 블룸 없는 장면 {nobloom} (지침 9: W.stage(W.bloom(...)))")   # 2026-11-07 이전 편은 블룸 없이 승인됨
 
     # ---- 육안 점검용 격자 ----
     mp4 = ep / "out/final.mp4"
