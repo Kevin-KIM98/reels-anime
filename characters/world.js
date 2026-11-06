@@ -1453,3 +1453,28 @@
   W.swordSaintSil = (x, y, s = 1, t = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0 L40 0 L30 -180 Q0 -196 -30 -180 Z" fill="#1A1020"/><circle cy="-226" r="40" fill="#1A1020"/><path d="M10 -260 Q60 -280 70 -220 Q40 -250 10 -240 Z" fill="#1A1020"/>` +
     `<g transform="translate(30 -150) rotate(${(-60 + Math.sin(t * 3) * 10).toFixed(1)})"><rect x="-6" y="-10" width="12" height="40" fill="#1A1020"/><rect x="-4" y="-260" width="8" height="250" fill="#FFF3C4"/></g></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Tiny Fables No.3 Moss Is Late Again (2026-11-07): 소풍 돗자리·소풍 바구니·케이크 조각. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, C = { line: "#22223B", soft: "#6E5236" };
+  // 체크무늬 돗자리(원근). (x,y)=가운데, w
+  W.picnicBlanket = (x, y, w = 520) => {
+    const h = w * 0.28; let s = `<g transform="translate(${x} ${y})"><path d="M${-w * 0.42} ${-h / 2} L${w * 0.42} ${-h / 2} L${w / 2} ${h / 2} L${-w / 2} ${h / 2} Z" fill="#FFF3DC" stroke="${C.soft}" stroke-width="4"/>`;
+    for (let i = 0; i < 6; i++) { const u = (i + 0.5) / 6; s += `<path d="M${-w * 0.42 + u * w * 0.84} ${-h / 2} L${-w / 2 + u * w} ${h / 2}" stroke="#E86A5A" stroke-width="${w * 0.05}" opacity="0.55"/>`; }
+    for (let j = 0; j < 3; j++) { const v = (j + 0.5) / 3, yy = -h / 2 + v * h, half = w * (0.42 + 0.08 * v); s += `<line x1="${-half}" y1="${yy}" x2="${half}" y2="${yy}" stroke="#E86A5A" stroke-width="${h * 0.16}" opacity="0.45"/>`; }
+    return s + `</g>`;
+  };
+  // 소풍 바구니. open(0~1) 뚜껑 열림, empty 면 안이 빈 바구니(작은 거미줄·먼지)
+  W.picnicBasket = (x, y, s = 1, open = 0, empty = false) => {
+    let w = ""; for (let i = 0; i < 6; i++) w += `<path d="M${-110 + i * 44} -120 L${-100 + i * 40} 0" stroke="#9A6E34" stroke-width="5"/>`;
+    const lid = `<g transform="rotate(${(-110 * open).toFixed(1)} -120 -124)"><path d="M-124 -124 L124 -124 L116 -150 L-116 -150 Z" fill="#C99A52" stroke="#8A6030" stroke-width="6"/></g>`;
+    const inside = open > 0.3 ? (empty ? `<ellipse cx="0" cy="-120" rx="110" ry="16" fill="#5A3A1E"/><path d="M-30 -122 q30 -14 60 0" stroke="#D8D0C4" stroke-width="2" fill="none" opacity="0.8"/>` : `<ellipse cx="0" cy="-120" rx="110" ry="16" fill="#5A3A1E"/><circle cx="-40" cy="-128" r="18" fill="#E8504A"/><circle cx="20" cy="-130" r="16" fill="#F2A43A"/>`) : "";
+    return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-80 -124 Q0 -230 80 -124" stroke="#8A6030" stroke-width="12" fill="none"/>${inside}<path d="M-120 -124 L120 -124 L104 0 L-104 0 Z" fill="#D9AE6A" stroke="#8A6030" stroke-width="6"/>${w}<path d="M-118 -84 Q0 -78 118 -84 M-112 -44 Q0 -38 112 -44" stroke="#9A6E34" stroke-width="6" fill="none"/>${lid}</g>`;
+  };
+  // 케이크 한 조각(접시 위)
+  W.cakeSlice = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="4" rx="56" ry="12" fill="#FFFFFF" stroke="#E2C9A6" stroke-width="3"/><path d="M-40 0 L40 0 L40 -36 L-40 -56 Z" fill="#FFF3DC" stroke="#E2C9A6" stroke-width="3"/>` +
+    `<path d="M-40 -56 L40 -36 L40 -44 L-40 -64 Z" fill="#FFB8C8"/><path d="M-40 -24 L40 -14" stroke="#F4A0B4" stroke-width="6"/><circle cx="-8" cy="-60" r="8" fill="#E8504A"/></g>`;
+  // 반짝 하트·별(축하)
+  W.confetti = (t, cx, cy, n = 16, spread = 360, k = 1) => { if (k <= 0) return ""; let s = ""; const cols = ["#FFD166", "#FF8FA8", "#7DBB5A", "#8FD3FF"]; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = spread * W.easeOut(Math.min(1, k)) * (0.6 + (i % 3) * 0.2), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.7 + k * 80; s += `<rect x="${(x - 7).toFixed(1)}" y="${(y - 4).toFixed(1)}" width="14" height="8" rx="2" fill="${cols[i % 4]}" transform="rotate(${((t * 200 + i * 40) % 360).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" opacity="${Math.max(0, 1.4 - k).toFixed(2)}"/>`; } return s; };
+})(typeof window !== "undefined" ? window : globalThis);
+// 멀리 길 끝의 작은 등딱지 그림자(Tiny Fables No.3, 캐릭터가 아니라 원경 실루엣). k 깜빡임 없음, bob(0~1) 들썩
+(function (root) { const W = root.W; W.farShell = (x, y, s = 1, t = 0) => { const b = Math.abs(Math.sin(t * 3)) * 3; return `<g transform="translate(${x} ${y - b}) scale(${s})"><ellipse cx="0" cy="4" rx="34" ry="7" fill="#000" opacity="0.2"/><path d="M-30 0 Q-28 -34 0 -36 Q28 -34 30 0 Z" fill="#6A4E3A"/><circle cx="34" cy="-8" r="9" fill="#7E9A66"/><path d="M-6 -36 q6 -14 14 -6" stroke="#FFF8EE" stroke-width="4" fill="none"/></g>`; }; })(typeof window !== "undefined" ? window : globalThis);

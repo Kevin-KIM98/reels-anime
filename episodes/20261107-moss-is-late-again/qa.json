@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.73s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.2 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "10 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.48s vs audio 25.48s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 775"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(1차: 대본 26.2s 로 짧아 S05·S07 문장 추가, S06 Moss 머리 오른쪽 끝, S07 Clover 가 Moss 를 가림 → 위치·동작 수정). 최종 렌더 1차 qa·selfcheck PASS 였으나, 오늘(11-07)부터 적용 중인 개선 지침 9번(W.bloom) 미적용 WARN → 모든 장면에 블룸(낮 0.25·노을 0.3)을 넣고 재렌더 1회(29.73s) qa·selfcheck PASS."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%에 얼굴·글자 없음. S06 Moss(3.2) 얼굴 오른쪽 끝이 x 약 900~960 으로 오른쪽 15% 경계에 살짝 걸리나 y 약 830(오른쪽 버튼 줄 y 1000 아래보다 위)이라 가려지지 않음 — 기록. 모든 장면 발 y 1150 이라 자막 띠(y 1180~1380)에 몸 겹침 없음(돗자리·바구니 소품만)."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 TINY FABLES · No.3 띠 자리는 하늘만. 끝 2.4초 TODAY'S LESSON 카드(y 440~650) 자리는 보랏빛 하늘·참나무 윗부분만, 셋의 머리 y 약 760 아래."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Clover(모래색·접힌 귀·클로버 스카프)·Moss(연두 피부·이끼 등딱지·흰 꽃, onShell cake)·Nutmeg(적갈색·큰 꼬리·귀 털 술) 시트와 같음. 새 캐릭터 없음(원경 등딱지 그림자는 실루엣 소품)."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·그림자 샘 없음. 블룸이 얼굴·눈 외곽선을 흐리지 않음(0.25~0.3)."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "돗자리에서 기다리기·깡충 내다보기·걱정 덜덜·바구니 열고 깜짝·털썩 주저앉기·길 끝 그림자·케이크 싣고 도착·점프 환호·나란히 먹기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN 은 의도: Tiny Fables 동물은 말하지 않고 내레이터가 읽는다(docs/shorts/README.md)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 케이크를 실은 Moss(3.2, 높이 약 500px), 시작부터 크게 보이고 끝 0.4초 정지. 직전 S05 끝 0.5초 길 끝 그림자로 줌인 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "?·?!·... 금색/흰색+남색 외곽선, 교훈 카드 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(빼고·깡충깡충·잃었나·이런·안 가져왔다·느릿느릿·싣고·환호한다·꾸준하면). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 단편: 빨간 점·지름길 경주·잠자는 사부·도토리·목욕·천 계단. 소풍·케이크는 처음. 지름길(No.1)도 Moss 가 먼저 와 있는 반전이었지만 이번엔 늦게 와서 케이크를 가져오는 반대 방향."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: POCKET SHORTS · TINY FABLES, No.3 알약, Moss Is Late Again 읽힘, 초록 테두리. Clover·Nutmeg 얼굴을 제목이 가리지 않음(제목 y 약 580, 얼굴 y 약 850)."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S08 | Lesson — 해 질 녘(보랏빛·첫 별) 참나무 아래, 케이크 조각을 앞에 두고 나란히 앉은 셋. 끝 2.4초 TODAY'S LESSON 카드 자리(y 420~700)에 얼굴 없음(머리 y 약 760 아래).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 1.8, horizon: 1020, oak: 540, oakY: 1060, oakS: 0.9, mush: false, id: "m8", sunX: 900 });
+  s += W.picnicBlanket(540, 1185, 820);
+  s += W.cakeSlice(380, 1200, 1.0) + W.cakeSlice(700, 1200, 1.0);
+  s += Clover.shadow({ pose: "sit", x: 260, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "sit", expression: "happy", x: 260, y: 1150, scale: 1.6 });
+  s += Moss.shadow({ x: 540, y: 1150, scale: 1.6 }) + Moss.svg({ pose: t > 2.4 ? "sleep" : "stand", p: t * 0.4, expression: t > 2.4 ? "sleepy" : "happy", x: 540, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "eat", x: 830, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "eat", p: t * 0.5, expression: "happy", x: 830, y: 1150, scale: 1.6, flip: true });
+  s += W.vignette(0.8);
+  W.stage(W.bloom(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.7), 540, 1050), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

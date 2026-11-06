@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S06 | Twist — 노을 길 위 클로즈업: 등딱지 위에 케이크를 싣고 도착한 Moss(3.2, 발 y 1150, 반전 대상 높이 약 500px), 케이크 반짝. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 2.85, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.meadow(tt, { hour: 1, horizon: 1000, oak: false, mush: false, sunX: 300, id: "m6" });
+  s += W.glow(540, 760, 260, "#FFD9A0", 0.5);
+  s += Moss.shadow({ x: 430, y: 1150, scale: 3.2 }) + Moss.svg({ pose: tt < 0.6 ? "walk" : "stand", p: tt, expression: tt < 1.0 ? "neutral" : "proud", onShell: "cake", x: 430, y: 1150, scale: 3.2 });
+  s += W.sparks(tt, 370, 720, 10, 160);
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, 0, 0.6));
+  W.stage(W.bloom(W.camera(s, 1.12 - 0.1 * z, 480, 860), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
