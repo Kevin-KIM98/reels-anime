@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S01 | Hook — 금빛 아침 참나무 아래 소풍 돗자리. 기다리는 Clover(1.6)·Nutmeg(1.6), 가운데 빈자리에 금색 ?. 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0, oak: 860, oakY: 1000, oakS: 0.5, id: "m1" });
+  s += W.picnicBlanket(540, 1170, 760) + W.picnicBasket(870, 1160, 0.8, 0, false);
+  s += Clover.shadow({ pose: "sit", x: 300, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "sit", expression: "happy", x: 300, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "sit", x: 700, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: t < 1.6 ? "sit" : "look", p: t * 0.5, expression: t < 1.6 ? "happy" : "worried", x: 700, y: 1150, scale: 1.6, flip: true });
+  s += W.text(500, 980, "?", 130, W.P.gold, { sw: 14, opacity: W.seg(t, 1.2, 1.5) });
+  s += W.vignette(0.55);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.5), 520, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

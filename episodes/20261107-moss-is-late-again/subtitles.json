@@ -1,0 +1,160 @@
+{
+  "total": 29.33,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.48,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.49
+    },
+    {
+      "id": "S02",
+      "start": 3.49,
+      "end": 6.69
+    },
+    {
+      "id": "S03",
+      "start": 6.69,
+      "end": 9.66
+    },
+    {
+      "id": "S04",
+      "start": 9.66,
+      "end": 12.8
+    },
+    {
+      "id": "S05",
+      "start": 12.8,
+      "end": 18.01
+    },
+    {
+      "id": "S06",
+      "start": 18.01,
+      "end": 20.86
+    },
+    {
+      "id": "S07",
+      "start": 20.86,
+      "end": 25.62
+    },
+    {
+      "id": "S08",
+      "start": 25.62,
+      "end": 29.33
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.34,
+      "en": "Picnic day! All here but Moss. Where is Moss?",
+      "ko": [
+        "소풍 날! Moss만 빼고",
+        "다 모였다. 어디 있지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.49,
+      "end": 6.54,
+      "en": "Clover checks the path. Hop, hop. No Moss.",
+      "ko": [
+        "Clover가 길을 본다.",
+        "깡충깡충. Moss 없음."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.69,
+      "end": 9.31,
+      "en": "Nutmeg worries. Maybe Moss got lost?",
+      "ko": [
+        "Nutmeg는 걱정.",
+        "혹시 길을 잃었나?"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 9.66,
+      "end": 12.65,
+      "en": "They open the basket. Wait. Where's the cake?",
+      "ko": [
+        "바구니를 열었다.",
+        "잠깐, 케이크는?"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 12.8,
+      "end": 14.74,
+      "en": "Oops. Nobody brought the cake.",
+      "ko": [
+        "이런. 아무도",
+        "케이크를 안 가져왔다."
+      ]
+    },
+    {
+      "id": "S05-2",
+      "scene": "S05",
+      "start": 14.89,
+      "end": 17.36,
+      "en": "Then, far away, something slow appears.",
+      "ko": [
+        "그때 저 멀리",
+        "느릿느릿 뭔가가."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.01,
+      "end": 20.31,
+      "en": "It's Moss, carrying the cake on the shell!",
+      "ko": [
+        "Moss다. 등딱지 위에",
+        "케이크를 싣고!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.86,
+      "end": 23.04,
+      "en": "Late, but right on time for dessert.",
+      "ko": [
+        "늦었지만, 디저트엔",
+        "딱 맞춰 왔다."
+      ]
+    },
+    {
+      "id": "S07-2",
+      "scene": "S07",
+      "start": 23.19,
+      "end": 25.47,
+      "en": "Everyone cheers for the slowest friend.",
+      "ko": [
+        "모두가 제일 느린",
+        "친구에게 환호한다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.62,
+      "end": 28.33,
+      "en": "Lesson: slow and steady still brings the cake.",
+      "ko": [
+        "교훈: 느려도 꾸준하면",
+        "케이크는 온다."
+      ]
+    }
+  ]
+}

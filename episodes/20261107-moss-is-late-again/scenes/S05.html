@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S05 | Forgot — 노을 들판(길이 멀리 이어짐). 털썩 주저앉은 Clover(1.6)·Nutmeg(1.6). 뒤쪽 길 끝에 작은 등딱지 그림자가 나타난다. 끝 0.5초 그쪽으로 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 5.2, tt = Math.min(t, dur - 0.5);
+  const line = `<path d="M540 1920 Q580 1300 700 990" stroke="#D9B07A" stroke-width="110" fill="none" opacity="0.75" stroke-linecap="round"/>`;
+  let s = W.defs2() + W.meadow(tt, { hour: 0.95, horizon: 980, oak: false, mush: false, line, sunX: 820, id: "m5" });
+  const app = W.seg(tt, 2.4, 3.2);
+  if (app > 0) s += `<g opacity="${app}">` + W.farShell(700 - 10 * W.seg(tt, 2.4, dur), 1010, 1.1, tt) + `</g>` + W.text(760, 960, "...", 60, W.P.white, { sw: 8, opacity: app });
+  s += Clover.shadow({ pose: "loaf", x: 280, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "loaf", expression: tt < 2.6 ? "sad" : "surprised", x: 280, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "sit", x: 840, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "sit", expression: tt < 2.6 ? "sad" : "surprised", x: 840, y: 1150, scale: 1.6, flip: true });
+  s += W.vignette(0.65);
+  const z = W.easeOut(W.seg(t, dur - 1.1, dur - 0.5));
+  W.stage(W.camera(s, 1 + 0.3 * z, 660, 1000));
+};
+window.seek(0);
+</script>
+</body>
+</html>

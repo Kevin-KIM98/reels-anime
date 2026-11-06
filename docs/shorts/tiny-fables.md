@@ -25,7 +25,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | 제작 20261101-the-shortcut | The Shortcut | Moss 와 경주하던 Clover 가 지름길로 간다 | 지름길은 덤불·진흙·연못. 결승선에서 Moss 가 차를 끓여 놓고 기다린다 | Shortcuts often take the longest. |
 | 2 | 제작 20261104-hidden-too-well | Hidden Too Well | Nutmeg 가 겨울 도토리를 아무도 못 찾게 숨긴다 | 본인도 못 찾았다. 봄에 그 자리마다 작은 참나무 싹이 돋는다 | Some things you lose grow into something better. |
-| 3 | 예정 | Moss Is Late Again | 소풍 날, 다들 늦는 Moss 를 기다리다 지친다 | 늦게 온 Moss 등딱지 위에 모두가 깜빡한 케이크 | Slow and steady still brings the cake. |
+| 3 | 제작 20261107-moss-is-late-again | Moss Is Late Again | 소풍 날, 다들 늦는 Moss 를 기다리다 지친다 | 늦게 온 Moss 등딱지 위에 모두가 깜빡한 케이크 | Slow and steady still brings the cake. |
 | 4 | 예정 | The Loudest Echo | Clover 가 동굴에 자랑을 외친다 | 메아리가 똑같이 자랑하자 화가 나서 더 크게 외친다 | What you send out comes back. |
 | 5 | 예정 | One Leaf Umbrella | 소나기, 큰 잎사귀 하나로 Clover 와 Nutmeg 가 서로에게 양보한다 | 서로 기울여 주다 둘 다 흠뻑. 등딱지 속 Moss 만 뽀송 | Share it together, not one at a time. |
 | 6 | 예정 | The Bragging Contest | 누가 최고인지 자랑 대회: 달리기 Clover, 나무 타기 Nutmeg | 마지막 종목 '낮잠'에서 Moss 압승 | Everyone is the best at something. |
