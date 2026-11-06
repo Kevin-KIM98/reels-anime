@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S03 | Doubt — 멍한 Adam(1.6) + 오른쪽 위 상상 말풍선: 붉은 하늘에서 검성 실루엣이 군대(실루엣)를 베는 모습.
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.2, willowX: false, bridgeX: 260, horizon: 1000, id: "b3" });
+  s += Adam.shadow({ x: 300, y: 1150, scale: 1.6 }) + Adam.svg({ expression: t < 1.8 ? "surprised" : "embarrassed", pose: "stand", p: 0, wand: true, mouth: W.lip(null), x: 300, y: 1150, scale: 1.6 });
+  const inner = `<rect x="-260" y="-260" width="520" height="520" fill="#5A1E3A"/><rect x="-260" y="40" width="520" height="220" fill="#2A1420"/>` +
+    [-150, -60, 150].map((bx, i) => W.bandit(bx, 120, 0.42, { pose: "fly", p: t + i * 0.3, flip: bx > 0 })).join("") + W.swordSaintSil(0, 120, 0.9, t);
+  s += W.thoughtBubble(720, 560, 270, inner, W.seg(t, 0.5, 1.1), [430, 640]);
+  s += W.vignette(0.65);
+  W.stage(s);
+};
+window.seek(0);
+</script>
+</body>
+</html>

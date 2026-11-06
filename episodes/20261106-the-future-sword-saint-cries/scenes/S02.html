@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S02 | Found — 큰 버드나무 아래 그늘. 떨어진 막대사탕 앞에서 엉엉 우는 Lina(1.6), 눈물.
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.1, willowX: 330, willowS: 1.25, bridge: false, horizon: 900, id: "b2" });
+  s += W.lollipop(640, 1150, 1.3, 70);
+  s += Lina.shadow({ x: 420, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "cry", pose: "stand", p: t, x: 420, y: 1150, scale: 1.6 });
+  s += W.tears(380, 760, 2, t) + W.tears(470, 760, 2, t + 0.3);
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1 + 0.05 * W.seg(t, 0, 3.1), 480, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

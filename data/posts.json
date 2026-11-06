@@ -251,5 +251,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-06T08:26+09:00",
     "qa_passed_at": "2026-11-06"
+  },
+  {
+    "id": "20261106-the-future-sword-saint-cries",
+    "title": "The Future Sword Saint Cries",
+    "status": "제작중",
+    "created_at": "2026-11-06",
+    "caption": "I came to recruit a legendary sword saint. She was crying over candy.\n미래의 검성을 찾아갔더니, 사탕 때문에 우는 울보였다.\n너라면 이 울보를 동료로 삼을래?",
+    "hashtags": "#검성 #울보",
+    "files": [
+      "episodes/20261106-the-future-sword-saint-cries/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

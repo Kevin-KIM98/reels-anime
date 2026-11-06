@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S04 | Trick — 강가 오후(버드나무 오른쪽). Adam(1.6)이 지팡이로 반짝 마법 → 피식 연기, Lina(1.6)는 더 크게 운다(눈물 굵게).
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.35, willowX: 900, willowS: 1.0, bridgeX: 300, id: "b4" });
+  s += Adam.shadow({ x: 270, y: 1150, scale: 1.6 }) + Adam.svg({ expression: t < 1.2 ? "smug" : "embarrassed", pose: "cast", p: Math.min(1, t / 0.8), wand: true, mouth: W.lip(null), x: 270, y: 1150, scale: 1.6 });
+  if (t > 0.6 && t < 1.2) s += W.sparks(t, 520, 560, 10, 140 * W.seg(t, 0.6, 1.1));
+  s += W.puff(520, 560, W.seg(t, 1.1, 2.4), 1.0);
+  s += Lina.shadow({ x: 770, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "cry", pose: "stand", p: t, x: 770, y: 1150, scale: 1.6, flip: true });
+  const big = W.seg(t, 1.4, 1.8);
+  s += W.tears(730, 760, 2 + big, t) + W.tears(820, 760, 2 + big, t + 0.3);
+  if (big > 0) s += W.text(820, 520, "WAAH!", 90, W.P.white, { sw: 12, opacity: big });
+  s += W.vignette(0.6);
+  W.stage(W.camera(s, 1.02, 540, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>
