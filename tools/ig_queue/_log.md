@@ -24,3 +24,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-05 21:22 · 20261105-stars-i-couldnt-save · https://www.instagram.com/reel/DfXBRnvjxx8/
 - 2026-11-06 13:19 · 20261105-bath-day · https://www.instagram.com/reel/DfYu2CcALZY/
 - 2026-11-06 21:09 · 20261106-the-future-sword-saint-cries · https://www.instagram.com/reel/DfZko3DgBF9/
+- 2026-11-07 05:35 · 20261105-stars-i-couldnt-save · https://www.instagram.com/reel/Dfaei5jlXX9/
