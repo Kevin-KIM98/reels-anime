@@ -172,6 +172,14 @@
     `</pattern>` +
     `</defs>`;
   W.vignette = (o = 1) => `<rect width="1080" height="1920" fill="url(#vig)" opacity="${o}"/>`;
+  // 후광 블룸(2026-11-07 영주 승인, improvements.md 9번): 밝은 부분(랜턴·해·달·금빛 궤적·하이라이트)만 골라 흐리게 번지게 한다(1990년대 OVA 필름의 halation).
+  // 밝기(Rec.709) 0.78 아래는 투명(1.0에서 알파 0.55) → 26px 흐림 → screen 으로 한 겹. 장면 전체를 감싼다: W.stage(W.bloom(W.camera(s, ...), 0.35)).
+  // defs2 없이 동작, 순수 함수. o: 기본 0.35 · 낮 0.25 · 클로즈업(scale ≥ 1.6) 0.3 이하(얼굴 대비 유지) · 와이드의 마법 폭발·금빛 반전 0.5. 렌더 비용 프레임당 약 +0.2~0.4초.
+  W.bloom = (inner, o = 0.35, id = "bl") =>
+    `<defs><filter id="${id}F" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">` +
+    `<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.638 2.145 0.217 0 -1.95"/>` +
+    `<feGaussianBlur stdDeviation="26"/></filter></defs>` +
+    `<g id="${id}S">${inner}</g><use href="#${id}S" filter="url(#${id}F)" opacity="${W.clamp(o).toFixed(3)}" style="mix-blend-mode:screen"/>`;
   // 발광 점: 흐린 원 두 겹
   W.glow = (x, y, r, color = P.glow, o = 0.8) =>
     `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${(o * 0.5).toFixed(3)}" filter="url(#blur40)"/>` +
