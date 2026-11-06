@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S01 | Hook — 한낮 옆 마을 강가(나무다리·먼 집·버드나무 왼쪽). 다리를 건너와 두리번거리는 Adam(1.2). 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0, willowX: 120, willowS: 0.9, bridgeX: 780, id: "b1" });
+  const w = W.easeOut(W.seg(t, 0, 2.0)), x = W.lerp(820, 580, w);
+  s += Adam.shadow({ x, y: 1150, scale: 1.2 }) + Adam.svg({ expression: t < 2.2 ? "determined" : "surprised", pose: t < 2.0 ? "walk" : "look", p: (t * 1.2) % 1, wand: true, mouth: W.lip(null), x, y: 1150, scale: 1.2, flip: t < 2.0 });
+  s += W.vignette(0.55);
+  W.stage(W.camera(s, 1 + 0.04 * W.seg(t, 0, 4.0), 560, 980));
+};
+window.seek(0);
+</script>
+</body>
+</html>

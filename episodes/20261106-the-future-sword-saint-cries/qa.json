@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.96s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.3 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.2 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.81s vs audio 26.81s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 1553"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(1차: S03 Adam 2.4 클로즈업 모자 잘림·말풍선 작음, S04·S06·S07 두 인물 겹침, S06 줌에서 Adam 왼쪽 잘림 → 크기·위치·카메라 수정), 최종 렌더 1회 30.96s qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴·글자 없음(들개 실루엣만 오른쪽 끝). 모든 장면 발 y 1150 이라 자막 띠(y 1180~1380)에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 SEASON 1 · EP.8 띠 자리는 하늘만. 끝 1초 NEXT · EP.9 띠 아래 3,643 DAYS(1화 양식 y 390)가 5~7화와 같은 위치, 겹침 없음."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Adam v2·Lina(주황 양 갈래 머리·코랄·크림 옷·연습검) 시트와 같음. 들개·상상 속 군대·검성은 얼굴 없는 실루엣. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·네모 끝·그림자 샘 없음. 말풍선 clipPath 정상."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "다리 건너 두리번·사탕 앞 엉엉·멍한 표정+상상·반짝 마법 피식·도망·막대기 휘두르기(금빛 궤적)·들개 줄행랑·손 내밀기·눈금 긋기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "Adam 이 나오는 장면 모두 mouth: W.lip(null). S02 WARN 은 의도: Lina 만 나오고 1인칭 내레이션(Adam 의 속말)이 흐르는 장면, Lina 는 말하지 않고 운다."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 막대기를 휘두르는 Lina(1.6, 높이 약 550px)+금빛 궤적(반지름 260), 들개 줄행랑. 직전 S05 끝 0.5초 줌인 정지, S06 끝 0.4초 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "WAAH!·GRRR 흰색+남색 외곽선, 3,643 DAYS(지침 8 갈색 양식) 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(옆 마을·떨어진 사탕·이긴다고·보여 줬다·으르렁·휘두르니·훌쩍이면서·3,643일). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 연재: 별똥별·학당·마나 호흡·비 예언·늑대·장터·별자리. 강가·울보 Lina·들개 구출은 처음(5화 늑대는 밤길 주문 3개, 이번엔 한낮 강가에서 Lina 가 구함). 단편과도 겹치지 않음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: SEASON 1 · THE REBORN KID ARCHMAGE, EP.8 알약, The Future Sword Saint Cries(두 줄) 읽힘, 노랑 테두리. 제목이 모자 끝만 덮고 얼굴은 가리지 않음."
+    }
+  ]
+}

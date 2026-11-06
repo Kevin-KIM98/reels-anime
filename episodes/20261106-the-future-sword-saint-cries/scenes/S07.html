@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S07 | Hand — 노을 강가. 넘어져 앉은 Adam(1.6)에게 아직 훌쩍이는 Lina(1.6)가 손을 내민다.
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.95, willowX: 960, willowS: 0.9, bridgeX: 320, sunX: 300, id: "b7" });
+  s += Adam.shadow({ x: 320, y: 1150, scale: 1.6 }) + Adam.svg({ expression: t < 1.4 ? "surprised" : "happy", pose: "sit", p: 0, wand: false, mouth: W.lip(null), x: 320, y: 1150, scale: 1.6 });
+  s += Lina.shadow({ x: 720, y: 1150, scale: 1.6 }) + Lina.svg({ expression: t < 1.6 ? "sad" : "happy", pose: "wave", p: 0.3, x: 720, y: 1150, scale: 1.6, flip: true });
+  if (t < 1.8) s += W.tears(690, 760, 1.6, t);
+  s += W.vignette(0.65);
+  W.stage(W.camera(s, 1 + 0.03 * W.seg(t, 0, 2.8), 520, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>

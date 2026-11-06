@@ -1387,3 +1387,61 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== 시즌 1 8화 The Future Sword Saint Cries (2026-11-06): 옆 마을 강가 — 버드나무·나무다리·물·먼 집. 떨어진 사탕·막대기 궤적. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B" };
+  const mix = (a, b, k) => { const f = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [f(a), f(b)]; return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * Math.min(1, Math.max(0, k))).toString(16).padStart(2, "0")).join(""); };
+  // 강가: o.hour(0 한낮 → 1 노을), o.willowX(버드나무 x, false 면 없음), o.bridge(true), o.horizon(기본 960)
+  W.riverBank = (t, o = {}) => {
+    const h = o.hour || 0, hz = o.horizon || 960, id = o.id || "rb";
+    let s = `<defs><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#86C8EE", "#F09A64", h)}"/><stop offset="1" stop-color="${mix("#E6F4F2", "#FFD9A0", h)}"/></linearGradient>` +
+      `<linearGradient id="${id}W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#7CC0D8", "#E89A7A", h)}"/><stop offset="1" stop-color="${mix("#3E86A8", "#7A5A8A", h)}"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#${id}S)"/>` + W.glow(o.sunX === undefined ? 860 : o.sunX, hz - 420 + h * 240, 200, mix("#FFF6D8", "#FFB46A", h), 0.7);
+    s += `<path d="M0 ${hz - 60} Q300 ${hz - 170} 600 ${hz - 80} T1080 ${hz - 110} V${hz + 20} H0 Z" fill="${mix("#9CC49A", "#B08A6A", h)}"/>`;
+    [[120, 170], [330, 150], [820, 180]].forEach(([x, w]) => { s += W.house(x, hz - 10, w * 0.8, "#E3C9A8", ["#A0522D", "#7A5230", "#8C3A2D"][x % 3], h > 0.6); });
+    s += `<rect x="0" y="${hz}" width="1080" height="${1920 - hz}" fill="${mix("#8CC46A", "#A8905A", h)}"/>`;
+    // 강(가운데를 비스듬히)
+    s += `<path d="M-20 ${hz + 120} Q540 ${hz + 60} 1100 ${hz + 140} L1100 ${hz + 300} Q540 ${hz + 230} -20 ${hz + 300} Z" fill="url(#${id}W)" stroke="${C.line}" stroke-width="6"/>`;
+    for (let i = 0; i < 6; i++) { const ph = Math.sin(t * 1.2 + i) * 24; s += `<path d="M${80 + i * 170 + ph} ${hz + 170 + (i % 2) * 50} q40 -8 80 0" stroke="#FFFFFF" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/>`; }
+    if (o.bridge !== false) { const bx = o.bridgeX || 760; s += `<path d="M${bx - 170} ${hz + 140} Q${bx} ${hz + 40} ${bx + 170} ${hz + 160}" stroke="#8C5A3C" stroke-width="26" fill="none"/>`; for (let i = 0; i < 6; i++) { const u = i / 5, x = bx - 160 + u * 320, y = hz + 140 - Math.sin(Math.PI * u) * 90; s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 60}" stroke="#5E3A26" stroke-width="10"/>`; } s += `<path d="M${bx - 160} ${hz + 80} Q${bx} ${hz - 20} ${bx + 160} ${hz + 100}" stroke="#5E3A26" stroke-width="8" fill="none"/>`; }
+    // 앞쪽 풀밭 + 흙길 + 돌
+    s += `<path d="M0 1150 Q540 1120 1080 1150 V1920 H0 Z" fill="${mix("#7AB85A", "#9A844E", h)}"/>`;
+    s += `<path d="M320 1920 Q460 1400 520 1150 L640 1150 Q700 1400 860 1920 Z" fill="${mix("#D9B07A", "#C99A62", h)}" opacity="0.9"/>`;
+    [[160, 1500, 1], [920, 1600, 1.3], [80, 1760, 0.8]].forEach(([x, y, k]) => { s += `<ellipse cx="${x}" cy="${y}" rx="${50 * k}" ry="${26 * k}" fill="#A8A29A" stroke="${C.line}" stroke-width="5"/>`; });
+    if (o.willowX !== false) s += W.willow(o.willowX === undefined ? 220 : o.willowX, 1150, o.willowS || 1, t, h);
+    s += W.grassFront(t, mix("#3E7A36", "#5A4A2A", h));
+    if (h > 0) s += `<rect width="1080" height="1920" fill="#FF8A4A" opacity="${(0.1 * h).toFixed(3)}"/>`;
+    return s;
+  };
+  // 버드나무: 굵은 줄기 + 늘어진 가지(바람에 흔들림)
+  W.willow = (x, y, s = 1, t = 0, h = 0) => {
+    let br = "";
+    for (let i = 0; i < 14; i++) { const bx = -260 + i * 40, sw = Math.sin(t * 1.4 + i * 0.6) * 14; br += `<path d="M${bx} ${-620 + Math.abs(i - 7) * 18} Q${bx + sw} -420 ${bx + sw * 2} ${-260 + (i % 3) * 30}" stroke="${mix("#6FAE4E", "#9AA04A", h)}" stroke-width="14" fill="none" stroke-linecap="round"/>`; }
+    return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0 Q-30 -200 -40 -420 Q-20 -560 20 -620 L50 -600 Q20 -500 40 -420 Q30 -200 60 0 Z" fill="#7A5434" stroke="#553820" stroke-width="6"/>` +
+      `<ellipse cx="0" cy="-600" rx="280" ry="110" fill="${mix("#5E9A44", "#8A8A3E", h)}"/>${br}</g>`;
+  };
+  // 떨어진 막대사탕(빨강 소용돌이). (x,y)=바닥, rot
+  W.lollipop = (x, y, s = 1, rot = 80) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-5" y="0" width="10" height="90" rx="5" fill="#FFF3DC" stroke="${C.line}" stroke-width="3"/><circle cy="-26" r="34" fill="#FF8FA8" stroke="${C.line}" stroke-width="5"/><path d="M0 -26 m-22 0 a22 22 0 1 1 22 22 a14 14 0 1 1 -14 -14" stroke="#FFFFFF" stroke-width="6" fill="none"/></g>`;
+  // 막대기 휘두른 궤적(금빛 호). (x,y)=중심, r, k(0~1)
+  W.swingArc = (x, y, r = 260, k = 1, a0 = -150, a1 = 30) => {
+    if (k <= 0) return "";
+    const a = (deg) => (deg * Math.PI) / 180, e = a0 + (a1 - a0) * Math.min(1, k), x0 = x + r * Math.cos(a(a0)), y0 = y + r * Math.sin(a(a0)), x1 = x + r * Math.cos(a(e)), y1 = y + r * Math.sin(a(e));
+    const op = k > 1 ? Math.max(0, 2 - k) : 1;
+    return W.glow(x1, y1, 60, P.gold, 0.5 * op) + `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${P.gold}" stroke-width="22" fill="none" stroke-linecap="round" opacity="${(0.85 * op).toFixed(2)}"/>` +
+      `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" opacity="${(0.8 * op).toFixed(2)}"/>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+// 상상 말풍선: 흰 테두리 원 + 작은 원 꼬리 + 안쪽 내용(inner, 원 가운데가 (0,0) 기준인 SVG). (x,y)=원 가운데, r, tail=[tx,ty] 꼬리 끝
+(function (root) {
+  const W = root.W;
+  W.thoughtBubble = (x, y, r, inner, k = 1, tail = null) => {
+    if (k <= 0) return "";
+    const sc = W.pop(Math.min(1, k)), id = "tb" + Math.round(x) + "_" + Math.round(y);
+    let tl = "";
+    if (tail) { const [tx, ty] = tail; [0.35, 0.6, 0.82].forEach((u, i) => { tl += `<circle cx="${(x + (tx - x) * u).toFixed(1)}" cy="${(y + (ty - y) * u).toFixed(1)}" r="${28 - i * 8}" fill="#FFFFFF" stroke="#22223B" stroke-width="6"/>`; }); }
+    return `<g opacity="${Math.min(1, k * 2).toFixed(2)}">${tl}<g transform="translate(${x} ${y}) scale(${sc.toFixed(3)})"><clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r + 12}" fill="#FFFFFF" stroke="#22223B" stroke-width="8"/><g clip-path="url(#${id})">${inner}</g></g></g>`;
+  };
+  // 어른 검객 실루엣(얼굴 없음, 높이 묶은 머리 + 긴 검). 상상 장면용
+  W.swordSaintSil = (x, y, s = 1, t = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0 L40 0 L30 -180 Q0 -196 -30 -180 Z" fill="#1A1020"/><circle cy="-226" r="40" fill="#1A1020"/><path d="M10 -260 Q60 -280 70 -220 Q40 -250 10 -240 Z" fill="#1A1020"/>` +
+    `<g transform="translate(30 -150) rotate(${(-60 + Math.sin(t * 3) * 10).toFixed(1)})"><rect x="-6" y="-10" width="12" height="40" fill="#1A1020"/><rect x="-4" y="-260" width="8" height="250" fill="#FFF3C4"/></g></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

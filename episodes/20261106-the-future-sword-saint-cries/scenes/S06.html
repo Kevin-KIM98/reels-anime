@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S06 | Twist — Lina(1.6)가 막대기를 들고 Adam 앞에 선다, 금빛 한 번 휘두르기(궤적 반지름 260), 들개 그림자들 줄행랑. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.94, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.riverBank(tt, { hour: 0.6, willowX: 140, willowS: 0.85, bridge: false, horizon: 1000, id: "b6" });
+  s += Adam.shadow({ x: 170, y: 1150, scale: 1.2 }) + Adam.svg({ expression: "surprised", pose: "sit", p: 0, wand: false, mouth: W.lip(null), x: 170, y: 1150, scale: 1.2 });
+  const sw = W.seg(tt, 0.7, 1.2), flee = W.easeIn(W.seg(tt, 1.1, 2.4));
+  [[800, 1150, 0.62], [900, 1170, 0.55], [990, 1180, 0.5]].forEach(([x, y, k], i) => { s += W.wolf(x + 700 * flee, y, k, flee > 0 ? "flee" : "stand", tt, false, 0.8 * (1 - flee)); });
+  s += Lina.shadow({ x: 580, y: 1150, scale: 1.6 }) + Lina.svg({ expression: tt < 0.6 ? "cry" : "angry", pose: tt < 0.6 ? "guard" : "swing", p: sw, sword: true, x: 580, y: 1150, scale: 1.6 });
+  s += W.swingArc(600, 880, 260, sw * 1.3, -150, 40);
+  if (sw > 0.5 && tt < 2.2) s += W.speedLines(tt, 600, 880, "#FFF3DC", 30, 0.45);
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, 0.6, 1.3));
+  W.stage(W.camera(s, 1 + 0.12 * z, 420, 900));
+};
+window.seek(0);
+</script>
+</body>
+</html>

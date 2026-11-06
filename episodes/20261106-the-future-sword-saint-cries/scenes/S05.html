@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S05 | Dogs — 늦은 오후 강가 덤불에서 으르렁, 들개 그림자 셋(엑스트라 실루엣). Adam(1.6)이 먼저 도망. 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.91, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.riverBank(tt, { hour: 0.5, willowX: 160, willowS: 0.9, bridge: false, id: "b5" });
+  s += W.bush(860, 1150, 1.3, 0.3) + W.bush(1010, 1120, 1.0, 0.3);
+  const d = W.easeOut(W.seg(tt, 0.3, 1.6));
+  [[980, 1150, 0.62], [880, 1170, 0.55], [1060, 1180, 0.5]].forEach(([x, y, k], i) => { s += W.wolf(x + 200 * (1 - d) - i * 10, y, k, "stand", tt, true, 0.8); });
+  if (tt > 0.5 && tt < 2) s += W.text(820, 820, "GRRR", 80, W.P.white, { sw: 12, opacity: W.seg(tt, 0.5, 0.8) });
+  const run = W.seg(tt, 1.6, dur), ax = W.lerp(500, 260, run);
+  s += Adam.shadow({ x: ax, y: 1150, scale: 1.6 }) + Adam.svg({ expression: "surprised", pose: tt < 1.6 ? "stand" : "run", p: (tt * 1.6) % 1, wand: true, mouth: W.lip(null), x: ax, y: 1150, scale: 1.6, flip: true });
+  s += W.vignette(0.7);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.camera(s, 1 + 0.18 * z, 640, 960));
+};
+window.seek(0);
+</script>
+</body>
+</html>
