@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.88s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.73s vs audio 26.73s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 888"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(1차: LEGEND!·please? 글자가 Adam 모자에 겹침, 새끼손가락이 주먹처럼 보임, S07 사탕이 얼굴을 가림 → 글자 위치·손가락 고리 모양·사탕 위치 수정), 최종 렌더 1회 30.88s qa·selfcheck PASS, 재렌더 없음. 지침 9 블룸 처음부터 적용."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음. 첫 0.2초 Adam 이 왼쪽에서 걸어 들어오며 몸 일부가 화면 밖(등장, 의도). S03 Lina 는 버드나무 뒤에 숨어 오른쪽 끝에서 빼꼼(의도, 얼굴 절반은 가지에 가림). 위 8%에 얼굴·글자 없음. 모든 장면 발 y 1150(바위 위 1010) 이라 자막 띠(y 1180~1380)에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 SEASON 1 · EP.9 띠 자리는 하늘만. 끝 1초 NEXT · EP.10 띠 아래 3,642 DAYS(1화 양식 y 390)가 5~8화와 같은 위치, 겹침 없음."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Adam v2·Lina(주황 양 갈래 머리·반창고·크림 옷·연습검) 시트와 같음. S06 은 두 손(보라·코랄 소매)만. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·네모 끝·그림자 샘 없음. 블룸(0.25~0.4)이 얼굴 외곽선을 흐리지 않음."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "걸어오기·막대기 휘두르기·바위 위 연설·하품·손짓+LEGEND!·나무 뒤로 숨기·무릎 꿇고 빌기·빤히 보기·사탕 내밀기·새끼손가락 걸기·사탕 받쳐 들기·눈금 긋기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "Adam 이 나오는 장면 모두 mouth: W.lip(null). S05 WARN 은 의도: Lina 의 말 \"Protect this.\" 를 1인칭 내레이터(Adam)가 전하는 장면이라 Lina 입은 움직이지 않음(웃으며 사탕을 내미는 동작으로 표현)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S05 내민 막대사탕(높이 약 450px)이 다가오며 줌인, 끝 0.4초 정지. 직전 S04 끝 0.5초 줌인 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "yawn~·please? 흰색, LEGEND! 금색(남색 외곽선), 3,642 DAYS(지침 8 갈색 양식) 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(검성이 필요하다·연설·전설이 될 거야·애원·빤히 쳐다볼 뿐·지켜 줘·받아들였다·3,642일). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 연재: 별똥별·학당·마나 호흡·비 예언·늑대·장터·별자리·Lina 첫 만남(같은 강가 무대지만 시간대·구도가 다르고 이야기는 설득·약속). 단편과도 겹치지 않음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: SEASON 1 · THE REBORN KID ARCHMAGE, EP.9 알약, Recruiting Is Hard 읽힘, 노랑 테두리. 제목이 Lina 머리 위만 덮고 Adam·Lina 얼굴은 가리지 않음."
+    }
+  ]
+}

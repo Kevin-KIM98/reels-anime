@@ -54,7 +54,7 @@
 | # | 상태 | 제목 | 유형 | 로그라인 | 반전·떡밥 |
 | --- | --- | --- | --- | --- | --- |
 | 8 | 제작 20261106-the-future-sword-saint-cries | The Future Sword Saint Cries | C | 미래의 검성 Lina를 찾아가니 울보 꼬마다 | 들개에게 쫓기던 Adam을 Lina가 막대기 하나로 구한다 |
-| 9 | 예정 | Recruiting Is Hard | E | 동료가 되어 달라고 설득한다 | Lina의 조건: "내 사탕 지켜 줘." 세상에서 제일 작은 계약 |
+| 9 | 제작 20261107-recruiting-is-hard | Recruiting Is Hard | E | 동료가 되어 달라고 설득한다 | Lina의 조건: "내 사탕 지켜 줘." 세상에서 제일 작은 계약 |
 | 10 | 예정 | A Slime Named Mochi | C | 첫 몬스터 사냥, 마나 부족으로 슬라임에게 진다 | 슬라임이 Adam의 모자를 집으로 삼는다. 펫 Mochi |
 | 11 | 예정 | Training Menu from the Future | D | 미래의 Lina가 했던 수련법을 그대로 시킨다 | 그 수련법을 만든 사람은 전생의 Adam 자신이었다 |
 | 12 | 예정 | The Bridge That Breaks Tomorrow | T | 내일 무너질 다리를 알고 막으려 한다 | 다리는 막지 못했지만, 아이들을 미리 대피시켜 모두 무사 |

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S05 | Candy — 반전: Lina(1.6)가 막대사탕을 쑥 내민다. 앞쪽 큰 막대사탕(높이 약 450px). 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.09, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.riverBank(tt, { hour: 0.6, willowX: 980, willowS: 0.8, bridge: false, horizon: 1000, id: "r5" });
+  s += Lina.shadow({ x: 740, y: 1150, scale: 1.6 }) + Lina.svg({ expression: tt < 0.8 ? "embarrassed" : "happy", pose: "wave", p: 0.2, x: 740, y: 1150, scale: 1.6, flip: true });
+  const k = W.easeOut(W.seg(tt, 0.1, 0.6));
+  s += W.glow(430, 640, 200, "#FFD9E4", 0.6 * k) + W.lollipop(400 + 160 * (1 - k), 860, 2.8 * (0.6 + 0.4 * k), -12);
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, 0, 0.7));
+  W.stage(W.bloom(W.camera(s, 1 + 0.1 * z, 460, 820), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S04 | Beg — 늦은 오후 강가(다리 왼쪽). 무릎 꿇고 비는 Adam(1.6), 빤히 보는 Lina(1.6). 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.44, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.riverBank(tt, { hour: 0.5, willowX: false, bridgeX: 280, id: "r4" });
+  s += Adam.shadow({ x: 380, y: 1150, scale: 1.6 }) + Adam.svg({ expression: "cry", pose: "crouch", p: 0.5, wand: false, mouth: W.lip(null), x: 380, y: 1150, scale: 1.6 });
+  s += Lina.shadow({ x: 760, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "neutral", pose: "stand", p: 0, x: 760, y: 1150, scale: 1.6, flip: true });
+  if (tt > 0.8) s += W.text(720, 540, "please?", 76, W.P.white, { sw: 10, opacity: W.seg(tt, 0.8, 1.1) });
+  s += W.vignette(0.65);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.15 * z, 700, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

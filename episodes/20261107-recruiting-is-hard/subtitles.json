@@ -1,0 +1,138 @@
+{
+  "total": 30.48,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.73,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.09
+    },
+    {
+      "id": "S02",
+      "start": 4.09,
+      "end": 7.87
+    },
+    {
+      "id": "S03",
+      "start": 7.87,
+      "end": 10.76
+    },
+    {
+      "id": "S04",
+      "start": 10.76,
+      "end": 14.2
+    },
+    {
+      "id": "S05",
+      "start": 14.2,
+      "end": 17.29
+    },
+    {
+      "id": "S06",
+      "start": 17.29,
+      "end": 20.45
+    },
+    {
+      "id": "S07",
+      "start": 20.45,
+      "end": 24.23
+    },
+    {
+      "id": "S08",
+      "start": 24.23,
+      "end": 30.48
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.94,
+      "en": "Day 9. I need my sword saint back. How do I ask?",
+      "ko": [
+        "9일 차. 검성이 필요하다.",
+        "어떻게 부탁하지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.09,
+      "end": 7.52,
+      "en": "Try one: a grand speech about destiny. She yawns.",
+      "ko": [
+        "시도 1: 운명에 대한 연설.",
+        "하품한다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.87,
+      "end": 10.41,
+      "en": "Try two: You'll be a legend! She hides.",
+      "ko": [
+        "시도 2: 전설이 될 거야!",
+        "무섭다고 숨는다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.76,
+      "end": 13.55,
+      "en": "Try three: I beg. Please? She just stares.",
+      "ko": [
+        "시도 3: 애원. 제발?",
+        "빤히 쳐다볼 뿐."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.2,
+      "end": 16.74,
+      "en": "Then she holds out a candy. Protect this.",
+      "ko": [
+        "그때 사탕을 내민다.",
+        "\"이거 지켜 줘.\""
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.29,
+      "end": 20.3,
+      "en": "The smallest contract in the world. I accept.",
+      "ko": [
+        "세상에서 제일 작은 계약.",
+        "받아들였다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.45,
+      "end": 24.08,
+      "en": "Last life, I couldn't protect her. Now, the candy first.",
+      "ko": [
+        "전생엔 못 지켰다.",
+        "이번엔 사탕부터."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.23,
+      "end": 29.48,
+      "en": "3,642 days left. One companion. One candy.",
+      "ko": [
+        "3,642일 남았다.",
+        "동료 하나. 사탕 하나."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S02 | Speech — 한낮 강가 바위 위. 팔을 치켜들고 운명을 외치는 Adam(1.6, 바위 위 발 y 1010), 하품하는 Lina(1.2).
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.2, willowX: false, bridgeX: 820, id: "r2" });
+  s += W.rock(320, 1150, 0.95);
+  s += Adam.shadow({ x: 320, y: 1012, scale: 1.6 }) + Adam.svg({ expression: t < 2.0 ? "determined" : "embarrassed", pose: "wave", p: (t * 0.8) % 1, wand: true, mouth: W.lip(null), x: 320, y: 1010, scale: 1.6 });
+  s += Lina.shadow({ x: 800, y: 1150, scale: 1.2 }) + Lina.svg({ expression: t < 1.8 ? "neutral" : "embarrassed", pose: "stand", p: 0, x: 800, y: 1150, scale: 1.2, flip: true });
+  if (t > 1.8) s += W.text(830, 640, "yawn~", 70, W.P.white, { sw: 10, opacity: W.seg(t, 1.8, 2.1) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
