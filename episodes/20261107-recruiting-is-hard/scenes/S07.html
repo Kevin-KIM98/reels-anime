@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S07 | Vow — 해 질 녘 강가(버드나무 왼쪽). 막대사탕을 두 손으로 받쳐 든 Adam(1.6)과 웃는 Lina(1.6).
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.95, willowX: 150, willowS: 0.9, bridgeX: 800, sunX: 760, id: "r7" });
+  s += Adam.shadow({ x: 420, y: 1150, scale: 1.6 }) + Adam.svg({ expression: t < 1.8 ? "determined" : "happy", pose: "stand", p: 0, wand: false, mouth: W.lip(null), x: 420, y: 1150, scale: 1.6 });
+  s += W.glow(470, 960, 80, "#FFD9E4", 0.5) + W.lollipop(470, 1000, 1.1, 0);
+  s += Lina.shadow({ x: 760, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "happy", pose: "stand", p: 0, x: 760, y: 1150, scale: 1.6, flip: true });
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.8), 560, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

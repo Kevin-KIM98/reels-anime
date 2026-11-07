@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script>
+// S01 | Hook — 아침 강가(버드나무 오른쪽). 막대기를 휘두르는 Lina(1.6), 왼쪽에서 다가오는 Adam(1.2). 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.05, willowX: 930, willowS: 0.9, bridge: false, id: "r1" });
+  const w = W.easeOut(W.seg(t, 0, 2.2)), ax = W.lerp(60, 300, w);
+  s += Lina.shadow({ x: 680, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "angry", pose: "swing", p: (t * 0.9) % 1, sword: true, x: 680, y: 1150, scale: 1.6, flip: true });
+  s += Adam.shadow({ x: ax, y: 1150, scale: 1.2 }) + Adam.svg({ expression: t < 2.2 ? "determined" : "embarrassed", pose: t < 2.2 ? "walk" : "look", p: (t * 1.2) % 1, wand: true, mouth: W.lip(null), x: ax, y: 1150, scale: 1.2 });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, 4.1), 520, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

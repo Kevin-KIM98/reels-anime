@@ -1478,3 +1478,22 @@
 })(typeof window !== "undefined" ? window : globalThis);
 // 멀리 길 끝의 작은 등딱지 그림자(Tiny Fables No.3, 캐릭터가 아니라 원경 실루엣). k 깜빡임 없음, bob(0~1) 들썩
 (function (root) { const W = root.W; W.farShell = (x, y, s = 1, t = 0) => { const b = Math.abs(Math.sin(t * 3)) * 3; return `<g transform="translate(${x} ${y - b}) scale(${s})"><ellipse cx="0" cy="4" rx="34" ry="7" fill="#000" opacity="0.2"/><path d="M-30 0 Q-28 -34 0 -36 Q28 -34 30 0 Z" fill="#6A4E3A"/><circle cx="34" cy="-8" r="9" fill="#7E9A66"/><path d="M-6 -36 q6 -14 14 -6" stroke="#FFF8EE" stroke-width="4" fill="none"/></g>`; }; })(typeof window !== "undefined" ? window : globalThis);
+// ===== 시즌 1 9화 Recruiting Is Hard (2026-11-07): 새끼손가락 약속(두 손 클로즈업)·부드러운 빛망울 배경. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, C = { line: "#22223B" };
+  // 빛망울 배경(클로즈업용): 노을 그라데이션 + 큰 흐린 원들
+  W.bokeh = (t, top = "#F2A86A", bottom = "#7A5AA8", id = "bk") => {
+    let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${id})"/>`;
+    for (let i = 0; i < 18; i++) { const x = (i * 197 + Math.sin(t * 0.4 + i) * 20) % 1080, y = 200 + (i * 331) % 1500, r = 40 + (i * 37) % 70; s += `<circle cx="${x.toFixed(1)}" cy="${y}" r="${r}" fill="#FFF3C4" opacity="${(0.12 + 0.08 * Math.sin(t + i)).toFixed(2)}" filter="url(#blur18)"/>`; }
+    return s;
+  };
+  // 새끼손가락 약속: 왼쪽 Adam 손(보라 소매) + 오른쪽 Lina 손(코랄 소매), 새끼손가락이 걸린다. k(0~1) 다가오기, (x,y)=걸리는 지점, s=크기
+  W.pinkySwear = (x, y, s = 1, k = 1) => {
+    const off = (1 - W.easeOut(Math.min(1, k))) * 260;
+    const hand = (dir, sleeve, cuff) => `<g transform="scale(${dir} 1)"><rect x="${-560 - off}" y="-70" width="420" height="140" rx="60" fill="${sleeve}" stroke="${C.line}" stroke-width="8"/><rect x="${-180 - off}" y="-74" width="50" height="148" rx="20" fill="${cuff}" stroke="${C.line}" stroke-width="6"/>` +
+      `<path d="M${-140 - off} -60 Q${-40 - off} -80 ${-30 - off} -10 Q${-40 - off} 60 ${-140 - off} 64 Z" fill="#FFE0C7" stroke="${C.line}" stroke-width="8"/>` +
+      `<path d="M${-60 - off} -40 Q${-50 - off} -130 ${-4 - off} -128 Q${30 - off} -124 ${24 - off} -84" stroke="${C.line}" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M${-60 - off} -40 Q${-50 - off} -130 ${-4 - off} -128 Q${30 - off} -124 ${24 - off} -84" stroke="#FFE0C7" stroke-width="26" fill="none" stroke-linecap="round"/>` +
+      `<path d="M${-60 - off} 50 q20 6 34 -6 M${-74 - off} 20 q20 6 36 -4" stroke="#D9A88A" stroke-width="5" fill="none"/></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">` + W.glow(0, -20, 120, "#FFF3C4", 0.6 * Math.min(1, k)) + hand(1, "#7B5CD6", "#FFD166") + hand(-1, "#FF9F80", "#FFF3DC") + `</g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
