@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S02 | Claim — 상자 가까이(소파 앞). Tofu(2.4)가 상자 위로 폴짝 → 식빵 자세로 점령, 금색 MINE.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.15, windowX: 2000, sofa: true, sofaX: 820, plantX: 120, rugY: 1500 });
+  s += W.parcelBox(500, 1160, 1.2, {});
+  const j = W.seg(t, 0.2, 1.0), on = j >= 1, topY = 1160 - 230 * 1.2;
+  const x = W.lerp(180, 500, j), y = on ? topY : W.lerp(1150, topY, j) - Math.sin(Math.PI * j) * 220;
+  s += Tofu.svg({ pose: on ? "loaf" : "jump", p: j, expression: on ? "happy" : "hunt", x, y, scale: 2.4 });
+  if (on) s += W.stamp(800, 620, "MINE", W.seg(t, 1.2, 1.5), -8, 72);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.02, 520, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

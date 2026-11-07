@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S05 | Tip — 상자가 기우뚱 넘어진다. Tofu(1.6)는 펄쩍 뛰어내리고 Bean(1.6)은 깜짝. 끝 0.5초 상자 입구 쪽 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.42, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.cozyRoom(tt, { hour: 0.6, windowX: 620, plantX: 130, rugY: 1350 });
+  const tip = W.easeIn(W.seg(tt, 0.4, 1.6));
+  s += W.parcelBox(600, 1160, 1.1, { flaps: 0.9, tilt: 80 * tip });
+  s += Tofu.shadow({ x: 250, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: tip > 0.2 ? "startle" : "stand", p: tt, expression: "surprised", x: 250, y: 1150, scale: 1.6 });
+  s += Bean.shadow({ x: 880, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "cower", p: tt, expression: "surprised", x: 880, y: 1150, scale: 1.6, flip: true });
+  if (tip >= 1) s += W.text(700, 900, "...!", 90, W.P.white, { sw: 12, opacity: W.seg(tt, 1.6, 1.9) });
+  s += W.vignette(0.7);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 460, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

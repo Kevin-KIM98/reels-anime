@@ -1497,3 +1497,29 @@
     return `<g transform="translate(${x} ${y}) scale(${s})">` + W.glow(0, -20, 120, "#FFF3C4", 0.6 * Math.min(1, k)) + hand(1, "#7B5CD6", "#FFD166") + hand(-1, "#FF9F80", "#FFF3DC") + `</g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Cozy Critters No.3 The Box Is Mine (2026-11-08): 택배 상자(날개·테이프·넘어짐)·새 방석·쪽지. '푹신' 톤. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", card: "#C99A62", cardDk: "#A87A48", cardHi: "#E2BC86", tape: "#E8D8B0" };
+  // 택배 상자: (x,y)=바닥 가운데, s, o.tilt(도, 바닥 오른쪽 모서리 기준), o.flaps(0 닫힘 → 1 활짝), o.flap(-1..1 한쪽 날개 펄럭), o.label
+  W.parcelBox = (x, y, s = 1, o = {}) => {
+    const fl = o.flaps || 0, tilt = o.tilt || 0, fw = o.flap || 0;
+    const flapL = `<g transform="rotate(${(-120 * fl + fw * 25).toFixed(1)} -160 -230)"><path d="M-160 -230 L0 -230 L0 -280 L-160 -280 Z" fill="${C.cardHi}" stroke="${C.cardDk}" stroke-width="5"/></g>`;
+    const flapR = `<g transform="rotate(${(120 * fl - fw * 25).toFixed(1)} 160 -230)"><path d="M160 -230 L0 -230 L0 -280 L160 -280 Z" fill="${C.cardHi}" stroke="${C.cardDk}" stroke-width="5"/></g>`;
+    const tape = fl < 0.1 ? `<rect x="-24" y="-236" width="48" height="236" fill="${C.tape}" opacity="0.85"/>` : "";
+    const lab = o.label !== false ? `<rect x="60" y="-170" width="80" height="56" rx="4" fill="#FFF8EE" stroke="${C.cardDk}" stroke-width="3"/><path d="M70 -152 h56 M70 -138 h40" stroke="#B8A890" stroke-width="5"/>` : "";
+    return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${-tilt} -160 0)"><ellipse cx="0" cy="6" rx="190" ry="20" fill="#000" opacity="0.15"/>` +
+      `<rect x="-160" y="-230" width="320" height="230" fill="${C.card}" stroke="${C.cardDk}" stroke-width="6"/><path d="M-160 -200 H160" stroke="${C.cardDk}" stroke-width="3" opacity="0.5"/>${tape}${lab}` +
+      `<path d="M-130 -60 l30 -30 M-110 -40 l30 -30" stroke="#B88A52" stroke-width="5" opacity="0.6"/>${flapL}${flapR}</g>`;
+  };
+  // 새 방석: 둥근 쿠션 + 단추 + 발자국 무늬. color
+  W.cushion = (x, y, s = 1, color = "#F4B9B0", t = 0) => {
+    const dk = color === "#9CC8E8" ? "#6A9AC0" : "#D98A80";
+    return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="150" ry="22" fill="#000" opacity="0.15"/><path d="M-150 -10 Q-160 -80 0 -84 Q160 -80 150 -10 Q0 20 -150 -10 Z" fill="${color}" stroke="${dk}" stroke-width="5"/>` +
+      `<ellipse cx="0" cy="-48" rx="110" ry="22" fill="#FFFFFF" opacity="0.25"/><circle cx="0" cy="-46" r="8" fill="${dk}"/>` +
+      `<g fill="${dk}" opacity="0.7" transform="translate(-80 -40) scale(0.6)"><ellipse cx="0" cy="0" rx="14" ry="11"/><circle cx="-14" cy="-16" r="6"/><circle cx="0" cy="-20" r="6"/><circle cx="14" cy="-16" r="6"/></g>` +
+      `<g fill="${dk}" opacity="0.7" transform="translate(80 -40) scale(0.6)"><ellipse cx="0" cy="0" rx="14" ry="11"/><circle cx="-14" cy="-16" r="6"/><circle cx="0" cy="-20" r="6"/><circle cx="14" cy="-16" r="6"/></g></g>`;
+  };
+  // 할머니 쪽지(하트 + 두 이름, 금색 아닌 손글씨 갈색 — 작은 소품). (x,y), rot
+  W.noteCard = (x, y, s = 1, rot = -6, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${(s * W.pop(Math.min(1, k))).toFixed(3)})"><rect x="-130" y="-70" width="260" height="140" rx="10" fill="#FFF8EE" stroke="#D9C8A8" stroke-width="4"/>` +
+    W.text(0, -12, "FOR TOFU", 38, "#8C5A3C", { sw: 0 }) + W.text(0, 34, "& BEAN", 38, "#8C5A3C", { sw: 0 }) + `<path d="M0 -50 c-10 -14 -30 -4 -20 12 l20 16 l20 -16 c10 -16 -10 -26 -20 -12 Z" fill="#E86A5A" transform="translate(150 -40) scale(0.7)"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);
