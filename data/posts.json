@@ -309,7 +309,7 @@
   {
     "id": "20261107-recruiting-is-hard",
     "title": "Recruiting Is Hard",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-07",
     "caption": "I tried destiny, legends, and begging. She wanted one thing: protect her candy.\n운명 연설도, 애원도 실패. 미래의 검성이 건 조건은 \"사탕 지켜 줘.\"\n너라면 이 계약, 받을래?",
     "hashtags": "#동료 #약속",
@@ -317,9 +317,13 @@
       "episodes/20261107-recruiting-is-hard/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfcLGs7mWec/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-07T09:50+09:00",
-    "qa_passed_at": "2026-11-07"
+    "qa_passed_at": "2026-11-07",
+    "media_id": "18181881955435299",
+    "posted_at": "2026-11-07T21:24:15+0900",
+    "memo": "API 게시 2026-11-07 21:24 media_id 18181881955435299",
+    "purged_at": "2026-11-07T21:24:16+0900"
   }
 ]
