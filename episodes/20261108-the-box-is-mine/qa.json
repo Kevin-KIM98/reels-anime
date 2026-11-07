@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.27s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.3 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.02s vs audio 25.02s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 1672"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(1차: 넘어지는 상자가 바닥 아래로 회전, S05 Tofu 왼쪽 끝 잘림, 쪽지 하트가 글자를 가림 → 회전축·위치 수정). 최종 렌더 1차 qa·selfcheck PASS, 격자에서 S04 Tofu(pounce 동작) 얼굴이 오른쪽 15% 안전 영역에 걸려 S04 만 서서 으르렁 자세로 바꿔 재렌더 1회(29.27s) PASS."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴·글자 없음(S07 할머니 소매만 오른쪽 끝). 모든 장면 발 y 1150 이하(상자 위 동물은 y 약 905)라 자막 띠(y 1180~1380)에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 COZY CRITTERS · No.3 띠 자리는 벽지만. 끝 2.4초 TODAY'S LESSON 카드(y 440~650) 자리는 노을 창만, 둘의 머리 y 약 820."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Tofu(흰 털·한쪽 귀 끝 갈색·청록 눈)·Bean(갈색·늘어진 귀·빨간 목줄) 시트와 같음. 할머니는 손(소매)만. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·그림자 샘 없음. 넘어진 상자는 바닥 위로 눕고 날개 회전 정상. 블룸이 얼굴 외곽선을 흐리지 않음."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "노려보기·상자 위로 점프·식빵 점령(MINE 도장)·머리로 밀기·상자째 미끄러짐·날개 물고 당기기·으르렁·상자 넘어짐·방석 굴러 나옴·방석 위 앉기·할머니 손·나란히 잠이 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN 은 의도: Cozy Critters 동물은 말하지 않고 내레이터가 속마음을 읽는다(docs/shorts/README.md)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 새 방석 두 개(폭 약 800px)+쪽지 FOR TOFU & BEAN(높이 합 약 300px), 굴러 나오며 줌, 끝 0.4초 정지. 직전 S05 끝 0.5초 줌인 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "?·GRR 금색, MINE 도장 금색, ...! 흰색(남색 외곽선), 쪽지 FOR TOFU & BEAN 손글씨 갈색, 교훈 카드 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(차지할까·점령·원래 상자지·상자째·으르렁·펄럭·넘어간다·둘에게·포장일 뿐·놓친다). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 단편: 빨간 점(같은 거실 무대지만 사냥)·지름길·잠자는 사부·도토리·목욕(숨바꼭질)·천 계단·소풍. 택배 상자·방석 선물은 처음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: POCKET SHORTS · COZY CRITTERS, No.3 알약, The Box Is Mine 읽힘, 분홍 테두리. 상자 양옆 Tofu·Bean 얼굴을 제목이 가리지 않음."
+    }
+  ]
+}

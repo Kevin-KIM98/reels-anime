@@ -13,7 +13,7 @@ window.seek = (t) => {
   let s = W.defs2() + W.cozyRoom(t, { hour: 0.45, windowX: 90, plantX: 980, rugY: 1300 });
   const fw = Math.sin(t * 9);
   s += W.parcelBox(560, 1160, 1.1, { flaps: 0.35, flap: fw });
-  s += Tofu.svg({ pose: "pounce", p: (t * 1.5) % 1, expression: "angry", x: 560, y: 1160 - 253, scale: 1.6 });
+  s += Tofu.svg({ pose: "stand", p: t, expression: "angry", x: 520, y: 1160 - 253, scale: 1.6 });
   s += Bean.shadow({ x: 860, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "fetch", p: (t * 2) % 1, expression: "angry", x: 860 + fw * 10, y: 1150, scale: 1.6, flip: true });
   s += W.text(820, 700, "GRR", 90, W.P.gold, { sw: 12, opacity: W.seg(t, 0.4, 0.7) });
   s += W.vignette(0.65);
