@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Twist — 넘어진 상자 앞 바닥에 굴러 나온 새 방석 두 개(분홍·하늘, 폭 약 400px)와 쪽지 FOR TOFU & BEAN. 반짝. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.47, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.cozyRoom(tt, { hour: 0.65, windowX: 2000, plantX: 980, rugY: 1300 });
+  s += W.parcelBox(860, 1150, 0.9, { flaps: 1, tilt: 80, label: false });
+  const r = W.easeOut(W.seg(tt, 0, 0.6));
+  s += W.glow(480, 1080, 300, "#FFE9C8", 0.5);
+  s += W.cushion(300 + 120 * (1 - r), 1170, 1.35, "#F4B9B0", tt) + W.cushion(680 + 60 * (1 - r), 1180, 1.35, "#9CC8E8", tt);
+  s += W.noteCard(480, 900, 1.2, -6, W.seg(tt, 0.4, 0.8));
+  s += W.sparks(tt, 480, 1040, 12, 300);
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, 0, 0.7));
+  W.stage(W.bloom(W.camera(s, 1.1 - 0.06 * z, 500, 1020), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

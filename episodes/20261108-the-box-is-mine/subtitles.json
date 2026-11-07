@@ -1,0 +1,138 @@
+{
+  "total": 28.87,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.02,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.39
+    },
+    {
+      "id": "S02",
+      "start": 3.39,
+      "end": 7.55
+    },
+    {
+      "id": "S03",
+      "start": 7.55,
+      "end": 11.09
+    },
+    {
+      "id": "S04",
+      "start": 11.09,
+      "end": 14.75
+    },
+    {
+      "id": "S05",
+      "start": 14.75,
+      "end": 18.17
+    },
+    {
+      "id": "S06",
+      "start": 18.17,
+      "end": 21.64
+    },
+    {
+      "id": "S07",
+      "start": 21.64,
+      "end": 24.88
+    },
+    {
+      "id": "S08",
+      "start": 24.88,
+      "end": 28.87
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.24,
+      "en": "A big box arrives. Who gets to claim it?",
+      "ko": [
+        "커다란 택배 상자.",
+        "누가 차지할까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.39,
+      "end": 7.1,
+      "en": "Tofu claims it first. Cats and boxes, obviously.",
+      "ko": [
+        "Tofu가 먼저 점령.",
+        "고양이는 원래 상자지."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.55,
+      "end": 10.94,
+      "en": "Bean pushes back. The box slides across the floor.",
+      "ko": [
+        "Bean의 반격.",
+        "상자째 쭉 미끄러진다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.09,
+      "end": 14.4,
+      "en": "Pull, push, growl. Cardboard flaps go flying.",
+      "ko": [
+        "당기고 밀고 으르렁.",
+        "상자 날개가 펄럭."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.75,
+      "end": 17.52,
+      "en": "Then the box tips over. Something rolls out.",
+      "ko": [
+        "그때 상자가 넘어간다.",
+        "뭔가 굴러 나온다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.17,
+      "end": 21.09,
+      "en": "Two brand new cushions. One for each of them.",
+      "ko": [
+        "새 방석 두 개.",
+        "하나씩, 둘에게."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.64,
+      "end": 24.73,
+      "en": "A gift from Grandma. The box was just wrapping.",
+      "ko": [
+        "할머니의 선물이었다.",
+        "상자는 포장일 뿐."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.88,
+      "end": 27.87,
+      "en": "Lesson: fight over the box, and you miss the gift.",
+      "ko": [
+        "교훈: 상자로 싸우면",
+        "선물을 놓친다."
+      ]
+    }
+  ]
+}
