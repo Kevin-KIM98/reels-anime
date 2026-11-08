@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "assets/fonts/Pretendard-Bold.otf"
+BG_RE = re.compile(r"W\.defs2\(\)\s*\+?\s*;?\s*(?:s \+= )?W\.([a-zA-Z0-9]+)\(")   # 장면 첫 배경 함수(지침 4)
 SCALE_RE = re.compile(r"scale:\s*([0-9.]+)")
 LIP_RE = re.compile(r"mouth:\s*W\.lip")
 SVG_RE = re.compile(r"\.svg\(\{")
@@ -125,9 +126,11 @@ def main(ep):
     scenes = subs["scenes"]
     ids = [s["id"] for s in scenes]
     twist = next((scenes[ids.index(s) + 1] for s in ids[:-1] if holds.get(s, 0) >= 0.5), None)   # 반전 직전 정지는 0.5초 이상(짧은 쉼표용 HOLD 와 구별)
-    scales, mute, nobloom = set(), [], []
+    scales, mute, nobloom, bgs = set(), [], [], []
     for sc in scenes:
         src = (ep / "scenes" / f"{sc['id']}.html").read_text(encoding="utf-8")
+        m = BG_RE.search(src)
+        bgs.append(m.group(1) if m else "?")
         scales |= {float(x) for x in SCALE_RE.findall(src)}
         if "W.bloom(" not in src:
             nobloom.append(sc["id"])
@@ -142,6 +145,11 @@ def main(ep):
     if len(scales) > 3: warn.append(f"scale {len(scales)}종 {sorted(scales)} (지침 4: 1.2/1.6/2.4)")
     if mute: warn.append(f"립싱크 없는 말하는 장면 {mute}")
     if body and not any("?" in ln for ln in body): warn.append("캡션에 질문 없음 (CLAUDE.md 6번 캡션 형식)")
+    run, runs = 1, []
+    for i in range(1, len(bgs)):
+        run = run + 1 if bgs[i] == bgs[i - 1] and bgs[i] != "?" else 1
+        if run == 3: runs.append(f"{ids[i - 2]}~ {bgs[i]}")
+    if runs and eid[:8] >= "20261109": warn.append(f"같은 배경 함수 3장면 이상 연속 {runs} (지침 4)")   # 2026-11-08 주간 리포트(2026-45)
     if nobloom and eid[:8] >= "20261107": warn.append(f"후광 블룸 없는 장면 {nobloom} (지침 9: W.stage(W.bloom(...)))")   # 2026-11-07 이전 편은 블룸 없이 승인됨
 
     # ---- 육안 점검용 격자 ----
