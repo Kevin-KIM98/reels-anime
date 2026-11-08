@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S08 | Lesson — 노을 지는 소나무 아래(pineNook hour 0.75). 차를 마시는 사부 Gu(1.2), 공손히 인사하는 Yun(1.2), 멀리 산길로 걸어가는 검객(작게). 끝 2.4초 교훈 카드 자리(y 420~700)는 소나무 가지·하늘만 — 둘의 머리 y 약 690 아래.
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.75, matX: 640, id: "pn8" });
+  s += W.wanderer(W.lerp(900, 1010, W.seg(t, 0, 3.6)), 1090, 0.55, { pose: "walk", p: (t * 1.1) % 1, t });
+  s += Gu.shadow({ x: 640, y: 1150, scale: 1.2 }) + Gu.svg({ pose: "sip", p: (t * 0.4) % 1, expression: "smile", x: 640, y: 1150, scale: 1.2 });
+  s += Yun.shadow({ x: 360, y: 1150, scale: 1.2 }) + Yun.svg({ pose: "salute", p: Math.min(1, t / 0.8), expression: "happy", sword: false, mouth: W.lip(null), x: 360, y: 1150, scale: 1.2 });
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1523,3 +1523,46 @@
   W.noteCard = (x, y, s = 1, rot = -6, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${(s * W.pop(Math.min(1, k))).toFixed(3)})"><rect x="-130" y="-70" width="260" height="140" rx="10" fill="#FFF8EE" stroke="#D9C8A8" stroke-width="4"/>` +
     W.text(0, -12, "FOR TOFU", 38, "#8C5A3C", { sw: 0 }) + W.text(0, 34, "& BEAN", 38, "#8C5A3C", { sw: 0 }) + `<path d="M0 -50 c-10 -14 -30 -4 -20 12 l20 16 l20 -16 c10 -16 -10 -26 -20 -12 Z" fill="#E86A5A" transform="translate(150 -40) scale(0.7)"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Wuxia Tales No.3 The Sword That Bowed (2026-11-09): 떠돌이 검객 실루엣(엑스트라, 시트 불필요)·휘는 검. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", sil: "#2A2638", silRim: "#4A4458", straw: "#C9A15A", strawDk: "#9A7838", red: "#C9583A", steel: "#DDE3F2", steelDk: "#8A93AA", hilt: "#5A3E2E" };
+  // 휘는 검: (x,y)=손잡이 끝(손), rot=검 방향(도, 0=오른쪽), bend 0(곧음)~1(국수처럼 아래로 축 늘어짐), len=날 길이
+  W.droopSword = (x, y, s = 1, rot = 0, bend = 0, len = 300) => {
+    const b = Math.max(0, Math.min(1, bend));
+    const ex = len * (1 - 0.55 * b), ey = len * 0.9 * b, cx = len * 0.55, cy = len * 0.05 * b - 10 * b;
+    const w0 = 13, w1 = 4;
+    // 날: 가운데 곡선 양쪽으로 두께
+    const blade = `M28 ${-w0} Q${cx} ${cy - w0} ${ex} ${ey - w1} L${ex + 18 * (1 - b) + 4 * b} ${ey + 6 * b} L${ex} ${ey + w1} Q${cx} ${cy + w0} 28 ${w0} Z`;
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">` +
+      `<path d="${blade}" fill="${C.steel}" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/>` +
+      `<path d="M34 -3 Q${cx} ${cy - 4} ${ex - 6} ${ey - 1}" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>` +
+      `<rect x="18" y="-26" width="14" height="52" rx="5" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/>` +
+      `<rect x="-56" y="-9" width="76" height="18" rx="8" fill="${C.hilt}" stroke="${C.line}" stroke-width="4"/>` +
+      `<path d="M-50 -9 l8 18 M-36 -9 l8 18 M-22 -9 l8 18 M-8 -9 l8 18" stroke="#3A281E" stroke-width="3"/>` +
+      `<circle cx="-62" cy="0" r="10" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/><path d="M-70 4 q-14 20 -6 44" stroke="${C.red}" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+  };
+  // 떠돌이 검객 실루엣: 삿갓(얼굴 가림) + 긴 도포 + 주홍 목도리. pose: stand | draw(팔을 앞으로, 검 뽑음) | bow(허리 숙여 인사) | walk
+  // o: p(0~1), flip, sword: "sheath" | "drawn", bend(0~1), t
+  W.wanderer = (x, y, s = 1, o = {}) => {
+    const pose = o.pose || "stand", p = o.p || 0, fl = o.flip ? -1 : 1, t = o.t || 0;
+    const sw = Math.sin(Math.PI * 2 * p);
+    let lean = 0, armR = 20, ll = 0, rl = 0;
+    if (pose === "draw") armR = 20 - 160 * Math.min(1, p * 1.2);   // 팔을 앞-위로 들어 검 끝이 하늘을 향함
+    if (pose === "bow") lean = 35 * Math.sin(Math.PI * 0.5 * Math.min(1, p));
+    if (pose === "walk") { ll = 18 * sw; rl = -18 * sw; }
+    const leg = (dx, a) => `<g transform="translate(${dx} -120) rotate(${a})"><rect x="-18" y="0" width="36" height="122" rx="14" fill="${C.sil}" stroke="${C.silRim}" stroke-width="4"/></g>`;
+    const coat = `<path d="M-70 -300 Q-96 -170 -86 -96 L86 -96 Q96 -170 70 -300 Q0 -326 -70 -300 Z" fill="${C.sil}" stroke="${C.silRim}" stroke-width="5"/>` +
+      `<path d="M-20 -300 L0 -200 L20 -300" fill="none" stroke="${C.silRim}" stroke-width="4"/><rect x="-74" y="-170" width="148" height="16" fill="#3E3850"/>`;
+    const scarf = `<path d="M-48 -316 Q0 -296 48 -316 L44 -296 Q0 -280 -44 -296 Z" fill="${C.red}" stroke="${C.line}" stroke-width="3"/><path d="M36 -302 q34 ${8 + Math.sin(t * 3) * 6} 58 ${30 + Math.sin(t * 3 + 1) * 8}" stroke="${C.red}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+    const head = `<circle cx="0" cy="-346" r="40" fill="${C.sil}" stroke="${C.silRim}" stroke-width="4"/>`;
+    const hat = `<path d="M-120 -350 Q0 -460 120 -350 Q0 -334 -120 -350 Z" fill="${C.straw}" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/>` +
+      `<path d="M-80 -364 Q0 -420 80 -364 M-40 -352 L-14 -430 M40 -352 L14 -430" stroke="${C.strawDk}" stroke-width="3" fill="none"/><circle cx="0" cy="-436" r="7" fill="${C.strawDk}"/>`;
+    const sheath = o.sword === "drawn" ? `<rect x="-96" y="-190" width="16" height="150" rx="6" fill="#3A2E28" stroke="${C.line}" stroke-width="3" transform="rotate(20 -88 -190)"/>`
+      : `<g transform="rotate(20 -88 -190)"><rect x="-96" y="-200" width="16" height="190" rx="6" fill="#3A2E28" stroke="${C.line}" stroke-width="3"/><rect x="-99" y="-250" width="22" height="54" rx="6" fill="${C.hilt}" stroke="${C.line}" stroke-width="3"/></g>`;
+    const armL = `<g transform="translate(-62 -284) rotate(14)"><rect x="-16" y="0" width="32" height="120" rx="14" fill="${C.sil}" stroke="${C.silRim}" stroke-width="4"/></g>`;
+    const armRg = `<g transform="translate(62 -284) rotate(${armR})"><rect x="-16" y="0" width="32" height="124" rx="14" fill="${C.sil}" stroke="${C.silRim}" stroke-width="4"/>` +
+      (o.sword === "drawn" ? W.droopSword(0, 118, 0.9, 90, o.bend || 0, 300) : "") + `</g>`;
+    const body = sheath + leg(-28, ll) + leg(28, rl) + armL + coat + scarf + head + hat + armRg;
+    return `<g transform="translate(${x} ${y}) scale(${fl * s} ${s})"><g transform="rotate(${-lean} 0 -110)">${body}</g></g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S07 | Flick — 회상: 아침 찻집(teahouse) + 빛바랜 갈색 막. 걸상에 기대 둔 검을 사부 Gu(1.6)가 찻잔으로 '톡' — TING! 검이 살짝 휜다. 검객은 화면 밖(검만 걸상에 기대 둠).
+window.seek = (t) => {
+  let s = W.defs2() + W.teahouse(t, { hour: 0.05, id: "h7" });
+  const tap = 1.2, bend = 0.12 * W.easeOut(W.seg(t, tap, tap + 0.3));
+  s += W.droopSword(470, 1010, 1.2, -6, bend, 300);
+  const cupX = W.lerp(560, 640, W.seg(t, tap - 0.4, tap)) - (t > tap ? 30 * W.seg(t, tap, tap + 0.3) : 0);
+  s += Gu.shadow({ x: 330, y: 1150, scale: 1.6 }) + Gu.svg({ pose: "sip", p: t < tap ? 0.2 : 0.6, expression: t < tap ? "doze" : "smile", x: 330, y: 1150, scale: 1.6 });
+  s += W.teaCup(cupX, 960, 1.1, t);
+  if (t > tap) s += W.burst(650, 990, 40, W.P.gold, 1 - W.seg(t, tap, tap + 0.6), 8, 0) + W.text(700, 870, "TING!", 80, W.P.gold, { sw: 12, opacity: W.seg(t, tap, tap + 0.15) });
+  s += `<rect width="1080" height="1920" fill="#B88A50" opacity="0.28"/>`;
+  s += W.text(60, 430, "THIS MORNING", 60, W.P.white, { sw: 10, anchor: "start", opacity: W.seg(t, 0.1, 0.4) });
+  s += W.vignette(0.85);
+  W.stage(W.bloom(W.camera(s, 1.04, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

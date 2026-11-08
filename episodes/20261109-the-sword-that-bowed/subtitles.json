@@ -1,0 +1,138 @@
+{
+  "total": 30.07,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.72,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.76
+    },
+    {
+      "id": "S02",
+      "start": 3.76,
+      "end": 7.79
+    },
+    {
+      "id": "S03",
+      "start": 7.79,
+      "end": 11.43
+    },
+    {
+      "id": "S04",
+      "start": 11.43,
+      "end": 14.86
+    },
+    {
+      "id": "S05",
+      "start": 14.86,
+      "end": 19.01
+    },
+    {
+      "id": "S06",
+      "start": 19.01,
+      "end": 22.67
+    },
+    {
+      "id": "S07",
+      "start": 22.67,
+      "end": 26.41
+    },
+    {
+      "id": "S08",
+      "start": 26.41,
+      "end": 30.07
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.61,
+      "en": "A stranger at the gate wants a duel. Who answers?",
+      "ko": [
+        "문 앞에 떠돌이 검객.",
+        "결투래. 누가 나가지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.76,
+      "end": 7.34,
+      "en": "Master Gu is napping, as usual. So Yun steps up.",
+      "ko": [
+        "사부 Gu는 늘 그렇듯 낮잠.",
+        "그래서 Yun이 나선다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.79,
+      "end": 11.08,
+      "en": "Try one: her scariest battle cry. He doesn't blink.",
+      "ko": [
+        "작전 1: 제일 무서운 기합.",
+        "꿈쩍도 안 한다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.43,
+      "end": 14.51,
+      "en": "Try two: a fancy spin. She drops her sword.",
+      "ko": [
+        "작전 2: 화려한 돌려 베기.",
+        "목검을 떨어뜨린다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.86,
+      "end": 18.36,
+      "en": "Then he slowly draws his blade. Yun shuts her eyes.",
+      "ko": [
+        "검객이 천천히 칼을 뽑는다.",
+        "Yun은 눈을 질끈."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.01,
+      "end": 22.12,
+      "en": "His sword bows first. Bent like a wet noodle.",
+      "ko": [
+        "검이 먼저 고개를 숙인다.",
+        "젖은 국수처럼."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.67,
+      "end": 25.96,
+      "en": "This morning, Master flicked it once. With a teacup.",
+      "ko": [
+        "오늘 아침, 사부가",
+        "찻잔으로 한 번 튕겼다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.41,
+      "end": 29.07,
+      "en": "Lesson: true strength doesn't need to show off.",
+      "ko": [
+        "교훈: 진짜 강함은",
+        "뽐낼 필요가 없다."
+      ]
+    }
+  ]
+}
