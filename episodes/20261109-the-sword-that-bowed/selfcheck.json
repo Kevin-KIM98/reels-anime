@@ -1,0 +1,133 @@
+{
+  "episode": "20261109-the-sword-that-bowed",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#무협', '#동양판타지', '#wuxia', '#결투', '#고수']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"wuxia-tales\", \"number\": 3, \"title\": \"The Sword That Bowed\", \"lesson\": \"True strength doesn't need to show off.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#결투', '#고수']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: \"True strength doesn't need to show off.\""
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S07']"
+  ],
+  "metrics": {
+    "seconds": 30.47,
+    "words": 74,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 63
+    },
+    "scales": [
+      1.2,
+      1.6
+    ]
+  },
+  "grid": "episodes/20261109-the-sword-that-bowed/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.88
+    ],
+    [
+      "S02 mid",
+      5.78
+    ],
+    [
+      "S03 mid",
+      9.61
+    ],
+    [
+      "S04 mid",
+      13.14
+    ],
+    [
+      "S05 mid",
+      16.94
+    ],
+    [
+      "S06 mid",
+      20.84
+    ],
+    [
+      "S07 mid",
+      24.54
+    ],
+    [
+      "S08 mid",
+      28.24
+    ],
+    [
+      "before twist",
+      18.76
+    ],
+    [
+      "after twist",
+      19.36
+    ],
+    [
+      "last 0.5s",
+      29.97
+    ]
+  ]
+}

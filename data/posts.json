@@ -365,5 +365,21 @@
     "posted_at": "2026-11-08T21:22:30+0900",
     "memo": "API 게시 2026-11-08 21:22 media_id 18201807697384844 / 2026-11-08 21:32 중복 게시 1건 https://www.instagram.com/reel/Dfew1-fnBt1/ (늦은 예약 실행 #75 와 보조 점검 실행 #76 이 3초 차로 겹침, #76 이 옛 커밋 기준으로 다시 게시 후 기록 실패). 대장 url 은 첫 게시. 중복본 삭제는 영주 결정",
     "purged_at": "2026-11-08T21:22:31+0900"
+  },
+  {
+    "id": "20261109-the-sword-that-bowed",
+    "title": "The Sword That Bowed",
+    "status": "승인",
+    "created_at": "2026-11-09",
+    "caption": "A wandering swordsman challenged Yun. His sword bowed first. Guess who did it.\n떠돌이 검객의 결투 신청, 먼저 고개를 숙인 건 그의 검이었다.\n진짜 고수는 티를 안 낸다, 너는 그런 사람 본 적 있어?",
+    "hashtags": "#결투 #고수",
+    "files": [
+      "episodes/20261109-the-sword-that-bowed/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-09T08:32+09:00",
+    "qa_passed_at": "2026-11-09"
   }
 ]

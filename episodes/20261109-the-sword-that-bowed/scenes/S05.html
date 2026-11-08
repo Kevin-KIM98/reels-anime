@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S05 | Draw — 해 질 녘 도관 문(templeGate hour 0.6, S01 과 시간·구도 다름). 검객(1.6)이 천천히 검을 뽑아 앞으로, Yun(1.6)은 막기 자세로 눈 질끈. 끝 0.5초 검 쪽 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.15, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.templeGate(tt, { hour: 0.6 });
+  const k = W.easeInOut(W.seg(tt, 0.3, 2.2));
+  s += W.wanderer(760, 1150, 1.6, { pose: "draw", p: k, sword: k > 0.15 ? "drawn" : "sheath", bend: 0, flip: true, t: tt });
+  if (k > 0.9) s += W.glow(560, 460, 90, "#FFFFFF", 0.5 * W.seg(tt, 2.0, 2.4)) + W.burst(470, 420, 34, "#FFFFFF", W.seg(tt, 2.1, 2.4), 4, 0);
+  s += Yun.shadow({ x: 250, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "guard", p: 0.5, expression: tt < 2.3 ? "surprised" : "cry", sword: false, mouth: W.lip(null), x: 250, y: 1150, scale: 1.6 });
+  s += W.vignette(0.7);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.25 * z, 600, 700), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

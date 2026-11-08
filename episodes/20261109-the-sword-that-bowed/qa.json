@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.47s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.4 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.72s vs audio 25.72s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "61 samples, min variance 854"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(S05 뽑은 검이 Yun 뒤로 숨어 안 보임 → 검객 팔을 앞-위로 들게 W.wanderer draw 수정, S07 검객이 걸상 위 검을 가림 → 검객 뺌). 최종 렌더 1회 qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음. 위 8%에 얼굴 없음. 오른쪽 15%에는 검객 실루엣(얼굴 없음, 삿갓)·찻집 TEA 간판(배경)만. 모든 장면 발 y 1150 이하라 자막 띠에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 WUXIA TALES · No.3 띠 자리는 노을 하늘만(Yun 머리 y 약 490). 끝 2.4초 TODAY'S LESSON 카드(y 약 440~650) 자리는 소나무 가지·하늘만, Gu·Yun(1.2) 머리 y 약 700 아래."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Yun(옥색 무복·주홍 허리띠·높이 묶은 머리)·사부 Gu(회색 도포·상투·호리병·감은 눈) 시트와 같음. 떠돌이 검객은 엑스트라 실루엣(삿갓으로 얼굴 가림, 시트 불필요 — 시리즈 문서 '무림인 실루엣')."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·그림자 샘 없음. 휘는 검(droopSword)은 날 두께가 끝으로 갈수록 가늘어지고 끝이 부드럽게 접힘, 손잡이·코등이 정상."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "걸어 들어와 놀라기·조는 사부·점프 기합 HYAAA!·꿈쩍 않는 검객 ...·돌려 베기→목검 날아가 CLONK·검을 천천히 뽑음→눈 질끈 울상·검이 축 늘어짐 BOING~·찻잔으로 톡 TING!·인사하는 Yun·차 마시는 사부·떠나는 검객이 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN S07 은 의도: 회상 장면의 사부 Gu 는 차를 마시는 중이고 VO 는 내레이터(그 장면에 말하는 인물 없음). Yun 이 나오는 장면은 mouth: W.lip."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S06 휜 검: scale 2.2, 휘기 전 폭 약 700px, 휜 뒤 높이 약 590px(화면 31%), 끝 0.4초 정지. 직전 S05 끝 0.5초 검 쪽 줌인(1.25) 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "DUEL!·HYAAA!·BOING~·TING! 금색, ...·CLONK·THIS MORNING 흰색(남색 외곽선), 교훈 카드 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말, 맞춤법 확인(결투래·늘 그렇듯·기합·꿈쩍도·돌려 베기·떨어뜨린다·질끈·고개를 숙인다·튕겼다·뽐낼). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 단편: 잠자는 사부(산적)·천 계단(심부름)·숲 지름길·빨간 점·도토리·목욕·소풍·택배 상자. 결투·휘는 검은 처음. 도관 문·마당·소나무는 Wuxia No.1 배경을 다른 시간·구도로 다시 씀."
+    },
+    {
+      "check": "bg_rule_4",
+      "pass": true,
+      "detail": "지침 4(2026-11-09 개정) 첫 적용: 같은 배경 3장면 연속 없음. 마당 연속 2장면(S03·S04)은 hour 0.15→0.5 + 카메라 줌 1.35 로 2가지 바꿈. selfcheck 배경 연속 WARN 없음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: POCKET SHORTS · WUXIA TALES, No.3 알약, The Sword That Bowed 읽힘, 주홍 테두리. 제목이 Yun 머리카락 윗부분에만 걸리고 얼굴(눈·입)은 가리지 않음, 검객 삿갓 보임."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S01 | Hook — 아침 도관 문(templeGate). 문 아래 삿갓 검객(1.2)이 버티고, 앞쪽 Yun(1.6)이 돌아보며 놀람. 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.templeGate(t, { hour: 0.1 });
+  s += W.wanderer(590, 1080, 1.2, { pose: "stand", t });
+  if (t > 1.6) s += W.text(700, 520, "DUEL!", 84, W.P.gold, { sw: 12, opacity: W.seg(t, 1.6, 1.9) });
+  s += Yun.shadow({ x: 260, y: 1150, scale: 1.6 }) + Yun.svg({ pose: t < 1.4 ? "walk" : "look", p: (t * 1.2) % 1, expression: t < 1.4 ? "happy" : "surprised", sword: true, mouth: W.lip(null), x: W.lerp(140, 260, W.easeOut(W.seg(t, 0, 1.4))), y: 1150, scale: 1.6 });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.seg(t, 0, 3.7), 560, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

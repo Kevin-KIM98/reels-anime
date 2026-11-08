@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S04 | Spin — 같은 마당이지만 늦은 오후 빛(hour 0.5) + 카메라 줌 1.35 로 Yun 쪽(지침 4 개정: 연속 2장면이면 2가지 이상 바꿈). 돌려 베기 → 목검이 손에서 빠져 날아가 바닥에 쿵.
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 0.5, id: "cy4" });
+  s += W.wanderer(860, 1150, 1.6, { pose: "stand", flip: true, t });
+  const drop = 1.5, spin = W.seg(t, 0.2, drop);
+  s += Yun.shadow({ x: 420, y: 1150, scale: 1.6 }) + Yun.svg({ pose: t < drop ? "slash" : "stand", p: t < drop ? (spin * 3) % 1 : 0, expression: t < drop ? "determined" : "embarrassed", sword: t < drop, mouth: W.lip(null), x: 420, y: 1150, scale: 1.6, flip: t < drop && Math.floor(spin * 6) % 2 === 1 });
+  if (t < drop && t > 0.3) s += `<path d="M260 760 A170 60 0 1 0 580 760" fill="none" stroke="#FFF3DC" stroke-width="8" stroke-dasharray="20 14" opacity="0.7"/>`;
+  if (t >= drop) {
+    const u = W.seg(t, drop, drop + 0.6), x = W.lerp(520, 690, u), y = W.lerp(700, 1140, u) - Math.sin(Math.PI * u) * 180, r = 720 * u;
+    s += `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-120" y="-10" width="240" height="20" rx="8" fill="#B8864E" stroke="#22223B" stroke-width="5"/><rect x="-150" y="-14" width="40" height="28" rx="6" fill="#6A4A30" stroke="#22223B" stroke-width="4"/></g>`;
+    if (u >= 1) s += W.text(700, 1000, "CLONK", 70, W.P.white, { sw: 10, opacity: W.seg(t, drop + 0.6, drop + 0.8) });
+  }
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.35, 520, 920), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

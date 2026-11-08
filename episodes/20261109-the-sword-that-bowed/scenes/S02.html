@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S02 | Nap — 소나무 아래(pineNook 오전). 방석 위 꾸벅 조는 사부 Gu(1.6) Zzz, 왼쪽에서 목검 들고 씩씩하게 나서는 Yun(1.6).
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.2, matX: 680, id: "pn2" });
+  s += Gu.shadow({ x: 680, y: 1150, scale: 1.6 }) + Gu.svg({ pose: "doze", p: (t * 0.5) % 1, expression: "doze", x: 680, y: 1150, scale: 1.6 });
+  s += W.zzz(t, 800, 640, 60);
+  const k = W.easeOut(W.seg(t, 1.6, 3.2));
+  s += Yun.shadow({ x: W.lerp(250, 330, k), y: 1150, scale: 1.6 }) + Yun.svg({ pose: t < 1.6 ? "look" : "walk", p: (t * 1.3) % 1, expression: t < 1.6 ? "embarrassed" : "determined", sword: true, mouth: W.lip(null), x: W.lerp(250, 330, k), y: 1150, scale: 1.6 });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
