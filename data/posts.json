@@ -345,7 +345,7 @@
   {
     "id": "20261108-a-slime-named-mochi",
     "title": "A Slime Named Mochi",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-08",
     "caption": "I'm a grand mage who beat the Demon King. Today, a slime beat me.\n마왕을 쓰러뜨린 대마법사, 오늘은 슬라임에게 졌다. 그리고 모자를 뺏겼다.\n너라면 이 슬라임 이름 뭐라고 지을래?",
     "hashtags": "#슬라임 #펫",
@@ -353,6 +353,9 @@
       "episodes/20261108-a-slime-named-mochi/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-08T09:51+09:00",
+    "qa_passed_at": "2026-11-08"
   }
 ]
