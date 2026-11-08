@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S02 | Fireball — 오전 클로버 들판(meadow, 참나무). Adam(1.6) 시전: 바닥·지팡이 마법진이 커지다가 지팡이 끝(약 x 610, y 670)에서 퐁 — 연기 한 줌 + "puff". 오른쪽 슬라임(1.6) 멀뚱.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.15, oak: 900, oakS: 0.55, id: "m2" });
+  const k = W.seg(t, 0, 1.4), pf = W.seg(t, 1.5, 2.9);
+  s += W.magicCircle(380, 1150, 300, t * 40, W.easeOut(W.seg(t, 0.1, 0.7)) * (1 - pf), 0.28);
+  s += Adam.shadow({ x: 380, y: 1150, scale: 1.6 }) + Adam.svg({ expression: t < 1.5 ? "determined" : "surprised", pose: "cast", p: Math.min(k, 0.9), wand: true, mouth: W.lip(null), x: 380, y: 1150, scale: 1.6 });
+  if (t < 1.5) s += W.glow(610, 670, 120 * W.seg(t, 0.3, 1.4), W.P.gold, 0.8) + W.magicCircle(610, 670, 40 + 90 * W.easeOut(W.seg(t, 0.3, 1.4)), -t * 80, W.seg(t, 0.3, 0.6), 1, W.P.white);
+  s += W.puff(650, 650, pf, 1.8) + W.puff(610, 690, W.seg(t, 1.7, 3.0), 1.1);
+  if (t > 1.6) s += W.text(700, 520, "puff", 80, W.P.white, { sw: 10, opacity: W.seg(t, 1.6, 1.9) });
+  s += Mochi.shadow({ x: 840, y: 1160, scale: 1.6 }) + Mochi.svg({ pose: "idle", p: t, expression: t < 1.5 ? "surprised" : "happy", x: 840, y: 1160, scale: 1.6, flip: true });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.04 - 0.04 * W.easeOut(k), 540, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

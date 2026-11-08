@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S06 | Name — 노을 강가(riverBank, 다리). 집으로 걷는 Adam(1.6, 모자 위 Mochi) 과 옆에서 손 흔드는 Lina(1.6). "MOCHI!" 금색 글자가 Lina 옆에 뜬다.
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 1.0, willowX: 960, willowS: 0.8, bridgeX: 300, id: "r6" });
+  const A = { x: W.lerp(330, 400, W.seg(t, 0, 3.5)), y: 1150, scale: 1.6 };
+  s += Lina.shadow({ x: 780, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "happy", pose: t < 1.6 ? "wave" : "stand", p: (t * 1.4) % 1, x: 780, y: 1150, scale: 1.6, flip: true });
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: t < 1.9 ? "embarrassed" : "happy", pose: "walk", p: (t * 1.0) % 1, wand: true, mouth: W.lip(null) }, A));
+  s += Mochi.onHat(A, { pose: "idle", p: t, expression: "happy" });
+  if (t > 0.5) s += W.textGlow(760, 470, "MOCHI!", 100, W.P.gold, { opacity: W.seg(t, 0.5, 0.8) });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
