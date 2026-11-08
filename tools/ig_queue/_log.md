@@ -27,3 +27,5 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-07 05:35 · 20261105-stars-i-couldnt-save · https://www.instagram.com/reel/Dfaei5jlXX9/
 - 2026-11-07 13:21 · 20261106-one-thousand-steps · https://www.instagram.com/reel/DfbT5Xwk2N1/
 - 2026-11-07 21:24 · 20261107-recruiting-is-hard · https://www.instagram.com/reel/DfcLGs7mWec/
+{"id": "17841462769338394", "media_count": 15, "username": "pocket.fantasy"}
+24h 쿼터: [{"quota_usage": 2, "config": {"quota_total": 100, "quota_duration": 86400}}]
