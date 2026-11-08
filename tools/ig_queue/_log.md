@@ -29,3 +29,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-07 21:24 · 20261107-recruiting-is-hard · https://www.instagram.com/reel/DfcLGs7mWec/
 {"id": "17841462769338394", "media_count": 15, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 2, "config": {"quota_total": 100, "quota_duration": 86400}}]
+- 2026-11-08 13:21 · 20261107-moss-is-late-again · https://www.instagram.com/reel/Dfd4oySnOOz/
