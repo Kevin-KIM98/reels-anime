@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S08 | Wall — 밤 방(room2, 5~9화와 같은 방). 벽 날짜 1화 양식 고정(지침 8): "3,641 DAYS" 갈색 한 글자씩 + 오른쪽 눈금 4묶음. Adam(1.6) 눈금 긋기, 막대사탕 옆에서 통통 뛰는 Mochi(1.2, 날짜 글자와 겹치지 않게 바닥). 선반 위 막대사탕(9화). 끝 1초 y 340 위 비움(예고 띠).
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2();
+  s += W.room2(t, { windowX: 2000, shelfX: 80, lanternX: 940 });
+  const full = "3,641 DAYS";
+  const n = Math.round(full.length * W.seg(t, 0.3, Math.max(0.8, d - 0.8)));
+  s += W.text(540, 390, full.slice(0, n), 116, "#5A3D2B", { stroke: "#E3C9A8", sw: 6 });
+  for (let g = 0; g < 4; g++) {
+    const gx = 600 + g * 80, on = W.seg(t, 0.6 + g * 0.5, 0.8 + g * 0.5);
+    if (on <= 0) continue;
+    let dd = "";
+    for (let i = 0; i < 4; i++) dd += `M${gx + i * 14} 860 v80 `;
+    dd += `M${gx - 8} 930 L${gx + 52} 870`;
+    s += `<path d="${dd}" stroke="#5A3D2B" stroke-width="8" stroke-linecap="round" opacity="${on}"/>`;
+  }
+  s += W.lollipop(800, 1080, 1.1, 0) + `<rect x="770" y="1150" width="60" height="20" rx="6" fill="#8C6A50" stroke="#22223B" stroke-width="5"/>`;
+  const A = { x: 300, y: 1160, scale: 1.6 };
+  s += Adam.shadow(A);
+  s += Adam.svg(Object.assign({ expression: t < 2.4 ? "determined" : "happy", pose: t < 2.4 ? "carve" : "stand", p: (t / 1.2) % 1, wand: true, mouth: W.lip(null) }, A));
+  s += Mochi.shadow({ x: 500, y: 1165, scale: 1.2 }) + Mochi.svg({ pose: t < 2.4 ? "idle" : "bounce", p: t < 2.4 ? t : ((t - 2.4) * 0.8) % 1, expression: "happy", x: 500, y: 1165, scale: 1.2, flip: true });
+  s += W.vignette(0.8);
+  W.stage(W.bloom(s, 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

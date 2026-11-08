@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.64s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.1 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 27.19s vs audio 27.19s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 1308"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 3회(S01 Adam·Lina 겹침, S04 Lina 막대기가 Adam 모자에 겹치고 HA! 오른쪽 잘림, S08 모자 위 Mochi 가 벽 날짜·눈금과 겹침 → 위치 수정). 최종 렌더 1회 qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음. S01 처음 0.2초 Lina 가 왼쪽에서 걸어 들어오는 중이라 일부만 보임(의도, 1초부터 얼굴 전부). S03 클로즈업(2.4) 모자 끝만 위 8%에 닿고 얼굴은 안. 오른쪽 15%에 얼굴 없음(S04 줌 끝 HA! 글자 일부만)."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 SEASON 1 · EP.10 띠 자리는 나뭇잎·하늘만. 끝 1초 NEXT · EP.11 띠는 3,641 DAYS 위 벽(1화 양식 글자 위치 y 390 그대로, 9화와 같은 배치)."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Adam(보라 로브·별 모자)·Lina(주황 머리·코랄)·Mochi(민트 블롭·물방울 꼬리) 시트와 같음. 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·네모난 끝·그림자 샘 없음. S03 flat Mochi 가 얼굴을 덮는 것은 의도(철썩). 블룸이 얼굴 외곽선을 흐리지 않음."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "걸어 들어오기·통통 뛰는 슬라임·시전(마법진)→연기 퐁·튀어 올라 얼굴에 철썩+화면 흔들림·주저앉아 울기·웃으며 뛰는 Lina·모자 위로 점프·꼼지락(shake)·자리 잡기·이름 MOCHI!·지붕 위 잠·눈금 긋기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN 없음(Adam 내레이션 장면 mouth: W.lip)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S05 모자 위 Mochi scale 2.6(높이 약 290px)+줌 1.15 → 화면에서 약 330px, 끝 0.4초 정지. 직전 S04 끝 0.5초 모자·슬라임 줌인 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "?·! 금색, puff 흰색, BOING! 금색, HA! 흰색, ...! 흰색, MOCHI! 금색 발광, 3,641 DAYS 1화 양식 갈색(지침 8 예외) 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말 통일, 맞춤법 확인(슬라임쯤이야·화염구·한 줌·정통으로·웃음보가 터졌다·위로 쏙·내려올 생각·같이 살자·싸웠다·말랑). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 연재: 장터 마법 쇼·별·검성 울보·사탕 계약. 첫 몬스터 사냥·슬라임 펫은 처음. 숲 가장자리·클로버 들판은 단편(Tiny Fables)에서 쓴 world.js 배경이지만 연재에서는 처음."
+    },
+    {
+      "check": "scale_warn",
+      "pass": true,
+      "detail": "selfcheck WARN scale 7종: 1.3·1.9·2.0·2.6 은 모두 Mochi(작은 슬라임 소품 크기, onHat 기본 0.62×Adam 기준). 2.6 은 지침 1(반전 대상 290px 이상) 때문, 1.9 는 얼굴에 퍼진 flat, 2.0 은 점프 중, 1.3 은 지붕 장면 모자 위 잠. 사람 캐릭터는 1.2/1.6/2.4 만 씀."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: SEASON 1 · THE REBORN KID ARCHMAGE, EP.10 알약, A Slime Named Mochi 읽힘, 노랑 테두리. 제목이 Adam·슬라임 얼굴을 가리지 않음(Lina 는 왼쪽 끝에 반쯤 걸림, 얼굴 표정은 보임)."
+    }
+  ]
+}

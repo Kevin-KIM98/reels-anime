@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S04 | Defeat — 오후 들판(meadow 늦은 오후, 참나무 왼쪽). 주저앉은 Adam(1.6, crouch) 어지럼, 오른쪽 Lina(1.6) 배 잡고 웃음 HA!. 가운데 슬라임(1.6)이 Adam 모자를 빤히. 끝 0.5초 모자·슬라임 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.78, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.meadow(tt, { hour: 0.55, oak: 140, oakS: 0.5, id: "m4" });
+  s += Adam.shadow({ x: 330, y: 1150, scale: 1.6 }) + Adam.svg({ expression: "cry", pose: "crouch", p: 0.5, wand: false, mouth: W.lip(null), x: 330, y: 1150, scale: 1.6 });
+  s += W.dizzy(330, 560, 90, tt);
+  s += Lina.shadow({ x: 840, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "happy", pose: "jump", p: (tt * 1.6) % 1, sword: false, x: 840, y: 1150, scale: 1.6, flip: true });
+  s += W.laughText(tt, 780, 560, W.seg(tt, 0.6, 1.0), 56);
+  s += Mochi.shadow({ x: 580, y: 1160, scale: 1.6 }) + Mochi.svg({ pose: "idle", p: tt, expression: tt < 2.0 ? "neutral" : "surprised", x: 580, y: 1160, scale: 1.6, flip: true });
+  if (tt > 2.0) s += W.text(600, 920, "!", 90, W.P.gold, { sw: 12, opacity: W.seg(tt, 2.0, 2.2) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.18 * z, 440, 820), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

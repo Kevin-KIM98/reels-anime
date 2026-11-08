@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S05 | Hat — 반전. 노을 빛망울(bokeh). Adam(1.6). 슬라임이 왼쪽 아래에서 모자 위로 쏙 → 꼼지락(shake) → 행복하게 자리 잡음(scale 2.6, 높이 약 290px 이상). 처음부터 모자 쪽 줌, 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.21, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.bokeh(tt, "#FFC37A", "#8A6AB8", "bk5");
+  s += W.magicCircle(540, 1150, 280, tt * 20, 0.35, 0.28);
+  const A = { x: 540, y: 1150, scale: 1.6 };
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: tt < 1.0 ? "surprised" : "embarrassed", pose: "stand", p: 0, wand: true, mouth: W.lip(null) }, A));
+  const land = 0.9;
+  if (tt < land) {
+    const u = W.seg(tt, 0.1, land), mx = W.lerp(150, 520, u), my = W.lerp(1150, 520, u) - 300 * Math.sin(Math.PI * u);
+    s += Mochi.svg({ pose: "stretch", p: 0.5, expression: "happy", x: mx, y: my, scale: 2.0 });
+  } else {
+    const sq = W.seg(tt, land, land + 0.3), wig = W.seg(tt, land + 0.3, land + 1.3);
+    s += Mochi.onHat(A, { pose: wig > 0 && wig < 1 ? "shake" : (sq < 1 ? "flat" : "idle"), p: wig > 0 && wig < 1 ? wig : (sq < 1 ? 1 - sq : tt), expression: wig >= 1 ? "happy" : "neutral", scale: 2.6 });
+    if (wig >= 1) s += W.sparks(tt, 520, 380, 10, 260, W.P.gold);
+  }
+  if (tt > 1.4) s += W.text(820, 640, "...!", 80, W.P.white, { sw: 10, opacity: W.seg(tt, 1.4, 1.6) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(tt, 0.8, 1.6));
+  W.stage(W.bloom(W.camera(s, 1 + 0.15 * z, 540, 520), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

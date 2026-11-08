@@ -1,0 +1,138 @@
+{
+  "total": 31.24,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 27.19,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.13
+    },
+    {
+      "id": "S02",
+      "start": 4.13,
+      "end": 7.3
+    },
+    {
+      "id": "S03",
+      "start": 7.3,
+      "end": 10.81
+    },
+    {
+      "id": "S04",
+      "start": 10.81,
+      "end": 14.59
+    },
+    {
+      "id": "S05",
+      "start": 14.59,
+      "end": 17.8
+    },
+    {
+      "id": "S06",
+      "start": 17.8,
+      "end": 21.34
+    },
+    {
+      "id": "S07",
+      "start": 21.34,
+      "end": 24.86
+    },
+    {
+      "id": "S08",
+      "start": 24.86,
+      "end": 31.24
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.98,
+      "en": "Day 10. First monster hunt. Just a slime, right?",
+      "ko": [
+        "10일 차. 첫 몬스터 사냥.",
+        "슬라임쯤이야?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.13,
+      "end": 6.95,
+      "en": "A grand fireball! It comes out as a puff.",
+      "ko": [
+        "거대한 화염구!",
+        "…연기 한 줌."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.3,
+      "end": 10.36,
+      "en": "The slime bounces. Boing. Right in the face.",
+      "ko": [
+        "슬라임이 튄다.",
+        "얼굴에 정통으로."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.81,
+      "end": 13.94,
+      "en": "Beaten by a slime. Lina won't stop laughing.",
+      "ko": [
+        "슬라임에게 졌다.",
+        "Lina는 웃음보가 터졌다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.59,
+      "end": 17.25,
+      "en": "Then it hops onto my hat. And won't come off.",
+      "ko": [
+        "그러더니 내 모자 위로 쏙.",
+        "내려올 생각이 없다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.8,
+      "end": 20.99,
+      "en": "Lina names it Mochi. Fine. You can stay.",
+      "ko": [
+        "이름은 Mochi.",
+        "좋아, 같이 살자."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.34,
+      "end": 24.71,
+      "en": "Last life, I fought alone. Now my hat is a home.",
+      "ko": [
+        "전생엔 혼자 싸웠다.",
+        "이제 모자가 집이다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.86,
+      "end": 30.24,
+      "en": "3,641 days left. Two companions. One is squishy.",
+      "ko": [
+        "3,641일 남았다.",
+        "동료 둘. 하나는 말랑."
+      ]
+    }
+  ]
+}
