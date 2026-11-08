@@ -349,7 +349,7 @@
   {
     "id": "20261108-a-slime-named-mochi",
     "title": "A Slime Named Mochi",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-08",
     "caption": "I'm a grand mage who beat the Demon King. Today, a slime beat me.\n마왕을 쓰러뜨린 대마법사, 오늘은 슬라임에게 졌다. 그리고 모자를 뺏겼다.\n너라면 이 슬라임 이름 뭐라고 지을래?",
     "hashtags": "#슬라임 #펫",
@@ -357,9 +357,13 @@
       "episodes/20261108-a-slime-named-mochi/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfevsAOAte4/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-08T09:51+09:00",
-    "qa_passed_at": "2026-11-08"
+    "qa_passed_at": "2026-11-08",
+    "media_id": "18201807697384844",
+    "posted_at": "2026-11-08T21:22:30+0900",
+    "memo": "API 게시 2026-11-08 21:22 media_id 18201807697384844",
+    "purged_at": "2026-11-08T21:22:31+0900"
   }
 ]

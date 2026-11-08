@@ -30,3 +30,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 {"id": "17841462769338394", "media_count": 15, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 2, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-11-08 13:21 · 20261107-moss-is-late-again · https://www.instagram.com/reel/Dfd4oySnOOz/
+- 2026-11-08 21:22 · 20261108-a-slime-named-mochi · https://www.instagram.com/reel/DfevsAOAte4/
