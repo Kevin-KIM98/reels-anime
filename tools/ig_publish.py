@@ -186,10 +186,52 @@ def ready(cid, tok):
     sys.exit("컨테이너 처리 시간 초과(5분)")
 
 
+def remote_done(pid):
+    """원격 main 의 대장에서 이미 게시됐는지(2026-11-08 중복 게시 방지). 확인 못 하면 None."""
+    try:
+        ref = os.environ.get("GITHUB_REF_NAME") or "main"
+        subprocess.run(["git", "fetch", "-q", "origin", ref], cwd=ROOT, check=True, capture_output=True, timeout=60)
+        xs = json.loads(subprocess.run(["git", "show", f"origin/{ref}:data/posts.json"], cwd=ROOT, check=True,
+                                       capture_output=True, text=True).stdout)
+        it = next((x for x in xs if x.get("id") == pid), {})
+        return it.get("url") if it.get("status") == DONE else ""
+    except Exception as ex:
+        print(f"(원격 대장 확인 생략: {ex})")
+        return None
+
+
+def already_on_ig(cap, tok, uid):
+    """인스타 계정 최근 게시물 중 캡션 첫 줄(EP.N · 제목 / 시리즈 No.N · 제목)이 같은 것이 있으면 (media_id, permalink)."""
+    first = cap.strip().split("\n")[0].strip()
+    r = api("GET", f"{uid}/media", tok, fields="id,caption,permalink,timestamp", limit="25")
+    for m in r.get("data", []):
+        if (m.get("caption") or "").strip().split("\n")[0].strip() == first:
+            return m.get("id"), m.get("permalink", "")
+    return None
+
+
+def mark_done(pid, mid, link, why):
+    xs = items(); it = find(xs, pid)
+    it["status"], it["url"] = DONE, link
+    if mid: it["media_id"] = mid
+    it.setdefault("posted_at", time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+    it["memo"] = (it.get("memo", "") + f" / {why} {time.strftime('%Y-%m-%d %H:%M')}").strip(" /")
+    save(xs)
+
+
 def post(pid, kind, yes):
     tok, uid = env()
     xs = items(); it = find(xs, pid)
     if it.get("status") == DONE: sys.exit(f"이미 게시됨: {it.get('url')}")
+    # 중복 게시 방지(2026-11-08: 늦게 도착한 예약 실행과 보조 점검 실행이 3초 차로 겹쳐, 뒤 실행이 옛 커밋의
+    # '승인' 상태를 보고 EP.10 을 한 번 더 게시함). 게시 직전에 ① 원격 대장 ② 인스타 계정 자체를 확인한다.
+    rd = remote_done(pid)
+    if rd:
+        print(f"중복 방지: 원격 대장에 이미 게시됨 — 건너뜀: {rd}"); return
+    dup = already_on_ig(caption(it), tok, uid)
+    if dup:
+        mark_done(pid, dup[0], dup[1], "중복 방지: 인스타에 같은 편이 이미 있어 게시 건너뜀")
+        print(f"중복 방지: 인스타에 이미 있음 — 건너뜀: {dup[1]}"); return
     us = urls(pid)
     for u in us:
         if not public_ok(u): sys.exit(f"공개 URL 이 아직 안 열림: {u}")

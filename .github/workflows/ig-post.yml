@@ -36,6 +36,10 @@ jobs:
         run: |
           git config user.name "ig-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 중복 게시 방지(2026-11-08): checkout 은 '실행이 생긴 시점'의 커밋이다. concurrency 로 줄 서 있던 실행이
+          # 앞 실행의 게시 기록(발행완료)을 못 보고 같은 편을 다시 게시한 일이 있어, 시작할 때 최신 브랜치로 맞춘다.
+          git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+          git log --oneline -1
       - name: publish queue
         run: |
           push() { for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && return 0; sleep 5; done; return 1; }
