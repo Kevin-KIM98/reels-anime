@@ -32,3 +32,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-08 13:21 · 20261107-moss-is-late-again · https://www.instagram.com/reel/Dfd4oySnOOz/
 - 2026-11-08 21:22 · 20261108-a-slime-named-mochi · https://www.instagram.com/reel/DfevsAOAte4/
 - 2026-11-09 13:24 · 20261108-the-box-is-mine · https://www.instagram.com/reel/Dfgdv5cFWwq/
+- 2026-11-09 21:12 · 20261109-training-menu-from-the-future · https://www.instagram.com/reel/DfhTSoTjgcd/
