@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S04 | Flop — 늦은 오후 들판(meadow hour 0.55, 참나무 왼쪽). Lina(1.6)가 털썩 내려앉아 먼지 퐁, "WHO MADE THIS?!" 흰 글자. Adam(1.6)은 두루마리를 다시 들여다봄. 끝 0.5초 Adam·두루마리 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.73, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.meadow(tt, { hour: 0.55, oak: 140, oakS: 0.5, id: "m4" });
+  const A = { x: 330, y: 1150, scale: 1.6 };
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: tt < 2.0 ? "embarrassed" : "surprised", pose: "look", p: 0, wand: false, mouth: W.lip(null) }, A));
+  s += Mochi.onHat(A, { pose: "idle", p: tt, expression: "neutral" });
+  s += W.trainingScroll(500, 780, 0.34, { lines: ["1. Swing x100", "2. Log balance", "3. Catch leaves"] });
+  const drop = W.easeIn(W.seg(tt, 0.1, 0.5));
+  s += Lina.shadow({ x: 790, y: 1150, scale: 1.6 }) + Lina.svg({ expression: "angry", pose: "jump", p: 0.85, x: 790, y: 1150 - 120 * (1 - drop), scale: 1.6, flip: true });
+  s += W.puff(700, 1150, W.seg(tt, 0.5, 1.4), 1.0) + W.puff(880, 1150, W.seg(tt, 0.55, 1.5), 0.9);
+  if (tt > 0.9) s += W.text(690, 560, "WHO MADE", 66, W.P.white, { sw: 10, opacity: W.seg(tt, 0.9, 1.1) }) + W.text(690, 636, "THIS?!", 70, W.P.white, { sw: 10, opacity: W.seg(tt, 0.9, 1.1) });
+  s += W.vignette(0.55);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 420, 800), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

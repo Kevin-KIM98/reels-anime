@@ -1566,3 +1566,26 @@
     return `<g transform="translate(${x} ${y}) scale(${fl * s} ${s})"><g transform="rotate(${-lean} 0 -110)">${body}</g></g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== 시즌 1 11화 Training Menu from the Future (2026-11-09): 수련 메뉴 두루마리(줄 목록 + 서명). 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", paper: "#F6E8C8", paperDk: "#D9C49A", ink: "#3A2E28", rod: "#8C5A34" };
+  // 세로 두루마리: (x,y)=위쪽 막대 가운데, s, open(0~1 펼친 정도), lines(글자 배열), sign(서명 글자, 금색 발광), signK(0~1), old(빛바랜 정도 0~1)
+  W.trainingScroll = (x, y, s = 1, o = {}) => {
+    const open = o.open === undefined ? 1 : o.open, lines = o.lines || [], H = 120 + 560 * open, Wd = 420;
+    let g = `<rect x="${-Wd / 2}" y="0" width="${Wd}" height="${H}" fill="${o.old ? "#E8D2A4" : C.paper}" stroke="${C.line}" stroke-width="6"/>` +
+      `<path d="M${-Wd / 2 + 18} 10 V${H - 10} M${Wd / 2 - 18} 10 V${H - 10}" stroke="${C.paperDk}" stroke-width="4"/>`;
+    lines.forEach((ln, i) => {
+      const ly = 90 + i * 70; if (ly > H - 40) return;
+      g += W.text(-Wd / 2 + 44, ly, ln, 34, C.ink, { anchor: "start", sw: 0 });
+    });
+    if (o.sign && open > 0.9) {
+      const k = o.signK === undefined ? 1 : o.signK;
+      g += `<g opacity="${k.toFixed(2)}">` + W.glow(40, H - 70, 120 * k, P.gold, 0.6) + W.text(40, H - 52, o.sign, 60, P.gold, { sw: 10 }) + `</g>`;
+    }
+    const rod = (yy) => `<rect x="${-Wd / 2 - 30}" y="${yy - 14}" width="${Wd + 60}" height="28" rx="12" fill="${C.rod}" stroke="${C.line}" stroke-width="5"/><circle cx="${-Wd / 2 - 34}" cy="${yy}" r="16" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/><circle cx="${Wd / 2 + 34}" cy="${yy}" r="16" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${o.rot || 0})">${g}${rod(0)}${rod(H)}</g>`;
+  };
+  // 통나무 외나무다리(개울 위): (x,y)=통나무 윗면 가운데, w=길이
+  W.logBeam = (x, y, w = 600, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="${-w / 2}" y="0" width="${w}" height="56" rx="28" fill="#8A5E3A" stroke="${C.line}" stroke-width="6"/>` +
+    `<path d="M${-w / 2 + 60} 18 h${w * 0.3} M${-w / 2 + w * 0.5} 34 h${w * 0.35}" stroke="#6A4428" stroke-width="5" stroke-linecap="round"/><ellipse cx="${w / 2 - 4}" cy="28" rx="20" ry="26" fill="#C9A06A" stroke="${C.line}" stroke-width="5"/><ellipse cx="${w / 2 - 4}" cy="28" rx="9" ry="12" fill="none" stroke="#8A5E3A" stroke-width="3"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

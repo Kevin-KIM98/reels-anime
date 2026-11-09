@@ -381,5 +381,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-09T08:32+09:00",
     "qa_passed_at": "2026-11-09"
+  },
+  {
+    "id": "20261109-training-menu-from-the-future",
+    "title": "Training Menu from the Future",
+    "status": "제작중",
+    "created_at": "2026-11-09",
+    "caption": "I gave Lina the training menu from her future. Then I saw who wrote it.\n미래의 검성이 하던 수련을 시켰더니, 그 메뉴를 만든 건 전생의 나였다.\n너라면 이 지옥 수련, 며칠이나 버틸 것 같아?",
+    "hashtags": "#수련 #검성",
+    "files": [
+      "episodes/20261109-training-menu-from-the-future/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

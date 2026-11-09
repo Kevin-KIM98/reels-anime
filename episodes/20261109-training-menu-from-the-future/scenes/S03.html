@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S03 | Log — 강가 개울(riverBank, 다리 없음) 위 통나무(logBeam). Lina(1.6)가 막대기를 양팔 균형 삼아 비틀비틀, 위에서 초록 잎이 떨어짐. 왼쪽 Adam(1.2)이 지켜봄.
+window.seek = (t) => {
+  let s = W.defs2() + W.riverBank(t, { hour: 0.3, willowX: 960, willowS: 0.8, bridge: false, id: "r3" });
+  s += W.logBeam(560, 1094, 700);
+  const wob = Math.sin(t * 5) * 9 + Math.sin(t * 2.3) * 5;
+  s += `<g transform="rotate(${wob.toFixed(2)} 560 1094)">` + Lina.svg({ expression: "surprised", pose: "guard", p: 0.5, sword: true, x: 560, y: 1094, scale: 1.6 }) + `</g>`;
+  s += W.fallingLeaves(t, 12, ["#6FA650", "#9CCB6E", "#4F8A46", "#C9D86A"]);
+  const A = { x: 150, y: 1150, scale: 1.2 };
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: "neutral", pose: "look", p: 0, wand: false, mouth: W.lip(null) }, A));
+  s += Mochi.onHat(A, { pose: "idle", p: t, expression: "surprised" });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.03, 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

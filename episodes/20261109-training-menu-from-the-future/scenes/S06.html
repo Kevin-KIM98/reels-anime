@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S06 | Guilty — 숲 가장자리 오후(forestEdge hour 0.5). 식은땀 Adam(1.6, 모자 위 Mochi 통통), 팔짱 낀 듯 노려보는 Lina(1.6). 땀방울·"..." .
+window.seek = (t) => {
+  let s = W.defs2() + W.forestEdge(t, { hour: 0.5 });
+  const A = { x: 360, y: 1150, scale: 1.6 };
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: t < 1.6 ? "embarrassed" : "determined", pose: t < 1.6 ? "stand" : "wave", p: (t * 1.2) % 1, wand: true, mouth: W.lip(null) }, A));
+  s += Mochi.onHat(A, { pose: "bounce", p: (t * 0.9) % 1, expression: "happy" });
+  s += Lina.shadow({ x: 780, y: 1150, scale: 1.6 }) + Lina.svg({ expression: t < 1.6 ? "angry" : "happy", pose: "stand", p: 0, sword: true, x: 780, y: 1150, scale: 1.6, flip: true });
+  if (t < 1.6) s += W.text(560, 600, "...", 90, W.P.white, { sw: 10, opacity: W.seg(t, 0.2, 0.5) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
