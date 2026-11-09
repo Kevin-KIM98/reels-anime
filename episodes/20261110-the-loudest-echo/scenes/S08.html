@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S08 | Lesson — 저녁 들판 별(meadow hour 1.7, 버섯 없음). 나란히 앉은 Clover·Moss·Nutmeg(1.6, 머리 y 약 750 아래). 끝 2.4초 교훈 카드 자리(y 420~700)는 하늘·별만.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 1.7, horizon: 1020, oak: false, mush: false, id: "m8", sunX: 900 });
+  s += Clover.shadow({ pose: "sit", x: 280, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "sit", expression: "happy", x: 280, y: 1150, scale: 1.6 });
+  s += Moss.shadow({ pose: "stand", x: 540, y: 1150, scale: 1.6 }) + Moss.svg({ pose: "stand", expression: "sleepy", x: 540, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "sit", x: 800, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "sit", expression: "happy", x: 800, y: 1150, scale: 1.6, flip: true });
+  s += W.heart(540, 820, 0.8, "#FFB3C4", 0.6 + 0.3 * Math.sin(t * 2));
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

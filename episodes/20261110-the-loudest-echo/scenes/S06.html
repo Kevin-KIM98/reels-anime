@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S06 | Back — 반전 대상: 돌아오는 다정한 말. 노을 빛망울(bokeh) 클로즈업 Clover(2.4, 발 y 1150). 금색 "YOU'RE GREAT TOO" 와 하트 무리가 오른쪽에서 Clover 에게 흘러옴(글자 높이 합 약 300px), 볼이 빨개짐.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#FFC37A", "#B07AC8", "bk6");
+  s += Clover.shadow({ pose: "sit", x: 400, y: 1150, scale: 2.4 }) + Clover.svg({ pose: "sit", expression: t < 1.2 ? "surprised" : "embarrassed", x: 400, y: 1150, scale: 2.4 });
+  const k = W.easeOut(W.seg(t, 0.2, 1.6));
+  s += W.text(W.lerp(1000, 760, k), 420, "YOU'RE", 110, W.P.gold, { sw: 14, opacity: k }) + W.text(W.lerp(1000, 760, k), 540, "GREAT", 110, W.P.gold, { sw: 14, opacity: k }) + W.text(W.lerp(1000, 760, k), 660, "TOO", 110, W.P.gold, { sw: 14, opacity: k });
+  s += W.heartTrail(t, 1000, 900, 600, 820, W.seg(t, 0.6, 2.4), 7, 1.4);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

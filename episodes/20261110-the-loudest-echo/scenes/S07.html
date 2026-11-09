@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S07 | Together — 해 질 녘 동굴(echoCave hour 1.15). 셋이 동굴 앞에 나란히: Clover(1.6) 손 흔들며 외침, Moss·Nutmeg(1.6) 함께. 동굴에서 하트와 금색 "GREAT TOO!" 메아리가 언덕 가득.
+window.seek = (t) => {
+  let s = W.defs2() + W.echoCave(t, { hour: 1.15, id: "ec7", sunX: 140 });
+  s += Nutmeg.shadow({ pose: "jump", x: 840, y: 1160, scale: 1.6 }) + Nutmeg.svg({ pose: "wave", p: (t * 1.2) % 1, expression: "happy", x: 840, y: 1160, scale: 1.6, flip: true });
+  s += Moss.shadow({ pose: "stand", x: 560, y: 1160, scale: 1.6 }) + Moss.svg({ pose: "stand", expression: "happy", x: 560, y: 1160, scale: 1.6 });
+  s += Clover.shadow({ pose: "wave", x: 260, y: 1160, scale: 1.6 }) + Clover.svg({ pose: t < 1.2 ? "brag" : "wave", p: (t * 1.3) % 1, expression: "happy", x: 260, y: 1160, scale: 1.6 });
+  s += W.echoText("GREAT TOO!", 760, 700, 600, 430, W.seg(t, 0.8, 2.6), 76, W.P.gold, 1);
+  s += W.heartTrail(t, 760, 900, 300, 740, W.seg(t, 1.0, 3.2), 9, 1.1) + W.heartTrail(t + 1.3, 760, 900, 920, 720, W.seg(t, 1.3, 3.4), 6, 1.0);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

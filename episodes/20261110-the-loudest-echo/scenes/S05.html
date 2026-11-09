@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S05 | Moss — 반전 시작. 노을 진 동굴(echoCave hour 0.8). 뾰로통하게 앉은 Clover(1.6, 왼쪽), 느릿느릿 동굴 앞으로 걸어간 Moss(1.6)가 작게 "you're great too" (흰 작은 글자). 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.97, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.echoCave(tt, { hour: 0.8, id: "ec5", sunX: 160 });
+  s += Clover.shadow({ pose: "sit", x: 220, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "sit", expression: tt < 2.4 ? "angry" : "surprised", x: 220, y: 1150, scale: 1.6 });
+  const mx = W.lerp(380, 580, W.easeOut(W.seg(tt, 0, 1.8)));
+  s += Moss.shadow({ pose: "walk", x: mx, y: 1150, scale: 1.6 }) + Moss.svg({ pose: tt < 1.8 ? "walk" : "stand", p: (tt * 0.7) % 1, expression: tt < 1.8 ? "sleepy" : "happy", x: mx, y: 1150, scale: 1.6 });
+  if (tt > 2.0) s += W.text(700, 760, "you're great too", 46, W.P.white, { sw: 7, opacity: W.seg(tt, 2.0, 2.4) }) + W.heart(880, 700, 0.9, "#FFB3C4", W.seg(tt, 2.2, 2.6));
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(tt, 1.8, 3.0));
+  W.stage(W.bloom(W.camera(s, 1 + 0.12 * z, 560, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

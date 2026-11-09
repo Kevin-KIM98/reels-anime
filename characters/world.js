@@ -1589,3 +1589,56 @@
   W.logBeam = (x, y, w = 600, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="${-w / 2}" y="0" width="${w}" height="56" rx="28" fill="#8A5E3A" stroke="${C.line}" stroke-width="6"/>` +
     `<path d="M${-w / 2 + 60} 18 h${w * 0.3} M${-w / 2 + w * 0.5} 34 h${w * 0.35}" stroke="#6A4428" stroke-width="5" stroke-linecap="round"/><ellipse cx="${w / 2 - 4}" cy="28" rx="20" ry="26" fill="#C9A06A" stroke="${C.line}" stroke-width="5"/><ellipse cx="${w / 2 - 4}" cy="28" rx="9" ry="12" fill="none" stroke="#8A5E3A" stroke-width="3"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Tiny Fables No.4 The Loudest Echo (2026-11-10): 메아리 동굴 언덕·메아리 글자. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", rock: "#9A8E80", rockHi: "#B9AD9C", rockDk: "#6E6458", cave: "#1E1A28", moss: "#6A8D4E" };
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // 메아리 동굴: 하늘(fableSky) + 오른쪽 큰 바위 언덕 + 아치형 동굴 입구 + 풀밭 + 전경 풀. o: hour(0~2), caveX(기본 760), caveY(입구 바닥, 기본 1120), id
+  W.echoCave = (t, o = {}) => {
+    const h = o.hour || 0, id = o.id || "ec", cx = o.caveX === undefined ? 760 : o.caveX, cy = o.caveY || 1120;
+    let s = W.fableSky(t, { hour: h, horizon: 960, sunX: o.sunX === undefined ? 200 : o.sunX, id });
+    const r = mix(C.rock, "#5A5068", h * 0.45), rh = mix(C.rockHi, "#7A6E86", h * 0.45), rd = mix(C.rockDk, "#3E3648", h * 0.45);
+    s += `<path d="M${cx - 520} ${cy + 20} Q${cx - 470} ${cy - 330} ${cx - 260} ${cy - 470} Q${cx - 60} ${cy - 620} ${cx + 160} ${cy - 560} Q${cx + 420} ${cy - 470} ${cx + 520} ${cy - 200} L${cx + 560} ${cy + 20} Z" fill="${r}" stroke="${C.line}" stroke-width="8" stroke-linejoin="round"/>`;
+    s += `<path d="M${cx - 380} ${cy - 280} Q${cx - 250} ${cy - 430} ${cx - 60} ${cy - 500} M${cx + 200} ${cy - 470} Q${cx + 330} ${cy - 400} ${cx + 400} ${cy - 260}" fill="none" stroke="${rh}" stroke-width="14" stroke-linecap="round" opacity="0.8"/>`;
+    s += `<path d="M${cx - 460} ${cy - 60} q60 -30 120 -10 M${cx + 300} ${cy - 120} q70 -20 130 10 M${cx - 120} ${cy - 560} q50 -20 90 0" stroke="${rd}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    // 이끼·풀 덮개
+    s += `<path d="M${cx - 300} ${cy - 470} Q${cx - 60} ${cy - 640} ${cx + 180} ${cy - 572} Q${cx + 60} ${cy - 540} ${cx - 60} ${cy - 548} Q${cx - 200} ${cy - 520} ${cx - 300} ${cy - 470} Z" fill="${mix(C.moss, "#3E5A44", h * 0.5)}" stroke="${C.line}" stroke-width="5"/>`;
+    // 동굴 입구(아치)
+    s += `<path d="M${cx - 170} ${cy + 10} L${cx - 170} ${cy - 170} Q${cx - 170} ${cy - 330} ${cx} ${cy - 340} Q${cx + 170} ${cy - 330} ${cx + 170} ${cy - 170} L${cx + 170} ${cy + 10} Z" fill="${C.cave}" stroke="${C.line}" stroke-width="8"/>`;
+    s += `<path d="M${cx - 120} ${cy} L${cx - 120} ${cy - 160} Q${cx - 120} ${cy - 270} ${cx} ${cy - 278} Q${cx + 120} ${cy - 270} ${cx + 120} ${cy - 160} L${cx + 120} ${cy} Z" fill="#0E0C16" opacity="0.8"/>`;
+    [[-150, -250, 34], [140, -230, 30], [-160, -80, 28], [150, -60, 26], [0, -330, 30]].forEach(([dx, dy, rr]) => { s += `<ellipse cx="${cx + dx}" cy="${cy + dy}" rx="${rr}" ry="${rr * 0.7}" fill="${rh}" stroke="${C.line}" stroke-width="5"/>`; });
+    // 풀밭
+    const g1 = mix("#9CCB6E", "#5E6A6E", h * 0.6), g2 = mix("#6FA650", "#3C4652", h * 0.6);
+    s += `<defs><linearGradient id="${id}G" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient></defs>`;
+    s += `<path d="M0 ${cy - 10} Q540 ${cy - 50} 1080 ${cy - 10} V1920 H0 Z" fill="url(#${id}G)"/>`;
+    for (let i = 0; i < 34; i++) { const x = (i * 211) % 1080, y = cy + 40 + ((i * 137) % 700), rr = 6 + (y - cy) / 70; s += i % 4 === 0 ? `<g transform="translate(${x} ${y})"><circle r="${rr * 0.7}" fill="#FFFDF2"/><circle r="${rr * 0.3}" fill="#FFD166"/></g>` : `<circle cx="${x}" cy="${y}" r="${rr * 0.6}" fill="${mix(g2, "#2E5A2A", 0.35)}" opacity="0.6"/>`; }
+    s += W.rock(160, cy + 60, 0.9) + W.mushroom(70, cy + 260, 1.2) + W.mushroom(980, cy + 300, 0.9);
+    s += W.grassFront(t, mix("#2F5A30", "#1E2A2A", h * 0.5));
+    if (h > 0) s += `<rect width="1080" height="1920" fill="${h <= 1 ? "#FF8A4A" : "#5A3A8E"}" opacity="${(h <= 1 ? 0.1 * h : 0.1 + 0.06 * (h - 1)).toFixed(3)}"/>`;
+    return s;
+  };
+  // 메아리 글자: (x0,y0)에서 (x1,y1) 쪽으로 같은 글자가 점점 커지거나(louder) 작아지며 3번 겹쳐 나온다. k 0~1 진행, color, size
+  W.echoText = (str, x0, y0, x1, y1, k, size = 70, color = P.white, grow = 1) => {
+    if (k <= 0) return "";
+    let s = "";
+    for (let i = 0; i < 3; i++) {
+      const u = Math.max(0, Math.min(1, k * 1.6 - i * 0.3)); if (u <= 0) continue;
+      const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u, sz = size * (grow >= 1 ? 0.7 + 0.3 * u * grow : 1 - 0.25 * i);
+      s += W.text(x, y + i * size * 0.9, str, sz, color, { sw: Math.max(6, sz / 8), opacity: (u * (1 - 0.25 * i)).toFixed(2) });
+    }
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+// ===== Tiny Fables No.4 보조: 하트(메아리로 돌아오는 다정한 말). 순수 함수. =====
+(function (root) {
+  const W = root.W;
+  W.heart = (x, y, s = 1, color = "#FF8FA8", op = 1) => op <= 0 ? "" : `<path transform="translate(${x} ${y}) scale(${s})" d="M0 18 C-30 -6 -30 -34 -12 -38 C-2 -40 0 -30 0 -26 C0 -30 2 -40 12 -38 C30 -34 30 -6 0 18 Z" fill="${color}" stroke="#22223B" stroke-width="${4 / s}" opacity="${(+op).toFixed(2)}"/>`;
+  // 하트 무리가 (x0,y0)→(x1,y1)로 흘러감. k 0~1
+  W.heartTrail = (t, x0, y0, x1, y1, k, n = 6, s = 1) => {
+    let o = "";
+    for (let i = 0; i < n; i++) { const u = Math.max(0, Math.min(1, k * 1.4 - i * 0.08)); if (u <= 0) continue;
+      const x = x0 + (x1 - x0) * u + Math.sin(t * 3 + i * 1.7) * 30, y = y0 + (y1 - y0) * u + Math.cos(t * 2.5 + i) * 24 - i * 18;
+      o += W.heart(x, y, s * (0.7 + 0.08 * (i % 4)), i % 2 ? "#FF8FA8" : "#FFB3C4", Math.min(1, u * 2) * (u < 1 ? 1 : 0.85)); }
+    return o;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,133 @@
+{
+  "episode": "20261110-the-loudest-echo",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#우화', '#교훈', '#fableanimation', '#메아리', '#다정함']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"tiny-fables\", \"number\": 4, \"title\": \"The Loudest Echo\", \"lesson\": \"What you send out comes back.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#메아리', '#다정함']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "1줄: 'What you send out comes back.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08']"
+  ],
+  "metrics": {
+    "seconds": 30.16,
+    "words": 74,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S05",
+      "pct": 49
+    },
+    "scales": [
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261110-the-loudest-echo/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.85
+    ],
+    [
+      "S02 mid",
+      5.52
+    ],
+    [
+      "S03 mid",
+      8.97
+    ],
+    [
+      "S04 mid",
+      12.54
+    ],
+    [
+      "S05 mid",
+      16.45
+    ],
+    [
+      "S06 mid",
+      20.51
+    ],
+    [
+      "S07 mid",
+      24.34
+    ],
+    [
+      "S08 mid",
+      27.93
+    ],
+    [
+      "before twist",
+      14.21
+    ],
+    [
+      "after twist",
+      14.81
+    ],
+    [
+      "last 0.5s",
+      29.66
+    ]
+  ]
+}
