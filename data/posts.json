@@ -333,7 +333,7 @@
   {
     "id": "20261108-the-box-is-mine",
     "title": "The Box Is Mine",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-08",
     "caption": "A cat and a dog went to war over a box. The real prize was inside.\n택배 상자를 두고 싸운 Tofu와 Bean, 정작 선물은 상자 안에 있었다.\n너희 집 댕냥이도 상자에 진심이야?",
     "hashtags": "#택배상자 #선물",
@@ -341,10 +341,14 @@
       "episodes/20261108-the-box-is-mine/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/Dfgdv5cFWwq/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-08T08:34+09:00",
-    "qa_passed_at": "2026-11-08"
+    "qa_passed_at": "2026-11-08",
+    "media_id": "18145814092592232",
+    "posted_at": "2026-11-09T13:24:07+0900",
+    "memo": "API 게시 2026-11-09 13:24 media_id 18145814092592232",
+    "purged_at": "2026-11-09T13:24:09+0900"
   },
   {
     "id": "20261108-a-slime-named-mochi",
