@@ -7,7 +7,7 @@ LEAD: 0.4
 
 ## S01 | Hook — 새벽 들판, 긴 두루마리를 펼치는 Adam(모자 위 Mochi), 하품하는 Lina
 VO: Day 11. Lina's training. What did future Lina do?
-KO: 11일 차. Lina 수련 시작. / 미래의 Lina는 뭘 했지?
+KO: 11일 차. 수련 시작. / 미래의 Lina는 뭘 했지?
 
 ## S02 | Swing — 오전 클로버 들판, 막대기를 100번 휘두르는 Lina, 숫자 세는 Adam
 VO: I remember her old menu. Swing a stick 100 times.
