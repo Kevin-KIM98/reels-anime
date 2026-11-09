@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S01 | Hook — 아침 클로버 들판(meadow, 참나무 왼쪽). Clover(1.6)가 깡충깡충 들어오다 오른쪽 언덕 쪽을 보고 "!" — 화면 오른쪽 끝에 바위 언덕 가장자리. 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0, oak: 180, oakS: 0.55, id: "m1" });
+  s += `<path d="M880 1000 Q930 760 1060 700 L1100 700 L1100 1010 Z" fill="#9A8E80" stroke="#22223B" stroke-width="8"/><path d="M960 1000 Q980 880 1040 860 L1100 860 L1100 1000 Z" fill="#1E1A28" stroke="#22223B" stroke-width="6"/>`;
+  const k = W.easeOut(W.seg(t, 0, 2.0)), x = W.lerp(160, 520, k);
+  s += Clover.shadow({ pose: t < 2.0 ? "hop" : "look", p: (t * 1.4) % 1, x, y: 1150, scale: 1.6 }) + Clover.svg({ pose: t < 2.0 ? "hop" : "look", p: (t * 1.4) % 1, expression: t < 2.0 ? "happy" : "surprised", x, y: 1150, scale: 1.6 });
+  if (t > 2.0) s += W.text(620, 640, "!", 110, W.P.gold, { sw: 14, opacity: W.seg(t, 2.0, 2.2) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.7), 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

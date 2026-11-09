@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S02 | Brag — 메아리 동굴(echoCave 아침). 가슴 편 자랑 자세 Clover(1.6)가 동굴을 향해 외침: "I'M THE FASTEST!" 흰 글자가 동굴 쪽으로 날아감.
+window.seek = (t) => {
+  let s = W.defs2() + W.echoCave(t, { hour: 0.1, id: "ec2" });
+  s += Clover.shadow({ pose: "brag", x: 300, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "brag", p: Math.min(1, t / 0.8), expression: "proud", x: 300, y: 1150, scale: 1.6 });
+  s += W.echoText("I'M THE FASTEST!", 420, 700, 700, 620, W.seg(t, 1.0, 2.8), 62, W.P.white, 0);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

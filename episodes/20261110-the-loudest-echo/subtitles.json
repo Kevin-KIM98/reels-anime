@@ -1,0 +1,138 @@
+{
+  "total": 29.76,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.41,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.71
+    },
+    {
+      "id": "S02",
+      "start": 3.71,
+      "end": 7.32
+    },
+    {
+      "id": "S03",
+      "start": 7.32,
+      "end": 10.62
+    },
+    {
+      "id": "S04",
+      "start": 10.62,
+      "end": 14.46
+    },
+    {
+      "id": "S05",
+      "start": 14.46,
+      "end": 18.43
+    },
+    {
+      "id": "S06",
+      "start": 18.43,
+      "end": 22.59
+    },
+    {
+      "id": "S07",
+      "start": 22.59,
+      "end": 26.1
+    },
+    {
+      "id": "S08",
+      "start": 26.1,
+      "end": 29.76
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.56,
+      "en": "Clover finds a cave. What should the first shout be?",
+      "ko": [
+        "Clover가 동굴을 찾았다.",
+        "첫마디는 뭘로 할까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.71,
+      "end": 6.87,
+      "en": "A brag, of course. I'm the fastest in the forest!",
+      "ko": [
+        "당연히 자랑.",
+        "\"숲에서 내가 제일 빨라!\""
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.32,
+      "end": 10.27,
+      "en": "The cave shouts right back. I'm the fastest!",
+      "ko": [
+        "동굴이 맞받아친다.",
+        "\"내가 제일 빨라!\""
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.62,
+      "end": 13.81,
+      "en": "How rude! Clover yells louder. So does the cave.",
+      "ko": [
+        "무례하네. 더 크게 외친다.",
+        "동굴도 똑같이 더 크게."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.46,
+      "end": 17.88,
+      "en": "Then Moss leans in, very softly. You're great too.",
+      "ko": [
+        "그때 Moss가 속삭인다.",
+        "\"너도 멋져.\""
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.43,
+      "end": 22.14,
+      "en": "The cave says it back. Softly. Right to Clover's ears.",
+      "ko": [
+        "동굴이 그대로 돌려준다.",
+        "다정하게, Clover에게."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.59,
+      "end": 25.75,
+      "en": "Clover tries it too. The whole hill sings it back.",
+      "ko": [
+        "Clover도 따라 해 본다.",
+        "언덕 전체가 노래한다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.1,
+      "end": 28.76,
+      "en": "Lesson: what you send out always comes back.",
+      "ko": [
+        "교훈: 내가 보낸 말은",
+        "결국 내게 돌아온다."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S04 | Louder — 언덕 아래 늦은 오후 들판(meadow hour 0.5, 참나무 오른쪽 — S01 과 시간·배치 다름). 화가 나 더 크게 외치는 Clover(1.6), 오른쪽 Nutmeg(1.6)가 걱정 자세로 귀를 막음. 화면 오른쪽(동굴 쪽)에서 더 큰 금색 메아리. 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.84, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.meadow(tt, { hour: 0.5, oak: 900, oakS: 0.5, id: "m4" });
+  s += Nutmeg.shadow({ pose: "worry", x: 800, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "worry", p: (tt * 1.2) % 1, expression: "worried", x: 800, y: 1150, scale: 1.6, flip: true });
+  s += Clover.shadow({ pose: "brag", x: 330, y: 1150, scale: 1.6 }) + Clover.svg({ pose: tt < 1.6 ? "brag" : "startle", p: tt < 1.6 ? 1 : W.seg(tt, 1.6, 2.0), expression: "angry", x: 330, y: 1150, scale: 1.6 });
+  s += `<g opacity="${(1 - W.seg(tt, 1.2, 1.5)).toFixed(2)}">` + W.echoText("FASTEST!!", 420, 640, 520, 560, W.seg(tt, 0.2, 1.4), 70, W.P.white, 1) + `</g>`;
+  s += W.echoText("FASTEST!!!", 900, 520, 700, 470, W.seg(tt, 1.4, 2.8), 76, W.P.gold, 1);
+  s += W.vignette(0.55);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 420, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
