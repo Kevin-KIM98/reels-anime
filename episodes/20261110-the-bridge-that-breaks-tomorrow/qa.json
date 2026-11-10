@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.93s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.3 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.38s vs audio 26.38s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 244"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(S02 줌에서 Adam·Lina 겹침 → 간격·줌 1.25, S04 다리가 작아 붕괴가 안 읽힘 → 줌 1.35, S07 Adam 왼쪽 끝 잘림 → x 190; 다리·절벽 높이를 y 1100 으로 올려 다리 위 발이 자막 띠에 닿지 않게). 최종 렌더 1차 qa·selfcheck PASS 였으나 격자에서 S06 'AGAIN!' 글자가 Mochi 뒤에 가려짐 → Mochi 뒤에 그리도록 순서·위치 수정, 재렌더 1회 PASS."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴 없음. 다리 위 발 y 최대 1130, 절벽 위 발 y 1100 이라 자막 띠(y 1180~1380)에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 SEASON 1 · EP.12 띠 자리는 하늘만(모자 위 Mochi y 약 380). 끝 1초 NEXT · EP.13 띠는 3,639 DAYS 위 벽(1화 양식 그대로)."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Adam·Lina·Mochi 시트와 같음. 마을 어른·아이들은 뒷모습 실루엣(얼굴 없음, 시트 불필요). 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 판자·밧줄 정상, 무너질 때 판자가 가운데부터 떨어지고 밧줄이 양쪽으로 늘어짐. 그림자 샘 없음."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "다리 위 걷다 멈칫 CREAK·지팡이로 톡톡 TAP TAP·밧줄 묶는 Lina·손 흔들며 경고와 어깨 들썩이는 어른들 HA HA·폭풍 번개·물 불어남·판자 낙하 CRACK!·아이 일곱이 하나씩 나타나고 7 / 7·숫자 세는 Lina AGAIN!·절벽에 앉은 Adam·눈금 긋기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN S05·S06 은 의도: 두 장면 모두 Lina 만 나오고 VO 는 Adam 내레이션(Lina 는 말하지 않음)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S05 금색 발광 7 / 7(170px)+ALL SAFE+아이들 일곱 줄(높이 약 260px), 합계 약 480px, 끝 0.4초 정지. 직전 S04 끝 0.5초 무너지는 다리 줌인(1.5) 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "CREAK...·HA HA·AGAIN!·ALL SAFE 흰색, TAP TAP·CRACK!·7 / 7·숫자 1~7 금색(남색 외곽선), 3,639 DAYS 1화 양식 갈색(지침 8). 재렌더 후 AGAIN! 가림 없음."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말·한 줄 16자 이내, 맞춤법 확인(무너진다·삐걱거린다·웃어넘긴다·불었다·옮겼다·세어 봤다·지켰다·나중). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 연재: 장터·별·검성 울보·사탕 계약·슬라임·수련 메뉴. 다리·폭풍·대피는 처음(4화 폭우와는 장소·결말 다름: 4화는 수확, 이번엔 다리와 아이들)."
+    },
+    {
+      "check": "bg_rule_4",
+      "pass": true,
+      "detail": "지침 4(11-09 개정): 같은 배경 3장면 연속 없음(협곡→협곡→마을→협곡→마을→빛망울→협곡→방). 협곡 연속 2장면(S01·S02)은 hour 0.05→0.45 + 줌 1.25. selfcheck 배경 WARN 없음. 협곡 가운데 아래(y 1150~1480)는 먼 안개 + 물이라 단색이 넓게 보이는 장면이 있음(S01·S02) — 다음 편부터 협곡을 쓰면 물·바위를 더 올릴 것."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: SEASON 1 · THE REBORN KID ARCHMAGE, EP.12 알약, The Bridge That Breaks Tomorrow(2줄) 읽힘, 노랑 테두리. 제목 둘째 줄이 Adam 모자·이마에 걸리지만 눈·입은 가리지 않음, 다리와 CREAK 보임."
+    }
+  ]
+}

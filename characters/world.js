@@ -1642,3 +1642,50 @@
     return o;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== 시즌 1 12화 The Bridge That Breaks Tomorrow (2026-11-10): 개울 협곡 위 낡은 나무다리(무너짐 k)·불어난 물. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", plank: "#A0724A", plankDk: "#7A5234", rope: "#C9A06A", cliff: "#9A8466", cliffDk: "#6E5E48" };
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // o: hour(0 낮~1 노을), storm(0~1 먹구름·어둠), flood(0~1 물 높이), brk(0~1 다리 무너짐), id
+  W.gorgeBridge = (t, o = {}) => {
+    const h = o.hour || 0, st = o.storm || 0, fl = o.flood || 0, brk = o.brk || 0, id = o.id || "gb";
+    const top = mix(mix("#8CCBEF", "#F2A066", h), "#3A4258", st), bot = mix(mix("#E8F4F0", "#FFD8A0", h), "#6A7288", st);
+    let s = `<defs><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient>` +
+      `<linearGradient id="${id}W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#6FB4CF", "#7A6A58", st)}"/><stop offset="1" stop-color="${mix("#2E6E8E", "#4A3E34", st)}"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#${id}S)"/>`;
+    if (st < 0.5) s += W.glow(820, 420 + h * 200, 200, mix("#FFF6D8", "#FFB46A", h), 0.7 * (1 - st * 2));
+    // 먼 언덕·숲
+    s += `<path d="M0 860 Q260 760 540 830 T1080 800 V1000 H0 Z" fill="${mix(mix("#9CC49A", "#B08A6A", h), "#4A5A5A", st)}"/>`;
+    s += `<path d="M0 920 Q300 860 600 910 T1080 890 V1040 H0 Z" fill="${mix(mix("#6FA650", "#8A7A4E", h), "#3A4A44", st)}"/>`;
+    if (st > 0) for (let i = 0; i < 5; i++) s += `<ellipse cx="${(i * 260 + t * 12) % 1300 - 100}" cy="${170 + (i % 2) * 90}" rx="${240 + i * 20}" ry="${70 + (i % 3) * 14}" fill="#2E3446" opacity="${(0.75 * st).toFixed(2)}"/>`;
+    // 물(협곡 바닥) — flood 로 수면이 올라온다
+    const wy = 1480 - fl * 260;
+    s += `<rect x="0" y="${wy}" width="1080" height="${1920 - wy}" fill="url(#${id}W)"/>`;
+    for (let i = 0; i < 9; i++) { const ph = (t * (0.6 + fl * 1.8) + i * 0.37) % 1; s += `<path d="M${(i * 137 + ph * 300) % 1180 - 60} ${wy + 40 + (i % 4) * 70} q50 -12 100 0" stroke="#FFFFFF" stroke-width="6" fill="none" opacity="${0.5 + 0.3 * fl}" stroke-linecap="round"/>`; }
+    // 양쪽 절벽(앞쪽)
+    s += `<path d="M0 1100 L240 1100 Q270 1280 230 1500 Q260 1700 200 1920 L0 1920 Z" fill="${mix(C.cliff, "#4A4038", st)}" stroke="${C.line}" stroke-width="8"/>`;
+    s += `<path d="M1080 1100 L840 1100 Q810 1280 850 1500 Q820 1700 880 1920 L1080 1920 Z" fill="${mix(C.cliff, "#4A4038", st)}" stroke="${C.line}" stroke-width="8"/>`;
+    s += `<path d="M30 1230 q60 -14 120 0 M60 1420 q50 -10 100 6 M930 1260 q60 -14 120 0 M900 1450 q50 -10 100 6" stroke="${mix(C.cliffDk, "#2E2620", st)}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    s += `<rect x="0" y="1086" width="250" height="22" fill="${mix("#7AB85A", "#3E4A34", st)}"/><rect x="830" y="1086" width="250" height="22" fill="${mix("#7AB85A", "#3E4A34", st)}"/>`;
+    // 다리: 판자 10장 + 밧줄 난간 2줄. 무너지면 가운데 판자부터 떨어진다
+    const x0 = 240, x1 = 840, n = 10, sag = (x) => 30 * Math.sin(Math.PI * (x - x0) / (x1 - x0));
+    let planks = "";
+    for (let i = 0; i < n; i++) {
+      const x = x0 + (i + 0.5) * (x1 - x0) / n, mid = 1 - Math.abs(i - (n - 1) / 2) / ((n - 1) / 2);
+      const kk = Math.max(0, Math.min(1, (brk - (1 - mid) * 0.5) * 2)), dy = kk * kk * 700, rot = kk * (i % 2 ? 70 : -60);
+      if (dy > 900) continue;
+      planks += `<g transform="translate(${x} ${1100 + sag(x) + dy}) rotate(${rot})"><rect x="-28" y="-6" width="56" height="22" rx="4" fill="${mix(C.plank, "#5A4430", st)}" stroke="${C.line}" stroke-width="4"/><path d="M-18 4 h30" stroke="${C.plankDk}" stroke-width="3"/></g>`;
+    }
+    const rail = (yo) => {
+      if (brk < 0.25) return `<path d="M${x0} ${1100 - yo} Q540 ${1100 - yo + 70} ${x1} ${1100 - yo}" stroke="${C.rope}" stroke-width="7" fill="none"/>`;
+      const d = Math.min(1, (brk - 0.25) * 2) * 400;
+      return `<path d="M${x0} ${1100 - yo} Q${x0 + 160} ${1100 - yo + 60 + d * 0.6} ${x0 + 240} ${1100 - yo + d}" stroke="${C.rope}" stroke-width="7" fill="none"/><path d="M${x1} ${1100 - yo} Q${x1 - 160} ${1100 - yo + 60 + d * 0.6} ${x1 - 240} ${1100 - yo + d}" stroke="${C.rope}" stroke-width="7" fill="none"/>`;
+    };
+    s += rail(110) + planks + rail(40);
+    [x0, x1].forEach((px) => { s += `<rect x="${px - 12}" y="970" width="24" height="140" rx="6" fill="${mix(C.plankDk, "#3E3024", st)}" stroke="${C.line}" stroke-width="5"/>`; });
+    if (st > 0) s += `<rect width="1080" height="1920" fill="#1A2030" opacity="${(0.25 * st).toFixed(2)}"/>`;
+    if (h > 0 && st < 0.5) s += `<rect width="1080" height="1920" fill="#FF8A4A" opacity="${(0.08 * h).toFixed(3)}"/>`;
+    return s;
+  };
+  W.bridgeY = (x) => 1100 + 30 * Math.sin(Math.PI * (x - 240) / 600);   // 다리 위 발 높이
+})(typeof window !== "undefined" ? window : globalThis);
