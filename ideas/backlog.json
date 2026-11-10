@@ -1,30 +1,30 @@
 [
   {
-    "title": "The Bridge That Breaks Tomorrow",
-    "season_ep": 12,
-    "type": "T",
-    "source": "docs/season-1.md",
-    "added": "2026-11-09"
-  },
-  {
     "title": "Lina's First Swing",
     "season_ep": 13,
     "type": "A",
     "source": "docs/season-1.md",
-    "added": "2026-11-09"
+    "added": "2026-11-10"
   },
   {
     "title": "Mochi Ate the Map",
     "season_ep": 14,
     "type": "C",
     "source": "docs/season-1.md",
-    "added": "2026-11-09"
+    "added": "2026-11-10"
   },
   {
     "title": "Too Young for the Academy",
     "season_ep": 15,
     "type": "D",
     "source": "docs/season-1.md",
-    "added": "2026-11-09"
+    "added": "2026-11-10"
+  },
+  {
+    "title": "The Old Man at Dawn",
+    "season_ep": 16,
+    "type": "E",
+    "source": "docs/season-1.md",
+    "added": "2026-11-10"
   }
 ]
