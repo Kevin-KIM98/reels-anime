@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S08 | Lesson — 밤 거실(cozyRoom hour 1.4, 창 오른쪽 달빛). 뜨개 바구니 옆에 나란히 잠든 Tofu(목도리)·Bean(1.6). 끝 2.4초 교훈 카드 자리(y 420~700)는 벽만, 둘 머리 y 약 900 아래.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 1.4, windowX: 700, plantX: 120, rugY: 1300 });
+  s += W.knitBasket(820, 1150, 0.8) + W.yarnBall(820, 1060, 40, 0, "#7AA8D8");
+  s += Bean.shadow({ pose: "sleep", x: 560, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "sleep", p: t * 0.4, expression: "sleepy", x: 560, y: 1150, scale: 1.6, flip: true });
+  s += Tofu.shadow({ pose: "loaf", x: 320, y: 1145, scale: 1.6 }) + Tofu.svg({ pose: "loaf", expression: "sleepy", x: 320, y: 1145, scale: 1.6 });
+  s += W.tinyScarf(230, 1060, 0.55, 1, 0);
+  s += W.zzz(t, 420, 940, 44);
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

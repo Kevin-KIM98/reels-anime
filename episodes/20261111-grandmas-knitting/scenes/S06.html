@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Fit — 창가 노을(cozyRoom hour 1.0, 창 가운데). 목도리를 두른 Tofu 클로즈업(2.4, 발 y 1150). 목도리는 목 위치에 그려 덧씌움. 반짝.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 1.0, windowX: 400, plantX: 1000, rugY: 1300 });
+  s += Tofu.shadow({ pose: "sit", x: 540, y: 1150, scale: 2.4 }) + Tofu.svg({ pose: "sit", expression: t < 1.2 ? "surprised" : "happy", x: 540, y: 1150, scale: 2.4 });
+  const k = W.easeOut(W.seg(t, 0.2, 1.0));
+  s += `<g opacity="${k.toFixed(2)}">` + W.tinyScarf(380, 900 + (1 - k) * -60, 0.85, 1, 0) + W.tinyScarf(620, 930, 0.55, 1, 70) + `</g>`;
+  if (t > 1.2) s += W.sparks(t, 540, 760, 10, 380, W.P.gold);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

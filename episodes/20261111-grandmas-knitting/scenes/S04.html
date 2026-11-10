@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S04 | Wrapped — 늦은 오후 거실 소파 앞(cozyRoom hour 0.6, 창 없음·식물 왼쪽, S01·S02 와 다른 자리). 실에 칭칭 감긴 Tofu(1.6), 오른쪽 Bean(1.6)이 고개 갸웃. 바닥에 거미줄처럼 얽힌 실. 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.07, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.cozyRoom(tt, { hour: 0.6, windowX: 2000, plantX: 120, rugY: 1300 });
+  s += W.yarnLine([[0, 1250], [200, 1180], [380, 1260], [520, 1170], [700, 1240], [900, 1180], [1080, 1230]]);
+  s += W.yarnLine([[120, 1150], [260, 1230], [440, 1140], [620, 1220]]);
+  s += Tofu.shadow({ pose: "sit", x: 400, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: "sit", expression: tt < 1.8 ? "embarrassed" : "sad", x: 400, y: 1150, scale: 1.6 });
+  const wraps = [[-150, -150, 150, -110], [-140, -80, 150, -40], [-160, -30, 140, 10], [-120, -220, 130, -180]];
+  wraps.forEach(([x1, y1, x2, y2], i) => { if (W.seg(tt, 0.1 + i * 0.25, 0.4 + i * 0.25) > 0) s += W.yarnLine([[400 + x1, 1150 + y1], [400, 1150 + (y1 + y2) / 2 + 30], [400 + x2, 1150 + y2]], "#E0605A", 7); });
+  s += W.yarnBall(560, 1150, 22, 30);
+  s += Bean.shadow({ pose: "sit", x: 820, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "look", p: 0, expression: tt < 2.2 ? "surprised" : "neutral", x: 820, y: 1150, scale: 1.6, flip: true });
+  if (tt > 2.2) s += W.text(820, 760, "?", 90, W.P.gold, { sw: 12, opacity: W.seg(tt, 2.2, 2.4) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 460, 980), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

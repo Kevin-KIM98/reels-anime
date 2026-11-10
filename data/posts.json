@@ -445,5 +445,21 @@
     "posted_at": "2026-11-10T21:53:43+0900",
     "memo": "API 게시 2026-11-10 21:53 media_id 18126222988918488",
     "purged_at": "2026-11-10T21:53:44+0900"
+  },
+  {
+    "id": "20261111-grandmas-knitting",
+    "title": "Grandma's Knitting",
+    "status": "승인",
+    "created_at": "2026-11-11",
+    "caption": "Tofu destroyed Grandma's yarn ball. Turns out she was knitting something for Tofu.\n할머니 털실을 다 풀어 놓은 Tofu, 그 털실로 뜨던 건 Tofu의 목도리였다.\n너도 망쳤다고 생각했는데 사실 너를 위한 거였던 적 있어?",
+    "hashtags": "#뜨개질 #목도리",
+    "files": [
+      "episodes/20261111-grandmas-knitting/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-11T08:31+09:00",
+    "qa_passed_at": "2026-11-11"
   }
 ]
