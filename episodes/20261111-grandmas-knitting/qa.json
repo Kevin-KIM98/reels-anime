@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.11s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.56s vs audio 26.56s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 728"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 3회(S02 덮치기 자세에서 Tofu 얼굴이 오른쪽 15%에 걸림 → 위치·줌 조정, S03 달리는 Tofu 가 털실 공을 가림 → 공 뒤를 따르도록). 최종 렌더 1회 qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴 없음. 모든 장면 발 y 1150 이하라 자막 띠에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 COZY CRITTERS · No.4 띠 자리는 벽지만(Tofu 귀 y 약 830). 끝 2.4초 TODAY'S LESSON 카드(y 약 440~650) 자리는 벽·창만, 잠든 둘 머리 y 약 1000."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Tofu(흰 털·한쪽 귀 끝 갈색·청록 눈)·Bean(갈색·늘어진 귀·빨간 목줄) 시트와 같음. 할머니는 손·소매만. 새 캐릭터 없음(목도리는 소품)."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "털 가장자리·그림자 샘 없음. 실 곡선·털실 공 회전·목도리 술 정상."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "털실 공 노려보기 ...!·덮치기 POUNCE!·공이 실을 풀며 굴러감·복도 추격·실에 칭칭 감김·갸웃하는 Bean ?·할머니 손이 바늘과 목도리를 들어 올림·목도리 두른 Tofu·뽐내며 걷기와 부러운 Bean ...·나란히 잠이 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN 은 의도: Cozy Critters 동물은 말하지 않고 내레이터가 읽는다(docs/shorts/README.md)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S05 작은 목도리 scale 1.3(폭 약 520px·높이 약 130px)+뜨개바늘(폭 약 360px)+할머니 손, 묶음 높이 약 320px, 줌 1.12, 끝 0.4초 정지. 직전 S04 끝 0.5초 줌인 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "...! ·POUNCE!·? 금색, ... 흰색(남색 외곽선), 교훈 카드 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말·한 줄 16자 이내, 맞춤법 확인(참을 수·데굴데굴·의자를 돌아·선물 포장·멀뚱멀뚱·바늘을·뽐내며·망가뜨린). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 단편: 빨간 점·목욕·택배 상자(Cozy), 지름길·도토리·소풍·메아리(Tiny), 잠자는 사부·천 계단·휘는 검(Wuxia). 털실·목도리는 처음. 할머니 손은 목욕 편 이후 두 번째."
+    },
+    {
+      "check": "bg_rule_4",
+      "pass": true,
+      "detail": "지침 4(11-09 개정): 같은 배경 3장면 연속 없음(거실→거실→복도→거실→빛망울→거실→복도→거실). 거실 연속 2장면(S01·S02)은 hour 0.05→0.3 + 줌 1.25. selfcheck 배경 WARN 없음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: POCKET SHORTS · COZY CRITTERS, No.4 알약, Grandma's Knitting 읽힘, 분홍 테두리. Tofu 얼굴·털실 공 가림 없음."
+    }
+  ]
+}
