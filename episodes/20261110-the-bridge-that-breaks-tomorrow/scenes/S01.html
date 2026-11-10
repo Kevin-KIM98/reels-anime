@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S01 | Hook — 맑은 낮 협곡 다리(gorgeBridge). 다리 한가운데 Adam(1.6, 모자 위 Mochi)이 걸어 들어오다 삐걱 소리에 멈칫. CREAK 흰 글자. 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.gorgeBridge(t, { hour: 0.05, id: "g1" });
+  const x = W.lerp(330, 540, W.easeOut(W.seg(t, 0, 1.8))), A = { x, y: W.bridgeY(x), scale: 1.6 };
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: t < 1.8 ? "neutral" : "surprised", pose: t < 1.8 ? "walk" : "look", p: (t * 1.2) % 1, wand: true, mouth: W.lip(null) }, A));
+  s += Mochi.onHat(A, { pose: "idle", p: t, expression: t < 1.8 ? "happy" : "surprised" });
+  if (t > 1.8) s += W.text(800, 900, "CREAK...", 70, W.P.white, { sw: 10, opacity: W.seg(t, 1.8, 2.1), transform: `rotate(-6 800 900)` });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, 4.2), 540, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

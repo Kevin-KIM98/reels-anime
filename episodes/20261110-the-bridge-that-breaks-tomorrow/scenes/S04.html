@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S04 | Storm — 다음 날 폭풍(gorgeBridge storm 1). 물이 불어 오르고(flood 0→1) 번개 번쩍, 다리 가운데 판자부터 하나씩 떨어지며 밧줄이 끊어짐(brk 0→1). 인물 없음. 끝 0.5초 무너지는 다리 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.76, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.gorgeBridge(tt, { storm: 1, flood: W.easeOut(W.seg(tt, 0, 2.0)), brk: W.easeIn(W.seg(tt, 1.0, 3.0)), id: "g4" });
+  s += W.rain(tt, 1);
+  const fl = tt > 0.9 && tt < 1.2 ? 1 - W.seg(tt, 0.9, 1.2) : 0;
+  if (fl > 0) s += W.lightning(760, 140, fl) + `<rect width="1080" height="1920" fill="#FFFFFF" opacity="${(0.35 * fl).toFixed(2)}"/>`;
+  if (tt > 1.6) s += W.text(540, 900, "CRACK!", 110, W.P.gold, { sw: 14, opacity: W.seg(tt, 1.6, 1.8) });
+  s += W.vignette(0.75);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1.35 + 0.15 * z, 540, 1080), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

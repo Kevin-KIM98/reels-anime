@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S05 | Safe — 반전. 비 그친 아침 마을 광장(village 회청색 하늘). 아이들 일곱(뒷모습, 0.8)이 줄지어 서 있고 그 뒤 Lina(1.6)가 손 흔듦. 금색 발광 "7 / 7" + "ALL SAFE". 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.47, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.village(tt, { top: "#9FB6CC", bottom: "#F2EAD8" });
+  s += Lina.shadow({ x: 540, y: 1080, scale: 1.6 }) + Lina.svg({ expression: "happy", pose: "wave", p: (tt * 1.4) % 1, x: 540, y: 1080, scale: 1.6 });
+  const cols = ["#C9583A", "#4FA58E", "#E2B04A", "#7A6BA8", "#6B8F5A", "#D98AA0", "#5A86B8"];
+  for (let i = 0; i < 7; i++) { const x = 170 + i * 123, on = W.seg(tt, 0.1 + i * 0.12, 0.3 + i * 0.12); if (on > 0) s += `<g opacity="${on.toFixed(2)}">` + W.villagerBack(x, 1160 - (i % 2) * 14, 0.72, cols[i], "#3A2E28", 0, tt, 0) + `</g>`; }
+  const k = W.easeOut(W.seg(tt, 1.0, 1.6));
+  if (k > 0) s += W.textGlow(540, 440, "7 / 7", 170, W.P.gold, { opacity: k }) + W.text(540, 540, "ALL SAFE", 70, W.P.white, { sw: 10, opacity: k });
+  s += W.vignette(0.55);
+  const z = W.easeOut(W.seg(tt, 1.0, 2.2));
+  W.stage(W.bloom(W.camera(s, 1 + 0.08 * z, 540, 800), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
