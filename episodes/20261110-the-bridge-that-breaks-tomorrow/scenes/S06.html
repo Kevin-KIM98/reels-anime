@@ -14,8 +14,8 @@ window.seek = (t) => {
   s += Lina.shadow({ x: 520, y: 1150, scale: 2.4 }) + Lina.svg({ expression: t < 2.0 ? "neutral" : "happy", pose: "wave", p: (t * 1.0) % 1, x: 520, y: 1150, scale: 2.4 });
   const pass = t < 1.6 ? 0 : 1, u = pass ? W.seg(t, 1.8, 2.8) : W.seg(t, 0.1, 1.5), n = Math.max(1, Math.min(7, Math.ceil(u * 7)));
   for (let i = 0; i < n; i++) { const a = -Math.PI * 0.95 + i * (Math.PI * 0.9 / 6); s += W.text(520 + Math.cos(a) * 380, 560 + Math.sin(a) * 300, String(i + 1), 70, W.P.gold, { sw: 10 }); }
-  if (t > 1.5 && t < 2.0) s += W.text(860, 820, "AGAIN!", 60, W.P.white, { sw: 9 });
   s += Mochi.svg({ pose: "bounce", p: (t * 0.9) % 1, expression: "happy", x: 900, y: 1150, scale: 1.6, flip: true });
+  if (t > 1.5 && t < 2.0) s += W.text(760, 820, "AGAIN!", 64, W.P.white, { sw: 10 });
   s += W.vignette(0.6);
   W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
 };
