@@ -373,7 +373,7 @@
   {
     "id": "20261109-the-sword-that-bowed",
     "title": "The Sword That Bowed",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-09",
     "caption": "A wandering swordsman challenged Yun. His sword bowed first. Guess who did it.\n떠돌이 검객의 결투 신청, 먼저 고개를 숙인 건 그의 검이었다.\n진짜 고수는 티를 안 낸다, 너는 그런 사람 본 적 있어?",
     "hashtags": "#결투 #고수",
@@ -381,10 +381,14 @@
       "episodes/20261109-the-sword-that-bowed/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfjCznYRGA7/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-09T08:32+09:00",
-    "qa_passed_at": "2026-11-09"
+    "qa_passed_at": "2026-11-09",
+    "media_id": "17974235112174239",
+    "posted_at": "2026-11-10T13:26:25+0900",
+    "memo": "API 게시 2026-11-10 13:26 media_id 17974235112174239",
+    "purged_at": "2026-11-10T13:26:26+0900"
   },
   {
     "id": "20261109-training-menu-from-the-future",
