@@ -429,7 +429,7 @@
   {
     "id": "20261110-the-bridge-that-breaks-tomorrow",
     "title": "The Bridge That Breaks Tomorrow",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-10",
     "caption": "I knew the bridge would fall tomorrow. I couldn't stop it. I did something better.\n내일 무너질 다리를 알았지만 막지 못했다. 대신 아이들을 먼저 옮겼다.\n미래를 안다면, 너는 무엇부터 지킬래?",
     "hashtags": "#다리 #구조",
@@ -437,9 +437,13 @@
       "episodes/20261110-the-bridge-that-breaks-tomorrow/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/Dfj82otouwH/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-10T09:55+09:00",
-    "qa_passed_at": "2026-11-10"
+    "qa_passed_at": "2026-11-10",
+    "media_id": "18126222988918488",
+    "posted_at": "2026-11-10T21:53:43+0900",
+    "memo": "API 게시 2026-11-10 21:53 media_id 18126222988918488",
+    "purged_at": "2026-11-10T21:53:44+0900"
   }
 ]
