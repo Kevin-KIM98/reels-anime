@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S01 | Hook — 아침 거실(cozyRoom, 창 왼쪽). 오른쪽 뜨개 바구니 위 빨간 털실 공(바늘 꽂힘), 왼쪽 Tofu(1.6)가 앉아 있다가 사냥 눈빛으로. 처음 2.6초 y 340 위는 벽만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.05, windowX: 90, plantX: 990 });
+  s += W.knitBasket(760, 1150, 1.0) + W.yarnBall(760, 1040, 70, Math.sin(t * 2) * 4) + W.needles(820, 980, 0.6, -20);
+  s += Tofu.shadow({ pose: "sit", x: 300, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: t < 1.8 ? "sit" : "look", p: t * 0.5, expression: t < 1.8 ? "neutral" : "hunt", x: 300, y: 1150, scale: 1.6 });
+  if (t > 1.8) s += W.text(560, 760, "...!", 80, W.P.gold, { sw: 12, opacity: W.seg(t, 1.8, 2.1) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.seg(t, 0, 4.3), 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

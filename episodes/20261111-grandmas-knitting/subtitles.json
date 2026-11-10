@@ -1,0 +1,138 @@
+{
+  "total": 30.71,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.56,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.36
+    },
+    {
+      "id": "S02",
+      "start": 4.36,
+      "end": 7.77
+    },
+    {
+      "id": "S03",
+      "start": 7.77,
+      "end": 11.15
+    },
+    {
+      "id": "S04",
+      "start": 11.15,
+      "end": 15.22
+    },
+    {
+      "id": "S05",
+      "start": 15.22,
+      "end": 19.53
+    },
+    {
+      "id": "S06",
+      "start": 19.53,
+      "end": 23.48
+    },
+    {
+      "id": "S07",
+      "start": 23.48,
+      "end": 26.94
+    },
+    {
+      "id": "S08",
+      "start": 26.94,
+      "end": 30.71
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.21,
+      "en": "A yarn ball in Grandma's basket. Can Tofu resist?",
+      "ko": [
+        "할머니 바구니에 털실 공.",
+        "Tofu가 참을 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.36,
+      "end": 7.42,
+      "en": "Of course not. Pounce! The ball rolls away.",
+      "ko": [
+        "당연히 못 참지. 덮쳐!",
+        "공이 데굴데굴 굴러간다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.77,
+      "end": 10.8,
+      "en": "Down the hall. Around the chair. Under the table.",
+      "ko": [
+        "복도로, 의자를 돌아,",
+        "식탁 밑으로."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.15,
+      "end": 14.57,
+      "en": "Soon Tofu is wrapped like a gift. Bean just stares.",
+      "ko": [
+        "어느새 Tofu는 선물 포장.",
+        "Bean은 멀뚱멀뚱."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.22,
+      "end": 18.98,
+      "en": "Then Grandma's hands lift the needles. A tiny scarf.",
+      "ko": [
+        "그때 할머니 손이 바늘을.",
+        "작은 목도리 하나."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.53,
+      "end": 23.13,
+      "en": "Tofu-sized. Made from the yarn Tofu was attacking.",
+      "ko": [
+        "딱 Tofu 크기.",
+        "방금 공격하던 그 털실로."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 23.48,
+      "end": 26.59,
+      "en": "Tofu wears it proudly. Bean wants one too.",
+      "ko": [
+        "Tofu는 뽐내며 두르고,",
+        "Bean도 하나 갖고 싶다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.94,
+      "end": 29.71,
+      "en": "Lesson: the thing you ruin might be made for you.",
+      "ko": [
+        "교훈: 망가뜨린 그것이",
+        "너를 위한 것일 수도."
+      ]
+    }
+  ]
+}

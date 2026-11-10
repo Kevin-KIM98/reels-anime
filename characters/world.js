@@ -1689,3 +1689,54 @@
   };
   W.bridgeY = (x) => 1100 + 30 * Math.sin(Math.PI * (x - 240) / 600);   // 다리 위 발 높이
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Cozy Critters No.4 Grandma's Knitting (2026-11-11): 털실 공·풀린 실·뜨개 바구니·작은 목도리·뜨개바늘·복도. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", yarn: "#E0605A", yarnHi: "#F28A80", yarnDk: "#B8443E", wood: "#B07A4A", woodDk: "#8A5A34", basket: "#C99A5A", basketDk: "#9A7038" };
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // 털실 공: r=반지름(풀릴수록 작아짐), rot=굴러간 각도
+  W.yarnBall = (x, y, r = 50, rot = 0, color = C.yarn) => {
+    if (r < 4) return "";
+    let s = `<g transform="translate(${x} ${y - r}) rotate(${rot})"><circle r="${r}" fill="${color}" stroke="${C.line}" stroke-width="5"/>`;
+    for (let i = 0; i < 5; i++) s += `<path d="M${-r * 0.9} ${-r * 0.5 + i * r * 0.25} Q0 ${-r * 0.9 + i * r * 0.45} ${r * 0.9} ${-r * 0.4 + i * r * 0.22}" fill="none" stroke="${C.yarnDk}" stroke-width="3" opacity="0.7"/>`;
+    s += `<path d="M${-r * 0.3} ${-r * 0.85} Q${r * 0.5} ${-r * 0.2} ${r * 0.2} ${r * 0.9}" fill="none" stroke="${C.yarnHi}" stroke-width="4" opacity="0.8"/></g>`;
+    return s;
+  };
+  // 풀린 실: 점 배열을 부드러운 곡선으로
+  W.yarnLine = (pts, color = C.yarn, w = 6) => {
+    if (pts.length < 2) return "";
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` Q${(x0 + x1) / 2 + (i % 2 ? 30 : -30)} ${(y0 + y1) / 2 + (i % 2 ? -24 : 24)} ${x1} ${y1}`; }
+    return `<path d="${d}" fill="none" stroke="${C.line}" stroke-width="${w + 4}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+  };
+  // 뜨개 바구니(등나무): (x,y)=바닥 가운데
+  W.knitBasket = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-120 -110 L120 -110 L100 0 L-100 0 Z" fill="${C.basket}" stroke="${C.line}" stroke-width="6" stroke-linejoin="round"/>` +
+    [-80, -40, 0, 40, 80].map((dx) => `<path d="M${dx} -106 L${dx * 0.85} -4" stroke="${C.basketDk}" stroke-width="4"/>`).join("") + `<path d="M-116 -70 H116 M-110 -36 H110" stroke="${C.basketDk}" stroke-width="4"/>` +
+    `<rect x="-130" y="-124" width="260" height="22" rx="10" fill="${C.basketDk}" stroke="${C.line}" stroke-width="5"/></g>`;
+  // 뜨개바늘 한 쌍
+  W.needles = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-150 -30 L130 20" stroke="${C.line}" stroke-width="12" stroke-linecap="round"/><path d="M-150 -30 L130 20" stroke="#D9C4A0" stroke-width="7" stroke-linecap="round"/><circle cx="-156" cy="-31" r="12" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/>` +
+    `<path d="M-150 30 L130 -20" stroke="${C.line}" stroke-width="12" stroke-linecap="round"/><path d="M-150 30 L130 -20" stroke="#D9C4A0" stroke-width="7" stroke-linecap="round"/><circle cx="-156" cy="31" r="12" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/></g>`;
+  // 작은 목도리: prog 0~1(떠진 길이), 줄무늬·술. (x,y)=왼쪽 끝 가운데
+  W.tinyScarf = (x, y, s = 1, prog = 1, rot = 0) => {
+    const L = 40 + 360 * Math.max(0, Math.min(1, prog));
+    let g = `<path d="M0 -40 Q${L / 2} -54 ${L} -40 L${L} 40 Q${L / 2} 54 0 40 Z" fill="${C.yarn}" stroke="${C.line}" stroke-width="6"/>`;
+    for (let x2 = 40; x2 < L - 10; x2 += 60) g += `<path d="M${x2} -44 V44" stroke="#FFF3DC" stroke-width="14" opacity="0.9"/>`;
+    for (let yy = -30; yy <= 30; yy += 15) g += `<path d="M6 ${yy} q8 6 16 0 M${L - 22} ${yy} q8 6 16 0" stroke="${C.yarnDk}" stroke-width="3" fill="none"/>`;
+    if (prog >= 1) for (let yy = -32; yy <= 32; yy += 16) g += `<path d="M${L} ${yy} l26 ${yy * 0.2}" stroke="${C.yarn}" stroke-width="6" stroke-linecap="round"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${g}</g>`;
+  };
+  // 복도: 나무 벽판·문 두 개·창빛 줄무늬·긴 러그. o: hour(0~1.6), id
+  W.hallway = (t, o = {}) => {
+    const h = o.hour || 0, id = o.id || "hw";
+    const wall = mix(mix("#F2DDBA", "#E8B890", Math.min(1, h)), "#4A4060", Math.max(0, h - 1) / 0.6), floor = mix(mix("#B8865A", "#A0704A", Math.min(1, h)), "#4A3A3A", Math.max(0, h - 1) / 0.6);
+    let s = `<rect width="1080" height="1920" fill="${wall}"/>`;
+    s += `<rect x="0" y="700" width="1080" height="420" fill="${mix(C.wood, "#3E3040", Math.max(0, h - 1) / 0.6)}" opacity="0.55"/><rect x="0" y="690" width="1080" height="18" fill="${C.woodDk}"/>`;
+    [[200, 260], [780, 240]].forEach(([dx, w]) => { s += `<rect x="${dx - w / 2}" y="420" width="${w}" height="700" rx="10" fill="${mix("#C99A6A", "#4A3A40", Math.max(0, h - 1) / 0.6)}" stroke="${C.line}" stroke-width="7"/><rect x="${dx - w / 2 + 26}" y="450" width="${w - 52}" height="280" rx="6" fill="none" stroke="${C.woodDk}" stroke-width="5"/><rect x="${dx - w / 2 + 26}" y="770" width="${w - 52}" height="300" rx="6" fill="none" stroke="${C.woodDk}" stroke-width="5"/><circle cx="${dx + w / 2 - 34}" cy="780" r="12" fill="${P.gold}" stroke="${C.line}" stroke-width="4"/>`; });
+    s += `<rect x="440" y="300" width="200" height="140" rx="8" fill="#FFFDF2" stroke="${C.line}" stroke-width="6"/><circle cx="540" cy="370" r="44" fill="none" stroke="${C.woodDk}" stroke-width="5"/>`;
+    s += `<rect x="0" y="1120" width="1080" height="800" fill="${floor}"/>`;
+    for (let y = 1170; y < 1920; y += 90) s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="${C.woodDk}" stroke-width="4" opacity="0.6"/>`;
+    s += `<path d="M300 1920 L420 1140 L660 1140 L780 1920 Z" fill="${mix("#7A9A6A", "#3E4A4A", Math.max(0, h - 1) / 0.6)}" stroke="${C.line}" stroke-width="6"/><path d="M330 1920 L440 1160 M750 1920 L640 1160" stroke="#E8D6A8" stroke-width="8" opacity="0.7"/>`;
+    if (h <= 1) for (let i = 0; i < 3; i++) s += `<path d="M${120 + i * 300} 1140 L${200 + i * 300} 1140 L${300 + i * 300} 1920 L${180 + i * 300} 1920 Z" fill="${mix("#FFF4D0", "#FFB070", h)}" opacity="0.18"/>`;
+    else s += W.lantern(940, 560, 0.8, 1, t);
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
