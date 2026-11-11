@@ -1774,3 +1774,44 @@
   // 초록 반짝이(지팡이 끝 등)
   W.greenSparkles = (t, x, y, n = 8, r = 60, op = 1) => op <= 0 ? "" : Array.from({ length: n }, (_, i) => { const a = i * 2.4 + t * 2, rr = r * (0.4 + ((i * 37) % 10) / 15); return `<path transform="translate(${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}) rotate(${(t * 90 + i * 40) % 360})" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z" fill="#7FF0B8" stroke="#2E8A6A" stroke-width="2" opacity="${(op * (0.6 + 0.4 * Math.sin(t * 6 + i))).toFixed(2)}"/>`; }).join("");
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Wuxia Tales No.4 Bamboo Leaf Duel (2026-11-12): 대나무 숲·대나무 잎·떨어지는 잎·찻잔 위 잎 더미. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", bam: "#7FA85A", bamHi: "#A8CC78", bamDk: "#557A3E", leaf: "#6FA650", leafHi: "#9CCB6E", moss: "#5E7A4E" };
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  W.bambooLeaf = (x, y, s = 1, rot = 0, color = C.leaf) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s})" d="M-34 0 Q-6 -12 34 0 Q-6 12 -34 0 Z" fill="${color}" stroke="${C.line}" stroke-width="${3 / s}"/>`;
+  const stalk = (x, w, h, k, top = 0) => {
+    const c = mix(C.bam, "#3E5A44", h), ch = mix(C.bamHi, "#5A7A5E", h), cd = mix(C.bamDk, "#2E4234", h);
+    let s = `<rect x="${x - w / 2}" y="${top}" width="${w}" height="${1920 - top}" fill="${c}" stroke="${C.line}" stroke-width="${3 + k * 3}"/>` + `<rect x="${x - w / 2 + w * 0.15}" y="${top}" width="${w * 0.18}" height="${1920 - top}" fill="${ch}" opacity="0.7"/>`;
+    for (let y = top + 140 + (x * 7) % 90; y < 1920; y += 230) s += `<rect x="${x - w / 2 - 3}" y="${y}" width="${w + 6}" height="${10 + k * 4}" rx="4" fill="${cd}" stroke="${C.line}" stroke-width="${2 + k * 2}"/>`;
+    return s;
+  };
+  // 대나무 숲: 먹빛 하늘(wxSky) + 먼 대나무(흐림) + 가운데 대나무 + 앞 대나무(굵고 진함) + 이끼 바닥. o: hour, id
+  W.bambooGrove = (t, o = {}) => {
+    const h = o.hour || 0;
+    let s = W.wxSky(t, { hour: h, id: o.id || "bg", base: 1000, moonX: 820 });
+    let far = ""; for (let i = 0; i < 12; i++) far += stalk(40 + i * 92, 22, h, 0, 0);
+    s += `<g opacity="0.45" filter="url(#blur6)">${far}</g>`;
+    let mid = ""; [[130, 34], [330, 30], [610, 36], [820, 32], [980, 34]].forEach(([x, w]) => { mid += stalk(x, w, h, 0.5); });
+    s += `<g opacity="0.85">${mid}</g>`;
+    for (let i = 0; i < 14; i++) s += W.bambooLeaf((i * 173) % 1080, 120 + (i * 97) % 420, 1.2 + (i % 3) * 0.3, -30 + (i * 47) % 60, mix(C.leaf, "#3E5A44", h));
+    s += `<path d="M0 1130 Q540 1090 1080 1130 V1920 H0 Z" fill="${mix(C.moss, "#2E3A34", h)}"/>`;
+    for (let i = 0; i < 20; i++) s += W.bambooLeaf((i * 131) % 1080, 1180 + (i * 89) % 600, 0.9, (i * 61) % 180, mix("#C9B86A", "#5A5A4A", h));
+    s += stalk(-10, 70, h, 1) + stalk(1090, 76, h, 1);
+    s += `<rect x="0" y="1600" width="1080" height="320" fill="${mix("#3E4A3E", "#1E2230", h)}" opacity="0.5" filter="url(#blur18)"/>`;
+    return s;
+  };
+  // 떨어지는 잎(결정적): 영역 x0~x1, y 범위 위→아래, n 장
+  W.leafRain = (t, n = 14, x0 = 0, x1 = 1080, y0 = 0, y1 = 1150, speed = 1) => {
+    let s = "";
+    for (let i = 0; i < n; i++) { const ph = (t * 0.22 * speed + i * 0.137) % 1, x = x0 + ((i * 211) % (x1 - x0)) + Math.sin(t * 2 + i) * 40, y = y0 + ph * (y1 - y0);
+      s += W.bambooLeaf(x, y, 0.9 + (i % 3) * 0.2, Math.sin(t * 3 + i) * 50 + i * 20); }
+    return s;
+  };
+  // 찻잔 위 잎 더미(가지런히 쌓임): (x,y)=찻잔 받침 위 가운데, n = 쌓인 장수(0~), s
+  W.leafStack = (x, y, s = 1, n = 100) => {
+    const layers = Math.min(30, Math.ceil(n / 4));
+    let g = "";
+    for (let i = 0; i < layers; i++) g += W.bambooLeaf(0, -i * 7, 1.1, (i % 2 ? 4 : -4), i % 3 ? "#6FA650" : "#9CCB6E");
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

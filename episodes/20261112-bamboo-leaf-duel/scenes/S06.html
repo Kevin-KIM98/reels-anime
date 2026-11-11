@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 앉은 Yun: 엉덩이까지 내려 앉히고(다리 70 단위) 바닥 아래는 잘라 낸 뒤 방석·풀더미로 앞을 덮는다(레터박스 시험 편, 가운데 칸 y 380~1180).
+const yunSit = (x, y, sc, o, id, mound = "#6E8A5A") => `<defs><clipPath id="${id}"><rect x="0" y="0" width="1080" height="${y - 8}"/></clipPath></defs>` +
+  `<g clip-path="url(#${id})">${Yun.svg(Object.assign({ x, y: y + 64 * sc, scale: sc }, o))}</g>` +
+  `<ellipse cx="${x}" cy="${y}" rx="${120 * sc}" ry="${26 * sc}" fill="${mound}" stroke="#22223B" stroke-width="6"/>`;
+// S06 | Still — 해 질 녘 대나무 숲(hour 0.7). 사부 Gu(1.6)가 눈 감고 가부좌, 움직이지 않는다. 옆 바위 위 찻잔으로 잎이 한 장씩 사뿐히 내려앉아 쌓인다.
+window.seek = (t) => {
+  let s = W.defs2() + W.bambooGrove(t, { hour: 0.7, id: "g6" });
+  s += Gu.shadow({ x: 420, y: 1150, scale: 1.6 }) + Gu.svg({ pose: "meditate", p: 1, expression: "doze", mouth: W.lip(null), x: 420, y: 1150, scale: 1.6 });
+  s += `<path d="M680 1150 Q690 1060 780 1050 Q880 1056 890 1150 Z" fill="#8A8494" stroke="#22223B" stroke-width="6"/>`;
+  const n = Math.floor(40 + t * 18);
+  s += W.teaCup(785, 1050, 1.3, null) + W.leafStack(785, 1050 - 56 * 1.3 + 4, 0.9, n);
+  for (let i = 0; i < 3; i++) { const ph = (t * 0.55 + i / 3) % 1, x = 785 + Math.sin(ph * 6 + i) * 120 * (1 - ph), y = 400 + ph * (1050 - 56 * 1.3 - 400 - n / 4 * 6);
+    s += W.bambooLeaf(x, y, 1.1, Math.sin(ph * 8 + i) * 40 * (1 - ph)); }
+  s += W.glow(785, 940, 120, "#FFE7A8", 0.35);
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1.04, 600, 820), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

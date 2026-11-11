@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 앉은 Yun: 엉덩이까지 내려 앉히고(다리 70 단위) 바닥 아래는 잘라 낸 뒤 방석·풀더미로 앞을 덮는다(레터박스 시험 편, 가운데 칸 y 380~1180).
+const yunSit = (x, y, sc, o, id, mound = "#6E8A5A") => `<defs><clipPath id="${id}"><rect x="0" y="0" width="1080" height="${y - 8}"/></clipPath></defs>` +
+  `<g clip-path="url(#${id})">${Yun.svg(Object.assign({ x, y: y + 64 * sc, scale: sc }, o))}</g>` +
+  `<ellipse cx="${x}" cy="${y}" rx="${120 * sc}" ry="${26 * sc}" fill="${mound}" stroke="#22223B" stroke-width="6"/>`;
+// S07 | Try — 노을 소나무 아래(pineNook hour 0.85). 사부 Gu(1.6) 옆에 Yun(1.6)도 눈 감고 앉는다. 무릎 앞 목검 위로 잎 하나가 사뿐 → 반짝, Yun 활짝.
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.85, matX: 560 });
+  s += Gu.svg({ pose: "meditate", p: 1, expression: "doze", x: 780, y: 1150, scale: 1.6 });
+  const land = 2.2, done = t > land;
+  s += yunSit(330, 1150, 1.6, { pose: "stand", expression: done ? "happy" : "neutral", mouth: W.lip(null), sword: false }, "ys7", "#B8945A");
+  s += `<rect x="190" y="1120" width="290" height="18" rx="7" fill="#C49A6A" stroke="#22223B" stroke-width="5"/><rect x="170" y="1116" width="34" height="26" rx="5" fill="#8A5A3A" stroke="#22223B" stroke-width="4"/>`;
+  const k = W.easeOut(W.seg(t, 0.2, land));
+  s += W.bambooLeaf(360 + Math.sin(k * 9) * 90 * (1 - k), 420 + k * (1108 - 420), 1.2, Math.sin(k * 10) * 50 * (1 - k));
+  if (done) s += W.burst(360, 1090, 50, "#FFFFFF", Math.max(0, 1 - (t - land) / 0.5), 8, 0) + W.glow(360, 1100, 110, "#FFE7A8", 0.5);
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1 + 0.12 * W.easeOut(W.seg(t, land - 0.4, land + 0.4)), 420, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

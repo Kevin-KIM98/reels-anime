@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 앉은 Yun: 엉덩이까지 내려 앉히고(다리 70 단위) 바닥 아래는 잘라 낸 뒤 방석·풀더미로 앞을 덮는다(레터박스 시험 편, 가운데 칸 y 380~1180).
+const yunSit = (x, y, sc, o, id, mound = "#6E8A5A") => `<defs><clipPath id="${id}"><rect x="0" y="0" width="1080" height="${y - 8}"/></clipPath></defs>` +
+  `<g clip-path="url(#${id})">${Yun.svg(Object.assign({ x, y: y + 64 * sc, scale: sc }, o))}</g>` +
+  `<ellipse cx="${x}" cy="${y}" rx="${120 * sc}" ry="${26 * sc}" fill="${mound}" stroke="#22223B" stroke-width="6"/>`;
+// S02 | Wild — 한낮 대나무 숲(hour 0.3, 줌 1.18로 S01 과 시간·카메라 다름). Yun(1.6)이 마구 휘두르고, 잎은 칼끝을 피해 휙휙 비켜 간다. 흰 헛스윙 호.
+window.seek = (t) => {
+  let s = W.defs2() + W.bambooGrove(t, { hour: 0.3, id: "g2" });
+  const ph = (t * 1.4) % 1, flip = Math.floor(t * 1.4) % 2 === 1;
+  s += Yun.shadow({ x: 540, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "slash", p: ph, expression: t < 2.2 ? "angry" : "embarrassed", mouth: W.lip(null), flip, x: 540, y: 1150, scale: 1.6 });
+  for (let i = 0; i < 10; i++) {
+    const a = t * 0.9 + i * 0.63, side = i % 2 ? 1 : -1, y = 420 + ((t * 120 + i * 77) % 700);
+    const dodge = 1 - Math.min(1, Math.abs(y - 760) / 260);
+    s += W.bambooLeaf(540 + side * (170 + 140 * dodge + (i * 23) % 120) + Math.sin(a) * 30, y, 1.1, Math.sin(a * 2) * 60 + side * 40 * dodge);
+  }
+  if (ph > 0.3 && ph < 0.6) s += `<path d="M${flip ? 760 : 320} 560 Q540 ${470} ${flip ? 320 : 760} 900" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="${(1 - (ph - 0.3) / 0.3).toFixed(2)}"/>`;
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.18, 540, 780), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

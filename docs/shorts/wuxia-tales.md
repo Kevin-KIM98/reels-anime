@@ -25,7 +25,7 @@
 | 1 | 제작 20261101-the-sleeping-master | The Sleeping Master | 산적들이 도관을 습격하고, Yun이 사부를 깨우려 애쓴다 | 사부는 자면서 뒤척인 것만으로 산적을 전부 쓰러뜨렸다 | Calm beats panic, even in your sleep. |
 | 2 | 제작 20261106-one-thousand-steps | One Thousand Steps | 무공을 배우려면 계단 천 개를 매일 오르라는 사부 | 계단 끝 찻집에서 사부가 매일 시킨 건 찻값 심부름 | The training was hidden in the chores. |
 | 3 | 제작 20261109-the-sword-that-bowed | The Sword That Bowed | 결투를 신청한 떠돌이 검객에게 Yun이 맞선다 | 상대 검이 먼저 고개를 숙인다. 사부가 아침에 찻잔으로 휘어 놓은 검 | True strength doesn't need to show off. |
-| 4 | 예정 | Bamboo Leaf Duel | 떨어지는 대나무 잎 백 장을 베는 수련 | Yun은 하나도 못 벴는데, 사부 찻잔 위엔 잎 백 장이 가지런히 | Stop chasing. Let it come to you. |
+| 4 | 제작 20261112-bamboo-leaf-duel | Bamboo Leaf Duel | 떨어지는 대나무 잎 백 장을 베는 수련 | Yun은 하나도 못 벴는데, 사부 찻잔 위엔 잎 백 장이 가지런히 | Stop chasing. Let it come to you. |
 | 5 | 예정 | The Teahouse Rumor | 찻집에서 "천하제일 고수가 이 마을에 산다"는 소문 | 손님들이 가리킨 건 늘 외상만 하는 졸린 노인, 사부 Gu | Don't judge a master by his naps. |
 | 6 | 예정 | Lightness Skill | 경공을 배워 지붕 위를 달리고 싶은 Yun | 첫 성공은 사부의 호리병을 쫓다가. 본인은 모른다 | You learn fastest when you forget to worry. |
 | 7 | 예정 | The Secret Manual | 사부의 비급서를 몰래 펼친 Yun | 비급서에 적힌 건 찻잎 우리는 법. 그대로 했더니 내공이 늘었다 | No secret. Just tea, patience, and every day. |

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 앉은 Yun: 엉덩이까지 내려 앉히고(다리 70 단위) 바닥 아래는 잘라 낸 뒤 방석·풀더미로 앞을 덮는다(레터박스 시험 편, 가운데 칸 y 380~1180).
+const yunSit = (x, y, sc, o, id, mound = "#6E8A5A") => `<defs><clipPath id="${id}"><rect x="0" y="0" width="1080" height="${y - 8}"/></clipPath></defs>` +
+  `<g clip-path="url(#${id})">${Yun.svg(Object.assign({ x, y: y + 64 * sc, scale: sc }, o))}</g>` +
+  `<ellipse cx="${x}" cy="${y}" rx="${120 * sc}" ry="${26 * sc}" fill="${mound}" stroke="#22223B" stroke-width="6"/>`;
+// S01 | Hook — 아침 대나무 숲(hour 0.1). 잎이 흩날리고, 목검을 든 Yun(1.6)이 막기 자세로 의욕 가득. 오른쪽 뒤 사부 Gu(1.2)가 차를 홀짝. 가운데 '100' 이 반짝.
+window.seek = (t) => {
+  let s = W.defs2() + W.bambooGrove(t, { hour: 0.1, id: "g1" });
+  s += Gu.shadow({ x: 820, y: 1140, scale: 1.2 }) + Gu.svg({ pose: "sip", p: 0.5 + 0.5 * Math.sin(t * 1.5), expression: "neutral", x: 820, y: 1140, scale: 1.2 });
+  s += Yun.shadow({ x: 380, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "guard", p: 0.5, expression: "determined", mouth: W.lip(null), x: 380, y: 1150, scale: 1.6 });
+  s += W.leafRain(t, 16, 40, 1040, 380, 1150, 1.2);
+  const k = W.seg(t, 0.6, 1.2);
+  if (k > 0) s += `<g transform="translate(760 640) scale(${W.pop(k).toFixed(3)})">` + W.textGlow(0, 0, "100", 110, W.P.gold) + `</g>`;
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.08 * W.easeOut(W.seg(t, 0, 4.6)), 540, 820), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

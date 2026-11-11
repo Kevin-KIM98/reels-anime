@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 앉은 Yun: 엉덩이까지 내려 앉히고(다리 70 단위) 바닥 아래는 잘라 낸 뒤 방석·풀더미로 앞을 덮는다(레터박스 시험 편, 가운데 칸 y 380~1180).
+const yunSit = (x, y, sc, o, id, mound = "#6E8A5A") => `<defs><clipPath id="${id}"><rect x="0" y="0" width="1080" height="${y - 8}"/></clipPath></defs>` +
+  `<g clip-path="url(#${id})">${Yun.svg(Object.assign({ x, y: y + 64 * sc, scale: sc }, o))}</g>` +
+  `<ellipse cx="${x}" cy="${y}" rx="${120 * sc}" ry="${26 * sc}" fill="${mound}" stroke="#22223B" stroke-width="6"/>`;
+// S03 | Bonk — 소나무 아래(pineNook hour 0.2). 낮게 뻗은 소나무 가지(y 500). Yun(1.2)이 높이 뛰어 가지에 머리 쿵 → 별 빙글, 솔잎·대나무 잎이 우수수.
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.2, matX: 300 });
+  const hit = 1.7, shake = t > hit && t < hit + 0.3 ? Math.sin(t * 90) * 10 * (1 - (t - hit) / 0.3) : 0;
+  s += `<g transform="translate(${shake} 0)"><path d="M1080 470 Q820 470 640 500 Q520 520 330 500" fill="none" stroke="#4A3428" stroke-width="34" stroke-linecap="round"/>` +
+    [[380, 470], [520, 480], [680, 460], [860, 450]].map(([x, y]) => `<ellipse cx="${x}" cy="${y - 20}" rx="110" ry="34" fill="#3E6A58" stroke="#22223B" stroke-width="5"/><ellipse cx="${x - 10}" cy="${y - 30}" rx="76" ry="16" fill="#5E8A6E"/>`).join("") + `</g>`;
+  let p, expr = "determined";
+  if (t < 0.9) p = 0.12 * W.seg(t, 0.4, 0.9);
+  else if (t < hit) p = 0.2 + 0.3 * W.seg(t, 0.9, hit);
+  else { p = 0.5 + 0.5 * W.seg(t, hit + 0.4, hit + 1.0); expr = "cry"; }
+  s += Yun.shadow({ x: 520, y: 1150, scale: 1.2 }) + Yun.svg({ pose: "jump", p, expression: expr, sword: true, mouth: W.lip(null), x: 520, y: 1150, scale: 1.2 });
+  if (t > hit) {
+    s += W.burst(520, 520, 70, "#FFFFFF", Math.max(0, 1 - (t - hit) / 0.4), 10, 0);
+    if (t > hit + 1.0) s += W.dizzy(520, 640, 70, t);
+    s += W.leafRain(t - hit, 9, 340, 760, 500, 1150, 2.2);
+  }
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.06, 540, 800), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

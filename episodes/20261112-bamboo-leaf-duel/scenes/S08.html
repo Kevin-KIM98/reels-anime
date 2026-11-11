@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 앉은 Yun: 엉덩이까지 내려 앉히고(다리 70 단위) 바닥 아래는 잘라 낸 뒤 방석·풀더미로 앞을 덮는다(레터박스 시험 편, 가운데 칸 y 380~1180).
+const yunSit = (x, y, sc, o, id, mound = "#6E8A5A") => `<defs><clipPath id="${id}"><rect x="0" y="0" width="1080" height="${y - 8}"/></clipPath></defs>` +
+  `<g clip-path="url(#${id})">${Yun.svg(Object.assign({ x, y: y + 64 * sc, scale: sc }, o))}</g>` +
+  `<ellipse cx="${x}" cy="${y}" rx="${120 * sc}" ry="${26 * sc}" fill="${mound}" stroke="#22223B" stroke-width="6"/>`;
+// S08 | Lesson — 저녁 대나무 숲(hour 1.0, 등불). 나란히 앉은 둘. 사부는 차를 홀짝, Yun 앞 찻잔에도 잎 하나. 잎이 천천히 내린다. 끝 1초 NEXT 없음(교훈 카드는 위 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.bambooGrove(t, { hour: 1.0, id: "g8" });
+  s += W.lantern(900, 760, 0.9, 1, t) + W.glow(900, 760, 160, "#FFD58A", 0.5);
+  s += Gu.shadow({ x: 720, y: 1150, scale: 1.6 }) + Gu.svg({ pose: "sip", p: 0.6 + 0.4 * Math.sin(t * 1.2), expression: "smile", x: 720, y: 1150, scale: 1.6 });
+  s += yunSit(360, 1150, 1.6, { pose: "stand", expression: "happy", mouth: W.lip(null), sword: false }, "ys8", "#5A6A5A");
+  s += W.teaCup(500, 1150, 1.1, t) + W.bambooLeaf(500, 1150 - 62, 0.8, 10);
+  s += W.leafRain(t, 10, 60, 1020, 380, 1150, 0.5);
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.9)), 540, 860), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>
