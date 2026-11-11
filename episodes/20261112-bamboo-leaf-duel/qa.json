@@ -1,0 +1,71 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.41s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.3 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.06s vs audio 26.06s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "61 samples, min variance 2307"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 미리보기에서 S01 '100'·S04 '0 / 100' 이 가운데 칸 위로 잘려 위치·크기 조정",
+    "cut_safe_area": "PASS 인물·글자 모두 가운데 칸(scene y 380~1180) 안, 오른쪽 15% 에 얼굴·글자 없음(S04 줌 끝에도 892px 이하)",
+    "bands": "PASS 위 띠 제목 묶음이 장면과 겹치지 않음, 끝 2.4초 TODAY'S LESSON 카드가 위 띠에. 자막은 아래 띠(흐린 장면 위)에서 읽힘",
+    "sheet_match": "PASS Yun·Gu 시트 색·옷 일치. 앉은 Yun 은 캐릭터 코드 그대로 하반신만 잘라 방석 뒤에 앉힘",
+    "artifacts": "PASS 깨진 그림·빈 프레임 없음",
+    "motion_readable": "PASS 휘두르기 헛스윙 호·잎이 비켜 감, 점프→가지 쿵·별, 털썩 앉음, 잎이 찻잔에 내려앉음이 읽힘",
+    "lip_sync": "PASS W.lip 입 모양 대사 구간만",
+    "twist_size": "PASS 반전 S05 찻잔+잎 더미 약 590px(2배 축소 격자에서도 뚜렷), 전 장면 끝 0.5초 줌 정지·S05 끝 HOLD 0.4",
+    "screen_text": "PASS '100'·'0 / 100' 금색/흰색+남색 외곽선",
+    "subtitle_spelling": "PASS 맞춤법 확인(털썩 주저앉는다·가지런히·내려앉았다)",
+    "dup_14days": "PASS 14일 안 같은 반전 없음(찻잔은 Sword That Bowed 소품 재등장이나 반전 내용 다름)",
+    "bg_rule_4": "PASS 숲→숲(hour 0.1→0.3 + 줌 1.18)→소나무→숲→빛망울→숲→소나무→숲, 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버, 제목이 얼굴을 가리지 않음(레터박스 위 띠는 커버 테두리 위쪽에 들어감)",
+    "layout_trial": "레터박스 시험 편: 위 띠 알약+한글 훅 제목 30초 내내, 가운데 칸 crop 380 확인, 아래 띠 자막 가독 OK. 참고: 교훈 카드 줄바꿈이 'you.' 한 단어로 끝남(기본 카드와 같은 wrap 규칙, 스타일 변경은 영주 확인 대상이라 그대로)"
+  }
+}
