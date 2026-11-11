@@ -5,11 +5,23 @@
 <link rel="stylesheet" href="scene.css">
 <style>
   #scene, #subs { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; }
+  /* 레터박스 레이아웃(episode.json "layout": "letterbox", 2026-11-11 영주 시험 승인): 위 제목 칸 · 가운데 장면 칸 · 아래 흐린 칸 + 자막 */
+  .lb #lbTop { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; background: linear-gradient(#090914, #15152A); }
+  .lb #panel { position: absolute; left: 0; top: 560px; width: 1080px; height: 800px; overflow: hidden; }
+  .lb #panel #scene { top: var(--crop); }
+  .lb #lbBottom { position: absolute; left: 0; top: 1360px; width: 1080px; height: 560px; overflow: hidden; background: #0B0B16; }
+  .lb #sceneBlur { position: absolute; left: -60px; top: -1060px; width: 1200px; height: 1920px; border: 0; filter: blur(22px) brightness(0.5) saturate(1.2); }
+  .lb #panelEdge { position: absolute; left: 0; top: 556px; width: 1080px; height: 808px; box-shadow: 0 0 0 4px #22223B inset; pointer-events: none; }
+  #lbTop, #lbBottom, #panelEdge, #sceneBlur { display: none; }
+  .lb #lbTop, .lb #lbBottom, .lb #panelEdge, .lb #sceneBlur { display: block; }
 </style>
 </head>
 <body>
 <!-- 렌더 호스트: 장면 iframe 위에 자막 레이어를 겹친다. render.py가 http로 열어서 쓴다. -->
-<iframe id="scene"></iframe>
+<div id="lbTop"></div>
+<div id="lbBottom"><iframe id="sceneBlur"></iframe></div>
+<div id="panel"><iframe id="scene"></iframe></div>
+<div id="panelEdge"></div>
 <svg id="subs" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 <script src="subtitle_layer.js"></script>
 <script>
@@ -27,6 +39,10 @@
       const sr = META && SC.series[META.series || SC.default];
       if (sr && sr.kind === "anthology") META.kicker = `${sr.label} · No.${META.number}`;
     } catch (e) { /* series.json 없으면 예전 방식 */ }
+    if (META && META.layout === "letterbox") {
+      document.body.classList.add("lb");
+      document.getElementById("panel").style.setProperty("--crop", `${-(META.lb_crop === undefined ? 380 : META.lb_crop)}px`);
+    }
     MOUTH = await (await fetch(EP + "audio/mouth.json")).json();
     SHOW_EN = showEnglish;
     await document.fonts.load('700 56px "Pretendard"');
@@ -40,9 +56,12 @@
   }
 
   async function load(scene) {
-    const f = document.getElementById("scene");
-    await new Promise((res) => { f.onload = res; f.src = EP + "scenes/" + scene.id + ".html"; });
-    await f.contentDocument.fonts.load('800 60px "Pretendard"');
+    const ids = META && META.layout === "letterbox" ? ["scene", "sceneBlur"] : ["scene"];
+    for (const id of ids) {
+      const f = document.getElementById(id);
+      await new Promise((res) => { f.onload = res; f.src = EP + "scenes/" + scene.id + ".html"; });
+      await f.contentDocument.fonts.load('800 60px "Pretendard"');
+    }
     current = scene.id;
   }
 
@@ -58,6 +77,12 @@
       cues: SUBS.cues.filter((c) => c.scene === sc.id).map((c) => ({ id: c.id, start: c.start - sc.start, end: c.end - sc.start })),
     };
     w.seek(Math.min(t, sc.end) - sc.start);
+    if (META && META.layout === "letterbox") {
+      const b = document.getElementById("sceneBlur").contentWindow;
+      b.CTX = w.CTX; b.seek(Math.min(t, sc.end) - sc.start);
+      document.getElementById("subs").innerHTML = subtitles ? SubtitleLayer.letterbox(META, t, SUBS.total) + `<g transform="translate(0 ${SubtitleLayer.LB.subDy})">` + SubtitleLayer.svg(SUBS, t, SHOW_EN) + `</g>` : "";
+      return sc.id;
+    }
     document.getElementById("subs").innerHTML = subtitles ? SubtitleLayer.title(META, t) + SubtitleLayer.next(META, t, SUBS.total) + SubtitleLayer.lesson(META, t, SUBS.total) + SubtitleLayer.svg(SUBS, t, SHOW_EN) : "";
     return sc.id;
   };

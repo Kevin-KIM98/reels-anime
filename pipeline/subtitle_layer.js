@@ -85,5 +85,34 @@
     return s + `</g>`;
   }
 
-  root.SubtitleLayer = { svg, cueAt, title, next, lesson, STYLE, TITLE, NEXT, LESSON };
+
+  // 레터박스 레이아웃(episode.json "layout": "letterbox", 2026-11-11 영주 시험 승인 — 참고 릴스 분석 docs/reviews/20261111-letterbox-reference.md):
+  // 위 칸(y 0~560)에 영상 내내 제목 묶음(노란 알약 lb_pill + 큰 한글 줄 lb_ko + 영어 제목), 끝에는 같은 칸에 NEXT 띠 또는 교훈 카드.
+  // 자막은 아래 흐린 칸(y 1360~1920)으로 subDy 만큼 내린다. 장면은 가운데 칸(y 560~1360)에 scene y lb_crop~lb_crop+800 이 보인다.
+  const LB = { subDy: 270, cx: 540, pillY: 150, koY: 300, enY: 380 };
+  function letterbox(meta, t, total) {
+    if (!meta) return "";
+    const lessonOn = meta.lesson && total - t <= LESSON.show, nextOn = meta.next && total - t <= NEXT.show;
+    if (lessonOn) {
+      const k = Math.min(1, (LESSON.show - (total - t)) / LESSON.fadeIn), lines = wrapWords(meta.lesson, LESSON.maxChars), h = 96 + lines.length * LESSON.lineH, y = 560 / 2 - h / 2 + 10;
+      let s = `<g opacity="${k.toFixed(3)}"><rect x="${LB.cx - 450}" y="${y}" width="900" height="${h}" rx="34" fill="#FFF8EC" stroke="#22223B" stroke-width="6"/>` +
+        `<rect x="${LB.cx - 170}" y="${y - 30}" width="340" height="58" rx="29" fill="#FFD166" stroke="#22223B" stroke-width="5"/>` +
+        `<text x="${LB.cx}" y="${y + 10}" font-family="Pretendard" font-weight="800" font-size="32" fill="#22223B" text-anchor="middle">TODAY'S LESSON</text>`;
+      lines.forEach((ln, i) => { s += `<text x="${LB.cx}" y="${y + 84 + i * LESSON.lineH}" font-family="Pretendard" font-weight="800" font-size="${LESSON.size}" fill="#22223B" text-anchor="middle">${esc(ln)}</text>`; });
+      return s + `</g>`;
+    }
+    const kicker = nextOn ? `NEXT · EP.${(meta.number || 0) + 1}` : (meta.kicker || `SEASON ${meta.season || 1} · EP.${meta.number}`);
+    const big = nextOn ? meta.next : (meta.lb_ko || meta.title), small = nextOn ? "" : (meta.lb_ko ? meta.title : "");
+    const pill = nextOn ? kicker : (meta.lb_pill || kicker);
+    const pw = 60 + [...pill].reduce((a, c) => a + (c.charCodeAt(0) > 0x2fff ? 44 : 24), 0);
+    const bigSize = [...big].length > 16 ? 66 : 80;
+    let s = `<rect x="${LB.cx - pw / 2}" y="${LB.pillY - 52}" width="${pw}" height="72" rx="36" fill="#FFD166" stroke="#22223B" stroke-width="5"/>` +
+      `<text x="${LB.cx}" y="${LB.pillY + 2}" font-family="Pretendard" font-weight="800" font-size="44" fill="#22223B" text-anchor="middle">${esc(pill)}</text>` +
+      `<text x="${LB.cx}" y="${LB.koY}" font-family="Pretendard" font-weight="800" font-size="${bigSize}" fill="#FFFFFF" text-anchor="middle" stroke="#22223B" stroke-width="10" stroke-linejoin="round" paint-order="stroke">${esc(big)}</text>`;
+    if (small) s += `<text x="${LB.cx}" y="${LB.enY}" font-family="Pretendard" font-weight="700" font-size="40" fill="#E8E4FF" text-anchor="middle">${esc(small)}</text>`;
+    if (meta.lb_pill && !nextOn) s += `<text x="${LB.cx}" y="${LB.enY + 70}" font-family="Pretendard" font-weight="700" font-size="32" fill="#FFD166" text-anchor="middle">${esc(kicker)}</text>`;
+    return s;
+  }
+
+  root.SubtitleLayer = { svg, cueAt, title, next, lesson, letterbox, STYLE, TITLE, NEXT, LESSON, LB };
 })(typeof window !== "undefined" ? window : globalThis);
