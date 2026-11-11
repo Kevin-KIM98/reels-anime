@@ -35,3 +35,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-09 21:12 · 20261109-training-menu-from-the-future · https://www.instagram.com/reel/DfhTSoTjgcd/
 - 2026-11-10 13:26 · 20261109-the-sword-that-bowed · https://www.instagram.com/reel/DfjCznYRGA7/
 - 2026-11-10 21:53 · 20261110-the-bridge-that-breaks-tomorrow · https://www.instagram.com/reel/Dfj82otouwH/
+- 2026-11-11 13:21 · 20261110-the-loudest-echo · https://www.instagram.com/reel/DflnEhoADGi/
