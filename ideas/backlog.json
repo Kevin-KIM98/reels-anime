@@ -1,30 +1,30 @@
 [
   {
-    "title": "Lina's First Swing",
-    "season_ep": 13,
-    "type": "A",
-    "source": "docs/season-1.md",
-    "added": "2026-11-10"
-  },
-  {
     "title": "Mochi Ate the Map",
     "season_ep": 14,
     "type": "C",
     "source": "docs/season-1.md",
-    "added": "2026-11-10"
+    "added": "2026-11-11"
   },
   {
     "title": "Too Young for the Academy",
     "season_ep": 15,
     "type": "D",
     "source": "docs/season-1.md",
-    "added": "2026-11-10"
+    "added": "2026-11-11"
   },
   {
     "title": "The Old Man at Dawn",
     "season_ep": 16,
     "type": "E",
     "source": "docs/season-1.md",
-    "added": "2026-11-10"
+    "added": "2026-11-11"
+  },
+  {
+    "title": "The Rival with Golden Hair",
+    "season_ep": 17,
+    "type": "C",
+    "source": "docs/season-1.md",
+    "added": "2026-11-11"
   }
 ]

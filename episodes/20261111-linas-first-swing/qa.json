@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.02s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.5 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.47s vs audio 26.47s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 1557"
+    }
+  ],
+  "manual": [
+    {
+      "check": "render_attempts",
+      "pass": true,
+      "detail": "미리보기 2회(S03 연습검과 박힌 검이 겹쳐 두 자루로 보임 → 서기 자세로 바꿔 박힌 검만, S07 Lina 의 겨눈 검이 Adam 몸에 겹침 → 검을 내려 든 자세·간격). 최종 렌더 1회 qa·selfcheck PASS, 재렌더 없음."
+    },
+    {
+      "check": "cut_safe_area",
+      "pass": true,
+      "detail": "격자 13칸: 얼굴·글자 잘림 없음, 위 8%·오른쪽 15%에 얼굴 없음. S04 Adam 몸 일부가 나무 뒤에 숨은 것은 의도(얼굴 보임). 모든 장면 발 y 1150 이하라 자막 띠에 몸 겹침 없음."
+    },
+    {
+      "check": "bands",
+      "pass": true,
+      "detail": "처음 2.6초 SEASON 1 · EP.13 띠 자리는 하늘만(Lina 머리 y 약 600). 끝 1초 NEXT · EP.14 띠는 3,638 DAYS 위 벽(1화 양식 그대로)."
+    },
+    {
+      "check": "sheet_match",
+      "pass": true,
+      "detail": "Adam·Lina·Mochi 시트와 같음. Lina 의 연습용 나무검만 강철 검으로 바꿔 그림(소품 교체 W.steelBlade, 얼굴·옷·팔은 그대로). 새 캐릭터 없음."
+    },
+    {
+      "check": "artifacts",
+      "pass": true,
+      "detail": "다리 붙음·그림자 샘 없음. 허수아비가 사선으로 갈라져 윗부분이 미끄러짐, 짚 조각 흩어짐. S02 회전 중 몸이 끊기지 않음."
+    },
+    {
+      "check": "motion_readable",
+      "pass": true,
+      "detail": "덜덜 겨누기 HNNG...·검에 끌려 빙글 WHOA~·땅에 박힌 검 잡아당기기 UGH!·나무 뒤 몰래 주문 psst...와 초록 반짝이·바람 궤적과 허수아비 반으로 SHING!·돌아보며 노려보기 ...?!·검을 고쳐 쥔 Lina와 머쓱한 Adam·눈금 긋기가 읽힘."
+    },
+    {
+      "check": "lip_sync",
+      "pass": true,
+      "detail": "립싱크 WARN(S01·S02·S03·S05·S06)은 의도: Lina 만 나오는 장면이고 VO 는 Adam 내레이션(Lina 는 말하지 않음)."
+    },
+    {
+      "check": "twist_size",
+      "pass": true,
+      "detail": "S05 허수아비 scale 1.1(높이 약 430px)이 초록 바람 궤적(반지름 330px)에 반으로 갈라짐, 줌 1.1, 끝 0.4초 정지. 직전 S04 끝 0.5초 줌인(1.42) 정지."
+    },
+    {
+      "check": "screen_text",
+      "pass": true,
+      "detail": "SHING! 금색, HNNG...·WHOA~·UGH!·psst...·...?! 흰색(남색 외곽선), 3,638 DAYS 1화 양식 갈색(지침 8) 모두 읽힘."
+    },
+    {
+      "check": "subtitle_spelling",
+      "pass": true,
+      "detail": "한글 자막 반말·한 줄 16자 이내, 맞춤법 확인(휘두른다·콱·낑낑·잡아당긴다·살짝만·쩍·반짝이·깨어나고). 영어 자막 모두 880px 이하."
+    },
+    {
+      "check": "dup_14days",
+      "pass": true,
+      "detail": "최근 14일 연재: 장터·별·검성 울보(8화, 막대기)·사탕 계약·슬라임·수련 메뉴·다리. 진짜 검·허수아비·바람 마법은 처음."
+    },
+    {
+      "check": "bg_rule_4",
+      "pass": true,
+      "detail": "지침 4(11-09 개정): 같은 배경 3장면 연속 없음(들판→들판→숲→숲→들판→빛망울→들판→방). 연속 2장면(S01·S02, S03·S04)은 시간+카메라 줌 변경. selfcheck 배경 WARN 없음."
+    },
+    {
+      "check": "cover",
+      "pass": true,
+      "detail": "out/cover.jpg: SEASON 1 · THE REBORN KID ARCHMAGE, EP.13 알약, Lina's First Swing 읽힘, 노랑 테두리. 제목이 Lina 앞머리 윗부분에만 걸리고 눈·입은 가리지 않음, 강철 검·허수아비 보임."
+    }
+  ]
+}
