@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 앉은 Yun: 엉덩이까지 내려 앉히고(다리 70 단위) 바닥 아래는 잘라 낸 뒤 방석·풀더미로 앞을 덮는다(레터박스 시험 편, 가운데 칸 y 380~1180).
+const yunSit = (x, y, sc, o, id, mound = "#6E8A5A") => `<defs><clipPath id="${id}"><rect x="0" y="0" width="1080" height="${y - 8}"/></clipPath></defs>` +
+  `<g clip-path="url(#${id})">${Yun.svg(Object.assign({ x, y: y + 64 * sc, scale: sc }, o))}</g>` +
+  `<ellipse cx="${x}" cy="${y}" rx="${120 * sc}" ry="${26 * sc}" fill="${mound}" stroke="#22223B" stroke-width="6"/>`;
+// S05 | Stack — 빛망울 클로즈업(bokeh). 나무 탁자 위 사부의 찻잔(3.2배) 위에 잎이 가지런히 한 무더기(반전 물체 높이 ≥ 290px). 왼쪽에서 Yun 얼굴이 쑥(놀람), 반짝.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#E8C98A", "#5E7A5A", "bk5");
+  s += `<rect x="0" y="1060" width="1080" height="860" fill="#7A5236"/><rect x="0" y="1060" width="1080" height="18" fill="#9A6E4A"/>`;
+  const k = W.easeOut(W.seg(t, 0.2, 1.2));
+  s += W.glow(600, 820, 260 * k, "#FFF3C4", 0.6 * k);
+  s += W.teaCup(600, 1080, 3.2, t) + W.leafStack(600, 1080 - 56 * 3.2 + 10, 2.0, 100);
+  if (t > 1.0) s += [0, 1, 2, 3].map((i) => W.burst(470 + i * 90, 560 + (i % 2) * 70, 22, "#FFFFFF", 0.8 * W.seg(t, 1.0 + i * 0.15, 1.3 + i * 0.15) * (0.6 + 0.4 * Math.sin(t * 6 + i)), 4, 0)).join("");
+  const p = W.easeOut(W.seg(t, 1.6, 2.2));
+  s += Yun.svg({ pose: "stand", expression: "surprised", mouth: W.lip(null), x: -40 + 200 * p, y: 1500, scale: 2.0 });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.06 * W.easeOut(W.seg(t, 0, 3.6)), 560, 820), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

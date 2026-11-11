@@ -1,0 +1,138 @@
+{
+  "total": 30.01,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.06,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.65
+    },
+    {
+      "id": "S02",
+      "start": 4.65,
+      "end": 8.21
+    },
+    {
+      "id": "S03",
+      "start": 8.21,
+      "end": 11.88
+    },
+    {
+      "id": "S04",
+      "start": 11.88,
+      "end": 15.61
+    },
+    {
+      "id": "S05",
+      "start": 15.61,
+      "end": 19.37
+    },
+    {
+      "id": "S06",
+      "start": 19.37,
+      "end": 22.67
+    },
+    {
+      "id": "S07",
+      "start": 22.67,
+      "end": 26.11
+    },
+    {
+      "id": "S08",
+      "start": 26.11,
+      "end": 30.01
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.5,
+      "en": "Master's test: cut 100 falling leaves. Can Yun do it?",
+      "ko": [
+        "대나무 잎 백 장 베기.",
+        "Yun은 해낼 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.65,
+      "end": 7.86,
+      "en": "Try one: slash at everything. She hits only air.",
+      "ko": [
+        "작전 1: 마구 휘두르기.",
+        "허공만 벤다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.21,
+      "end": 11.53,
+      "en": "Try two: jump higher. Bonk. Right into a branch.",
+      "ko": [
+        "작전 2: 더 높이 점프.",
+        "나뭇가지에 쿵."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.88,
+      "end": 14.96,
+      "en": "Score: zero. Yun flops down, out of breath.",
+      "ko": [
+        "점수: 0장.",
+        "Yun이 털썩 주저앉는다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.61,
+      "end": 18.82,
+      "en": "Then she sees Master's teacup. A neat leaf stack.",
+      "ko": [
+        "그때 사부의 찻잔이 보인다.",
+        "잎이 가지런히 한 무더기."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.37,
+      "end": 22.32,
+      "en": "He never moved. The leaves just landed there.",
+      "ko": [
+        "사부는 움직이지 않았다.",
+        "잎이 알아서 내려앉았다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.67,
+      "end": 25.96,
+      "en": "Yun sits still too. One leaf lands on her sword.",
+      "ko": [
+        "Yun도 가만히 앉는다.",
+        "목검 위에 잎 하나."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.11,
+      "end": 29.01,
+      "en": "Lesson: stop chasing. Let it come to you.",
+      "ko": [
+        "교훈: 쫓지 마.",
+        "오게 두면 온다."
+      ]
+    }
+  ]
+}

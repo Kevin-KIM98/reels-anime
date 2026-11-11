@@ -485,5 +485,21 @@
     "posted_at": "2026-11-11T21:28:03+0900",
     "memo": "API 게시 2026-11-11 21:28 media_id 18098134013668022",
     "purged_at": "2026-11-11T21:28:04+0900"
+  },
+  {
+    "id": "20261112-bamboo-leaf-duel",
+    "title": "Bamboo Leaf Duel",
+    "status": "승인",
+    "created_at": "2026-11-11",
+    "caption": "No AI images. Every frame is code. She swung at 100 leaves and hit none.\nYun은 잎 백 장을 쫓다 하나도 못 벴는데, 사부 찻잔엔 잎이 가지런히.\n쫓을 때와 기다릴 때, 너는 어떻게 구분해?",
+    "hashtags": "#대나무숲 #인내심",
+    "files": [
+      "episodes/20261112-bamboo-leaf-duel/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-11T08:37+09:00",
+    "qa_passed_at": "2026-11-11"
   }
 ]
