@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S05 | Slash — 반전. 늦은 오후 들판(meadow hour 0.5, 참나무 왼쪽). Lina(1.6) 세 번째 내려베기 → 초록 바람 궤적이 허수아비(scale 1.1, 높이 약 430px)를 사선으로 가르고 윗부분이 미끄러져 떨어짐. SHING! 금색. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.15, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.meadow(tt, { hour: 0.5, oak: 140, oakS: 0.5, id: "m5" });
+  const sw = W.seg(tt, 0.2, 1.0), cut = W.easeIn(W.seg(tt, 0.85, 1.9));
+  s += W.strawDummy(760, 1150, 1.1, cut, tt);
+  s += W.windSlash(560, 860, 330, -70, 80, W.seg(tt, 0.55, 1.0) + W.seg(tt, 1.2, 2.0), tt);
+  s += Lina.shadow({ x: 330, y: 1150, scale: 1.6 }) + W.steelBlade(Lina.svg({ expression: "angry", pose: "swing", p: sw, x: 330, y: 1150, scale: 1.6 }));
+  if (tt > 0.95) s += W.text(740, 560, "SHING!", 110, W.P.gold, { sw: 14, opacity: W.seg(tt, 0.95, 1.1), transform: `rotate(-6 740 560)` });
+  s += W.vignette(0.55);
+  const z = W.easeOut(W.seg(tt, 1.0, 2.0));
+  W.stage(W.bloom(W.camera(s, 1 + 0.1 * z, 640, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

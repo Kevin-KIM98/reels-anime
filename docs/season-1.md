@@ -58,7 +58,7 @@
 | 10 | 제작 20261108-a-slime-named-mochi | A Slime Named Mochi | C | 첫 몬스터 사냥, 마나 부족으로 슬라임에게 진다 | 슬라임이 Adam의 모자를 집으로 삼는다. 펫 Mochi |
 | 11 | 제작 20261109-training-menu-from-the-future | Training Menu from the Future | D | 미래의 Lina가 했던 수련법을 그대로 시킨다 | 그 수련법을 만든 사람은 전생의 Adam 자신이었다 |
 | 12 | 제작 20261110-the-bridge-that-breaks-tomorrow | The Bridge That Breaks Tomorrow | T | 내일 무너질 다리를 알고 막으려 한다 | 다리는 막지 못했지만, 아이들을 미리 대피시켜 모두 무사 |
-| 13 | 예정 | Lina's First Swing | A | Lina가 처음 진짜 검을 든다 | Adam이 몰래 바람 마법을 실어 준 걸 Lina가 눈치챈다. "다음엔 혼자 할 거야" |
+| 13 | 제작 20261111-linas-first-swing | Lina's First Swing | A | Lina가 처음 진짜 검을 든다 | Adam이 몰래 바람 마법을 실어 준 걸 Lina가 눈치챈다. "다음엔 혼자 할 거야" |
 | 14 | 예정 | Mochi Ate the Map | C | 보물 지도를 Mochi가 삼켰다 | Mochi가 뱉어 낸 자리가 진짜 보물 위치. 미래 지식보다 슬라임이 빠르다 |
 
 ### Arc 3 — Academy (15~21화) · Oren, Cedric
