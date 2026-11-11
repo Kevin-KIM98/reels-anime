@@ -1740,3 +1740,37 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== 시즌 1 13화 Lina's First Swing (2026-11-11): 짚 허수아비(반으로 갈라짐 k)·진짜 검으로 바꾸기(소품)·바람 베기 궤적. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", straw: "#E2C06A", strawDk: "#B8943E", post: "#8C5A3C", sack: "#C9A87A" };
+  // 짚 허수아비: (x,y)=말뚝 바닥, split 0~1(사선으로 갈라져 윗부분이 미끄러져 떨어짐)
+  W.strawDummy = (x, y, s = 1, split = 0, t = 0) => {
+    const k = Math.max(0, Math.min(1, split));
+    const top = `<g><circle cx="0" cy="-330" r="56" fill="${C.sack}" stroke="${C.line}" stroke-width="6"/><path d="M-22 -340 l14 10 m0 -10 l-14 10 M10 -340 l14 10 m0 -10 l-14 10" stroke="${C.line}" stroke-width="5"/>` +
+      `<path d="M-90 -260 L90 -260 L70 -170 L-70 -170 Z" fill="${C.straw}" stroke="${C.line}" stroke-width="6"/>` +
+      `<path d="M-60 -250 l10 70 M-20 -255 l6 80 M20 -255 l-4 80 M60 -250 l-10 70" stroke="${C.strawDk}" stroke-width="4"/>` +
+      `<path d="M-150 -240 L150 -240" stroke="${C.post}" stroke-width="22" stroke-linecap="round"/><path d="M-170 -250 l-24 -14 M-170 -240 l-28 0 M-170 -230 l-24 14 M170 -250 l24 -14 M170 -240 l28 0 M170 -230 l24 14" stroke="${C.straw}" stroke-width="6" stroke-linecap="round"/></g>`;
+    const bottom = `<rect x="-14" y="-170" width="28" height="170" fill="${C.post}" stroke="${C.line}" stroke-width="5"/><path d="M-70 -170 L70 -170 L50 -110 L-50 -110 Z" fill="${C.straw}" stroke="${C.line}" stroke-width="6"/>`;
+    if (k <= 0) return `<g transform="translate(${x} ${y}) scale(${s})">${bottom}${top}</g>`;
+    const dx = k * 120, dy = k * k * 260, rot = k * 38;
+    const clipT = `<clipPath id="sdT${Math.round(x)}"><path d="M-260 -420 L260 -420 L260 -290 L-260 -200 Z"/></clipPath>`, clipB = `<clipPath id="sdB${Math.round(x)}"><path d="M-260 -200 L260 -290 L260 20 L-260 20 Z"/></clipPath>`;
+    const straws = Array.from({ length: 8 }, (_, i) => { const a = i * 0.8 + t * 3, r = 60 + k * 160 + (i % 3) * 30; return `<path d="M${Math.cos(a) * r} ${-245 + Math.sin(a) * r * 0.5} l${10 + i} ${-6 + i}" stroke="${C.straw}" stroke-width="5" stroke-linecap="round" opacity="${(1 - k * 0.6).toFixed(2)}"/>`; }).join("");
+    return `<g transform="translate(${x} ${y}) scale(${s})">${clipT}${clipB}<g clip-path="url(#sdB${Math.round(x)})">${bottom}${top}</g>` +
+      `<g transform="translate(${dx} ${dy}) rotate(${rot} 0 -245)" clip-path="url(#sdT${Math.round(x)})">${bottom}${top}</g>${straws}</g>`;
+  };
+  // Lina 의 연습용 나무검을 진짜 강철 검으로 바꿔 그린다(소품만 교체, 캐릭터 그림은 그대로).
+  W.steelBlade = (svg) => svg.replace(/<rect x="-8" y="70" width="16" height="118" rx="6" fill="#B07A4A"/g, '<rect x="-9" y="70" width="18" height="168" rx="3" fill="#DDE3F2"')
+    .replace(/<rect x="-22" y="80" width="44" height="12" rx="5" fill="#8C5A3C"/g, '<rect x="-24" y="80" width="48" height="12" rx="5" fill="#FFD166"');
+  // 바람 베기 궤적(초록 반짝 초승달): (cx,cy) 중심, r, a0→a1(도), k 진행
+  W.windSlash = (cx, cy, r, a0, a1, k, t = 0) => {
+    if (k <= 0) return "";
+    const a = (d) => d * Math.PI / 180, e = a0 + (a1 - a0) * Math.min(1, k);
+    const p = (d, rr) => `${(cx + Math.cos(a(d)) * rr).toFixed(1)} ${(cy + Math.sin(a(d)) * rr).toFixed(1)}`;
+    const op = k > 1 ? Math.max(0, 2 - k) : 1;
+    let s = `<path d="M${p(a0, r)} A${r} ${r} 0 0 1 ${p(e, r)} L${p(e, r * 0.86)} A${r * 0.86} ${r * 0.86} 0 0 0 ${p(a0, r * 0.95)} Z" fill="#9CF0C8" opacity="${(0.85 * op).toFixed(2)}" stroke="#2E8A6A" stroke-width="4"/>`;
+    for (let i = 0; i < 6; i++) { const d = a0 + (e - a0) * (i / 5); s += `<circle cx="${(cx + Math.cos(a(d)) * (r + 20 + Math.sin(t * 9 + i) * 10)).toFixed(1)}" cy="${(cy + Math.sin(a(d)) * (r + 20)).toFixed(1)}" r="7" fill="#DFFFEF" opacity="${op.toFixed(2)}"/>`; }
+    return W.glow(cx, cy, r * 0.8, "#9CF0C8", 0.35 * op) + s;
+  };
+  // 초록 반짝이(지팡이 끝 등)
+  W.greenSparkles = (t, x, y, n = 8, r = 60, op = 1) => op <= 0 ? "" : Array.from({ length: n }, (_, i) => { const a = i * 2.4 + t * 2, rr = r * (0.4 + ((i * 37) % 10) / 15); return `<path transform="translate(${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}) rotate(${(t * 90 + i * 40) % 360})" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z" fill="#7FF0B8" stroke="#2E8A6A" stroke-width="2" opacity="${(op * (0.6 + 0.4 * Math.sin(t * 6 + i))).toFixed(2)}"/>`; }).join("");
+})(typeof window !== "undefined" ? window : globalThis);

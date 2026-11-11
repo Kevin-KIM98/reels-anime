@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S06 | Notice — 노을 빛망울 클로즈업 Lina(2.4, 발 y 1150). 돌아보며 눈을 가늘게(angry), 어깨 옆으로 초록 반짝이가 흘러감. "...?!" 
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#FFC48A", "#7AA88A", "bk6");
+  s += Lina.shadow({ x: 560, y: 1150, scale: 2.4 }) + Lina.svg({ expression: t < 1.2 ? "surprised" : "angry", pose: "look", p: 0, x: 560, y: 1150, scale: 2.4, flip: true });
+  s += W.greenSparkles(t, 250 + t * 40, 620 - t * 20, 9, 90, 1 - W.seg(t, 2.6, 3.4) * 0.6);
+  if (t > 1.2) s += W.text(860, 460, "...?!", 80, W.P.white, { sw: 12, opacity: W.seg(t, 1.2, 1.5) });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

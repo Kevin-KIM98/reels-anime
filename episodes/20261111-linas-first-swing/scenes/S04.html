@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S04 | Whisper — 숲 가장자리 늦은 오후(hour 0.6) + 카메라 줌 1.3 으로 나무 뒤(S03 과 시간·카메라 변경). 나무 기둥 뒤에 숨은 Adam(1.6, 모자 위 Mochi)이 몰래 지팡이를 들고 속삭임, 지팡이 끝 초록 반짝이. psst... 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.98, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.forestEdge(tt, { hour: 0.6 });
+  const A = { x: 360, y: 1150, scale: 1.6 };
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: "smug", pose: "cast", p: Math.min(0.8, W.seg(tt, 0.3, 1.2)), wand: true, mouth: W.lip(null) }, A));
+  s += Mochi.onHat(A, { pose: "idle", p: tt, expression: "surprised" });
+  s += `<path d="M150 1180 Q170 700 160 0 L250 0 Q260 700 280 1180 Z" fill="#6A4A30" stroke="#553820" stroke-width="6"/>`;
+  s += W.greenSparkles(tt, 590, 670, 10, 70, W.seg(tt, 1.0, 1.5));
+  if (tt > 0.6) s += W.text(720, 560, "psst...", 60, W.P.white, { sw: 9, opacity: W.seg(tt, 0.6, 0.9) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1.3 + 0.12 * z, 480, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

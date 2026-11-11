@@ -461,5 +461,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-11T08:31+09:00",
     "qa_passed_at": "2026-11-11"
+  },
+  {
+    "id": "20261111-linas-first-swing",
+    "title": "Lina's First Swing",
+    "status": "제작중",
+    "created_at": "2026-11-11",
+    "caption": "Lina's first real sword. I helped with a secret wind spell. She noticed.\n처음 진짜 검을 든 Lina, 몰래 바람 마법을 실어 줬는데 들켰다.\n너라면 몰래 도와준 걸 알았을 때 고마워, 아니면 서운해?",
+    "hashtags": "#검성 #첫검",
+    "files": [
+      "episodes/20261111-linas-first-swing/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

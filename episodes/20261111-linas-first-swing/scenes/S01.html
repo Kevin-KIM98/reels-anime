@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S01 | Hook — 아침 클로버 들판(meadow, 참나무 오른쪽). 오른쪽 짚 허수아비, 왼쪽 Lina(1.6)가 진짜 강철 검(소품만 교체)을 겨누며 덜덜. HNNG... 흰 글자. 처음 2.6초 y 340 위는 하늘만(제목 띠).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.05, oak: 940, oakS: 0.5, id: "m1" });
+  s += W.strawDummy(760, 1150, 1.0, 0, t);
+  const wob = Math.sin(t * 14) * 3;
+  s += Lina.shadow({ x: 360, y: 1150, scale: 1.6 }) + `<g transform="rotate(${wob.toFixed(2)} 360 1150)">` + W.steelBlade(Lina.svg({ expression: t < 1.6 ? "surprised" : "embarrassed", pose: "guard", p: (t * 1.5) % 1, x: 360, y: 1150, scale: 1.6 })) + `</g>`;
+  if (t > 1.4) s += W.text(330, 520, "HNNG...", 64, W.P.white, { sw: 10, opacity: W.seg(t, 1.4, 1.7) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, 4.7), 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
