@@ -1,0 +1,131 @@
+{
+  "episode": "20261112-mochi-ate-the-map",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#보물지도', '#슬라임']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 14, \"title\": \"Mochi Ate the Map\", \"next\": \"Too Young for the Academy\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#보물지도', '#슬라임']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "scale 4종 [1.0, 1.2, 1.6, 2.4] (지침 4: 1.2/1.6/2.4)",
+    "립싱크 없는 말하는 장면 ['S05']"
+  ],
+  "metrics": {
+    "seconds": 31.33,
+    "words": 65,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S05",
+      "pct": 47
+    },
+    "scales": [
+      1.0,
+      1.2,
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261112-mochi-ate-the-map/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      2.1
+    ],
+    [
+      "S02 mid",
+      5.95
+    ],
+    [
+      "S03 mid",
+      9.05
+    ],
+    [
+      "S04 mid",
+      12.45
+    ],
+    [
+      "S05 mid",
+      16.43
+    ],
+    [
+      "S06 mid",
+      20.09
+    ],
+    [
+      "S07 mid",
+      23.43
+    ],
+    [
+      "S08 mid",
+      27.99
+    ],
+    [
+      "before twist",
+      14.22
+    ],
+    [
+      "after twist",
+      14.82
+    ],
+    [
+      "last 0.5s",
+      30.83
+    ]
+  ]
+}

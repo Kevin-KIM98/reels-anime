@@ -1,0 +1,72 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.33s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.2 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.78s vs audio 26.78s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 1022"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 2회(1회 재렌더: S01·S06 Lina 얼굴이 오른쪽 15%에 걸쳐 위치 수정). 재렌더본에서 S01 수정이 절반만 들어감(그림자만 x 810, Lina 는 x 880) → 실패, main 미반영",
+    "cut_safe_area": "FAIL S01 Lina 얼굴 오른쪽 끝 약 x 990(안전 영역 918 초과). S06 은 수정됨",
+    "artifacts": "FAIL S01 Lina 그림자가 발에서 왼쪽으로 70px 어긋남(그림자 샘)",
+    "bands": "PASS 제목 띠·NEXT 띠와 겹침 없음(S08 날짜 글자는 1화 양식 그대로)",
+    "sheet_match": "PASS Adam·Lina·Mochi 시트 일치",
+    "motion_readable": "PASS GULP·흔들기·생각 풍선·지렁이·BLEH·상자 열림·BURP 읽힘",
+    "lip_sync": "PASS (WARN S05: 화면에 Adam 없음, Mochi 만 나오는 내레이션 장면)",
+    "twist_size": "PASS S05 보물 상자 약 340px + 금빛, 전후 정지",
+    "screen_text": "PASS GULP·BLEH 흰색, BURP 금색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS",
+    "bg_rule_4": "PASS 방→들판→숲→들판→빛망울→숲→강가→방",
+    "scale_warn": "WARN scale 1.0 은 상자 위에 앉은 Mochi(소품 크기 맞춤, S06·S08)",
+    "cover": "PASS 시즌 줄·EP.14·제목 읽힘, 얼굴 안 가림(커버 프레임도 S01 이라 Lina 그림자 어긋남 포함)",
+    "status": "자체 점검 실패 — 영주 지시 대기. 코드 수정은 반영(S01 Lina x 810, 미리보기 스틸 확인), 재렌더하면 바로 게시 가능"
+  }
+}
