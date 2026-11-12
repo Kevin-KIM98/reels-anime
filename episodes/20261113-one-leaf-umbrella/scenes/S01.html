@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S01 | Hook — 흐린 아침 들판(meadow hour 0.15, 참나무 왼쪽 작게). 0.6초부터 소나기. 가운데 커다란 잎 하나, 양옆 Clover(1.6)·Nutmeg(1.6)가 깜짝. 잎 위 '?' 금색. 처음 2.6초 y 340 위 비움.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.15, oak: 160, oakS: 0.5, id: "m1" });
+  const r = W.seg(t, 0.4, 1.0);
+  s += W.rainTint(t, r);
+  s += W.bigLeaf(540, 1150, 1.2, Math.sin(t * 2) * 4);
+  const st = t > 0.6 && t < 1.2 ? W.seg(t, 0.6, 1.2) : 0;
+  s += Clover.shadow({ pose: "stand", x: 290, y: 1150, scale: 1.6 }) + Clover.svg({ pose: st ? "startle" : "stand", p: st, expression: t < 0.6 ? "happy" : "surprised", x: 290, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "stand", x: 790, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: st ? "startle" : "stand", p: st, expression: t < 0.6 ? "happy" : "surprised", x: 790, y: 1150, scale: 1.6, flip: true });
+  if (t > 1.6) s += W.text(540, 720, "?", 140, W.P.gold, { sw: 12, opacity: W.seg(t, 1.6, 1.8) });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.9)), 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

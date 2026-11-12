@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S05 | Shell — 반전. 비 오는 빛망울 클로즈업(bokeh, 흐린 색). 등딱지 속에 쏙 들어간 Moss(3.2, 높이 약 600px)가 빗속에서도 뽀송: 빗방울이 등딱지에 톡톡 튀고, 뽀송 반짝이 + 금빛 '...zzz'. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.88, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.bokeh(tt, "#8FA6C8", "#4E6A7A", "bk5");
+  s += `<path d="M0 1150 Q540 1110 1080 1150 V1920 H0 Z" fill="#6E9A54"/>`;
+  s += W.rain(tt, 0.8, "#E0ECFF");
+  const k = W.easeOut(W.seg(tt, 0.2, 1.0));
+  s += Moss.shadow({ pose: "hide", x: 440, y: 1150, scale: 3.2 }) + Moss.svg({ pose: tt < 2.0 ? "hide" : "peek", p: tt < 2.0 ? W.seg(tt, 0, 0.3) * 0 + 1 : W.seg(tt, 2.0, 2.8), expression: "sleepy", x: 440, y: 1150, scale: 3.2 });
+  s += W.leafSplash(tt, 440, 820, 420);
+  if (k > 0) s += W.glow(470, 900, 260, "#FFF3C4", 0.45 * k) + [0, 1, 2, 3].map((i) => W.burst(260 + i * 120, 700 + (i % 2) * 70, 22, "#FFFFFF", 0.8 * k * (0.6 + 0.4 * Math.sin(tt * 6 + i)), 4, 0)).join("");
+  if (tt > 1.2) s += W.text(760, 600, "DRY!", 90, W.P.gold, { sw: 12, opacity: W.seg(tt, 1.2, 1.4) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.08 * k, 540, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

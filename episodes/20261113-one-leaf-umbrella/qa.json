@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "28.77s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.7 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.22s vs audio 24.22s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 436"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 2회(1회 재렌더: S05 반전 장면 Moss 얼굴이 오른쪽 15%에 걸치고, 숨기 자세 p 값 실수로 머리가 나와 있어 x 440·처음부터 등딱지 속으로 수정). 재렌더본 통과",
+    "cut_safe_area": "PASS 얼굴·글자 모두 안전 영역 안(S05 수정 확인)",
+    "bands": "PASS 처음 2.6초 y 340 위 비움, 끝 교훈 카드 자리(y 420~700)에 얼굴·글자 없음(무지개만 뒤에)",
+    "sheet_match": "PASS Clover·Nutmeg·Moss 시트 일치",
+    "artifacts": "PASS 깨진 그림·그림자 어긋남 없음",
+    "motion_readable": "PASS 잎이 이쪽저쪽 기울고, 젖은 물방울, 등딱지 속 Moss, 가운데로 든 잎이 읽힘",
+    "lip_sync": "WARN 의도: 내레이터가 읽는 장면(동물 입 움직임 없음, Tiny Fables 기존 편과 같음). S06 만 Nutmeg 립싱크",
+    "twist_size": "PASS S05 등딱지 약 380px(3.2배), 전 장면 끝 0.5초 줌 정지·S05 끝 HOLD 0.4",
+    "screen_text": "PASS ?·DRY!·! 금색, SPLASH! 흰색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 비·우산 반전 없음",
+    "bg_rule_4": "PASS 들판→들판(hour·줌 1.3·참나무 뺌)→연못→들판→빛망울→숲→연못→들판",
+    "cover": "PASS 시리즈 커버(초록 테두리), No.5·제목 읽힘, 얼굴 안 가림"
+  }
+}

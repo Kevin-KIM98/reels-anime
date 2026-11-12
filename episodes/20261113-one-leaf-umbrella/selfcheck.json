@@ -1,0 +1,133 @@
+{
+  "episode": "20261113-one-leaf-umbrella",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#우화', '#교훈', '#fableanimation', '#소나기', '#양보']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"tiny-fables\", \"number\": 5, \"title\": \"One Leaf Umbrella\", \"lesson\": \"Share it together, not one at a time.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#소나기', '#양보']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: 'Share it together, not one at a time.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S01', 'S02', 'S03', 'S04', 'S05', 'S07', 'S08']"
+  ],
+  "metrics": {
+    "seconds": 28.77,
+    "words": 72,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S05",
+      "pct": 50
+    },
+    "scales": [
+      1.6,
+      3.2
+    ]
+  },
+  "grid": "episodes/20261113-one-leaf-umbrella/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.97
+    ],
+    [
+      "S02 mid",
+      5.57
+    ],
+    [
+      "S03 mid",
+      8.83
+    ],
+    [
+      "S04 mid",
+      12.36
+    ],
+    [
+      "S05 mid",
+      16.19
+    ],
+    [
+      "S06 mid",
+      19.73
+    ],
+    [
+      "S07 mid",
+      22.94
+    ],
+    [
+      "S08 mid",
+      26.46
+    ],
+    [
+      "before twist",
+      14.0
+    ],
+    [
+      "after twist",
+      14.6
+    ],
+    [
+      "last 0.5s",
+      28.27
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S04 | Soaked — 늦은 오후 들판(meadow hour 0.8, 참나무 오른쪽). 잎이 왔다 갔다(점점 빨라짐), 둘 다 흠뻑(물방울 + 축 처진 표정). 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.79, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.meadow(tt, { hour: 0.8, oak: 900, oakS: 0.5, id: "m4" });
+  s += W.rainTint(tt, 1);
+  const sw = Math.sin(tt * (3 + tt * 2.2)) * 42;
+  s += W.bigLeaf(540, 960, 1.25, sw * 0.8);
+  s += Clover.shadow({ pose: "stand", x: 340, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "stand", p: 0, expression: tt < 1.6 ? "neutral" : "sad", x: 340, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "stand", x: 740, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "stand", p: 0, expression: tt < 1.6 ? "neutral" : "sad", x: 740, y: 1150, scale: 1.6, flip: true });
+  s += W.wetDrops(tt, 340, 760, 1.2) + W.wetDrops(tt + 0.4, 740, 760, 1.2);
+  if (tt > 1.8) s += W.text(540, 640, "SPLASH!", 84, W.P.white, { sw: 12, opacity: W.seg(tt, 1.8, 2.0) });
+  s += W.vignette(0.65);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 540, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
