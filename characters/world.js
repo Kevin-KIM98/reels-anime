@@ -1815,3 +1815,21 @@
     return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Tiny Fables No.5 One Leaf Umbrella 소품(2026-11-13) =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 커다란 잎 우산: (x,y)=줄기 아래 끝(손 위치), s, tilt(도, + 오른쪽으로 기울어짐). 잎 폭 약 360·s
+  W.bigLeaf = (x, y, s = 1, tilt = 0) => `<g transform="translate(${x} ${y}) rotate(${tilt.toFixed(1)}) scale(${s})">` +
+    `<path d="M0 0 Q4 -120 0 -230" stroke="#5A7A3A" stroke-width="12" fill="none" stroke-linecap="round"/>` +
+    `<path d="M-190 -220 Q-120 -330 0 -340 Q120 -330 190 -220 Q100 -250 0 -232 Q-100 -250 -190 -220 Z" fill="#6FB04E" stroke="${L}" stroke-width="7" stroke-linejoin="round"/>` +
+    `<path d="M-150 -250 Q-60 -310 0 -312 Q60 -310 150 -250" fill="none" stroke="#9CD27A" stroke-width="10" stroke-linecap="round" opacity="0.7"/>` +
+    `<path d="M0 -232 L0 -338 M0 -290 L-90 -260 M0 -290 L90 -260 M0 -315 L-60 -300 M0 -315 L60 -300" stroke="#4E8A36" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  // 비 오는 날 어둡게 + 빗줄기. k(0~1) 비 세기
+  W.rainTint = (t, k = 1) => k <= 0 ? "" : `<rect width="1080" height="1920" fill="#33405E" opacity="${(0.32 * k).toFixed(2)}"/>` + W.rain(t, k, "#CFE2FF");
+  // 젖은 몸에서 떨어지는 물방울(캐릭터 머리 위 y 기준)
+  W.wetDrops = (t, x, y, s = 1) => [0, 1, 2, 3].map((i) => { const ph = (t * 1.3 + i * 0.25) % 1; return `<path d="M${(x + (i - 1.5) * 50 * s).toFixed(1)} ${(y + ph * 140 * s).toFixed(1)} q-9 14 0 20 q9 -6 0 -20" fill="#9AD4F0" stroke="${L}" stroke-width="3" opacity="${(1 - ph).toFixed(2)}"/>`; }).join("");
+  // 무지개: (cx, cy) 원 중심, r 바깥 반지름, k 나타남(0~1)
+  W.rainbow = (cx, cy, r, k = 1) => k <= 0 ? "" : `<g opacity="${(0.75 * k).toFixed(2)}">` + ["#F28B82", "#FBBC6A", "#FFE38A", "#9CD27A", "#8AC4F0", "#B39DDB"].map((c, i) => `<path d="M${cx - (r - i * 26)} ${cy} A${r - i * 26} ${r - i * 26} 0 0 1 ${cx + (r - i * 26)} ${cy}" fill="none" stroke="${c}" stroke-width="26"/>`).join("") + `</g>`;
+  // 잎 위에서 튀는 빗방울 (잎 가장자리 y 기준)
+  W.leafSplash = (t, x, y, w = 300) => [0, 1, 2, 3, 4].map((i) => { const ph = (t * 2.2 + i * 0.2) % 1, px = x - w / 2 + (i + 0.5) * w / 5; return `<circle cx="${(px + (i % 2 ? 1 : -1) * ph * 30).toFixed(1)}" cy="${(y - Math.sin(Math.PI * ph) * 40).toFixed(1)}" r="5" fill="#E6F2FF" opacity="${(1 - ph).toFixed(2)}"/>`; }).join("");
+})(typeof window !== "undefined" ? window : globalThis);

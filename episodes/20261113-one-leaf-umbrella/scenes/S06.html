@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S06 | Idea — 통나무 옆(meadow 대신 hollowLog 를 둔 숲 가장자리, hour 0.6). 고개를 내민 Moss(1.6)를 보던 Nutmeg(1.6)가 번뜩(전구 대신 금빛 '!'), 꼬리를 펴 우산 시늉. Clover(1.6)는 흠뻑 젖어 쳐다봄.
+window.seek = (t) => {
+  let s = W.defs2() + W.forestEdge(t, { hour: 0.6 });
+  s += W.rainTint(t, 0.8);
+  s += W.hollowLog(800, 1150, 0.8);
+  s += Moss.shadow({ pose: "peek", x: 820, y: 1150, scale: 1.6 }) + Moss.svg({ pose: "peek", p: (t * 0.5) % 1, expression: "happy", x: 820, y: 1150, scale: 1.6, flip: true });
+  const idea = 1.0;
+  s += Nutmeg.shadow({ pose: "stand", x: 520, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: t > idea ? "umbrella" : "look", p: t > idea ? W.seg(t, idea, idea + 0.6) : 0.5, expression: t > idea ? "happy" : "neutral", mouth: W.lip(null), x: 520, y: 1150, scale: 1.6 });
+  s += Clover.shadow({ pose: "stand", x: 230, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "stand", p: 0, expression: "sad", x: 230, y: 1150, scale: 1.6 }) + W.wetDrops(t, 230, 760, 1.2);
+  if (t > idea) s += W.text(560, 620, "!", 140, W.P.gold, { sw: 12, opacity: W.seg(t, idea, idea + 0.15) }) + W.glow(560, 580, 90, "#FFE08A", 0.6);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.04, 520, 940), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

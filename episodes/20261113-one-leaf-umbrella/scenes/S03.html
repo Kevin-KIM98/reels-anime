@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S03 | No, yours — 연못가(pondScene hour 0.3, 물은 앞쪽 y 1230 아래). Nutmeg(1.6)가 잎을 다시 Clover 쪽으로 홱 기울이고, 자기 머리 위로 비가 주룩(물방울).
+window.seek = (t) => {
+  let s = W.defs2() + W.pondScene(t, { hour: 0.3, wy: 1230 });
+  s += W.rainTint(t, 1);
+  const k = W.easeOut(W.seg(t, 0.3, 1.0));
+  s += Clover.shadow({ pose: "stand", x: 360, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "stand", p: 0, expression: "surprised", x: 360, y: 1150, scale: 1.6 });
+  s += W.bigLeaf(630, 960, 1.25, -30 * k) + W.leafSplash(t, 630 - 200 * k, 600 + 60 * k, 300);
+  s += Nutmeg.shadow({ pose: "stand", x: 720, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "stand", p: 0, expression: k < 1 ? "neutral" : "happy", x: 720, y: 1150, scale: 1.6, flip: true });
+  if (k > 0.5) s += W.wetDrops(t, 720, 760, 1.2);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.05, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
