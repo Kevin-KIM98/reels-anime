@@ -1815,3 +1815,29 @@
     return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Season 1 EP.14 Mochi Ate the Map 소품(2026-11-12) =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 보물 상자: (x,y)=바닥 가운데, 폭 약 300·s, open(0~1) 뚜껑 열림 + 금빛, t 반짝임
+  W.treasureChest = (x, y, s = 1, open = 0, t = 0) => {
+    const k = Math.max(0, Math.min(1, open)), lid = -110 * k;
+    let g = "";
+    if (k > 0) g += W.glow(0, -170, 170, "#FFE08A", 0.8 * k) + [0, 1, 2, 3, 4, 5].map((i) => { const a = -150 + i * 24; return `<path d="M0 -120 L${(Math.cos(a * Math.PI / 180) * 330).toFixed(1)} ${(-120 + Math.sin(a * Math.PI / 180) * 330).toFixed(1)}" stroke="#FFE7A0" stroke-width="${18 - (i % 2) * 8}" stroke-linecap="round" opacity="${(0.45 * k * (0.7 + 0.3 * Math.sin(t * 5 + i))).toFixed(2)}"/>`; }).join("");
+    g += `<rect x="-150" y="-130" width="300" height="130" rx="14" fill="#8A5530" stroke="${L}" stroke-width="7"/>` +
+      `<rect x="-150" y="-130" width="300" height="26" fill="#6E4024" stroke="${L}" stroke-width="5"/>` +
+      `<rect x="-120" y="-130" width="26" height="130" fill="#D9A23A" stroke="${L}" stroke-width="5"/><rect x="94" y="-130" width="26" height="130" fill="#D9A23A" stroke="${L}" stroke-width="5"/>`;
+    if (k > 0.2) g += [[-70, -132], [-20, -142], [30, -136], [80, -130], [5, -158], [-45, -160]].map(([cx, cy], i) => W.coin(cx, cy, 1.1, t * 2 + i)).join("");
+    g += `<g transform="translate(0 -130) rotate(${lid * 0.6} -150 0) translate(0 ${lid * 0.15})"><path d="M-156 0 Q-156 -90 0 -96 Q156 -90 156 0 Z" fill="#9A6236" stroke="${L}" stroke-width="7"/>` +
+      `<path d="M-124 -4 Q-122 -70 -94 -80 L-94 0 Z M124 -4 Q122 -70 94 -80 L94 0 Z" fill="#D9A23A" stroke="${L}" stroke-width="5"/>` +
+      `<rect x="-24" y="-20" width="48" height="44" rx="8" fill="#FFD166" stroke="${L}" stroke-width="5"/><circle cx="0" cy="0" r="7" fill="${L}"/></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 지렁이: 분홍 S자, t 로 꿈틀
+  W.worm = (x, y, s = 1, t = 0) => {
+    const w = Math.sin(t * 6) * 10;
+    return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0 Q-20 ${-20 - w} 0 0 T40 ${-6 + w * 0.5}" fill="none" stroke="${L}" stroke-width="22" stroke-linecap="round"/>` +
+      `<path d="M-40 0 Q-20 ${-20 - w} 0 0 T40 ${-6 + w * 0.5}" fill="none" stroke="#F29AA8" stroke-width="13" stroke-linecap="round"/><circle cx="${40}" cy="${-8 + w * 0.5}" r="2.6" fill="${L}"/></g>`;
+  };
+  // 삽: 손잡이 + 날, (x,y)=날 끝, rot
+  W.shovel = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-6" y="-260" width="12" height="200" rx="5" fill="#B88A5A" stroke="${L}" stroke-width="5"/><rect x="-26" y="-270" width="52" height="16" rx="6" fill="#8A5A3A" stroke="${L}" stroke-width="4"/><path d="M-34 -64 L34 -64 L28 -10 Q0 10 -28 -10 Z" fill="#A9B4C6" stroke="${L}" stroke-width="5"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

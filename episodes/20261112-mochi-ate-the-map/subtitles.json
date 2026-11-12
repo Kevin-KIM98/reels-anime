@@ -1,0 +1,138 @@
+{
+  "total": 30.93,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.78,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.21
+    },
+    {
+      "id": "S02",
+      "start": 4.21,
+      "end": 7.69
+    },
+    {
+      "id": "S03",
+      "start": 7.69,
+      "end": 10.42
+    },
+    {
+      "id": "S04",
+      "start": 10.42,
+      "end": 14.47
+    },
+    {
+      "id": "S05",
+      "start": 14.47,
+      "end": 18.39
+    },
+    {
+      "id": "S06",
+      "start": 18.39,
+      "end": 21.8
+    },
+    {
+      "id": "S07",
+      "start": 21.8,
+      "end": 25.05
+    },
+    {
+      "id": "S08",
+      "start": 25.05,
+      "end": 30.93
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.06,
+      "en": "Day 14. Mochi ate our treasure map. Now what?",
+      "ko": [
+        "Mochi가 보물 지도를 꿀꺽",
+        "14일 차. 이제 어쩌지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.21,
+      "end": 7.34,
+      "en": "Plan one: shake him. He just giggles and wobbles.",
+      "ko": [
+        "작전 1: 흔들기.",
+        "깔깔대며 출렁출렁."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.69,
+      "end": 10.07,
+      "en": "Plan two: my past-life memory.",
+      "ko": [
+        "작전 2: 이 숲,",
+        "전생에 와 봤다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.42,
+      "end": 13.82,
+      "en": "The treasure was under the old oak. I dig. Worms.",
+      "ko": [
+        "보물은 늙은 참나무 밑.",
+        "파 보니… 지렁이뿐."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.47,
+      "end": 17.84,
+      "en": "Then Mochi hops away and spits the map out. Bleh!",
+      "ko": [
+        "그때 Mochi가 깡충 가서",
+        "지도를 퉤!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.39,
+      "end": 21.45,
+      "en": "Lina digs right there. A real treasure chest!",
+      "ko": [
+        "Lina가 거기를 판다.",
+        "진짜 보물 상자다!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.8,
+      "end": 24.7,
+      "en": "All my future knowledge, beaten by a slime.",
+      "ko": [
+        "내 미래 지식이",
+        "슬라임한테 졌다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.05,
+      "end": 29.93,
+      "en": "3,637 days left. Next: the academy.",
+      "ko": [
+        "3,637일 남았다.",
+        "다음은 마법학교."
+      ]
+    }
+  ]
+}

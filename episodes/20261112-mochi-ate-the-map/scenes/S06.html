@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S06 | Chest — 숲 가장자리 노을(forestEdge hour 0.75). Lina(1.6)가 삽으로 판 자리에서 보물 상자(1.3)가 쑥, 뚜껑이 열리며 금빛·금화. Adam(1.2) 입 떡. Mochi 는 상자 위 뿌듯.
+window.seek = (t) => {
+  let s = W.defs2() + W.forestEdge(t, { hour: 0.75 });
+  const dig = W.seg(t, 0, 1.0), rise = W.easeOut(W.seg(t, 0, 0.8)) * 0.3 + 0.7, open = W.easeOut(W.seg(t, 1.0, 1.7));
+  s += W.dirtHole(600, 1170, 1.5, 0, 1);
+  s += `<defs><clipPath id="hole6"><rect x="0" y="0" width="1080" height="1172"/></clipPath></defs><g clip-path="url(#hole6)">` + W.treasureChest(600, 1170 + 200 * (1 - rise), 1.3, open, t) + `</g>`;
+  if (dig < 1) s += [0, 1, 2].map((i) => W.puff(560 + i * 50, 1150, (dig * 2 + i * 0.3) % 1, 0.7)).join("");
+  if (open > 0.3) s += W.coinRain(t, W.seg(t, 1.8, 2.8), 600, 1000, 12, 380);
+  s += W.shovel(860, 1160, 1.2, 14);
+  s += Lina.shadow({ x: 860, y: 1160, scale: 1.6 }) + Lina.svg({ expression: open > 0.3 ? "happy" : "neutral", pose: open > 0.3 ? "jump" : "stand", p: open > 0.3 ? W.seg(t, 2.1, 2.9) : 0, mouth: W.lip(null), x: 860, y: 1160, scale: 1.6, flip: true });
+  s += Adam.shadow({ x: 230, y: 1160, scale: 1.2 }) + Adam.svg({ expression: "surprised", pose: "stand", p: 0, wand: true, x: 230, y: 1160, scale: 1.2 });
+  if (open > 0.5) s += Mochi.svg({ pose: "bounce", p: (t * 1.5) % 1, expression: "happy", x: 600, y: 1170 - 260 * 1.3 + 10, scale: 1.0 });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.04, 560, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

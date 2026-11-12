@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S04 | Worms — 늦은 오후 들판(meadow hour 0.55, 큰 참나무 오른쪽 가까이). Adam(1.6)이 삽으로 판 구덩이 옆에 쭈그려 앉음, 구덩이에서 지렁이 셋. 끝 0.5초 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.05, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.meadow(tt, { hour: 0.55, oak: 820, oakS: 0.95, horizon: 1000, id: "m4" });
+  s += W.dirtHole(560, 1170, 1.4, 0, 1);
+  const up = W.easeOut(W.seg(tt, 1.6, 2.2));
+  [[520, 0], [580, 0.7], [630, 1.4]].forEach(([x, ph], i) => { s += W.worm(x, 1160 - 30 * up - i * 6, 1.1, tt + ph); });
+  s += W.shovel(420, 1150, 1.2, -18);
+  const A = { x: 300, y: 1165, scale: 1.6 };
+  s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: tt < 1.6 ? "determined" : "cry", pose: tt < 1.6 ? "crouch" : "sit", p: 0.5, wand: false, mouth: W.lip(null) }, A));
+  if (tt > 1.8) s += W.text(640, 840, "...", 90, W.P.white, { sw: 10, opacity: W.seg(tt, 1.8, 2.0) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.25 * z, 480, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
