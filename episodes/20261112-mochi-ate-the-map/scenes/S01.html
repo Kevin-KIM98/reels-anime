@@ -12,12 +12,12 @@
 window.seek = (t) => {
   let s = W.defs2() + W.room2(t, { windowX: 2000, shelfX: 2000, lanternX: 120 }) + W.lightColumn(760, 0, 1300, 120, 360, "#FFF1C2", 0.3);
   const eat = 1.6, k = W.seg(t, 0.9, eat);
-  if (t < eat) s += W.treasureMap(560 + 40 * k, 1150 - 20 - 60 * Math.sin(Math.PI * k), 0.9 * (1 - 0.7 * k), 0, -6 + 40 * k);
-  s += Mochi.shadow({ x: 600, y: 1165, scale: 1.6 }) + Mochi.svg({ pose: t < 0.9 ? "bounce" : t < eat + 0.6 ? "gulp" : "idle", p: t < 0.9 ? (t * 1.5) % 1 : t < eat + 0.6 ? W.seg(t, 0.9, eat + 0.6) : t, expression: t < eat + 0.6 ? "happy" : "neutral", x: 600, y: 1165, scale: 1.6 });
+  if (t < eat) s += W.treasureMap(530 + 40 * k, 1150 - 20 - 60 * Math.sin(Math.PI * k), 0.9 * (1 - 0.7 * k), 0, -6 + 40 * k);
+  s += Mochi.shadow({ x: 560, y: 1165, scale: 1.6 }) + Mochi.svg({ pose: t < 0.9 ? "bounce" : t < eat + 0.6 ? "gulp" : "idle", p: t < 0.9 ? (t * 1.5) % 1 : t < eat + 0.6 ? W.seg(t, 0.9, eat + 0.6) : t, expression: t < eat + 0.6 ? "happy" : "neutral", x: 560, y: 1165, scale: 1.6 });
   const A = { x: 260, y: 1160, scale: 1.6 };
   s += Adam.shadow(A) + Adam.svg(Object.assign({ expression: t < eat ? "happy" : "surprised", pose: "stand", p: 0, wand: true, mouth: W.lip(null) }, A));
-  s += Lina.shadow({ x: 880, y: 1160, scale: 1.2 }) + Lina.svg({ expression: t < eat ? "happy" : "surprised", pose: "stand", p: 0, x: 880, y: 1160, scale: 1.2, flip: true });
-  if (t > eat) s += W.text(620, 760, "GULP!", 100, W.P.white, { sw: 12, opacity: W.seg(t, eat, eat + 0.15) });
+  s += Lina.shadow({ x: 810, y: 1160, scale: 1.2 }) + Lina.svg({ expression: t < eat ? "happy" : "surprised", pose: "stand", p: 0, x: 880, y: 1160, scale: 1.2, flip: true });
+  if (t > eat) s += W.text(600, 760, "GULP!", 100, W.P.white, { sw: 12, opacity: W.seg(t, eat, eat + 0.15) });
   s += W.vignette(0.6);
   W.stage(W.bloom(W.camera(s, 1 + 0.08 * W.easeOut(W.seg(t, eat, eat + 0.6)), 560, 960), 0.3));
 };
