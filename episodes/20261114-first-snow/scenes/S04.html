@@ -14,13 +14,13 @@ window.seek = (t) => {
   let s = W.defs2() + W.seasonField(tt, { season: "winter", hour: 0.7, tree: 900, treeS: 0.6, id: "w4" });
   s += W.snowfall(tt, 30, 0.9);
   const roll = Math.sin(tt * 5) * 40;
-  s += Bean.shadow({ pose: "wag", x: 680, y: 1150, scale: 1.6 }) + `<g transform="rotate(${roll.toFixed(1)} 680 1100)">` + Bean.svg({ pose: "wag", p: (tt * 2) % 1, expression: "excited", x: 680, y: 1150, scale: 1.6 }) + `</g>`;
-  s += [0, 1, 2].map((i) => W.puff(600 + i * 80, 1140, (tt * 0.9 + i * 0.33) % 1, 0.7)).join("");
+  s += Bean.shadow({ pose: "wag", x: 600, y: 1150, scale: 1.6 }) + `<g transform="rotate(${roll.toFixed(1)} 600 1100)">` + Bean.svg({ pose: "wag", p: (tt * 2) % 1, expression: "excited", x: 600, y: 1150, scale: 1.6 }) + `</g>`;
+  s += [0, 1, 2].map((i) => W.puff(520 + i * 80, 1140, (tt * 0.9 + i * 0.33) % 1, 0.7)).join("");
   s += Tofu.shadow({ pose: "sit", x: 300, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: "sit", p: 0, expression: tt < 1.5 ? "neutral" : "angry", x: 300, y: 1150, scale: 1.6 });
   if (tt > 2.4) s += W.text(300, 700, "...", 90, W.P.white, { sw: 10, opacity: W.seg(tt, 2.4, 2.6) });
   s += W.vignette(0.6);
   const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
-  W.stage(W.bloom(W.camera(s, 1 + 0.25 * z, 360, 960), 0.3));
+  W.stage(W.bloom(W.camera(s, 1 + 0.25 * z, 400, 960), 0.3));
 };
 window.seek(0);
 </script>
