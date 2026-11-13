@@ -1,0 +1,138 @@
+{
+  "total": 30.61,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.46,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.31
+    },
+    {
+      "id": "S02",
+      "start": 4.31,
+      "end": 7.38
+    },
+    {
+      "id": "S03",
+      "start": 7.38,
+      "end": 11.54
+    },
+    {
+      "id": "S04",
+      "start": 11.54,
+      "end": 16.06
+    },
+    {
+      "id": "S05",
+      "start": 16.06,
+      "end": 19.67
+    },
+    {
+      "id": "S06",
+      "start": 19.67,
+      "end": 23.1
+    },
+    {
+      "id": "S07",
+      "start": 23.1,
+      "end": 26.61
+    },
+    {
+      "id": "S08",
+      "start": 26.61,
+      "end": 30.61
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.16,
+      "en": "First snow. White things fall from the sky. Enemies?",
+      "ko": [
+        "첫눈. 하늘에서 하얀 게",
+        "떨어진다. 적인가?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.31,
+      "end": 7.03,
+      "en": "Plan one: swat them all. Paws everywhere.",
+      "ko": [
+        "작전 1: 다 쳐내기.",
+        "앞발이 바쁘다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.38,
+      "end": 11.19,
+      "en": "Plan two: hide. A snowflake lands on Tofu's nose.",
+      "ko": [
+        "작전 2: 숨기.",
+        "코 위에 눈송이 톡."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.54,
+      "end": 15.41,
+      "en": "Bean rolls in the snow, happy. Tofu stares. Traitor.",
+      "ko": [
+        "Bean은 눈밭에서 뒹군다.",
+        "Tofu는 배신감."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 16.06,
+      "end": 19.12,
+      "en": "Then Tofu climbs the snowman and sits on top.",
+      "ko": [
+        "그때 Tofu가 눈사람에",
+        "올라가 털썩 앉는다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.67,
+      "end": 22.75,
+      "en": "Grandma laughs. The snowman got a fluffy hat.",
+      "ko": [
+        "할머니가 웃는다.",
+        "눈사람에 폭신한 모자."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 23.1,
+      "end": 26.26,
+      "en": "Tofu purrs. Snow isn't so scary from up here.",
+      "ko": [
+        "Tofu가 골골.",
+        "위에서 보니 눈도 괜찮다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.61,
+      "end": 29.61,
+      "en": "Lesson: new things look scary until you sit on them.",
+      "ko": [
+        "교훈: 낯선 것도",
+        "깔고 앉으면 괜찮다."
+      ]
+    }
+  ]
+}

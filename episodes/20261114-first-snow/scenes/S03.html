@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S03 | Nose — 겨울 빛망울 클로즈업(bokeh 하늘색). 납작 엎드린 Tofu(2.4, loaf)가 숨는 중, 눈송이 하나가 천천히 내려와 코 위에 톡 → 눈이 몰림(surprised), 'BOOP' 흰 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#BFD2EC", "#EAF0F8", "bk3");
+  s += `<path d="M0 1150 Q540 1120 1080 1150 V1920 H0 Z" fill="#F4F8FC"/><path d="M0 1150 Q540 1120 1080 1150" stroke="#C8D6EA" stroke-width="6" fill="none"/>`;
+  s += W.snowfall(t, 18, 0.7);
+  const land = 1.8, k = W.easeOut(W.seg(t, 0.2, land));
+  s += Tofu.shadow({ pose: "loaf", x: 540, y: 1150, scale: 2.4 }) + Tofu.svg({ pose: "loaf", p: 0, expression: t < land ? "hunt" : "surprised", x: 540, y: 1150, scale: 2.4 });
+  const nx = 662, ny = 932;
+  s += `<circle cx="${(nx + Math.sin(k * 8) * 60 * (1 - k)).toFixed(1)}" cy="${(380 + k * (ny - 380)).toFixed(1)}" r="16" fill="#FFFFFF" stroke="#B8C8E0" stroke-width="3"/>`;
+  if (t > land) s += W.text(760, 560, "BOOP", 84, W.P.white, { sw: 12, opacity: W.seg(t, land, land + 0.15) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.08 * W.easeOut(W.seg(t, land - 0.4, land + 0.3)), 600, 860), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

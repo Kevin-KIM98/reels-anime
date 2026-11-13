@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S05 | Hat — 반전. 노을빛 겨울 빛망울(bokeh). 큰 눈사람(1.4, 높이 약 730px) 옆에서 Tofu(1.6)가 깡충 기어올라 머리 꼭대기에 털썩(loaf) → 모자처럼 딱 맞음, 반짝. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.61, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.bokeh(tt, "#F2C9A8", "#BFD2EC", "bk5");
+  s += `<path d="M0 1150 Q540 1120 1080 1150 V1920 H0 Z" fill="#F4F8FC"/>`;
+  s += W.snowfall(tt, 20, 0.7);
+  const SX = 520, SY = 1150, SS = 1.4, [hx, hy] = W.snowmanTop(SX, SY, SS);
+  s += W.snowman(SX, SY, SS, { nose: 0 });
+  const climb = 1.2, k = W.seg(tt, 0.2, climb);
+  if (tt < climb) { const x = W.lerp(860, hx, k), y = W.lerp(1150, hy + 20, k) - 240 * Math.sin(Math.PI * k); s += Tofu.svg({ pose: "jump", p: 0.5, expression: "hunt", x, y, scale: 1.6, flip: true }); }
+  else {
+    const sq = W.seg(tt, climb, climb + 0.3);
+    s += Tofu.svg({ pose: "loaf", p: 0, expression: sq < 1 ? "surprised" : "happy", x: hx, y: hy + 30 + 10 * (1 - sq), scale: 1.6, flip: true });
+    if (sq >= 1) s += [0, 1, 2, 3].map((i) => W.burst(hx - 180 + i * 120, hy - 160 + (i % 2) * 60, 22, "#FFFFFF", 0.85 * (0.6 + 0.4 * Math.sin(tt * 6 + i)), 4, 0)).join("") + W.text(830, 520, "FLOP!", 84, W.P.gold, { sw: 12 });
+  }
+  s += W.vignette(0.5);
+  const z = W.easeOut(W.seg(tt, climb, climb + 0.6));
+  W.stage(W.bloom(W.camera(s, 1 + 0.12 * z, 540, 700), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
