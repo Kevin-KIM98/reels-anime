@@ -525,5 +525,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-13T08:38+09:00",
     "qa_passed_at": "2026-11-13"
+  },
+  {
+    "id": "20261114-first-snow",
+    "title": "First Snow",
+    "status": "제작중",
+    "created_at": "2026-11-14",
+    "caption": "Tofu declared war on the first snow. Then sat on it and became a hat.\n첫눈과 전쟁을 선포한 Tofu, 결국 눈사람 머리 위에 앉아 모자가 됐다.\n너는 처음 보는 건 일단 피하는 편이야, 부딪쳐 보는 편이야?",
+    "hashtags": "#첫눈 #눈사람",
+    "files": [
+      "episodes/20261114-first-snow/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

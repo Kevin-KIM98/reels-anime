@@ -1833,3 +1833,25 @@
   // 잎 위에서 튀는 빗방울 (잎 가장자리 y 기준)
   W.leafSplash = (t, x, y, w = 300) => [0, 1, 2, 3, 4].map((i) => { const ph = (t * 2.2 + i * 0.2) % 1, px = x - w / 2 + (i + 0.5) * w / 5; return `<circle cx="${(px + (i % 2 ? 1 : -1) * ph * 30).toFixed(1)}" cy="${(y - Math.sin(Math.PI * ph) * 40).toFixed(1)}" r="5" fill="#E6F2FF" opacity="${(1 - ph).toFixed(2)}"/>`; }).join("");
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Cozy Critters No.5 First Snow 소품(2026-11-14) =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 눈사람: (x,y)=바닥 가운데, 높이 약 520·s. o.nose(0~1 당근 코 꽂힘), o.scarf(색), o.face(true)
+  W.snowman = (x, y, s = 1, o = {}) => {
+    const nose = o.nose === undefined ? 1 : o.nose;
+    let g = `<ellipse cx="0" cy="6" rx="190" ry="26" fill="#9FB4D2" opacity="0.5"/>` +
+      `<circle cx="0" cy="-140" r="150" fill="#FFFFFF" stroke="#B8C8E0" stroke-width="6"/><path d="M-110 -200 Q-140 -140 -110 -60" stroke="#DCE6F2" stroke-width="18" fill="none" stroke-linecap="round"/>` +
+      `<circle cx="0" cy="-360" r="110" fill="#FFFFFF" stroke="#B8C8E0" stroke-width="6"/><path d="M-80 -400 Q-104 -360 -80 -300" stroke="#DCE6F2" stroke-width="14" fill="none" stroke-linecap="round"/>` +
+      [[-150], [150]].map(([sx]) => `<path d="M${sx * 0.9} -300 L${sx * 1.6} -400 M${sx * 1.4} -370 l${sx * 0.25} -40 M${sx * 1.4} -370 l${sx * 0.3} 6" stroke="#6E4A2A" stroke-width="10" stroke-linecap="round" fill="none"/>`).join("") +
+      [-90, -140, -190].map((cy) => `<circle cx="0" cy="${cy}" r="12" fill="#3E3A4A"/>`).join("");
+    if (o.scarf !== false) g += `<path d="M-100 -270 Q0 -235 100 -270 L104 -246 Q0 -212 -104 -246 Z" fill="${o.scarf || "#E8706A"}" stroke="#B04A44" stroke-width="5"/><path d="M60 -250 l24 90 l-34 4 l-12 -86 Z" fill="${o.scarf || "#E8706A"}" stroke="#B04A44" stroke-width="5"/>`;
+    if (o.face !== false) g += `<circle cx="-38" cy="-385" r="13" fill="#3E3A4A"/><circle cx="38" cy="-385" r="13" fill="#3E3A4A"/>` + [-40, -20, 0, 20, 40].map((dx, i) => `<circle cx="${dx}" cy="${-322 + Math.abs(dx) * -0.35}" r="6" fill="#3E3A4A"/>`).join("");
+    if (nose > 0) g += `<path d="M0 -360 L${(90 * W.easeOut(Math.min(1, nose))).toFixed(1)} -350 L0 -340 Z" fill="#F28A3A" stroke="#C0601E" stroke-width="4"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 눈사람 머리 꼭대기 좌표(앉을 자리)
+  W.snowmanTop = (x, y, s = 1) => [x, y - 462 * s];
+  // 장갑 낀 할머니 손(손목부터): (x,y)=손끝, rot, s
+  W.mittenHand = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="20" y="-34" width="260" height="68" rx="30" fill="#8A6AB8"/><rect x="10" y="-40" width="40" height="80" rx="14" fill="#F4E6CC" stroke="#C9B48A" stroke-width="4"/>` +
+    `<path d="M10 -36 Q-70 -40 -80 0 Q-70 40 10 36 Z" fill="#E8706A"/><ellipse cx="-30" cy="-40" rx="22" ry="16" fill="#E8706A"/><path d="M-60 -10 h50 M-60 10 h50" stroke="#C9504A" stroke-width="4" stroke-dasharray="6 6"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

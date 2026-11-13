@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S02 | Swat — 한낮 마당(seasonField winter hour 0.45, 나무 빼고, 줌 1.3 — S01 과 시간·소품·카메라 다름). Tofu(1.6)가 뛰어올라 눈송이를 마구 쳐냄: 앞발 궤적 흰 호, 'SWAT!' 흰 글자, 튀는 눈가루.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0.45, tree: false, id: "w2" });
+  s += W.snowfall(t, 44, 1);
+  const ph = (t * 1.6) % 1, flip = Math.floor(t * 1.6) % 2 === 1;
+  s += Tofu.shadow({ pose: "jump", x: 540, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: "jump", p: ph, expression: "hunt", x: 540, y: 1150, scale: 1.6, flip });
+  if (ph > 0.3 && ph < 0.7) s += `<path d="M${flip ? 700 : 380} 640 Q540 ${560} ${flip ? 380 : 700} 720" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="${(1 - (ph - 0.3) / 0.4).toFixed(2)}"/>` + W.burst(flip ? 400 : 680, 700, 40, "#FFFFFF", 0.8, 8, 0);
+  if (t > 0.8) s += W.text(800, 560, "SWAT!", 84, W.P.white, { sw: 12, opacity: W.seg(t, 0.8, 1.0) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.3, 540, 880), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

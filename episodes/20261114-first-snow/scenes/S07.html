@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S07 | Purr — 밤 마당(seasonField winter hour 1.2, 나무 빼고, 줌 1.35 로 S06 과 시간·소품·카메라 다름). 눈사람 머리 위 Tofu(1.6)가 눈을 감고 골골(금색 'purr~'), 달빛 glow, 아래서 Bean 꼬리.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 1.2, tree: false, id: "w7" });
+  s += `<rect width="1080" height="1920" fill="#1E2A4A" opacity="0.35"/>` + W.stars(t, 0.8, 800);
+  s += W.snowfall(t, 22, 0.8);
+  const SX = 540, SY = 1150, SS = 1.2, [hx, hy] = W.snowmanTop(SX, SY, SS);
+  s += W.glow(hx, hy - 60, 220, "#FFF1C2", 0.35);
+  s += W.snowman(SX, SY, SS, { nose: 1 });
+  s += Tofu.svg({ pose: "loaf", p: 0, expression: "sleepy", x: hx, y: hy + 30 + Math.sin(t * 3) * 3, scale: 1.6, flip: true });
+  if (t > 0.8) s += W.text(hx + 210, hy - 120, "purr~", 70, W.P.gold, { sw: 10, opacity: W.seg(t, 0.8, 1.1) });
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1.35, 540, 760), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

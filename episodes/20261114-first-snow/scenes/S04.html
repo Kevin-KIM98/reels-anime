@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S04 | Traitor — 늦은 오후 마당(seasonField winter hour 0.7, 나무 오른쪽). Bean(1.6)이 눈밭에서 신나게 뒹굴고(눈가루), Tofu(1.6)는 앉아서 째려봄(angry). 끝 0.5초 Tofu 쪽 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.52, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.seasonField(tt, { season: "winter", hour: 0.7, tree: 900, treeS: 0.6, id: "w4" });
+  s += W.snowfall(tt, 30, 0.9);
+  const roll = Math.sin(tt * 5) * 40;
+  s += Bean.shadow({ pose: "wag", x: 680, y: 1150, scale: 1.6 }) + `<g transform="rotate(${roll.toFixed(1)} 680 1100)">` + Bean.svg({ pose: "wag", p: (tt * 2) % 1, expression: "excited", x: 680, y: 1150, scale: 1.6 }) + `</g>`;
+  s += [0, 1, 2].map((i) => W.puff(600 + i * 80, 1140, (tt * 0.9 + i * 0.33) % 1, 0.7)).join("");
+  s += Tofu.shadow({ pose: "sit", x: 300, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: "sit", p: 0, expression: tt < 1.5 ? "neutral" : "angry", x: 300, y: 1150, scale: 1.6 });
+  if (tt > 2.4) s += W.text(300, 700, "...", 90, W.P.white, { sw: 10, opacity: W.seg(tt, 2.4, 2.6) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.25 * z, 360, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

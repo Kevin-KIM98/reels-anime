@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S01 | Hook — 아침 눈 오는 마당(seasonField winter hour 0.1, 나무 왼쪽). Tofu(1.6)가 하늘을 노려보며 꼬리 부풀림(hunt), Bean(1.6)은 신나서 꼬리 흔듦. 눈송이 위 금색 '?'. 처음 2.6초 y 340 위 비움.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0.1, tree: 140, treeS: 0.6, id: "w1" });
+  s += W.snowfall(t, 36, 1);
+  s += Bean.shadow({ pose: "wag", x: 790, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "wag", p: (t * 2) % 1, expression: "excited", x: 790, y: 1150, scale: 1.6, flip: true });
+  s += Tofu.shadow({ pose: "look", x: 330, y: 1150, scale: 1.6 }) + Tofu.svg({ pose: t < 1.2 ? "look" : "startle", p: t < 1.2 ? 0.5 : W.seg(t, 1.2, 1.6), expression: t < 1.2 ? "surprised" : "hunt", x: 330, y: 1150, scale: 1.6 });
+  if (t > 2.2) s += W.text(560, 700, "?", 140, W.P.gold, { sw: 12, opacity: W.seg(t, 2.2, 2.4) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 4.3)), 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
