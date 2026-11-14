@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 찻집 앞 탁자(캐릭터 앞에 다시 그려 하반신을 가린다)
+const counter = (x0 = 420, x1 = 980) => `<rect x="${x0}" y="1040" width="${x1 - x0}" height="22" fill="#5A3E2E" stroke="#22223B" stroke-width="5"/>` + Array.from({ length: Math.floor((x1 - x0 - 20) / 70) + 1 }, (_, i) => `<rect x="${x0 + 20 + i * 70}" y="1062" width="14" height="88" fill="#8C6A50" stroke="#22223B" stroke-width="3"/>`).join("");
+// S08 | Lesson — 밤 도관 마당(courtyard hour 1.0, 등불). 서서 조는 사부 Gu(1.6)에게 Yun(1.6)이 포권(salute). 끝 2.4초 교훈 카드 자리(y 420~700)는 얼굴·글자 비움.
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 1.0, moonX: 200 });
+  s += Gu.shadow({ x: 700, y: 1150, scale: 1.6 }) + Gu.svg({ pose: "doze", p: (t * 0.5) % 1, expression: "doze", x: 700, y: 1150, scale: 1.6, flip: true });
+  s += Yun.shadow({ x: 360, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "salute", p: Math.min(1, t / 0.8), expression: "happy", mouth: W.lip(null), x: 360, y: 1150, scale: 1.6 });
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

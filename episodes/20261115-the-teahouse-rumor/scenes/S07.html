@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 찻집 앞 탁자(캐릭터 앞에 다시 그려 하반신을 가린다)
+const counter = (x0 = 420, x1 = 980) => `<rect x="${x0}" y="1040" width="${x1 - x0}" height="22" fill="#5A3E2E" stroke="#22223B" stroke-width="5"/>` + Array.from({ length: Math.floor((x1 - x0 - 20) / 70) + 1 }, (_, i) => `<rect x="${x0 + 20 + i * 70}" y="1062" width="14" height="88" fill="#8C6A50" stroke="#22223B" stroke-width="3"/>`).join("");
+// S07 | Flick — 노을 소나무 아래(pineNook hour 0.8). 가부좌로 조는 Gu(1.6) 코앞을 파리가 빙빙 → 자면서 손가락 톡(poke) → 파리가 휙 날아감(별 하나), Zzz 계속. Yun(1.6)은 입 떡.
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.8, matX: 560 });
+  const fl = 1.9, done = t > fl;
+  s += Gu.svg({ pose: done && t < fl + 0.5 ? "poke" : "meditate", p: done ? W.seg(t, fl, fl + 0.3) : 1, expression: "doze", x: 600, y: 1150, scale: 1.6 });
+  if (!done) s += W.fly(600 + Math.cos(t * 4) * 110, 640 + Math.sin(t * 6) * 40, 1.6, t);
+  else { const u = W.seg(t, fl, fl + 0.6); s += W.fly(720 + u * 400, 620 - u * 300, 1.6, t) + W.burst(720, 640, 40, "#FFFFFF", 1 - u, 8, 0); }
+  s += W.zzz(t, 700, 560, 50);
+  s += Yun.shadow({ x: 250, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "stand", expression: done ? "surprised" : "neutral", mouth: W.lip(null), x: 250, y: 1150, scale: 1.6 });
+  if (done) s += W.text(820, 820, "FLICK!", 80, W.P.white, { sw: 12, opacity: W.seg(t, fl, fl + 0.15) });
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1.04, 540, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

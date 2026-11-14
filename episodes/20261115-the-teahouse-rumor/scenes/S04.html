@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 찻집 앞 탁자(캐릭터 앞에 다시 그려 하반신을 가린다)
+const counter = (x0 = 420, x1 = 980) => `<rect x="${x0}" y="1040" width="${x1 - x0}" height="22" fill="#5A3E2E" stroke="#22223B" stroke-width="5"/>` + Array.from({ length: Math.floor((x1 - x0 - 20) / 70) + 1 }, (_, i) => `<rect x="${x0 + 20 + i * 70}" y="1062" width="14" height="88" fill="#8C6A50" stroke="#22223B" stroke-width="3"/>`).join("");
+// S04 | Dumplings — 늦은 오후 장터(wxStreet hour 0.65, 집 배치 반전). 검은 옷 아줌마(뒷모습, 1.6)가 수상하게 서 있다 → 찜통 뚜껑을 열자 만두와 김. Yun(1.6) 털썩 실망. 끝 0.5초 Yun 쪽 줌인 정지(반전 직전).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.94, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.wxStreet(tt, { hour: 0.65, id: "ws4", flip: true });
+  const op = W.easeOut(W.seg(tt, 1.2, 1.8));
+  s += W.steamer(700, 1150, 1.0, op, tt) + W.villagerBack(860, 1150, 1.6, "#2B2735", "#2B2735", 0, tt, 0);
+  s += Yun.shadow({ x: 300, y: 1150, scale: 1.6 }) + Yun.svg({ pose: tt < 1.2 ? "guard" : "stand", p: 0.5, expression: tt < 1.2 ? "determined" : "sad", mouth: W.lip(null), x: 300, y: 1150, scale: 1.6 });
+  if (op > 0.5) s += W.text(700, 760, "STEAM~", 70, W.P.white, { sw: 10, opacity: W.seg(tt, 1.6, 1.8) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.25 * z, 420, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 찻집 앞 탁자(캐릭터 앞에 다시 그려 하반신을 가린다)
+const counter = (x0 = 420, x1 = 980) => `<rect x="${x0}" y="1040" width="${x1 - x0}" height="22" fill="#5A3E2E" stroke="#22223B" stroke-width="5"/>` + Array.from({ length: Math.floor((x1 - x0 - 20) / 70) + 1 }, (_, i) => `<rect x="${x0 + 20 + i * 70}" y="1062" width="14" height="88" fill="#8C6A50" stroke="#22223B" stroke-width="3"/>`).join("");
+// S01 | Hook — 아침 찻집(teahouse hour 0.1). 탁자 앞 손님 둘(뒷모습)이 수군수군(작은 말풍선 '...!'), 왼쪽 Yun(1.6)이 귀를 쫑긋(look). 금색 '天下第一?' 대신 'No.1 ?' 글자. 처음 2.6초 y 340 위 비움.
+window.seek = (t) => {
+  let s = W.defs2() + W.teahouse(t, { hour: 0.1, id: "h1" });
+  s += W.villagerBack(640, 1150, 1.0, "#6B8F5A", "#2B2735", 0, t, 0) + W.villagerBack(860, 1150, 1.0, "#8C6A9A", "#5A3D2B", 0, t, 1);
+  const wob = Math.sin(t * 6) * 4;
+  if (t > 0.5) s += [[700, 760], [820, 740]].map(([x, y], i) => `<g opacity="${W.seg(t, 0.5 + i * 0.3, 0.8 + i * 0.3).toFixed(2)}"><ellipse cx="${x}" cy="${y + wob}" rx="70" ry="44" fill="#FFFFFF" stroke="#22223B" stroke-width="5"/><text x="${x}" y="${y + 14 + wob}" font-family="Pretendard" font-weight="800" font-size="40" text-anchor="middle" fill="#22223B">...!</text></g>`).join("");
+  s += Yun.shadow({ x: 270, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "look", p: 0.5 + 0.5 * Math.sin(t * 2), expression: t < 1.6 ? "surprised" : "determined", mouth: W.lip(null), x: 270, y: 1150, scale: 1.6 });
+  if (t > 2.0) s += W.textGlow(560, 560, "No.1 ?", 96, W.P.gold);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.06 * W.easeOut(W.seg(t, 0, 3.9)), 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

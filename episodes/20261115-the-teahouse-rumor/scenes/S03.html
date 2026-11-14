@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 찻집 앞 탁자(캐릭터 앞에 다시 그려 하반신을 가린다)
+const counter = (x0 = 420, x1 = 980) => `<rect x="${x0}" y="1040" width="${x1 - x0}" height="22" fill="#5A3E2E" stroke="#22223B" stroke-width="5"/>` + Array.from({ length: Math.floor((x1 - x0 - 20) / 70) + 1 }, (_, i) => `<rect x="${x0 + 20 + i * 70}" y="1062" width="14" height="88" fill="#8C6A50" stroke="#22223B" stroke-width="3"/>`).join("");
+// S03 | Butcher — 빛망울 클로즈업(bokeh 붉은 기). 도마 위 고기를 고기칼로 탕탕 써는 손(소매째, 아저씨는 화면 밖), 'CHOP!' 흰 글자, 왼쪽 아래 Yun(2.4) 얼굴이 머쓱(embarrassed).
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2B88A", "#8A5A5A", "bk3");
+  s += `<rect x="0" y="980" width="1080" height="940" fill="#8A6A4A"/><ellipse cx="660" cy="1000" rx="300" ry="60" fill="#C99A6A" stroke="#22223B" stroke-width="6"/>`;
+  s += `<path d="M560 990 Q620 940 720 960 Q780 980 760 1010 Q680 1030 580 1020 Z" fill="#E88A8A" stroke="#22223B" stroke-width="5"/><path d="M600 980 q40 -10 80 0" stroke="#FFFFFF" stroke-width="6" fill="none"/>`;
+  const ch = Math.abs(Math.sin(t * 7));
+  s += `<g transform="rotate(${(-30 + 30 * ch).toFixed(1)} 900 760)">` + W.cleaver(900, 760, 1.6, -100) + W.pointHand(1090, 790, 1.2, 180, "#5A5A6E") + `</g>`;
+  if (ch < 0.15) s += W.burst(700, 980, 60, "#FFFFFF", 0.9, 8, 0);
+  s += W.text(780, 600, "CHOP!", 90, W.P.white, { sw: 12, opacity: Math.min(1, t * 3) });
+  s += Yun.svg({ pose: "stand", expression: t < 1.0 ? "surprised" : "embarrassed", mouth: W.lip(null), x: 230, y: 1150, scale: 2.4 });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
