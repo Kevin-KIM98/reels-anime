@@ -549,7 +549,7 @@
   {
     "id": "20261115-the-teahouse-rumor",
     "title": "The Teahouse Rumor",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-15",
     "caption": "The whole town knew who the greatest master was. Except his own student.\n천하제일 고수를 찾아 헤맨 Yun, 마을 사람들이 가리킨 건 외상만 하는 졸린 사부였다.\n너도 겉모습만 보고 사람을 잘못 본 적 있어?",
     "hashtags": "#고수 #소문",
@@ -557,6 +557,9 @@
       "episodes/20261115-the-teahouse-rumor/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-15T08:30+09:00",
+    "qa_passed_at": "2026-11-15"
   }
 ]
