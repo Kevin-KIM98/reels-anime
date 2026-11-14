@@ -1855,3 +1855,49 @@
   W.mittenHand = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="20" y="-34" width="260" height="68" rx="30" fill="#8A6AB8"/><rect x="10" y="-40" width="40" height="80" rx="14" fill="#F4E6CC" stroke="#C9B48A" stroke-width="4"/>` +
     `<path d="M10 -36 Q-70 -40 -80 0 Q-70 40 10 36 Z" fill="#E8706A"/><ellipse cx="-30" cy="-40" rx="22" ry="16" fill="#E8706A"/><path d="M-60 -10 h50 M-60 10 h50" stroke="#C9504A" stroke-width="4" stroke-dasharray="6 6"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Wuxia Tales No.5 The Teahouse Rumor 소품(2026-11-15): 무협 장터 거리·고기칼·만두 찜통·외상 장부·가리키는 손·파리 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // 장터 거리: 먹빛 하늘 + 양옆 기와집(주홍 기둥·옥색 깃발) + 돌길. o: hour, id, flip(좌우 반전 배치)
+  W.wxStreet = (t, o = {}) => {
+    const h = o.hour || 0;
+    let s = W.wxSky(t, { hour: h, id: o.id || "ws", base: 980, moonX: 540 });
+    const house = (x, w, top) => `<rect x="${x - w / 2}" y="${top}" width="${w}" height="${1140 - top}" fill="${mix("#E8DCC4", "#7A7488", h)}" stroke="${L}" stroke-width="6"/>` +
+      `<rect x="${x - w / 2 + 20}" y="${top + 60}" width="${w - 40}" height="${1140 - top - 60}" fill="${mix("#B8955A", "#5A4A48", h)}" stroke="${L}" stroke-width="5"/>` +
+      `<rect x="${x - w / 2}" y="${top}" width="26" height="${1140 - top}" fill="#C9583A" stroke="${L}" stroke-width="5"/><rect x="${x + w / 2 - 26}" y="${top}" width="26" height="${1140 - top}" fill="#C9583A" stroke="${L}" stroke-width="5"/>` + W.wxRoof(x, top + 10, w + 60, 1, h);
+    const L1 = o.flip ? 880 : 150, L2 = o.flip ? 150 : 880;
+    s += house(L1, 380, 620) + house(L2, 340, 680);
+    const sw = Math.sin(t * 1.6) * 5;
+    s += `<g transform="translate(${L1 + (o.flip ? -120 : 120)} 560) rotate(${sw})"><path d="M0 0 V30" stroke="${L}" stroke-width="4"/><path d="M-40 30 H40 L36 230 Q0 244 -36 230 Z" fill="#4FA58E" stroke="${L}" stroke-width="5"/></g>`;
+    s += `<path d="M0 1130 Q540 1100 1080 1130 V1920 H0 Z" fill="${mix("#B8AE9C", "#5A5868", h)}"/>`;
+    for (let i = 0; i < 14; i++) s += `<ellipse cx="${(i * 157) % 1080}" cy="${1220 + (i * 97) % 600}" rx="${50 + (i % 3) * 14}" ry="16" fill="${mix("#A49A88", "#4A4858", h)}" opacity="0.7"/>`;
+    s += W.lantern(L1 + (o.flip ? -60 : 60), 760, 0.8, h > 0.5 ? 1 : 0.3, t) + W.lantern(L2 + (o.flip ? 60 : -60), 800, 0.8, h > 0.5 ? 1 : 0.3, t);
+    s += `<rect x="0" y="1600" width="1080" height="320" fill="${mix("#3E4A3E", "#1E2230", h)}" opacity="0.4" filter="url(#blur18)"/>`;
+    return s;
+  };
+  // 넓적한 고기칼(등에 메는 큰 칼처럼 보이게): (x,y)=손잡이 끝, s, rot
+  W.cleaver = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-12" y="-10" width="24" height="110" rx="8" fill="#6E4A2A" stroke="${L}" stroke-width="5"/>` +
+    `<path d="M-60 -10 L60 -10 L60 -230 Q0 -250 -60 -230 Z" fill="#C9D2E2" stroke="${L}" stroke-width="7"/><path d="M-50 -30 L-50 -220" stroke="#FFFFFF" stroke-width="8" opacity="0.6"/><circle cx="30" cy="-200" r="12" fill="${L}"/></g>`;
+  // 대나무 찜통 + 만두: open(0~1) 뚜껑, t 김
+  W.steamer = (x, y, s = 1, open = 0, t = 0) => {
+    let g = `<ellipse cx="0" cy="-10" rx="150" ry="34" fill="#C9A06A" stroke="${L}" stroke-width="6"/><rect x="-150" y="-110" width="300" height="100" fill="#D9B07A" stroke="${L}" stroke-width="6"/><path d="M-150 -70 H150" stroke="#A8804A" stroke-width="6"/>`;
+    if (open > 0.2) g += [-80, -20, 40, 100, -50, 10, 70].map((dx, i) => `<path d="M${dx - 30} ${i < 4 ? -110 : -126} q30 -40 60 0 Z" fill="#FFF8EE" stroke="${L}" stroke-width="4"/>`).join("") +
+      [0, 1, 2].map((i) => { const ph = (t * 0.6 + i / 3) % 1; return `<path d="M${-60 + i * 60} ${-150 - ph * 120} q-14 -20 0 -40 q14 -20 0 -40" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="${(0.8 * (1 - ph) * open).toFixed(2)}"/>`; }).join("");
+    g += `<g transform="translate(${150 * open} ${-110 - 60 * open}) rotate(${30 * open})"><ellipse cx="0" cy="0" rx="156" ry="30" fill="#E2BC86" stroke="${L}" stroke-width="6"/><path d="M-120 -4 Q0 -40 120 -4" fill="none" stroke="#A8804A" stroke-width="5"/></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 외상 장부: 위에서 주르륵 펼쳐지는 두루마리, k(0~1) 길이, 줄마다 '顧 ✕ 차' 대신 'GU' + 눈금
+  W.creditScroll = (x, y, s = 1, k = 1) => {
+    const len = 80 + 900 * Math.max(0, Math.min(1, k));
+    let g = `<rect x="-150" y="0" width="300" height="${len}" fill="#F4E6CC" stroke="${L}" stroke-width="6"/>`;
+    for (let r = 0; r * 90 + 70 < len; r++) g += `<text x="-120" y="${r * 90 + 60}" font-family="Pretendard" font-weight="800" font-size="36" fill="#8A5A34">GU</text>` + `<path d="${[0, 1, 2, 3].map((i) => `M${-20 + i * 22} ${r * 90 + 30} v36`).join(" ")} M-28 ${r * 90 + 62} L62 ${r * 90 + 34}" stroke="#C9452E" stroke-width="6" stroke-linecap="round"/>`;
+    g += `<rect x="-176" y="-24" width="352" height="34" rx="16" fill="#8A5A34" stroke="${L}" stroke-width="5"/><rect x="-176" y="${len - 10}" width="352" height="34" rx="16" fill="#8A5A34" stroke="${L}" stroke-width="5"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 가리키는 손(소매째): (x,y)=손가락 끝, rot(도, 0 = 오른쪽을 가리킴), sleeve 색
+  W.pointHand = (x, y, s = 1, rot = 0, sleeve = "#6B8F5A") => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-330" y="-34" width="240" height="68" rx="20" fill="${sleeve}" stroke="${L}" stroke-width="5"/>` +
+    `<path d="M-100 -26 Q-60 -34 -40 -16 L0 -14 Q14 -8 0 -2 L-40 0 Q-36 26 -70 30 Q-100 30 -100 10 Z" fill="#F2C9A0" stroke="${L}" stroke-width="5"/></g>`;
+  // 파리: (x,y), t 날갯짓
+  W.fly = (x, y, s = 1, t = 0) => { const w = Math.sin(t * 60) * 0.5 + 0.5; return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-8" cy="-10" rx="12" ry="${6 + 6 * w}" fill="#DCE6F2" stroke="${L}" stroke-width="2" opacity="0.8"/><ellipse cx="8" cy="-10" rx="12" ry="${6 + 6 * w}" fill="#DCE6F2" stroke="${L}" stroke-width="2" opacity="0.8"/><ellipse cx="0" cy="0" rx="12" ry="9" fill="#2B2735"/><circle cx="10" cy="-2" r="4" fill="#C9452E"/></g>`; };
+})(typeof window !== "undefined" ? window : globalThis);
