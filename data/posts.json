@@ -569,7 +569,7 @@
   {
     "id": "20261116-the-bragging-contest",
     "title": "The Bragging Contest",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-16",
     "caption": "A rabbit and a squirrel bragged all day. The turtle won the last event asleep.\n달리기도 나무 타기도 1대 1, 마지막 종목 낮잠은 Moss가 자면서 우승했다.\n너는 남들보다 이건 자신 있다, 하는 거 있어?",
     "hashtags": "#자랑대회 #낮잠",
@@ -577,6 +577,9 @@
       "episodes/20261116-the-bragging-contest/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-16T08:29+09:00",
+    "qa_passed_at": "2026-11-16"
   }
 ]
