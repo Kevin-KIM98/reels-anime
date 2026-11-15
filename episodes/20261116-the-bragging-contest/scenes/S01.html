@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S01 | Hook — 아침 들판(meadow hour 0.05, 참나무 오른쪽 작게). 'BRAG CONTEST' 현수막 아래 가슴 내민 Clover(1.6, brag)·Nutmeg(1.6), 오른쪽 아래 꾸벅 조는 Moss(1.6). 처음 2.6초 y 340 위 비움(현수막 글자는 y 약 790).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.05, oak: 960, oakS: 0.45, id: "m1" });
+  s += W.contestBanner(540, 1010, 700, "BRAG CONTEST", t);
+  s += Clover.shadow({ pose: "brag", x: 400, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "brag", p: Math.min(1, t / 0.8), expression: "proud", x: 400, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "stand", x: 680, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "stand", p: 0, expression: "happy", x: 680, y: 1150, scale: 1.6, flip: true });
+  s += Moss.shadow({ pose: "stand", x: 150, y: 1170, scale: 1.2 }) + Moss.svg({ pose: "sleep", p: (t * 0.5) % 1, expression: "sleepy", x: 150, y: 1170, scale: 1.2 });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.2)), 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

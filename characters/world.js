@@ -1901,3 +1901,18 @@
   // 파리: (x,y), t 날갯짓
   W.fly = (x, y, s = 1, t = 0) => { const w = Math.sin(t * 60) * 0.5 + 0.5; return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-8" cy="-10" rx="12" ry="${6 + 6 * w}" fill="#DCE6F2" stroke="${L}" stroke-width="2" opacity="0.8"/><ellipse cx="8" cy="-10" rx="12" ry="${6 + 6 * w}" fill="#DCE6F2" stroke="${L}" stroke-width="2" opacity="0.8"/><ellipse cx="0" cy="0" rx="12" ry="9" fill="#2B2735"/><circle cx="10" cy="-2" r="4" fill="#C9452E"/></g>`; };
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Tiny Fables No.6 The Bragging Contest 소품(2026-11-16): 대회 현수막·금메달 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 대회 현수막: 두 막대 + 늘어진 천 + 글자. (x,y)=막대 아래 가운데, w 폭, t 흔들림
+  W.contestBanner = (x, y, w = 600, text = "BRAG CONTEST", t = 0) => {
+    const sw = Math.sin(t * 2) * 6;
+    return `<g transform="translate(${x} ${y})"><rect x="${-w / 2 - 12}" y="-460" width="20" height="460" rx="6" fill="#8E6A44" stroke="${L}" stroke-width="5"/><rect x="${w / 2 - 8}" y="-460" width="20" height="460" rx="6" fill="#8E6A44" stroke="${L}" stroke-width="5"/>` +
+      `<path d="M${-w / 2} -440 Q0 ${-400 + sw} ${w / 2} -440 L${w / 2} -340 Q0 ${-300 + sw} ${-w / 2} -340 Z" fill="#F2A43A" stroke="${L}" stroke-width="6"/>` +
+      [0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${-w / 2 + 30 + i * (w - 60) / 6} ${-340 + sw * 0.6 + 34} l-14 26 h28 Z" fill="${i % 2 ? "#E8706A" : "#7DBB5A"}" stroke="${L}" stroke-width="3"/>`).join("") +
+      W.text(0, -372 + sw * 0.5, text, 56, "#FFFFFF", { sw: 10 }) + `</g>`;
+  };
+  // 금메달: (x,y)=메달 가운데, s, swing(도)
+  W.medal = (x, y, s = 1, swing = 0) => `<g transform="translate(${x} ${y}) rotate(${swing}) scale(${s})"><path d="M-40 -150 L-10 -40 L10 -40 L40 -150 L18 -150 L0 -70 L-18 -150 Z" fill="#E8706A" stroke="${L}" stroke-width="5"/>` +
+    `<circle r="58" fill="#FFD166" stroke="${L}" stroke-width="7"/><circle r="40" fill="none" stroke="#E0A848" stroke-width="6"/><path d="M0 -24 L7 -7 L25 -7 L11 4 L16 22 L0 11 L-16 22 L-11 4 L-25 -7 L-7 -7 Z" fill="#FFF3C4" stroke="#C98B3A" stroke-width="3"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

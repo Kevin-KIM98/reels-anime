@@ -1,0 +1,138 @@
+{
+  "total": 30.29,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.14,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.21
+    },
+    {
+      "id": "S02",
+      "start": 3.21,
+      "end": 6.9
+    },
+    {
+      "id": "S03",
+      "start": 6.9,
+      "end": 10.75
+    },
+    {
+      "id": "S04",
+      "start": 10.75,
+      "end": 14.9
+    },
+    {
+      "id": "S05",
+      "start": 14.9,
+      "end": 18.77
+    },
+    {
+      "id": "S06",
+      "start": 18.77,
+      "end": 23.01
+    },
+    {
+      "id": "S07",
+      "start": 23.01,
+      "end": 26.65
+    },
+    {
+      "id": "S08",
+      "start": 26.65,
+      "end": 30.29
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.06,
+      "en": "The Bragging Contest! Who is the best here?",
+      "ko": [
+        "자랑 대회 개막!",
+        "숲에서 누가 최고일까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.21,
+      "end": 6.55,
+      "en": "Event one: running. Clover wins in two seconds.",
+      "ko": [
+        "종목 1: 달리기.",
+        "Clover 2초 만에 우승."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.9,
+      "end": 10.4,
+      "en": "Event two: tree climbing. Nutmeg wins, easily.",
+      "ko": [
+        "종목 2: 나무 타기.",
+        "Nutmeg가 가볍게 우승."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.75,
+      "end": 14.25,
+      "en": "One win each. They argue. Final event decides it.",
+      "ko": [
+        "1대 1. 둘이 티격태격.",
+        "마지막 종목으로 결판."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.9,
+      "end": 18.22,
+      "en": "Final event: napping. Moss is already asleep.",
+      "ko": [
+        "마지막 종목: 낮잠.",
+        "Moss는 이미 자고 있다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.77,
+      "end": 22.66,
+      "en": "Clover tosses. Nutmeg counts nuts. Nobody sleeps.",
+      "ko": [
+        "Clover는 뒤척이고",
+        "Nutmeg는 도토리를 센다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 23.01,
+      "end": 26.3,
+      "en": "Moss wins the gold medal. Without even waking up.",
+      "ko": [
+        "금메달은 Moss.",
+        "깨지도 않고 우승."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.65,
+      "end": 29.29,
+      "en": "Lesson: everyone is the best at something.",
+      "ko": [
+        "교훈: 누구나",
+        "잘하는 게 하나는 있다."
+      ]
+    }
+  ]
+}
