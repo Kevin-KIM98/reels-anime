@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S06 | Fidget — 노을 들판(meadow hour 0.8, 참나무 왼쪽). 누워서 이리저리 뒤척이는 Clover(1.6, loaf ↔ startle), 앉아서 도토리 더미를 세는 Nutmeg(1.6) 위로 숫자 '37, 38…' 흰 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.8, oak: 140, oakS: 0.5, id: "m6" });
+  const flip = Math.floor(t * 1.5) % 2 === 1;
+  s += Clover.shadow({ pose: "loaf", x: 320, y: 1150, scale: 1.6 }) + Clover.svg({ pose: Math.floor(t * 1.5) % 3 === 2 ? "startle" : "loaf", p: 0.5, expression: "embarrassed", x: 320, y: 1150, scale: 1.6, flip });
+  s += W.acornPile(560, 1160, 0.9, 9);
+  s += Nutmeg.shadow({ pose: "sit", x: 720, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "sit", p: 0, expression: "worried", x: 720, y: 1150, scale: 1.6, flip: true });
+  s += W.text(680, 660, String(37 + Math.floor(t * 2)) + "...", 80, W.P.white, { sw: 10 });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.04, 540, 920), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>
