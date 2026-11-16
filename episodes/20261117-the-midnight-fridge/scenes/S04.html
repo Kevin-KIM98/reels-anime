@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S04 | Leap — 달빛 부엌 넓게(줌 1.0, 중심 왼쪽 — S03 과 카메라 다름). 있는 힘껏 점프 → 착지하자 냉장고 문이 저절로 끼익 열리며 빛(open 0→0.3), 깜짝 놀란 Bean. 'CREAK...' 흰 글자. 끝 0.5초 냉장고 쪽 줌인 정지(줌 끝에도 얼굴 x ≤ 790).
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.46, tt = Math.min(t, dur - 0.5);
+  const open = 0.3 * W.easeOut(W.seg(tt, 2.0, 3.0));
+  let s = W.defs2() + W.cozyKitchen(tt, { lamp: 0, open, id: "k4" });
+  const jp = W.seg(tt, 0.3, 1.6);
+  s += Bean.shadow({ pose: "jump", x: 480, y: 1160, scale: 1.6 }) + Bean.svg({ pose: jp < 1 ? "jump" : "cower", p: jp < 1 ? jp : 0.5, expression: tt < 2.0 ? "excited" : "surprised", x: 480, y: 1160, scale: 1.6 });
+  if (tt > 2.2) s += W.text(640, 460, "CREAK...", 72, W.P.white, { sw: 10, opacity: W.seg(tt, 2.2, 2.4) });
+  s += W.vignette(0.7);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 560, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

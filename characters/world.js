@@ -1916,3 +1916,55 @@
   W.medal = (x, y, s = 1, swing = 0) => `<g transform="translate(${x} ${y}) rotate(${swing}) scale(${s})"><path d="M-40 -150 L-10 -40 L10 -40 L40 -150 L18 -150 L0 -70 L-18 -150 Z" fill="#E8706A" stroke="${L}" stroke-width="5"/>` +
     `<circle r="58" fill="#FFD166" stroke="${L}" stroke-width="7"/><circle r="40" fill="none" stroke="#E0A848" stroke-width="6"/><path d="M0 -24 L7 -7 L25 -7 L11 4 L16 22 L0 11 L-16 22 L-11 4 L-25 -7 L-7 -7 Z" fill="#FFF3C4" stroke="#C98B3A" stroke-width="3"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Cozy Critters No.6 The Midnight Fridge 소품(2026-11-17): 할머니 집 부엌(밤)·냉장고·우유병·우유 그릇·할머니 다리(슬리퍼)·할머니 손 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // 밤 부엌: o.lamp(0 달빛만 ~ 1 따뜻한 전등), o.fridgeX(냉장고 가운데 x, 기본 780), o.open(0~1 문 열림 + 빛), o.id
+  W.cozyKitchen = (t, o = {}) => {
+    const lamp = o.lamp || 0, fx = o.fridgeX === undefined ? 780 : o.fridgeX, op = Math.max(0, Math.min(1, o.open || 0)), id = o.id || "ck";
+    const wall = mix("#3A4466", "#E8C9A0", lamp), tile = mix("#465278", "#F2DDB8", lamp), floor = mix("#2E3450", "#C9A07A", lamp);
+    let s = `<rect width="1080" height="1920" fill="${wall}"/>`;
+    for (let y = 700; y < 1150; y += 60) for (let x = (y / 60) % 2 ? 0 : 30; x < 1080; x += 60) s += `<rect x="${x}" y="${y}" width="56" height="56" rx="6" fill="${tile}" opacity="0.6"/>`;
+    // 창문 + 달
+    s += `<rect x="90" y="300" width="300" height="300" rx="16" fill="${mix("#1E2A4A", "#F6E7C8", lamp * 0.5)}" stroke="${L}" stroke-width="8"/><circle cx="300" cy="380" r="46" fill="#FFF3C4"/><circle cx="318" cy="368" r="40" fill="${mix("#1E2A4A", "#F6E7C8", lamp * 0.5)}"/>` + W.stars(t, 0.6 * (1 - lamp), 600).replace(/<circle/g, '<circle clip-path="url(#' + id + 'win)"') +
+      `<defs><clipPath id="${id}win"><rect x="98" y="308" width="284" height="284"/></clipPath></defs><path d="M240 300 V600 M90 450 H390" stroke="${L}" stroke-width="8"/>`;
+    s += W.glow(300, 380, 120, "#FFF3C4", 0.35 * (1 - lamp));
+    // 조리대(왼쪽)
+    s += `<rect x="-20" y="880" width="560" height="270" fill="${mix("#5A4A5A", "#B8845A", lamp)}" stroke="${L}" stroke-width="7"/><rect x="-20" y="860" width="580" height="34" rx="8" fill="${mix("#7A7A9A", "#F4E6CC", lamp)}" stroke="${L}" stroke-width="6"/>` +
+      [60, 260].map((x) => `<rect x="${x}" y="920" width="180" height="200" rx="10" fill="none" stroke="${L}" stroke-width="5" opacity="0.6"/><circle cx="${x + 150}" cy="1020" r="9" fill="${L}"/>`).join("");
+    // 바닥
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="${floor}"/>`;
+    for (let y = 1150; y < 1920; y += 110) for (let x = (y / 110) % 2 ? 0 : 110; x < 1080; x += 220) s += `<rect x="${x}" y="${y}" width="110" height="110" fill="${mix("#262A42", "#B8906A", lamp)}" opacity="0.7"/>`;
+    // 냉장고
+    const fw = 300, ftop = 500;
+    if (op > 0) s += `<path d="M${fx - fw / 2} 1150 L${fx + fw / 2} 1150 L${fx + 340} 1920 L${fx - 520} 1920 Z" fill="#FFF3C4" opacity="${(0.28 * op).toFixed(2)}" filter="url(#blur18)"/>`;
+    s += `<rect x="${fx - fw / 2}" y="${ftop}" width="${fw}" height="${1150 - ftop}" rx="22" fill="${mix("#B8C4DA", "#F4F8FC", lamp)}" stroke="${L}" stroke-width="8"/>`;
+    if (op > 0) {
+      s += `<rect x="${fx - fw / 2 + 16}" y="${ftop + 16}" width="${fw - 32}" height="${1150 - ftop - 32}" rx="12" fill="#FFF8DC"/>` + W.glow(fx, ftop + 200, 220, "#FFF3C4", 0.8 * op) +
+        [ftop + 180, ftop + 360, ftop + 520].map((y) => `<rect x="${fx - fw / 2 + 16}" y="${y}" width="${fw - 32}" height="10" fill="#D6E2F0"/>`).join("") +
+        `<rect x="${fx - 100}" y="${ftop + 110}" width="70" height="70" rx="10" fill="#F2A43A" stroke="${L}" stroke-width="4"/><circle cx="${fx + 60}" cy="${ftop + 320}" r="34" fill="#E8706A" stroke="${L}" stroke-width="4"/><rect x="${fx - 30}" y="${ftop + 440}" width="110" height="70" rx="12" fill="#9CD27A" stroke="${L}" stroke-width="4"/>`;
+      const dw = fw * (1 - op * 0.85);   // 문: 왼쪽 경첩에서 열려 폭이 줄어든다
+      s += `<rect x="${fx - fw / 2 - (fw - dw) * 0.15}" y="${ftop - 10}" width="${dw}" height="${1150 - ftop + 10}" rx="20" fill="${mix("#9AA8C4", "#E6EEF8", lamp)}" stroke="${L}" stroke-width="8" transform="translate(${-op * 40} 0)"/>`;
+    } else {
+      s += `<path d="M${fx - fw / 2} ${ftop + 230} H${fx + fw / 2}" stroke="${L}" stroke-width="6"/><rect x="${fx - fw / 2 + 24}" y="${ftop + 70}" width="16" height="110" rx="8" fill="${L}"/><rect x="${fx - fw / 2 + 24}" y="${ftop + 290}" width="16" height="150" rx="8" fill="${L}"/>` +
+        `<circle cx="${fx + 60}" cy="${ftop + 90}" r="22" fill="#E8706A"/><rect x="${fx + 20}" y="${ftop + 130}" width="60" height="44" fill="#FFF3C4" stroke="${L}" stroke-width="3" transform="rotate(6 ${fx + 50} ${ftop + 150})"/>`;
+    }
+    if (lamp > 0.3) s += `<line x1="540" y1="0" x2="540" y2="160" stroke="${L}" stroke-width="5"/><path d="M470 160 Q540 110 610 160 Z" fill="#F2A43A" stroke="${L}" stroke-width="5"/>` + W.glow(540, 190, 260, "#FFD58A", 0.6 * lamp);
+    s += `<rect width="1080" height="1920" fill="#101830" opacity="${(0.32 * (1 - lamp)).toFixed(2)}"/>`;
+    return s;
+  };
+  W.kitchenFridgeTop = (fx = 780) => [fx, 500];
+  // 우유병: (x,y)=바닥 가운데
+  W.milkBottle = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-40 0 L-40 -150 Q-40 -180 -22 -196 L-22 -230 L22 -230 L22 -196 Q40 -180 40 -150 L40 0 Z" fill="#FFFFFF" stroke="${L}" stroke-width="6"/>` +
+    `<rect x="-26" y="-246" width="52" height="20" rx="6" fill="#7FB8E8" stroke="${L}" stroke-width="5"/><rect x="-40" y="-110" width="80" height="60" fill="#BFE0F8"/><path d="M-26 -90 h52" stroke="#5A8AC8" stroke-width="6"/></g>`;
+  // 우유 그릇: fill(0~1)
+  W.milkBowl = (x, y, s = 1, fill = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -40 Q-70 10 0 12 Q70 10 70 -40 Z" fill="#E8706A" stroke="${L}" stroke-width="6"/>` +
+    (fill > 0 ? `<ellipse cx="0" cy="-40" rx="${(64 * Math.min(1, fill)).toFixed(1)}" ry="${(14 * Math.min(1, fill)).toFixed(1)}" fill="#FFFFFF"/>` : "") + `<ellipse cx="0" cy="-40" rx="70" ry="16" fill="none" stroke="${L}" stroke-width="6"/></g>`;
+  // 할머니 다리(무릎 아래, 털실 양말 + 슬리퍼): (x,y)=바닥 가운데
+  W.grandmaLegs = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-90 -420 L90 -420 L110 -230 L-110 -230 Z" fill="#8A6AB8" stroke="${L}" stroke-width="6"/>` +
+    [-50, 50].map((dx) => `<rect x="${dx - 22}" y="-232" width="44" height="190" rx="18" fill="#F2D2A8" stroke="${L}" stroke-width="5"/><rect x="${dx - 26}" y="-110" width="52" height="70" rx="14" fill="#E8706A" stroke="${L}" stroke-width="5"/><path d="M${dx - 60} -10 Q${dx - 62} -52 ${dx} -52 Q${dx + 62} -52 ${dx + 60} -10 Z" fill="#F4B9B0" stroke="${L}" stroke-width="5"/><circle cx="${dx}" cy="-50" r="14" fill="#FFFFFF" stroke="${L}" stroke-width="4"/>`).join("") + `</g>`;
+  // 할머니 손(소매째): (x,y)=손 끝, rot
+  W.grandmaHand = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-330" y="-40" width="250" height="80" rx="30" fill="#8A6AB8" stroke="${L}" stroke-width="6"/><rect x="-100" y="-46" width="36" height="92" rx="14" fill="#F4E6CC" stroke="${L}" stroke-width="5"/>` +
+    `<path d="M-66 -34 Q0 -44 18 -10 Q22 14 -6 30 Q-40 40 -66 30 Z" fill="#F2D2A8" stroke="${L}" stroke-width="5"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

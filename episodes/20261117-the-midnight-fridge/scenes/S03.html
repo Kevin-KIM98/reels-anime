@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S03 | Jump — 달빛 부엌 냉장고 앞(줌 1.35, 중심 오른쪽 — S01 과 카메라 다름). 손잡이를 향해 펄쩍(jump) → 헛방 두 번, 'MISS!' 흰 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyKitchen(t, { lamp: 0, id: "k3" });
+  const ph = (t * 1.1) % 1;
+  s += Bean.shadow({ pose: "jump", x: 600, y: 1160, scale: 1.6 }) + Bean.svg({ pose: "jump", p: ph, expression: ph > 0.5 ? "embarrassed" : "excited", x: 600, y: 1160, scale: 1.6 });
+  if (t > 0.9) s += W.text(560, 640, "MISS!", 84, W.P.white, { sw: 12, opacity: 0.9 * Math.abs(Math.sin(t * 3)) });
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1.35, 620, 920), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>
