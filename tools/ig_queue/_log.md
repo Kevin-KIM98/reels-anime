@@ -43,3 +43,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 {"id": "17841462769338394", "media_count": 26, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-11-15 13:24 · 20261114-first-snow · https://www.instagram.com/reel/Dfv6jJ7hAxv/
+- 2026-11-16 13:23 · 20261115-the-teahouse-rumor · https://www.instagram.com/reel/DfyfLDjhaJp/
