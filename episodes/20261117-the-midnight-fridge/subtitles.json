@@ -1,0 +1,138 @@
+{
+  "total": 29.22,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.07,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.61
+    },
+    {
+      "id": "S02",
+      "start": 3.61,
+      "end": 7.43
+    },
+    {
+      "id": "S03",
+      "start": 7.43,
+      "end": 10.94
+    },
+    {
+      "id": "S04",
+      "start": 10.94,
+      "end": 15.4
+    },
+    {
+      "id": "S05",
+      "start": 15.4,
+      "end": 18.25
+    },
+    {
+      "id": "S06",
+      "start": 18.25,
+      "end": 21.66
+    },
+    {
+      "id": "S07",
+      "start": 21.66,
+      "end": 25.35
+    },
+    {
+      "id": "S08",
+      "start": 25.35,
+      "end": 29.22
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.46,
+      "en": "Midnight. Bean's mission: the fridge. Possible?",
+      "ko": [
+        "한밤중, Bean의 작전.",
+        "냉장고, 열 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.61,
+      "end": 7.08,
+      "en": "Step one: tiptoe past Tofu. Do not wake the cat.",
+      "ko": [
+        "1단계: 살금살금.",
+        "Tofu를 깨우지 마."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.43,
+      "end": 10.59,
+      "en": "Step two: jump for the handle. Miss. Miss again.",
+      "ko": [
+        "2단계: 손잡이에 점프.",
+        "헛방, 또 헛방."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.94,
+      "end": 14.75,
+      "en": "Step three: one giant leap. The door opens by itself!",
+      "ko": [
+        "3단계: 있는 힘껏 점프!",
+        "그런데 문이 저절로?!"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.4,
+      "end": 17.7,
+      "en": "It's Grandma. She couldn't sleep either.",
+      "ko": [
+        "할머니였다.",
+        "할머니도 잠이 안 왔다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.25,
+      "end": 21.31,
+      "en": "Grandma pours warm milk into three little bowls.",
+      "ko": [
+        "할머니가 데운 우유를",
+        "작은 그릇 셋에 따른다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.66,
+      "end": 25.0,
+      "en": "Even Tofu wakes up for this. Three happy slurps.",
+      "ko": [
+        "Tofu도 깨서 왔다.",
+        "셋이 할짝할짝."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.35,
+      "end": 28.22,
+      "en": "Lesson: snacks taste better shared than stolen.",
+      "ko": [
+        "교훈: 몰래보다",
+        "같이 먹는 게 맛있다."
+      ]
+    }
+  ]
+}

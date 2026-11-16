@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S01 | Hook — 한밤중 달빛 부엌(cozyKitchen lamp 0, 냉장고 x 780 닫힘). Bean(1.6)이 냉장고를 올려다보며 꼬리 흔듦, 금색 '?' 가 냉장고 위. 처음 2.6초 y 340 위 비움.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyKitchen(t, { lamp: 0, id: "k1" });
+  s += Bean.shadow({ pose: "sit", x: 520, y: 1160, scale: 1.6 }) + Bean.svg({ pose: t < 1.2 ? "sit" : "wag", p: (t * 2) % 1, expression: "excited", x: 520, y: 1160, scale: 1.6 });
+  if (t > 1.4) s += W.text(700, 440, "?", 130, W.P.gold, { sw: 12, opacity: W.seg(t, 1.4, 1.6) });
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1 + 0.06 * W.easeOut(W.seg(t, 0, 3.6)), 600, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S05 | Grandma — 반전. 냉장고 빛 클로즈업(어두운 빛망울 + 열린 냉장고 안쪽 빛 — 부엌 배경 함수와 다른 클로즈업). 열린 냉장고 앞에 할머니 다리·슬리퍼(높이 약 600px), 위에서 할머니 손이 우유병을 꺼낸다. 아래 Bean(1.6) 꼬리 흔들기. 'GRANDMA!' 금색. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 2.85, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.bokeh(tt, "#2E3A5E", "#1A2038", "bk5");
+  s += `<rect x="520" y="300" width="420" height="860" rx="24" fill="#FFF8DC" stroke="#22223B" stroke-width="8"/>` + [520, 720, 900].map((y) => `<rect x="536" y="${y}" width="388" height="12" fill="#D6E2F0"/>`).join("") + W.glow(730, 600, 320, "#FFF3C4", 0.9);
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#262A42"/><path d="M520 1150 L940 1150 L1080 1920 L120 1920 Z" fill="#FFF3C4" opacity="0.25" filter="url(#blur18)"/>`;
+  s += W.grandmaLegs(700, 1160, 1.45);
+  const k = W.easeOut(W.seg(tt, 0.2, 1.0));
+  s += W.milkBottle(560 + 60 * (1 - k), 820, 1.1, -10) + W.grandmaHand(600 + 60 * (1 - k), 640, 1.1, 20);
+  s += Bean.shadow({ pose: "wag", x: 360, y: 1160, scale: 1.6 }) + Bean.svg({ pose: "wag", p: (tt * 2) % 1, expression: "excited", x: 360, y: 1160, scale: 1.6 });
+  if (tt > 0.9) s += W.textGlow(500, 420, "GRANDMA!", 92, W.P.gold);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.06 * k, 560, 860), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
