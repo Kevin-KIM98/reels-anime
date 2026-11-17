@@ -44,3 +44,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-11-15 13:24 · 20261114-first-snow · https://www.instagram.com/reel/Dfv6jJ7hAxv/
 - 2026-11-16 13:23 · 20261115-the-teahouse-rumor · https://www.instagram.com/reel/DfyfLDjhaJp/
+- 2026-11-17 13:25 · 20261116-the-bragging-contest · https://www.instagram.com/reel/Df1ERp9BcA1/
