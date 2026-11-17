@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S05 | Chase — 반전. 해 질 녘 지붕 위(wxRooftops hour 0.7, 지붕이 왼쪽으로 흘러감). 지붕에서 지붕으로 달리는 Yun(1.6, run → jump), 앞에 굴러가는 호리병 → 손을 뻗어 낚아채고 착지, 금빛 바람 궤적. 'GOT IT!' 금색. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.74, tt = Math.min(t, dur - 0.4);
+  const sh = -tt * 260;
+  let s = W.defs2() + W.wxRooftops(tt, { hour: 0.7, id: "wr5", shift: ((sh % 1100) + 1100) % 1100 - 550 });
+  const catchT = 2.3, jump = Math.sin(tt * 4) > 0.6 && tt < catchT;
+  const yx = W.lerp(260, 520, W.seg(tt, 0, catchT));
+  if (tt < catchT) s += W.gourd(yx + 200 - 60 * W.seg(tt, 1.8, catchT), 1110 - Math.abs(Math.sin(tt * 6)) * 60, 1.0, tt * 500);
+  s += `<path d="M${yx - 320} 1080 Q${yx - 160} 1000 ${yx - 40} 1060" fill="none" stroke="#FFD166" stroke-width="10" stroke-linecap="round" opacity="0.6"/>`;
+  s += Yun.svg({ pose: tt < catchT ? (jump ? "jump" : "run") : "salute", p: tt < catchT ? (tt * 2.5) % 1 : 0.6, expression: tt < catchT ? "determined" : "happy", mouth: W.lip(null), x: yx, y: 1150, scale: 1.6 });
+  if (tt >= catchT) s += W.gourd(yx + 70, 880, 1.0, 0) + W.burst(yx + 70, 860, 50, "#FFFFFF", Math.max(0, 1 - (tt - catchT) / 0.5), 8, 0) + W.textGlow(540, 440, "GOT IT!", 96, W.P.gold);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1968,3 +1968,27 @@
   W.grandmaHand = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-330" y="-40" width="250" height="80" rx="30" fill="#8A6AB8" stroke="${L}" stroke-width="6"/><rect x="-100" y="-46" width="36" height="92" rx="14" fill="#F4E6CC" stroke="${L}" stroke-width="5"/>` +
     `<path d="M-66 -34 Q0 -44 18 -10 Q22 14 -6 30 Q-40 40 -66 30 Z" fill="#F2D2A8" stroke="${L}" stroke-width="5"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+// ===== Wuxia Tales No.6 Lightness Skill 소품(2026-11-18): 호리병·지붕 위 풍경 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // 사부의 호리병(허리에 차는 것과 같은 색): (x,y)=가운데, s, rot
+  W.gourd = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><circle cx="0" cy="-34" r="26" fill="#C98B4A" stroke="${L}" stroke-width="6"/><circle cx="0" cy="12" r="40" fill="#C98B4A" stroke="${L}" stroke-width="6"/>` +
+    `<path d="M-30 -2 Q0 8 30 -2" stroke="#D9534F" stroke-width="6" fill="none"/><rect x="-8" y="-72" width="16" height="16" rx="4" fill="#9A6532" stroke="${L}" stroke-width="4"/><ellipse cx="-14" cy="0" rx="10" ry="16" fill="#E2B070" opacity="0.6"/></g>`;
+  // 지붕 위 풍경: 먹빛 하늘 + 높이가 다른 기와지붕 줄지어(앞줄 지붕 꼭대기 y = o.ridge, 기본 1150) + 먼 지붕. o: hour, id, shift(가로 이동)
+  W.wxRooftops = (t, o = {}) => {
+    const h = o.hour || 0, ridge = o.ridge || 1150, sh = o.shift || 0;
+    let s = W.wxSky(t, { hour: h, id: o.id || "wr", base: 900, moonX: o.moonX === undefined ? 820 : o.moonX });
+    for (let i = 0; i < 6; i++) s += `<g opacity="0.55">${W.wxRoof(((i * 230 + sh * 0.3) % 1300) - 110, 960 + (i % 2) * 30, 260, 0.8, h)}</g>`;
+    const tile = mix("#4A566A", "#2E3444", h), tileHi = mix("#6A7A90", "#3E4658", h);
+    [[-60, 0, 520], [520, 40, 560], [1050, -20, 480]].forEach(([x0, dy, w]) => {
+      const x = x0 + sh, y = ridge + dy;
+      s += `<path d="M${x} ${y} L${x + w} ${y} L${x + w + 60} ${y + 260} L${x - 60} ${y + 260} Z" fill="${tile}" stroke="${L}" stroke-width="7"/>`;
+      for (let k = 1; k < 9; k++) s += `<path d="M${x + (w * k) / 9} ${y + 6} L${x + (w * k) / 9 + (k - 4.5) * 12} ${y + 256}" stroke="${tileHi}" stroke-width="6"/>`;
+      s += `<rect x="${x - 10}" y="${y - 18}" width="${w + 20}" height="26" rx="10" fill="${mix("#C9583A", "#7A3A2E", h)}" stroke="${L}" stroke-width="6"/>` +
+        `<path d="M${x - 10} ${y - 6} q-40 -10 -50 -46" stroke="${L}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${x + w + 10} ${y - 6} q40 -10 50 -46" stroke="${L}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    });
+    s += `<rect x="0" y="${ridge + 260}" width="1080" height="${1920 - ridge - 260}" fill="${mix("#2E3444", "#1A1E2A", h)}"/>`;
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -605,5 +605,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-17T08:32+09:00",
     "qa_passed_at": "2026-11-17"
+  },
+  {
+    "id": "20261118-lightness-skill",
+    "title": "Lightness Skill",
+    "status": "제작중",
+    "created_at": "2026-11-18",
+    "caption": "Yun trained all day to run on rooftops. She did it chasing a gourd, without noticing.\n지붕 위를 달리고 싶던 Yun, 사부의 호리병을 쫓다가 자기도 모르게 경공을 해냈다.\n너도 정신없이 하다 보니 해낸 일 있어?",
+    "hashtags": "#경공 #지붕",
+    "files": [
+      "episodes/20261118-lightness-skill/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]
