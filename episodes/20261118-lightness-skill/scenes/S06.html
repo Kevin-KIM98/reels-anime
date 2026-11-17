@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S06 | Clap — 노을 장터 거리(wxStreet hour 0.8). 왼쪽 기와집 지붕 위에 호리병을 든 Yun(1.2), 아래 길에서 박수(wave) 치는 사부 Gu(1.6). 'CLAP CLAP' 흰 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.wxStreet(t, { hour: 0.8, id: "ws6" });
+  s += Yun.svg({ pose: "stand", expression: "happy", mouth: W.lip(null), x: 200, y: 630, scale: 1.2 }) + W.gourd(250, 470, 0.7, 0);
+  s += Gu.shadow({ x: 640, y: 1150, scale: 1.6 }) + Gu.svg({ pose: "wave", p: (t * 2) % 1, expression: "smile", mouth: W.lip(null), x: 640, y: 1150, scale: 1.6, flip: true });
+  if (t > 0.4) s += W.text(700, 600, "CLAP CLAP", 70, W.P.white, { sw: 10, opacity: W.seg(t, 0.4, 0.6) });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.02, 520, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>
