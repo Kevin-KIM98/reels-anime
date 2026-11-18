@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S04 | Yawn — 노을 숲길(forestEdge hour 0.85). 지쳐 앉은 Clover(1.5)·Nutmeg(1.5) 사이 '버섯'(2.4)이 끝 무렵 세로로 크게 들썩(하품). 둘은 물음표. 반전 전 정지 0.5초: 줌 tt=min(t,dur-0.5)로 멈춤.
+const shellM = (x, y, sc, wob = 0) => {
+  const k = 1 + wob;
+  return Moss.shadow({ pose: "hide", p: 1, x, y, scale: sc }) + `<g transform="translate(${x} ${y}) scale(1 ${k.toFixed(3)}) translate(${-x} ${-y})">` + Moss.svg({ pose: "hide", p: 1, expression: "sleepy", x, y, scale: sc }) + `</g>`;
+};
+window.seek = (t) => {
+  const dur = 3.84, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.forestEdge(t, { hour: 0.85 });
+  const y = W.seg(t, 2.0, 3.0), wob = 0.12 * Math.sin(Math.PI * y);
+  s += shellM(540, 1120, 2.4, wob);
+  s += Clover.shadow({ pose: "sit", x: 220, y: 1180, scale: 1.6 }) + Clover.svg({ pose: "sit", p: (t * 0.4) % 1, expression: t < 2.2 ? "sleepy" : "surprised", x: 220, y: 1180, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "sit", x: 790, y: 1190, scale: 1.6 }) + Nutmeg.svg({ pose: "sit", p: (t * 0.4) % 1, expression: t < 2.2 ? "sleepy" : "surprised", x: 790, y: 1190, scale: 1.6, flip: true , mouth: W.lip(null)});
+  if (t > 2.3) s += W.text(230, 860, "?", 90, "#FFF8EE") + W.text(780, 870, "?", 90, "#FFF8EE");
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1 + 0.12 * W.easeInOut(W.seg(tt, 1.6, dur - 0.5)), 540, 1070), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "episode": "20261119-the-mushroom-that-moved",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#우화', '#교훈', '#fableanimation', '#버섯', '#착각']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"tiny-fables\", \"number\": 7, \"title\": \"The Mushroom That Moved\", \"lesson\": \"Look twice before you argue.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#버섯', '#착각']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "1줄: 'Look twice before you argue.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "scale 4종 [0.7, 1.2, 1.6, 3.2] (지침 4: 1.2/1.6/2.4)",
+    "립싱크 없는 말하는 장면 ['S02', 'S05']"
+  ],
+  "metrics": {
+    "seconds": 28.93,
+    "words": 67,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S05",
+      "pct": 50
+    },
+    "scales": [
+      0.7,
+      1.2,
+      1.6,
+      3.2
+    ]
+  },
+  "grid": "episodes/20261119-the-mushroom-that-moved/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.85
+    ],
+    [
+      "S02 mid",
+      5.54
+    ],
+    [
+      "S03 mid",
+      8.96
+    ],
+    [
+      "S04 mid",
+      12.45
+    ],
+    [
+      "S05 mid",
+      16.14
+    ],
+    [
+      "S06 mid",
+      19.65
+    ],
+    [
+      "S07 mid",
+      22.92
+    ],
+    [
+      "S08 mid",
+      26.5
+    ],
+    [
+      "before twist",
+      14.12
+    ],
+    [
+      "after twist",
+      14.72
+    ],
+    [
+      "last 0.5s",
+      28.43
+    ]
+  ]
+}
