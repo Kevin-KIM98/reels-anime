@@ -629,7 +629,7 @@
   {
     "id": "20261119-the-mushroom-that-moved",
     "title": "The Mushroom That Moved",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-19",
     "caption": "A giant mushroom in the path… and two friends who won't share it. 🍄\n길 한가운데 버섯을 두고 싸운 둘, 그 버섯의 정체는?\n여러분은 다투기 전에 두 번 보나요?",
     "hashtags": "#버섯 #착각",
@@ -637,6 +637,9 @@
       "episodes/20261119-the-mushroom-that-moved/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-19T08:42+09:00",
+    "qa_passed_at": "2026-11-19"
   }
 ]

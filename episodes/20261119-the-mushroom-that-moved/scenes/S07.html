@@ -15,8 +15,8 @@ window.seek = (t) => {
   const blink = (t > 0.5 && t < 0.62) || (t > 1.0 && t < 1.12);
   const lol = t > 1.4;
   s += Moss.shadow({ pose: "walk", x: 860 - 30 * t, y: 1040, scale: 0.7 }) + Moss.svg({ pose: "walk", p: (t * 0.8) % 1, expression: "happy", x: 860 - 30 * t, y: 1040, scale: 0.7, flip: true });
-  s += Clover.shadow({ pose: "jump", x: 330, y: 1150, scale: 1.7 }) + Clover.svg({ pose: lol ? "jump" : "stand", p: lol ? ((t - 1.4) * 1.4) % 1 : 0, expression: blink ? "sleepy" : lol ? "happy" : "surprised", x: 330, y: 1150, scale: 1.7 });
-  s += Nutmeg.shadow({ pose: "jump", x: 700, y: 1160, scale: 1.7 }) + Nutmeg.svg({ pose: lol ? "jump" : "stand", p: lol ? ((t - 1.6) * 1.4 + 1) % 1 : 0, expression: blink ? "sleepy" : lol ? "happy" : "surprised", x: 700, y: 1160, scale: 1.7, flip: true });
+  s += Clover.shadow({ pose: "jump", x: 330, y: 1150, scale: 1.6 }) + Clover.svg({ pose: lol ? "jump" : "stand", p: lol ? ((t - 1.4) * 1.4) % 1 : 0, expression: blink ? "sleepy" : lol ? "happy" : "surprised", x: 330, y: 1150, scale: 1.6 , mouth: W.lip(null)});
+  s += Nutmeg.shadow({ pose: "jump", x: 700, y: 1160, scale: 1.6 }) + Nutmeg.svg({ pose: lol ? "jump" : "stand", p: lol ? ((t - 1.6) * 1.4 + 1) % 1 : 0, expression: blink ? "sleepy" : lol ? "happy" : "surprised", x: 700, y: 1160, scale: 1.6, flip: true });
   s += W.vignette(0.6);
   W.stage(W.bloom(W.camera(s, 1.04, 520, 1150), 0.35));
 };

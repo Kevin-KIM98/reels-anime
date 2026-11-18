@@ -18,8 +18,8 @@ window.seek = (t) => {
   let s = W.defs2() + W.forestEdge(t, { hour: 0.05 });
   s += W.mushroom(380, 1070, 0.9) + W.mushroom(700, 1090, 0.7) + W.mushroom(420, 1110, 0.6);
   s += shellM(560, 1080, 2.4);
-  s += Clover.shadow({ pose: "startle", x: 210, y: 1150, scale: 1.4 }) + Clover.svg({ pose: "startle", p: W.seg(t, 0.6, 1.6), expression: "surprised", x: 210, y: 1150, scale: 1.4 });
-  s += Nutmeg.shadow({ pose: "startle", x: 780, y: 1160, scale: 1.4 }) + Nutmeg.svg({ pose: "startle", p: W.seg(t, 0.9, 1.9), expression: "surprised", x: 780, y: 1160, scale: 1.4, flip: true });
+  s += Clover.shadow({ pose: "startle", x: 210, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "startle", p: W.seg(t, 0.6, 1.6), expression: "surprised", x: 210, y: 1150, scale: 1.6 , mouth: W.lip(null)});
+  s += Nutmeg.shadow({ pose: "startle", x: 780, y: 1160, scale: 1.6 }) + Nutmeg.svg({ pose: "startle", p: W.seg(t, 0.9, 1.9), expression: "surprised", x: 780, y: 1160, scale: 1.6, flip: true });
   s += W.vignette(0.55);
   W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.7)), 540, 1100), 0.25));
 };

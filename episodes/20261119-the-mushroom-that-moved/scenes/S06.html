@@ -12,9 +12,9 @@
 // S06 | Walk — 해 질 녘 숲길(forestEdge hour 1.0). 길 위 Moss(1.6)가 목을 쭉(startle) 기지개 켠 뒤 왼쪽으로 느릿느릿 걸어감(flip). 오른쪽 뒤 Clover(1.2)·Nutmeg(1.1)가 멍하니 봄. 빈자리엔 작은 진짜 버섯 하나.
 window.seek = (t) => {
   let s = W.defs2() + W.forestEdge(t, { hour: 1.0 });
-  s += W.mushroom(560, 1150, 0.7);
-  s += Clover.shadow({ pose: "stand", x: 815, y: 1100, scale: 1.2 }) + Clover.svg({ pose: "stand", p: 0, expression: "surprised", x: 815, y: 1100, scale: 1.2, flip: true });
-  s += Nutmeg.shadow({ pose: "stand", x: 630, y: 1090, scale: 1.1 }) + Nutmeg.svg({ pose: "stand", p: 0, expression: "surprised", x: 630, y: 1090, scale: 1.1, flip: true });
+  s += W.mushroom(470, 1185, 0.7);
+  s += Clover.shadow({ pose: "stand", x: 790, y: 1100, scale: 1.2 }) + Clover.svg({ pose: "stand", p: 0, expression: "surprised", x: 790, y: 1100, scale: 1.2, flip: true , mouth: W.lip(null)});
+  s += Nutmeg.shadow({ pose: "stand", x: 580, y: 1090, scale: 1.2 }) + Nutmeg.svg({ pose: "stand", p: 0, expression: "surprised", x: 580, y: 1090, scale: 1.2, flip: true });
   const w = W.seg(t, 0.9, 3.4), mx = 420 - 200 * w;
   s += Moss.shadow({ pose: "walk", x: mx, y: 1175, scale: 1.6 }) + Moss.svg({ pose: t < 0.9 ? "startle" : "walk", p: t < 0.9 ? W.seg(t, 0, 0.9) : (t * 0.8) % 1, expression: "happy", x: mx, y: 1175, scale: 1.6, flip: true });
   s += W.vignette(0.65);

@@ -14,7 +14,7 @@ window.seek = (t) => {
   let s = W.defs2() + W.bokeh(t, "#F2A86A", "#7A5AA8", "bk5");
   s += `<rect x="0" y="1240" width="1080" height="680" fill="#8A7A4E"/><path d="M0 1240 Q540 1215 1080 1240" fill="none" stroke="#6A5A3A" stroke-width="8"/>`;
   const k = W.easeOut(W.seg(t, 0.15, 0.85));
-  s += Moss.shadow({ pose: "hide", p: 0.4 * (1 - k), x: 290, y: 1280, scale: 3.2 }) + Moss.svg({ pose: "hide", p: 0.4 * (1 - k), expression: t < 1.4 ? "sleepy" : "happy", mouth: t > 0.9 && t < 1.6 ? 2 : null, x: 290, y: 1280, scale: 3.2 });
+  s += Moss.shadow({ pose: "hide", p: 0.4 * (1 - k), x: 290, y: 1280, scale: 3.2 }) + Moss.svg({ pose: "hide", p: 0.4 * (1 - k), expression: t < 1.4 ? "sleepy" : "happy", mouth: t > 0.9 && t < 1.6 ? 2 : W.lip(null), x: 290, y: 1280, scale: 3.2 });
   if (t > 0.6) s += W.sparks(t - 0.6, 330, 1150, 14, 380);
   s += W.vignette(0.6);
   W.stage(W.bloom(W.camera(s, 1.06 - 0.06 * W.easeOut(W.seg(t, 0, 0.8)), 420, 1200), 0.35));

@@ -17,10 +17,10 @@ const shellM = (x, y, sc, wob = 0) => {
 window.seek = (t) => {
   let s = W.defs2() + W.forestEdge(t, { hour: 0.35 });
   s += W.mushroom(740, 1120, 0.6);
-  s += shellM(520, 1120, 2.2);
+  s += shellM(520, 1120, 2.4);
   const a = W.seg(t, 0, 1.6), b = W.seg(t, 1.8, 3.4);
-  s += Clover.shadow({ pose: "brag", x: 240, y: 1180, scale: 1.6 }) + Clover.svg({ pose: "brag", p: Math.min(1, a * 1.5), expression: t < 1.8 ? "proud" : "angry", x: 240, y: 1180, scale: 1.6 });
-  s += Nutmeg.shadow({ pose: "jump", x: 740, y: 1190, scale: 1.6 }) + Nutmeg.svg({ pose: t < 1.8 ? "stand" : "jump", p: t < 1.8 ? 0 : (b * 2) % 1, expression: t < 1.8 ? "surprised" : "angry", x: 740, y: 1190, scale: 1.6, flip: true });
+  s += Clover.shadow({ pose: "brag", x: 240, y: 1180, scale: 1.6 }) + Clover.svg({ pose: "brag", p: Math.min(1, a * 1.5), expression: t < 1.8 ? "proud" : "angry", x: 240, y: 1180, scale: 1.6 , mouth: t < 1.8 ? W.lip(null) : null});
+  s += Nutmeg.shadow({ pose: "jump", x: 740, y: 1190, scale: 1.6 }) + Nutmeg.svg({ pose: t < 1.8 ? "stand" : "jump", p: t < 1.8 ? 0 : (b * 2) % 1, expression: t < 1.8 ? "surprised" : "angry", x: 740, y: 1190, scale: 1.6, flip: true , mouth: t >= 1.8 ? W.lip(null) : null});
   s += W.vignette(0.55);
   W.stage(W.bloom(W.camera(s, 1.02 + 0.1 * W.easeOut(W.seg(t, 0, 3.6)), 520, 1150), 0.25));
 };

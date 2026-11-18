@@ -19,8 +19,8 @@ window.seek = (t) => {
   let s = W.defs2() + W.forestEdge(t, { hour: 0.85 });
   const y = W.seg(t, 2.0, 3.0), wob = 0.12 * Math.sin(Math.PI * y);
   s += shellM(540, 1120, 2.4, wob);
-  s += Clover.shadow({ pose: "sit", x: 220, y: 1180, scale: 1.5 }) + Clover.svg({ pose: "sit", p: (t * 0.4) % 1, expression: t < 2.2 ? "sleepy" : "surprised", x: 220, y: 1180, scale: 1.5 });
-  s += Nutmeg.shadow({ pose: "sit", x: 790, y: 1190, scale: 1.5 }) + Nutmeg.svg({ pose: "sit", p: (t * 0.4) % 1, expression: t < 2.2 ? "sleepy" : "surprised", x: 790, y: 1190, scale: 1.5, flip: true });
+  s += Clover.shadow({ pose: "sit", x: 220, y: 1180, scale: 1.6 }) + Clover.svg({ pose: "sit", p: (t * 0.4) % 1, expression: t < 2.2 ? "sleepy" : "surprised", x: 220, y: 1180, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "sit", x: 790, y: 1190, scale: 1.6 }) + Nutmeg.svg({ pose: "sit", p: (t * 0.4) % 1, expression: t < 2.2 ? "sleepy" : "surprised", x: 790, y: 1190, scale: 1.6, flip: true , mouth: W.lip(null)});
   if (t > 2.3) s += W.text(230, 860, "?", 90, "#FFF8EE") + W.text(780, 870, "?", 90, "#FFF8EE");
   s += W.vignette(0.65);
   W.stage(W.bloom(W.camera(s, 1 + 0.12 * W.easeInOut(W.seg(tt, 1.6, dur - 0.5)), 540, 1070), 0.35));

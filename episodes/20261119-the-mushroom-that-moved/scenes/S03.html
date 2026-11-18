@@ -19,8 +19,8 @@ window.seek = (t) => {
   s += `<rect x="0" y="1200" width="1080" height="720" fill="#7A9A54"/><path d="M0 1200 Q540 1170 1080 1200" fill="none" stroke="#5E7E40" stroke-width="8"/>`;
   s += shellM(540, 1200, 3.0);
   const pull = Math.sin(t * 7) * 14, push = Math.sin(t * 7 + 2) * 14;
-  s += Clover.shadow({ pose: "run", x: 230 + pull, y: 1205, scale: 1.8 }) + Clover.svg({ pose: "run", p: (t * 1.6) % 1, expression: "angry", x: 230 + pull, y: 1205, scale: 1.8 });
-  s += Nutmeg.shadow({ pose: "run", x: 720 + push, y: 1215, scale: 1.8 }) + Nutmeg.svg({ pose: "run", p: (t * 1.6 + 0.3) % 1, expression: "angry", x: 720 + push, y: 1215, scale: 1.8, flip: true });
+  s += Clover.shadow({ pose: "run", x: 230 + pull, y: 1205, scale: 1.6 }) + Clover.svg({ pose: "run", p: (t * 1.6) % 1, expression: "angry", x: 230 + pull, y: 1205, scale: 1.6 , mouth: W.lip(null)});
+  s += Nutmeg.shadow({ pose: "run", x: 720 + push, y: 1215, scale: 1.6 }) + Nutmeg.svg({ pose: "run", p: (t * 1.6 + 0.3) % 1, expression: "angry", x: 720 + push, y: 1215, scale: 1.6, flip: true });
   s += W.dustCloud(260, 1205, (t * 0.9) % 1, 0.8) + W.dustCloud(900, 1215, (t * 0.9 + 0.5) % 1, 0.8);
   s += W.vignette(0.6);
   W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
