@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S07 | Laugh — 노을 들판(meadow hour 0.9, 참나무 왼쪽). 멍하니 눈 깜빡이던 Clover(1.7)·Nutmeg(1.7)가 서로 보며 빵 터져 폴짝(jump). 멀리 작게 걸어가는 Moss(0.7).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.9, oak: 140, oakS: 0.5, id: "m7", sunX: 760 });
+  const blink = (t > 0.5 && t < 0.62) || (t > 1.0 && t < 1.12);
+  const lol = t > 1.4;
+  s += Moss.shadow({ pose: "walk", x: 860 - 30 * t, y: 1040, scale: 0.7 }) + Moss.svg({ pose: "walk", p: (t * 0.8) % 1, expression: "happy", x: 860 - 30 * t, y: 1040, scale: 0.7, flip: true });
+  s += Clover.shadow({ pose: "jump", x: 330, y: 1150, scale: 1.7 }) + Clover.svg({ pose: lol ? "jump" : "stand", p: lol ? ((t - 1.4) * 1.4) % 1 : 0, expression: blink ? "sleepy" : lol ? "happy" : "surprised", x: 330, y: 1150, scale: 1.7 });
+  s += Nutmeg.shadow({ pose: "jump", x: 700, y: 1160, scale: 1.7 }) + Nutmeg.svg({ pose: lol ? "jump" : "stand", p: lol ? ((t - 1.6) * 1.4 + 1) % 1 : 0, expression: blink ? "sleepy" : lol ? "happy" : "surprised", x: 700, y: 1160, scale: 1.7, flip: true });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.04, 520, 1150), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

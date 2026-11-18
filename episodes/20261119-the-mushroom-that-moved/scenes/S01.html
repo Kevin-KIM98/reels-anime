@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S01 | Hook — 아침 숲길(forestEdge hour 0.05). 길 한가운데 이끼 덮인 커다란 '버섯'(숨은 Moss 등딱지, 2.4)과 작은 진짜 버섯들. 왼쪽 Clover(1.4)·오른쪽 Nutmeg(1.4)가 놀라 바라봄. 처음 2.6초 y 340 위 비움.
+const shellM = (x, y, sc, wob = 0) => {
+  const k = 1 + wob;
+  return Moss.shadow({ pose: "hide", p: 1, x, y, scale: sc }) + `<g transform="translate(${x} ${y}) scale(1 ${k.toFixed(3)}) translate(${-x} ${-y})">` + Moss.svg({ pose: "hide", p: 1, expression: "sleepy", x, y, scale: sc }) + `</g>`;
+};
+window.seek = (t) => {
+  let s = W.defs2() + W.forestEdge(t, { hour: 0.05 });
+  s += W.mushroom(380, 1070, 0.9) + W.mushroom(700, 1090, 0.7) + W.mushroom(420, 1110, 0.6);
+  s += shellM(560, 1080, 2.4);
+  s += Clover.shadow({ pose: "startle", x: 210, y: 1150, scale: 1.4 }) + Clover.svg({ pose: "startle", p: W.seg(t, 0.6, 1.6), expression: "surprised", x: 210, y: 1150, scale: 1.4 });
+  s += Nutmeg.shadow({ pose: "startle", x: 780, y: 1160, scale: 1.4 }) + Nutmeg.svg({ pose: "startle", p: W.seg(t, 0.9, 1.9), expression: "surprised", x: 780, y: 1160, scale: 1.4, flip: true });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.7)), 540, 1100), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

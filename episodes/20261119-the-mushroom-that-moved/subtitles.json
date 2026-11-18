@@ -1,0 +1,138 @@
+{
+  "total": 28.53,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.38,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.71
+    },
+    {
+      "id": "S02",
+      "start": 3.71,
+      "end": 7.38
+    },
+    {
+      "id": "S03",
+      "start": 7.38,
+      "end": 10.53
+    },
+    {
+      "id": "S04",
+      "start": 10.53,
+      "end": 14.37
+    },
+    {
+      "id": "S05",
+      "start": 14.37,
+      "end": 17.92
+    },
+    {
+      "id": "S06",
+      "start": 17.92,
+      "end": 21.38
+    },
+    {
+      "id": "S07",
+      "start": 21.38,
+      "end": 24.47
+    },
+    {
+      "id": "S08",
+      "start": 24.47,
+      "end": 28.53
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.56,
+      "en": "A giant mushroom blocks the path. Whose is it?",
+      "ko": [
+        "길 한가운데 커다란 버섯.",
+        "누구 거지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.71,
+      "end": 7.03,
+      "en": "Clover: I saw it first! Nutmeg: I need it more!",
+      "ko": [
+        "Clover: 내가 먼저야!",
+        "Nutmeg: 나한테 필요해!"
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.38,
+      "end": 10.18,
+      "en": "They pull and push. The mushroom won't budge.",
+      "ko": [
+        "당기고, 밀고.",
+        "버섯은 꿈쩍도 안 한다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.53,
+      "end": 13.72,
+      "en": "They argue till sunset. Then the mushroom yawns.",
+      "ko": [
+        "해 질 때까지 티격태격.",
+        "그런데 버섯이 하품을?"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.37,
+      "end": 17.37,
+      "en": "Not a mushroom! It's Moss, napping in a shell.",
+      "ko": [
+        "버섯이 아니었다!",
+        "등딱지 속 Moss였다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.92,
+      "end": 21.03,
+      "en": "Moss stretches and strolls off. Mushroom, gone.",
+      "ko": [
+        "Moss는 기지개 켜고",
+        "버섯은 걸어서 사라졌다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.38,
+      "end": 24.12,
+      "en": "They stare, blink, and then burst out laughing.",
+      "ko": [
+        "둘은 멍하니 눈만 깜빡이다",
+        "빵 터진다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.47,
+      "end": 27.53,
+      "en": "The lesson: always look twice before you argue.",
+      "ko": [
+        "교훈: 다투기 전에",
+        "꼭 두 번 보자."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S03 | Tug — 빛망울 클로즈업(bokeh 초록·노랑). 큰 '버섯'(3.0)을 왼쪽에서 당기는 Clover(1.8, run)와 오른쪽에서 미는 Nutmeg(1.8, run). 버섯은 꿈쩍 안 함(흔들림 없음), 둘만 앞뒤로 들썩 + 먼지.
+const shellM = (x, y, sc, wob = 0) => {
+  const k = 1 + wob;
+  return Moss.shadow({ pose: "hide", p: 1, x, y, scale: sc }) + `<g transform="translate(${x} ${y}) scale(1 ${k.toFixed(3)}) translate(${-x} ${-y})">` + Moss.svg({ pose: "hide", p: 1, expression: "sleepy", x, y, scale: sc }) + `</g>`;
+};
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#CFE6A8", "#6E9A5A", "bk3");
+  s += `<rect x="0" y="1200" width="1080" height="720" fill="#7A9A54"/><path d="M0 1200 Q540 1170 1080 1200" fill="none" stroke="#5E7E40" stroke-width="8"/>`;
+  s += shellM(540, 1200, 3.0);
+  const pull = Math.sin(t * 7) * 14, push = Math.sin(t * 7 + 2) * 14;
+  s += Clover.shadow({ pose: "run", x: 230 + pull, y: 1205, scale: 1.8 }) + Clover.svg({ pose: "run", p: (t * 1.6) % 1, expression: "angry", x: 230 + pull, y: 1205, scale: 1.8 });
+  s += Nutmeg.shadow({ pose: "run", x: 720 + push, y: 1215, scale: 1.8 }) + Nutmeg.svg({ pose: "run", p: (t * 1.6 + 0.3) % 1, expression: "angry", x: 720 + push, y: 1215, scale: 1.8, flip: true });
+  s += W.dustCloud(260, 1205, (t * 0.9) % 1, 0.8) + W.dustCloud(900, 1215, (t * 0.9 + 0.5) % 1, 0.8);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
