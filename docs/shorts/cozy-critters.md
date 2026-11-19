@@ -29,7 +29,7 @@
 | 4 | 제작 20261111-grandmas-knitting | Grandma's Knitting | Tofu가 털실 공을 사냥한다 | 다 풀린 털실로 할머니가 뜨던 건 Tofu의 작은 목도리 | The thing you ruin might be made for you. |
 | 5 | 제작 20261114-first-snow | First Snow | 처음 눈을 본 Tofu, 하늘에서 떨어지는 적을 막는다 | 눈사람 머리 위에 올라간 Tofu, 눈사람 모자가 된다 | New things look scary until you sit on them. |
 | 6 | 제작 20261117-the-midnight-fridge | The Midnight Fridge | 한밤중 Bean의 냉장고 침투 작전 | 냉장고 문을 연 건 Bean이 아니라 잠 못 든 할머니. 셋이 나눠 먹는 우유 | Snacks taste better shared than stolen. |
-| 7 | 예정 | Mirror Rival | Tofu가 거울 속 '다른 고양이'와 결투한다 | 하루 종일 지고 나서 거울 앞에서 같이 잠든다 | The toughest rival is the one in the mirror. |
+| 7 | 제작 20261120-mirror-rival | Mirror Rival | Tofu가 거울 속 '다른 고양이'와 결투한다 | 하루 종일 지고 나서 거울 앞에서 같이 잠든다 | The toughest rival is the one in the mirror. |
 | 8 | 예정 | Fetch, But Make It Weird | Bean이 공 대신 온갖 물건을 물어 온다 | 마지막으로 물어 온 건 할머니가 찾던 안경 | Your mess can be someone's treasure. |
 | 9 | 예정 | The Thunder Night | 천둥 치는 밤, 겁쟁이 Bean | 이불 속 Bean을 지키겠다고 앞에 선 Tofu도 사실 떨고 있다 | Brave isn't fearless. It's staying anyway. |
 | 10 | 예정 | Birthday Cake Mission | 할머니 생일, 둘이 케이크를 '도와' 만든다 | 엉망이 된 케이크, 할머니는 그 위에 둘의 발자국을 그대로 굳혀 장식한다 | Love beats looking perfect. |

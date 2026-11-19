@@ -1991,4 +1991,22 @@
     s += `<rect x="0" y="${ridge + 260}" width="1080" height="${1920 - ridge - 260}" fill="${mix("#2E3444", "#1A1E2A", h)}"/>`;
     return s;
   };
+  // ---- Cozy Critters No.7 'Mirror Rival' (2026-11-20) ----
+  // 바닥에 세운 전신 거울(나무 테 + 다리). x = 가운데, y = 바닥(다리 끝), w·h = 유리 크기. inner = 거울 속 그림(유리 모양으로 잘림), id 는 장면마다 다르게.
+  // 거울 속은 살짝 푸르게·어둡게, 위에 대각선 반사광 두 줄. 반사 대상은 장면에서 flip 으로 그려 inner 로 넘긴다.
+  W.standMirror = (x, y, w, h, inner = "", id = "mir", tint = 0.12) => {
+    const top = y - 40 - h, l = x - w / 2, rr = Math.min(w / 2, 90);
+    const glass = `M${l} ${top + rr} Q${l} ${top} ${x} ${top} Q${l + w} ${top} ${l + w} ${top + rr} L${l + w} ${top + h} L${l} ${top + h} Z`;
+    let s = `<defs><clipPath id="${id}C"><path d="${glass}"/></clipPath><linearGradient id="${id}G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF4FA"/><stop offset="1" stop-color="#B8CCD8"/></linearGradient></defs>`;
+    s += `<path d="M${l + 30} ${y - 40} L${l + 10} ${y} M${l + w - 30} ${y - 40} L${l + w - 10} ${y}" stroke="#8A5A34" stroke-width="16" stroke-linecap="round"/>`;
+    s += `<ellipse cx="${x}" cy="${y + 4}" rx="${w * 0.6}" ry="16" fill="#000" opacity="0.15"/>`;
+    s += `<path d="${glass}" fill="none" stroke="#B9855A" stroke-width="34" stroke-linejoin="round"/><path d="${glass}" fill="none" stroke="#8A5A34" stroke-width="6" stroke-linejoin="round" transform="translate(0 0)"/>`;
+    s += `<g clip-path="url(#${id}C)"><path d="${glass}" fill="url(#${id}G)"/>${inner}<rect x="${l}" y="${top}" width="${w}" height="${h}" fill="#5A8AA8" opacity="${tint}"/>`;
+    s += `<path d="M${l + w * 0.15} ${top + h} L${l + w * 0.75} ${top} L${l + w * 0.92} ${top} L${l + w * 0.32} ${top + h} Z" fill="#FFFFFF" opacity="0.16"/><path d="M${l + w * 0.42} ${top + h} L${l + w} ${top + h * 0.3} L${l + w} ${top + h * 0.42} L${l + w * 0.52} ${top + h} Z" fill="#FFFFFF" opacity="0.1"/></g>`;
+    s += `<circle cx="${x}" cy="${top - 4}" r="12" fill="#D9A86A" stroke="#8A5A34" stroke-width="4"/>`;
+    return s;
+  };
+  // 거울 속 방(벽·마루 이어지는 반사 배경). hr = 시간대
+  W.mirrorRoom = (l, top, w, h, floorY, hr = 0) => `<rect x="${l}" y="${top}" width="${w}" height="${h}" fill="${mix("#EAD2B0", "#E0B48C", hr)}"/>` +
+    `<rect x="${l}" y="${floorY - 250}" width="${w}" height="250" fill="${mix("#CFA87E", "#BE8E62", hr)}"/><rect x="${l}" y="${floorY}" width="${w}" height="${h}" fill="${mix("#B8804C", "#9E6234", hr)}"/>`;
 })(typeof window !== "undefined" ? window : globalThis);

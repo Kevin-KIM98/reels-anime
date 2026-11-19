@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.89s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.0 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.34s vs audio 25.34s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 741"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음)",
+    "cut_safe_area": "PASS 지침 5: 얼굴 모두 x ≤ 790(scale 1.6), selfcheck 위치 WARN 0건. S05 왼쪽 Tofu(x 110)는 몸 일부가 왼쪽 끝에 걸치지만 얼굴은 화면 안",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(창 윗테만), 끝 교훈 카드 자리(y 420~700)에는 거울 테만 있고 얼굴·글자 없음",
+    "sheet_match": "PASS Tofu·Bean 시트 일치(새 캐릭터·팔레트 변경 없음, 새 소품 거울만 추가)",
+    "artifacts": "PASS 깨진 그림 없음. 거울 속 반사는 유리 모양으로 잘려 테 밖으로 나오지 않음",
+    "motion_readable": "PASS 굳음→노려봄·털 세우기·덮치다 BONK 튕김·살금살금 COPIED·Bean 갸웃 ?·털썩·코 맞대고 Z·Bean 걸어와 같이 잠 — 거울 속이 똑같이 따라 하는 게 읽힘",
+    "lip_sync": "의도: 동물은 말하지 않고 내레이터가 속마음을 읽는다(Cozy Critters 규칙). selfcheck WARN S05(Bean)는 이 이유",
+    "twist_size": "PASS S06 거울 유리 440×760 안팎에서 둘이 동시에 털썩, S05 끝 0.5초 줌 정지·S06 끝 HOLD 0.4",
+    "screen_text": "PASS BONK!·COPIED!·?·Z 금색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 거울·따라 하기 반전 없음",
+    "bg_rule_4": "PASS 거실→거실(시간·카메라·자세 변경)→빛망울→거실→거실(시간·소파·카메라 변경)→빛망울→거실→거실(시간·조명·카메라 변경), 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버(분홍 테두리), No.7·제목 읽힘, 제목이 얼굴을 가리지 않음"
+  }
+}
