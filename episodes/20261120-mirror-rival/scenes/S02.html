@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S02 | Puff — 같은 거실 한낮(hour 0.25) + 줌인 1.3(가운데 520,1000). Tofu 가 털을 세우면(startle) 거울 속도 똑같이. 배경 연속 → 시간·카메라·자세 변경(지침 4).
+// 거울 속 반사: 같은 동작을 flip 으로, 유리 바닥(y 1120) 위 y 1110 에 그린다.
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mirror = (mx, w, h, hr, items, id) => { const top = 1160 - 40 - h, l = mx - w / 2; return W.standMirror(mx, 1160, w, h, W.mirrorRoom(l, top, w, h, 1110, hr) + items, id); };
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.25, windowX: 90, plantX: 2000, rugY: 1420 });
+  const p = W.seg(t, 0.5, 2.6);
+  s += mirror(700, 320, 660, 0.25, T({ pose: "startle", p, expression: "angry", x: 690, y: 1110, scale: 1.6, flip: true }), "m2");
+  s += T({ pose: "startle", p, expression: "angry", x: 330, y: 1180, scale: 1.6 });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.2 + 0.1 * W.easeOut(W.seg(t, 0, 3.2)), 520, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

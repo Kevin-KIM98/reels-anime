@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S01 | Hook — 아침 거실(cozyRoom hour 0.05, 창 왼쪽). 오른쪽 새 전신 거울(유리 320×660) 속 '낯선 고양이'와 마주 선 Tofu(1.6). 놀람 → 노려봄. 처음 2.6초 y 340 위 비움.
+// 거울 속 반사: 같은 동작을 flip 으로, 유리 바닥(y 1120) 위 y 1110 에 그린다.
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mirror = (mx, w, h, hr, items, id) => { const top = 1160 - 40 - h, l = mx - w / 2; return W.standMirror(mx, 1160, w, h, W.mirrorRoom(l, top, w, h, 1110, hr) + items, id); };
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.05, windowX: 90, plantX: 2000, rugY: 1420 });
+  const ex = t < 1.4 ? "surprised" : "angry";
+  s += mirror(700, 320, 660, 0.05, T({ pose: "stand", p: 0, expression: ex, x: 690, y: 1110, scale: 1.6, flip: true }), "m1");
+  s += T({ pose: "stand", p: 0, expression: ex, x: 330, y: 1180, scale: 1.6 });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.9)), 520, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
