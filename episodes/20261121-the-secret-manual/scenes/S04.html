@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S04 | Huh — 새벽 소나무 아래(pineNook hour 0.2). 비급서를 거꾸로 들고 흔들어 보는 Yun(1.6), 아무것도 안 떨어짐. 물음표 셋.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.2, matX: 2000, id: "pn4" });
+  const sh = Math.sin(t * 14) * 12 * (t > 0.6 && t < 2.6 ? 1 : 0);
+  s += Y({ pose: "look", p: 0.3, expression: t < 1.8 ? "surprised" : "sad", mouth: W.lip(null), x: 420, y: 1150, scale: 1.6 });
+  s += `<g transform="translate(${640 + sh} 760) rotate(180)">${W.manual(0, 0, 0.5, 0)}</g>`;
+  [[620, 520, 0.8], [740, 470, 1.6], [820, 560, 2.4]].forEach(([x, y, at]) => { if (t > at) s += W.text(x, y, "?", 90, "#FFD166"); });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

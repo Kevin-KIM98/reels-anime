@@ -2010,3 +2010,53 @@
   W.mirrorRoom = (l, top, w, h, floorY, hr = 0) => `<rect x="${l}" y="${top}" width="${w}" height="${h}" fill="${mix("#EAD2B0", "#E0B48C", hr)}"/>` +
     `<rect x="${l}" y="${floorY - 250}" width="${w}" height="250" fill="${mix("#CFA87E", "#BE8E62", hr)}"/><rect x="${l}" y="${floorY}" width="${w}" height="${h}" fill="${mix("#B8804C", "#9E6234", hr)}"/>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Wuxia Tales No.7 'The Secret Manual' (2026-11-21): 비급서·찻주전자·화로·반으로 갈린 잎. 전부 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 비급서: open 0 = 덮인 책(옥색 표지 'SECRET MANUAL'), 1 = 펼친 두 쪽(왼쪽 찻주전자 + 1. BREW TEA, 오른쪽 모래시계 + 2. WAIT). (x,y) = 책 아래 가운데
+  W.manual = (x, y, s = 1, open = 0) => {
+    let g;
+    if (open < 0.5) {
+      g = `<rect x="-130" y="-190" width="260" height="190" rx="10" fill="#4FA58E" stroke="${L}" stroke-width="7"/><rect x="-118" y="-180" width="16" height="170" fill="#E0603A"/>` +
+        [-150, -110, -70, -30].map((yy) => `<path d="M-130 ${yy} h-12" stroke="${L}" stroke-width="5"/>`).join("") +
+        `<rect x="-80" y="-160" width="180" height="120" rx="6" fill="#F4E6CC" stroke="${L}" stroke-width="5"/>` +
+        `<text x="10" y="-112" font-family="Pretendard" font-weight="800" font-size="30" fill="#8A3A2A" text-anchor="middle">SECRET</text><text x="10" y="-72" font-family="Pretendard" font-weight="800" font-size="30" fill="#8A3A2A" text-anchor="middle">MANUAL</text>`;
+    } else {
+      g = `<path d="M-300 -10 Q-150 -40 0 -10 Q150 -40 300 -10 L300 -300 Q150 -330 0 -300 Q-150 -330 -300 -300 Z" fill="#F4E6CC" stroke="${L}" stroke-width="7"/><path d="M0 -300 V-10" stroke="#C9A878" stroke-width="5"/>`;
+      // 왼쪽: 찻주전자
+      g += `<g transform="translate(-150 -200)"><ellipse cx="0" cy="0" rx="62" ry="48" fill="none" stroke="#5A4A3A" stroke-width="6"/><path d="M58 -6 Q96 -24 104 -48" fill="none" stroke="#5A4A3A" stroke-width="6"/><path d="M-60 -14 Q-96 0 -60 24" fill="none" stroke="#5A4A3A" stroke-width="6"/><path d="M-22 -46 Q0 -64 22 -46" fill="none" stroke="#5A4A3A" stroke-width="6"/>` +
+        `<path d="M110 -60 q-8 -14 0 -26 q8 -12 0 -24" fill="none" stroke="#8AA8B8" stroke-width="5"/></g>` +
+        `<text x="-150" y="-60" font-family="Pretendard" font-weight="800" font-size="34" fill="#5A4A3A" text-anchor="middle">1. BREW TEA</text>`;
+      // 오른쪽: 모래시계
+      g += `<g transform="translate(150 -200)"><path d="M-40 -60 H40 M-40 60 H40 M-32 -60 Q-32 -10 0 0 Q32 -10 32 -60 M-32 60 Q-32 10 0 0 Q32 10 32 60" fill="none" stroke="#5A4A3A" stroke-width="6"/><path d="M-22 56 Q0 30 22 56 Z" fill="#D9A86A"/></g>` +
+        `<text x="150" y="-60" font-family="Pretendard" font-weight="800" font-size="34" fill="#5A4A3A" text-anchor="middle">2. WAIT</text>`;
+    }
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 찻주전자(옆모습, 주둥이 오른쪽). tilt 0~1 = 0~40도 기울임, pour 0~1 = 물줄기 길이. (x,y) = 바닥 가운데
+  W.teapot = (x, y, s = 1, tilt = 0, pour = 0) => {
+    let g = `<ellipse cx="0" cy="-60" rx="74" ry="58" fill="#7A5A8A" stroke="${L}" stroke-width="6"/><path d="M66 -70 Q110 -84 124 -118 L132 -112 Q122 -70 70 -46 Z" fill="#7A5A8A" stroke="${L}" stroke-width="5"/>` +
+      `<path d="M-70 -84 Q-118 -62 -70 -30" fill="none" stroke="${L}" stroke-width="10"/><path d="M-70 -84 Q-118 -62 -70 -30" fill="none" stroke="#7A5A8A" stroke-width="5"/>` +
+      `<ellipse cx="0" cy="-114" rx="34" ry="10" fill="#9A7AAA" stroke="${L}" stroke-width="5"/><circle cx="0" cy="-128" r="9" fill="#E0603A" stroke="${L}" stroke-width="4"/><path d="M-50 -66 Q0 -48 50 -66" fill="none" stroke="#B89AC8" stroke-width="5" opacity="0.7"/>`;
+    const rot = 40 * Math.max(0, Math.min(1, tilt));
+    let st = "";
+    if (pour > 0) st = `<path d="M${x + 128 * s} ${y - 112 * s} q${30 * s} ${10 * s} ${34 * s} ${160 * pour * s}" fill="none" stroke="#C9A060" stroke-width="${8 * s}" stroke-linecap="round" opacity="0.85"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(${rot.toFixed(1)}) scale(${s})">${g}</g>` + (rot > 20 ? st : "");
+  };
+  // 흙 화로 + 주전자 김. (x,y) = 바닥 가운데
+  W.brazier = (x, y, s = 1, t = 0) => {
+    const f = Math.sin(t * 9) * 4, f2 = Math.sin(t * 7 + 1) * 5;
+    let g = `<path d="M-70 0 L-60 -90 L60 -90 L70 0 Z" fill="#B0603A" stroke="${L}" stroke-width="6"/><rect x="-28" y="-60" width="56" height="34" rx="6" fill="#3A2A22"/>` +
+      `<path d="M-18 -30 Q-10 ${-58 + f} 0 -34 Q8 ${-62 + f2} 18 -30 Z" fill="#FFB14A"/><ellipse cx="0" cy="-92" rx="76" ry="12" fill="#8A4A2A" stroke="${L}" stroke-width="5"/>` +
+      `<path d="M-56 -100 Q-58 -170 0 -172 Q58 -170 56 -100 Z" fill="#5A5E6E" stroke="${L}" stroke-width="6"/><path d="M50 -140 L92 -168" stroke="${L}" stroke-width="12" stroke-linecap="round"/><path d="M50 -140 L92 -168" stroke="#5A5E6E" stroke-width="6" stroke-linecap="round"/>`;
+    for (let i = 0; i < 3; i++) { const ph = (t * 0.45 + i / 3) % 1; g += `<path d="M${-10 + i * 12} ${-180 - ph * 110} q-14 -16 0 -32 q14 -16 0 -32" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="${(0.65 * Math.sin(Math.PI * ph)).toFixed(2)}"/>`; }
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 반으로 갈린 잎: k 0 = 붙어 있음, 1 = 두 쪽이 벌어지며 떨어짐
+  W.splitLeaf = (x, y, s = 1, rot = 0, k = 0) => {
+    const d = 26 * k, fall = 60 * k * k, c = "#7FB069";
+    const half = (sgn) => `<path transform="translate(${(sgn * d).toFixed(1)} ${(fall + sgn * 6 * k).toFixed(1)}) rotate(${(sgn * 25 * k).toFixed(1)})" d="${sgn < 0 ? "M-34 0 Q-20 -10 0 -10 L0 10 Q-20 10 -34 0 Z" : "M34 0 Q20 -10 0 -10 L0 10 Q20 10 34 0 Z"}" fill="${c}" stroke="${L}" stroke-width="3"/>`;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s})">${half(-1)}${half(1)}${k > 0 && k < 0.5 ? `<path d="M0 -18 V18" stroke="#FFF8E0" stroke-width="4" opacity="${(1 - 2 * k).toFixed(2)}"/>` : ""}</g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

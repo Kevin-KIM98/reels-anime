@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S01 | Hook — 밤 도관 마당(courtyard hour 1, 달 오른쪽). 돌탁자 위 덮인 비급서(옥색 표지 SECRET MANUAL, 은은한 빛). 왼쪽에서 눈을 반짝이는 Yun(1.6). 처음 2.6초 y 340 위 비움.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 1, id: "cy1", moonX: 860 });
+  s += `<rect x="520" y="1010" width="300" height="34" rx="8" fill="#8A8E9E" stroke="#22223B" stroke-width="6"/><rect x="580" y="1044" width="180" height="106" fill="#6E7282" stroke="#22223B" stroke-width="6"/>`;
+  s += W.glow(670, 920, 200, "#FFE8A8", 0.35 + 0.1 * Math.sin(t * 3)) + W.manual(670, 1012, 0.62, 0);
+  s += Y({ pose: "look", p: 0.5 + 0.3 * Math.sin(t * 1.2), expression: t < 1.6 ? "surprised" : "happy", mouth: W.lip(null), x: 260, y: 1150, scale: 1.6 });
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 4.1)), 500, 1000), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

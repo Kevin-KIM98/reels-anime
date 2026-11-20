@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S03 | Pages — 빛망울 클로즈업(따뜻한 종이색). 펼친 비급서(1.25): 왼쪽 찻주전자 1. BREW TEA, 오른쪽 모래시계 2. WAIT. 책 뒤 Yun(2.4) 얼굴만 위로, 놀람 → 어리둥절.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F4E2BE", "#B07A4A", "bk3");
+  s += Y({ pose: "look", p: 0.5, expression: t < 1.8 ? "surprised" : "embarrassed", mouth: W.lip(null), x: 540, y: 1150, scale: 2.4 });
+  const op = W.easeOut(W.seg(t, 0.1, 0.6));
+  s += W.manual(540, 1170, 0.8 + 0.45 * op, op > 0.5 ? 1 : 0);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

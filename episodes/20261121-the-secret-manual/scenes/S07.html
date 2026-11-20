@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S07 | Awake — 낮 찻집 클로즈업(teahouse hour 0.4). 찻잔을 홀짝이는 사부 Gu(2.4, sip), 감은 눈 → 한쪽 눈 뜨고 미소(open → smile). 반짝.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.teahouse(t, { hour: 0.4, id: "th7", moonX: 2000 });
+  s += G({ pose: "sip", p: 0.5 + 0.5 * Math.sin(t * 1.4), expression: t < 1.2 ? "doze" : t < 2.2 ? "open" : "smile", mouth: W.lip(null), x: 520, y: 1150, scale: 2.4 });
+  if (t > 1.2 && t < 2.0) s += W.burst(600, 470, 40 + 40 * W.seg(t, 1.2, 2.0), "#FFD166", 1 - W.seg(t, 1.2, 2.0));
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

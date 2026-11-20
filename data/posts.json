@@ -665,5 +665,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-20T08:30+09:00",
     "qa_passed_at": "2026-11-20"
+  },
+  {
+    "id": "20261121-the-secret-manual",
+    "title": "The Secret Manual",
+    "status": "제작중",
+    "created_at": "2026-11-21",
+    "caption": "Yun stole her master's secret manual. Page one: brew tea. 🍵\n사부의 비급서를 몰래 펼친 Yun, 적힌 건 차 우리는 법뿐이었다.\n너에게도 매일 하는 작은 '비법'이 있어?",
+    "hashtags": "#비급서 #수련",
+    "files": [
+      "episodes/20261121-the-secret-manual/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]
