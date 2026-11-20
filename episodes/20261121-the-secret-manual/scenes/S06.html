@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S06 | Swing — 반전. 대나무 숲(bambooGrove hour 0.3). 쏟아지는 잎 속에서 눈 감고 한 번 베는 Yun(1.6, slash). 흰 궤적 뒤 잎 8장(각 약 160px)이 전부 반으로 갈림(잎 묶음 약 450×500px). HOLD 0.4.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.bambooGrove(t, { hour: 0.3, id: "g6" });
+  s += Y({ pose: "slash", p: W.seg(t, 0.35, 0.95), expression: t < 0.9 ? "neutral" : "happy", mouth: W.lip(null), x: 330, y: 1150, scale: 1.6 });
+  const k = W.easeOut(W.seg(t, 0.8, 2.2));
+  for (let i = 0; i < 8; i++) {
+    const x = 520 + (i % 3) * 140 + (Math.floor(i / 3) % 2) * 60, y = 480 + Math.floor(i / 3) * 190 + Math.min(t, 0.8) * 60 + Math.sin(t * 2 + i) * 6;
+    s += W.splitLeaf(x, y, 2.4, i * 37 % 60 - 30, k);
+  }
+  if (t > 0.75 && t < 1.4) { const a = W.seg(t, 0.75, 1.4); s += `<path d="M420 1000 Q700 560 980 420" fill="none" stroke="#FFFFFF" stroke-width="${18 * (1 - a)}" stroke-linecap="round" opacity="${(0.9 * (1 - a)).toFixed(2)}"/>`; }
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.06 - 0.06 * W.easeOut(W.seg(t, 0.8, 1.6)), 560, 900), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
