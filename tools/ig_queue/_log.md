@@ -47,3 +47,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-17 13:25 · 20261116-the-bragging-contest · https://www.instagram.com/reel/Df1ERp9BcA1/
 - 2026-11-18 13:26 · 20261117-the-midnight-fridge · https://www.instagram.com/reel/Df3pKc3PmlO/
 - 2026-11-19 13:27 · 20261118-lightness-skill · https://www.instagram.com/reel/Df6OEcWsfmF/
+- 2026-11-20 13:27 · 20261119-the-mushroom-that-moved · https://www.instagram.com/reel/Df8y1zhBkYg/
