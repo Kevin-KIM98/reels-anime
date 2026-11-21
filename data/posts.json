@@ -653,7 +653,7 @@
   {
     "id": "20261120-mirror-rival",
     "title": "Mirror Rival",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-20",
     "caption": "Tofu met the toughest rival ever… in the mirror. 🪞\n거울 속 '낯선 고양이'와 하루 종일 결투한 Tofu의 결말은?\n너의 가장 센 라이벌은 누구야?",
     "hashtags": "#거울 #고양이",
@@ -661,10 +661,14 @@
       "episodes/20261120-mirror-rival/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/Df_XuHKB2bA/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-20T08:30+09:00",
-    "qa_passed_at": "2026-11-20"
+    "qa_passed_at": "2026-11-20",
+    "media_id": "18120305780013482",
+    "posted_at": "2026-11-21T13:27:54+0900",
+    "memo": "API 게시 2026-11-21 13:27 media_id 18120305780013482",
+    "purged_at": "2026-11-21T13:27:55+0900"
   },
   {
     "id": "20261121-the-secret-manual",
