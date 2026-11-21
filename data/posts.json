@@ -685,7 +685,7 @@
   {
     "id": "20261112-mochi-ate-the-map",
     "title": "Mochi Ate the Map",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-12",
     "caption": "Mochi swallowed our treasure map. Then spat it out right on the treasure.\n보물 지도를 삼킨 Mochi, 퉤 뱉은 자리가 진짜 보물 자리였다.\n너라면 미래 지식이랑 슬라임 직감 중에 뭘 믿을래?",
     "hashtags": "#보물지도 #슬라임",
@@ -693,6 +693,9 @@
       "episodes/20261112-mochi-ate-the-map/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-21T09:41+09:00",
+    "qa_passed_at": "2026-11-21"
   }
 ]
