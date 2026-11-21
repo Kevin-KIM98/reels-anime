@@ -721,5 +721,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-21T09:54+09:00",
     "qa_passed_at": "2026-11-21"
+  },
+  {
+    "id": "20261122-counting-stars",
+    "title": "Counting Stars",
+    "status": "제작중",
+    "created_at": "2026-11-22",
+    "caption": "Nutmeg tried to count every star in one night. ⭐\n하룻밤에 별을 전부 세겠다던 Nutmeg, 그 밤의 끝은?\n너도 오늘 밤 안에 다 끝내려다 잠든 적 있어?",
+    "hashtags": "#별 #쉼",
+    "files": [
+      "episodes/20261122-counting-stars/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

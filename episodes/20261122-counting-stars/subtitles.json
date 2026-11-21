@@ -1,0 +1,138 @@
+{
+  "total": 30.03,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.88,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.92
+    },
+    {
+      "id": "S02",
+      "start": 3.92,
+      "end": 7.38
+    },
+    {
+      "id": "S03",
+      "start": 7.38,
+      "end": 10.68
+    },
+    {
+      "id": "S04",
+      "start": 10.68,
+      "end": 14.27
+    },
+    {
+      "id": "S05",
+      "start": 14.27,
+      "end": 19.49
+    },
+    {
+      "id": "S06",
+      "start": 19.49,
+      "end": 23.38
+    },
+    {
+      "id": "S07",
+      "start": 23.38,
+      "end": 26.21
+    },
+    {
+      "id": "S08",
+      "start": 26.21,
+      "end": 30.03
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.77,
+      "en": "Nutmeg will count every star tonight. Easy, right?",
+      "ko": [
+        "오늘 밤 별을 전부 셀 거야.",
+        "쉽겠지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.92,
+      "end": 7.03,
+      "en": "One, two, three... every star gets an acorn.",
+      "ko": [
+        "하나, 둘, 셋…",
+        "별 하나에 도토리 하나."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.38,
+      "end": 10.33,
+      "en": "Clover helps for a minute. Then Clover snores.",
+      "ko": [
+        "Clover도 잠깐 도왔다.",
+        "그리고 쿨쿨."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.68,
+      "end": 13.92,
+      "en": "A cloud drifts by. Wait, was that one counted?",
+      "ko": [
+        "구름이 지나간다.",
+        "잠깐, 저 별 셌던가?"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.27,
+      "end": 18.84,
+      "en": "At 1,027, the stars keep coming. Eyes get heavy.",
+      "ko": [
+        "1,027개째, 별은 끝없다.",
+        "눈꺼풀이 무겁다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.49,
+      "end": 22.83,
+      "en": "Moss crawls over, very slowly, with a leaf blanket.",
+      "ko": [
+        "Moss가 아주 느릿느릿,",
+        "잎 이불을 끌고 왔다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 23.38,
+      "end": 25.86,
+      "en": "The stars will still be there tomorrow night.",
+      "ko": [
+        "별은 내일 밤에도",
+        "그 자리에 있을 거야."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.21,
+      "end": 29.03,
+      "en": "Lesson: you don't have to finish everything tonight.",
+      "ko": [
+        "교훈: 오늘 밤 안에",
+        "다 끝내지 않아도 돼."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S06 | Blanket — 반전. 밤 들판 클로즈업(meadow hour 1.9). 도토리 더미 옆에 잠든 Nutmeg(2.4, sleep, 얼굴 왼쪽). 오른쪽에서 Moss(1.6)가 큰 잎을 끌고 느릿느릿 와서(walk, flip) 잎 이불(폭 약 480px)을 덮어 줌. HOLD 0.4.
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const STARS = [[180, 420], [320, 300], [470, 460], [610, 330], [760, 470], [880, 280], [240, 600], [540, 610], [700, 640], [400, 200], [830, 620], [120, 260]];
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 1.9, oak: false, mush: false, horizon: 1040, id: "m6", sunX: 900 });
+  STARS.forEach(([x, y]) => { s += W.bigStar(x, y - 40, 14, t); });
+  s += W.acornPile(930, 1130, 0.9, 9);
+  s += N({ pose: "sleep", p: (t * 0.5) % 1, expression: "sleepy", x: 480, y: 1150, scale: 2.4, flip: true });
+  const w = W.easeOut(W.seg(t, 0, 1.8)), mx = 780 - 60 * w, cover = W.easeOut(W.seg(t, 1.7, 2.5));
+  s += W.leafBlanket(450, 1165, 480, cover, 90);
+  if (cover < 1) s += W.bigLeaf(mx - 90, 1150, 0.9, -70 + 40 * w);
+  s += Moss.shadow({ pose: "walk", x: mx, y: 1160, scale: 1.6 }) + Moss.svg({ pose: t < 1.8 ? "walk" : "stand", p: (t * 0.7) % 1, expression: "happy", x: mx, y: 1160, scale: 1.6, flip: true });
+  if (t > 2.5) s += W.heart(640, 860, 1.4, "#FF8FA8", W.seg(t, 2.5, 2.9));
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.06 - 0.06 * W.easeOut(W.seg(t, 1.7, 2.6)), 460, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S02 | Count — 밤하늘 빛망울(남보라) 클로즈업. 별이 하나씩 금빛 고리로 '세어지고', 아래 줄에 도토리가 하나씩 놓임. Nutmeg(2.4, look) 고개를 들고, 위에 금색 숫자 1→2→3→…12.
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const STARS = [[180, 420], [320, 300], [470, 460], [610, 330], [760, 470], [880, 280], [240, 600], [540, 610], [700, 640], [400, 200], [830, 620], [120, 260]];
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#1E1E4A", "#4A3A7A", "bk2");
+  s += `<rect x="0" y="1120" width="1080" height="800" fill="#2E3A3A"/><path d="M0 1120 Q540 1095 1080 1120" fill="none" stroke="#3E5A4A" stroke-width="8"/>`;
+  const n = Math.min(12, Math.floor(t / 0.26) + 1);
+  STARS.forEach(([x, y], i) => { s += W.bigStar(x, y, 20, t, i < n ? Math.max(0.35, 1 - (t - i * 0.26) * 0.8) : 0); });
+  for (let i = 0; i < n; i++) s += W.acorn(560 + (i % 6) * 70, 1150 + Math.floor(i / 6) * 50, 0.7, 0);
+  s += N({ pose: "look", p: 0.5 + 0.3 * Math.sin(t * 2), expression: "happy", x: 300, y: 1150, scale: 2.4 });
+  s += W.text(760, 820, String(n), 120, "#FFD166");
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

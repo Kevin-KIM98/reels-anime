@@ -2111,3 +2111,27 @@
     `<path d="M-56 -8 Q0 -26 56 -8 Q66 40 40 80 Q20 120 0 130 Q-20 120 -40 80 Q-66 40 -56 -8 Z" fill="#FFFFFF" stroke="#C9C2B8" stroke-width="4"/>` +
     [[-30, 30], [0, 60], [28, 34], [-10, 96], [16, 92]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="16" fill="#F4F1EC"/>`).join("") + `<path d="M-40 -10 Q-20 4 0 -6 Q20 4 40 -10" fill="none" stroke="#D9D2C8" stroke-width="6"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Tiny Fables No.8 'Counting Stars' (2026-11-22): 세는 별·구름·잎 이불. 전부 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 반짝이는 큰 별(다섯 꼭지). lit 0~1 = 센 별 금빛 고리
+  W.bigStar = (x, y, r = 18, t = 0, lit = 0) => {
+    const tw = 0.85 + 0.15 * Math.sin(t * 3 + x * 0.05);
+    let p = "";
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; p += `${i ? "L" : "M"}${(x + Math.cos(a) * rr * tw).toFixed(1)} ${(y + Math.sin(a) * rr * tw).toFixed(1)} `; }
+    let s = `<circle cx="${x}" cy="${y}" r="${r * 1.8}" fill="#FFF3C4" opacity="0.18"/><path d="${p}Z" fill="#FFF3C4" stroke="#FFD166" stroke-width="2"/>`;
+    if (lit > 0) s += `<circle cx="${x}" cy="${y}" r="${r * (1.4 + 0.6 * (1 - lit))}" fill="none" stroke="#FFD166" stroke-width="5" opacity="${lit.toFixed(2)}"/>`;
+    return s;
+  };
+  // 밤 구름(몽실 세 덩이). op = 불투명도
+  W.nightCloud = (x, y, s = 1, op = 0.9) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}"><ellipse cx="0" cy="0" rx="170" ry="60" fill="#5A5A8A"/><circle cx="-70" cy="-30" r="60" fill="#6A6A9A"/><circle cx="30" cy="-55" r="80" fill="#6A6A9A"/><circle cx="110" cy="-20" r="55" fill="#5E5E8E"/><path d="M-150 10 Q0 40 160 10" fill="none" stroke="#8A8AB8" stroke-width="6" opacity="0.6"/></g>`;
+  // 잎 이불: (x,y) = 아래 가운데, w = 폭, k 0~1 = 덮이는 정도(위에서 아래로 내려옴)
+  W.leafBlanket = (x, y, w = 420, k = 1, h = 150) => {
+    if (k <= 0) return "";
+    const lift = (1 - k) * 160;
+    return `<g transform="translate(${x} ${y - lift})"><path d="M${-w / 2} 0 Q${-w / 2 - 20} ${-h * 0.7} ${-w * 0.2} ${-h} Q0 ${-h - 30} ${w * 0.2} ${-h} Q${w / 2 + 20} ${-h * 0.7} ${w / 2} 0 Q0 24 ${-w / 2} 0 Z" fill="#6FB04E" stroke="${L}" stroke-width="7" stroke-linejoin="round"/>` +
+      `<path d="M${-w * 0.42} -10 Q0 ${-h * 0.75} ${w * 0.42} -10" fill="none" stroke="#4E8A36" stroke-width="6"/><path d="M${-w * 0.3} ${-h * 0.6} Q0 ${-h * 0.9} ${w * 0.3} ${-h * 0.6}" fill="none" stroke="#9CD27A" stroke-width="8" opacity="0.7"/>` +
+      [-0.25, 0, 0.25].map((u) => `<path d="M${w * u} ${-h * 0.82} L${w * u * 1.2} -8" stroke="#4E8A36" stroke-width="4"/>`).join("") + `</g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

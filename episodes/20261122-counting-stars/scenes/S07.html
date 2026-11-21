@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S07 | Tomorrow — 밤 들판 와이드(meadow hour 2, 참나무 오른쪽 작게). 별 가득한 하늘 아래 나란히 잠든 셋: 잎 이불 속 Nutmeg(1.6)·Clover(1.6, loaf)·Moss(1.6, sleep). Z.
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const STARS = [[180, 420], [320, 300], [470, 460], [610, 330], [760, 470], [880, 280], [240, 600], [540, 610], [700, 640], [400, 200], [830, 620], [120, 260]];
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 2, oak: 980, oakS: 0.35, mush: false, id: "m7", sunX: 900 });
+  for (let i = 0; i < 30; i++) { const x = (i * 157 + 60) % 1000 + 40, y = 160 + (i * 211) % 620; s += W.bigStar(x, y, 8 + (i % 4) * 3, t); }
+  s += N({ pose: "sleep", p: (t * 0.5) % 1, expression: "sleepy", x: 300, y: 1160, scale: 1.6 }) + W.leafBlanket(320, 1180, 300, 1, 70);
+  s += Clover.shadow({ pose: "loaf", x: 540, y: 1165, scale: 1.6 }) + Clover.svg({ pose: "loaf", p: (t * 0.5) % 1, expression: "sleepy", x: 540, y: 1165, scale: 1.6 });
+  s += Moss.shadow({ pose: "sleep", x: 760, y: 1170, scale: 1.6 }) + Moss.svg({ pose: "sleep", p: (t * 0.4) % 1, expression: "sleepy", x: 760, y: 1170, scale: 1.6, flip: true });
+  s += W.zzz(t, 560, 940, 50);
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

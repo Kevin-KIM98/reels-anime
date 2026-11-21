@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S05 | 1,027 — 아주 깊은 밤 빛망울(남색). 큰 금색 1,027, 별이 점점 늘어남(12→40). Nutmeg(2.4, sit) 눈꺼풀이 내려옴(neutral → sleepy), 고개 꾸벅. 반전 전 정지 0.5초: 줌 tt=min(t,dur-0.5).
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const STARS = [[180, 420], [320, 300], [470, 460], [610, 330], [760, 470], [880, 280], [240, 600], [540, 610], [700, 640], [400, 200], [830, 620], [120, 260]];
+window.seek = (t) => {
+  const dur = 5.22, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.bokeh(t, "#121232", "#36285E", "bk5");
+  s += `<rect x="0" y="1120" width="1080" height="800" fill="#222A2E"/>`;
+  const extra = Math.floor(28 * W.seg(t, 0, 3.6));
+  for (let i = 0; i < 12 + extra; i++) { const x = (i * 157 + 60) % 1000 + 40, y = 160 + (i * 211) % 760; s += W.bigStar(x, y, 8 + (i % 4) * 3, t); }
+  s += W.text(560, 470, "1,027", 140, "#FFD166");
+  s += N({ pose: "sit", p: 0.5 + 0.5 * Math.sin(t * 1.4), expression: t < 1.6 ? "neutral" : "sleepy", x: 380, y: 1150, scale: 2.4 });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.08 * W.easeInOut(W.seg(tt, 1.0, dur - 0.5)), 420, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
