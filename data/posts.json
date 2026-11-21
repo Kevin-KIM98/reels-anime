@@ -697,5 +697,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-21T09:41+09:00",
     "qa_passed_at": "2026-11-21"
+  },
+  {
+    "id": "20261121-too-young-for-the-academy",
+    "title": "Too Young for the Academy",
+    "status": "승인",
+    "created_at": "2026-11-21",
+    "caption": "The Royal Academy says: age 10+. Adam is seven. Time for plans.\n마법학교 시험은 열 살부터. 일곱 살 대마법사 Adam의 작전이 시작된다.\n너라면 가짜 수염이랑 어깨 무등 중에 뭘 써 볼래?",
+    "hashtags": "#마법학교 #추천서",
+    "files": [
+      "episodes/20261121-too-young-for-the-academy/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-21T09:54+09:00",
+    "qa_passed_at": "2026-11-21"
   }
 ]

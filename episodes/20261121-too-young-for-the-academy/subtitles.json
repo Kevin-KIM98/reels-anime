@@ -1,0 +1,138 @@
+{
+  "total": 30.68,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.53,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.97
+    },
+    {
+      "id": "S02",
+      "start": 3.97,
+      "end": 6.8
+    },
+    {
+      "id": "S03",
+      "start": 6.8,
+      "end": 10.21
+    },
+    {
+      "id": "S04",
+      "start": 10.21,
+      "end": 13.9
+    },
+    {
+      "id": "S05",
+      "start": 13.9,
+      "end": 17.16
+    },
+    {
+      "id": "S06",
+      "start": 17.16,
+      "end": 20.27
+    },
+    {
+      "id": "S07",
+      "start": 20.27,
+      "end": 23.99
+    },
+    {
+      "id": "S08",
+      "start": 23.99,
+      "end": 30.68
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.82,
+      "en": "Day 15. Academy exam day! Is Adam in?",
+      "ko": [
+        "15일 차. 마법학교 시험!",
+        "Adam도 갈 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.97,
+      "end": 6.45,
+      "en": "Rule one: applicants must be ten.",
+      "ko": [
+        "규칙 1: 지원자는",
+        "열 살 이상."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.8,
+      "end": 9.86,
+      "en": "Adam is seven. Plan one: a fake beard.",
+      "ko": [
+        "Adam은 일곱 살.",
+        "작전 1: 가짜 수염."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.21,
+      "end": 13.55,
+      "en": "Plan two: Lina's shoulders. A big hand says no.",
+      "ko": [
+        "작전 2: Lina 어깨 위.",
+        "커다란 손이 \"안 돼.\""
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.9,
+      "end": 16.51,
+      "en": "Mochi points at the tiny print at the bottom.",
+      "ko": [
+        "Mochi가 벽보 맨 아래",
+        "작은 글씨를 가리킨다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.16,
+      "end": 19.72,
+      "en": "Exception: a letter from an active mage.",
+      "ko": [
+        "예외: 현역 마법사의",
+        "추천서가 있으면 OK."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.27,
+      "end": 23.64,
+      "en": "Adam knows every great mage. No one knows him.",
+      "ko": [
+        "대마법사는 다 아는데,",
+        "그를 아는 사람은 없다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 23.99,
+      "end": 29.68,
+      "en": "3,636 days left. At dawn, an old man walks by.",
+      "ko": [
+        "3,636일 남았다.",
+        "새벽, 한 노인이 지나간다."
+      ]
+    }
+  ]
+}
