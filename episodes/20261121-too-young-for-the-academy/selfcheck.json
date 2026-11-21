@@ -1,0 +1,127 @@
+{
+  "episode": "20261121-too-young-for-the-academy",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#마법학교', '#추천서']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 15, \"title\": \"Too Young for the Academy\", \"next\": \"The Old Man at Dawn\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#마법학교', '#추천서']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 31.08,
+    "words": 66,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 56
+    },
+    "scales": [
+      0.42,
+      1.2,
+      1.6
+    ]
+  },
+  "grid": "episodes/20261121-too-young-for-the-academy/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.99
+    ],
+    [
+      "S02 mid",
+      5.38
+    ],
+    [
+      "S03 mid",
+      8.51
+    ],
+    [
+      "S04 mid",
+      12.05
+    ],
+    [
+      "S05 mid",
+      15.53
+    ],
+    [
+      "S06 mid",
+      18.71
+    ],
+    [
+      "S07 mid",
+      22.13
+    ],
+    [
+      "S08 mid",
+      27.34
+    ],
+    [
+      "before twist",
+      16.91
+    ],
+    [
+      "after twist",
+      17.51
+    ],
+    [
+      "last 0.5s",
+      30.58
+    ]
+  ]
+}

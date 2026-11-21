@@ -1,12 +1,5 @@
 [
   {
-    "title": "Too Young for the Academy",
-    "season_ep": 15,
-    "type": "D",
-    "source": "docs/season-1.md",
-    "added": "2026-11-21"
-  },
-  {
     "title": "The Old Man at Dawn",
     "season_ep": 16,
     "type": "E",
@@ -24,6 +17,13 @@
     "title": "Entrance Exam: Light a Candle",
     "season_ep": 18,
     "type": "T",
+    "source": "docs/season-1.md",
+    "added": "2026-11-21"
+  },
+  {
+    "title": "Duel in the Courtyard",
+    "season_ep": 19,
+    "type": "A",
     "source": "docs/season-1.md",
     "added": "2026-11-21"
   }
