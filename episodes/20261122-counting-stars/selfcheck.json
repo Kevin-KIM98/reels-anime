@@ -1,0 +1,133 @@
+{
+  "episode": "20261122-counting-stars",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#우화', '#교훈', '#fableanimation', '#별', '#쉼']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"tiny-fables\", \"number\": 8, \"title\": \"Counting Stars\", \"lesson\": \"You don't have to finish everything tonight.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#별', '#쉼']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: \"You don't have to finish everything tonight.\""
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S03', 'S06', 'S07', 'S08']"
+  ],
+  "metrics": {
+    "seconds": 30.43,
+    "words": 67,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 65
+    },
+    "scales": [
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261122-counting-stars/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.96
+    ],
+    [
+      "S02 mid",
+      5.65
+    ],
+    [
+      "S03 mid",
+      9.03
+    ],
+    [
+      "S04 mid",
+      12.47
+    ],
+    [
+      "S05 mid",
+      16.88
+    ],
+    [
+      "S06 mid",
+      21.43
+    ],
+    [
+      "S07 mid",
+      24.8
+    ],
+    [
+      "S08 mid",
+      28.12
+    ],
+    [
+      "before twist",
+      19.24
+    ],
+    [
+      "after twist",
+      19.84
+    ],
+    [
+      "last 0.5s",
+      29.93
+    ]
+  ]
+}
