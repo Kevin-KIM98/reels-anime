@@ -2086,3 +2086,28 @@
     return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s})">${half(-1)}${half(1)}${k > 0 && k < 0.5 ? `<path d="M0 -18 V18" stroke="#FFF8E0" stroke-width="4" opacity="${(1 - 2 * k).toFixed(2)}"/>` : ""}</g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 시즌 1 15화 Too Young for the Academy (2026-11-21): 왕립 마법학교 시험 벽보·게시판·가짜 수염. 전부 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 벽보(종이 한 장, 360×500). (x,y) = 위 가운데. rule = RULE 1 줄 강조(0~1), ex = 맨 아래 예외 줄 강조(0~1)
+  W.academyNotice = (x, y, s = 1, rule = 0, ex = 0) => {
+    let g = `<path d="M-180 0 L180 0 L176 500 L-176 504 Z" fill="#F6ECD4" stroke="${L}" stroke-width="6"/><circle cx="0" cy="18" r="9" fill="#C0392B" stroke="${L}" stroke-width="3"/>`;
+    g += `<circle cx="0" cy="92" r="40" fill="none" stroke="#7B5CD6" stroke-width="7"/><path d="M0 62 L9 84 L32 86 L14 100 L20 122 L0 110 L-20 122 L-14 100 L-32 86 L-9 84 Z" fill="#FFD166" stroke="#7B5CD6" stroke-width="3"/>`;
+    g += `<text x="0" y="170" font-family="Pretendard" font-weight="800" font-size="34" fill="#3A2A5A" text-anchor="middle">ROYAL ACADEMY</text><text x="0" y="210" font-family="Pretendard" font-weight="800" font-size="28" fill="#3A2A5A" text-anchor="middle">ENTRANCE EXAM</text>`;
+    if (rule > 0) g += `<rect x="-160" y="236" width="320" height="56" rx="10" fill="#FFD166" opacity="${(0.75 * rule).toFixed(2)}"/>`;
+    g += `<text x="0" y="276" font-family="Pretendard" font-weight="800" font-size="34" fill="#C0392B" text-anchor="middle">RULE 1: AGE 10+</text>`;
+    for (let i = 0; i < 5; i++) g += `<rect x="-140" y="${314 + i * 26}" width="${280 - (i % 2) * 60}" height="9" rx="4" fill="#B8A88A"/>`;
+    if (ex > 0) g += `<rect x="-168" y="452" width="336" height="40" rx="8" fill="#FFD166" opacity="${(0.8 * ex).toFixed(2)}"/>`;
+    g += `<text x="0" y="470" font-family="Pretendard" font-weight="700" font-size="13" fill="#5A4A3A" text-anchor="middle">EXCEPTION: A LETTER OF RECOMMENDATION</text><text x="0" y="486" font-family="Pretendard" font-weight="700" font-size="13" fill="#5A4A3A" text-anchor="middle">FROM AN ACTIVE MAGE</text>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 나무 게시판(기둥 둘 + 판 + 지붕). (x,y) = 기둥 아래 가운데, 판 위쪽 = y - 820·s
+  W.noticeBoard = (x, y, s = 1, inner = "") => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-250" y="-860" width="30" height="860" fill="#8A5A34" stroke="${L}" stroke-width="6"/><rect x="220" y="-860" width="30" height="860" fill="#8A5A34" stroke="${L}" stroke-width="6"/>` +
+    `<rect x="-240" y="-820" width="480" height="600" fill="#B8865A" stroke="${L}" stroke-width="7"/><path d="M-290 -820 L0 -900 L290 -820 Z" fill="#7A4A2A" stroke="${L}" stroke-width="7"/>` +
+    `<rect x="-200" y="-760" width="70" height="90" fill="#E8DCC0" stroke="${L}" stroke-width="3" transform="rotate(-6 -165 -715)"/><rect x="140" y="-500" width="70" height="80" fill="#E0D4B8" stroke="${L}" stroke-width="3" transform="rotate(5 175 -460)"/></g>` + inner;
+  // 가짜 수염(흰 솜 수염 + 귀걸이 끈). (x,y) = 윗입술 가운데, droop 0~1 = 한쪽이 떨어져 기울어짐
+  W.fakeBeard = (x, y, s = 1, droop = 0) => `<g transform="translate(${x} ${y}) rotate(${(-18 * droop).toFixed(1)} 50 0) scale(${s})"><path d="M-46 -6 Q-80 -40 -92 -70 M46 -6 Q80 -40 92 -70" fill="none" stroke="#8A7A6A" stroke-width="3"/>` +
+    `<path d="M-56 -8 Q0 -26 56 -8 Q66 40 40 80 Q20 120 0 130 Q-20 120 -40 80 Q-66 40 -56 -8 Z" fill="#FFFFFF" stroke="#C9C2B8" stroke-width="4"/>` +
+    [[-30, 30], [0, 60], [28, 34], [-10, 96], [16, 92]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="16" fill="#F4F1EC"/>`).join("") + `<path d="M-40 -10 Q-20 4 0 -6 Q20 4 40 -10" fill="none" stroke="#D9D2C8" stroke-width="6"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

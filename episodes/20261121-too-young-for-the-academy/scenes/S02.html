@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script>
+// S02 | Rule — 빛망울 클로즈업(종이색). 벽보(1.5) 가운데 RULE 1: AGE 10+ 줄에 노란 형광 칠이 번짐. 왼쪽 Adam(1.6) 얼굴이 굳음(sparkle → surprised → sad).
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F6E7C8", "#C9A070", "bk2");
+  s += W.academyNotice(650, 240, 1.4, W.easeOut(W.seg(t, 0.4, 1.2)), 0);
+  const A = { x: 210, y: 1150, scale: 1.6 };
+  s += Adam.svg(Object.assign({ expression: t < 0.6 ? "sparkle" : t < 1.6 ? "surprised" : "sad", pose: "stand", p: 0, wand: false, mouth: W.lip(null) }, A));
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
