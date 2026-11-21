@@ -1,0 +1,134 @@
+{
+  "episode": "20261116-the-bragging-contest",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#우화', '#교훈', '#fableanimation', '#자랑대회', '#낮잠']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"tiny-fables\", \"number\": 6, \"title\": \"The Bragging Contest\", \"lesson\": \"Everyone is the best at something.\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#자랑대회', '#낮잠']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: 'Everyone is the best at something.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [
+    "립싱크 없는 말하는 장면 ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08']"
+  ],
+  "metrics": {
+    "seconds": 30.69,
+    "words": 62,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S05",
+      "pct": 49
+    },
+    "scales": [
+      1.2,
+      1.6,
+      3.2
+    ]
+  },
+  "grid": "episodes/20261116-the-bragging-contest/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.6
+    ],
+    [
+      "S02 mid",
+      5.05
+    ],
+    [
+      "S03 mid",
+      8.82
+    ],
+    [
+      "S04 mid",
+      12.82
+    ],
+    [
+      "S05 mid",
+      16.84
+    ],
+    [
+      "S06 mid",
+      20.89
+    ],
+    [
+      "S07 mid",
+      24.83
+    ],
+    [
+      "S08 mid",
+      28.47
+    ],
+    [
+      "before twist",
+      14.65
+    ],
+    [
+      "after twist",
+      15.25
+    ],
+    [
+      "last 0.5s",
+      30.19
+    ]
+  ]
+}

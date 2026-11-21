@@ -1,0 +1,138 @@
+{
+  "total": 28.52,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.37,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.92
+    },
+    {
+      "id": "S02",
+      "start": 3.92,
+      "end": 7.09
+    },
+    {
+      "id": "S03",
+      "start": 7.09,
+      "end": 9.69
+    },
+    {
+      "id": "S04",
+      "start": 9.69,
+      "end": 13.63
+    },
+    {
+      "id": "S05",
+      "start": 13.63,
+      "end": 17.55
+    },
+    {
+      "id": "S06",
+      "start": 17.55,
+      "end": 20.77
+    },
+    {
+      "id": "S07",
+      "start": 20.77,
+      "end": 24.75
+    },
+    {
+      "id": "S08",
+      "start": 24.75,
+      "end": 28.52
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.77,
+      "en": "Rumor: the greatest master lives in this town. Who?",
+      "ko": [
+        "찻집 소문: 천하제일 고수가",
+        "이 마을에 산다. 누굴까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.92,
+      "end": 6.74,
+      "en": "Guess one: the huge guy with the huge blade.",
+      "ko": [
+        "후보 1: 큰 칼을 멘",
+        "덩치 아저씨."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.09,
+      "end": 9.34,
+      "en": "He's a butcher. That's a meat cleaver.",
+      "ko": [
+        "알고 보니 정육점 주인.",
+        "고기 써는 칼이었다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 9.69,
+      "end": 12.98,
+      "en": "Guess two: the scary lady in black. Dumpling seller.",
+      "ko": [
+        "후보 2: 검은 옷 아줌마.",
+        "만두 장수였다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.63,
+      "end": 17.0,
+      "en": "Everyone points at the sleepy old man. Master Gu?!",
+      "ko": [
+        "모두가 졸린 노인을",
+        "가리킨다. 사부님?!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.55,
+      "end": 20.42,
+      "en": "The same Gu who buys tea on credit every day?",
+      "ko": [
+        "매일 찻값을 외상으로",
+        "다는 그 사부님?"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.77,
+      "end": 24.4,
+      "en": "A fly buzzes by. Gu flicks it away, still asleep.",
+      "ko": [
+        "파리 한 마리 윙.",
+        "자면서 손가락으로 톡."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.75,
+      "end": 27.52,
+      "en": "Lesson: don't judge a master by his naps.",
+      "ko": [
+        "교훈: 낮잠만 보고",
+        "고수를 판단하지 마."
+      ]
+    }
+  ]
+}

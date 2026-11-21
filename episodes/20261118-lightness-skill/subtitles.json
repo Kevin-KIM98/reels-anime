@@ -1,0 +1,138 @@
+{
+  "total": 29.34,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.19,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.84
+    },
+    {
+      "id": "S02",
+      "start": 3.84,
+      "end": 7.56
+    },
+    {
+      "id": "S03",
+      "start": 7.56,
+      "end": 11.51
+    },
+    {
+      "id": "S04",
+      "start": 11.51,
+      "end": 15.01
+    },
+    {
+      "id": "S05",
+      "start": 15.01,
+      "end": 18.75
+    },
+    {
+      "id": "S06",
+      "start": 18.75,
+      "end": 21.9
+    },
+    {
+      "id": "S07",
+      "start": 21.9,
+      "end": 25.36
+    },
+    {
+      "id": "S08",
+      "start": 25.36,
+      "end": 29.34
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.69,
+      "en": "Yun dreams of running on rooftops. Can she do it?",
+      "ko": [
+        "Yun의 꿈: 지붕 달리기.",
+        "경공, 할 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.84,
+      "end": 7.21,
+      "en": "Try one: a running jump. She bounces off the wall.",
+      "ko": [
+        "시도 1: 도움닫기 점프.",
+        "벽에 쿵, 튕겨 나온다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.56,
+      "end": 11.16,
+      "en": "Try two: balance on a log. Wobble, wobble, flop.",
+      "ko": [
+        "시도 2: 통나무 균형.",
+        "휘청휘청, 털썩."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.51,
+      "end": 14.36,
+      "en": "Then the wind blows Master's gourd onto the roof!",
+      "ko": [
+        "그때 바람에 사부 호리병이",
+        "지붕 위로 날아간다!"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.01,
+      "end": 18.2,
+      "en": "Yun chases it. Roof to roof. She catches it!",
+      "ko": [
+        "Yun이 쫓아간다. 지붕에서",
+        "지붕으로. 잡았다!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.75,
+      "end": 21.55,
+      "en": "Master claps. That was lightness skill, Yun.",
+      "ko": [
+        "사부가 박수를 친다.",
+        "\"방금 그게 경공이다.\""
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.9,
+      "end": 25.01,
+      "en": "Yun looks down. Wait. How did I get up here?",
+      "ko": [
+        "Yun이 내려다본다.",
+        "어, 나 어떻게 올라왔지?"
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.36,
+      "end": 28.34,
+      "en": "Lesson: you learn fastest when you forget to worry.",
+      "ko": [
+        "교훈: 걱정을 잊을 때",
+        "제일 빨리 배운다."
+      ]
+    }
+  ]
+}

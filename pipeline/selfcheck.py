@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "assets/fonts/Pretendard-Bold.otf"
 BG_RE = re.compile(r"W\.defs2\(\)\s*\+?\s*;?\s*(?:s \+= )?W\.([a-zA-Z0-9]+)\(")   # 장면 첫 배경 함수(지침 4)
+EDGE_RE = re.compile(r"\b(Adam|Lina|Mochi|Oren|Cedric|Yun|Gu|Tofu|Bean|Clover|Moss|Nutmeg)\.svg\(\{[^}]*?\bx: (\d+(?:\.\d+)?)\b[^}]*?\bscale: (\d+(?:\.\d+)?)")
 SCALE_RE = re.compile(r"scale:\s*([0-9.]+)")
 LIP_RE = re.compile(r"mouth:\s*W\.lip")
 SVG_RE = re.compile(r"\.svg\(\{")
@@ -126,12 +127,15 @@ def main(ep):
     scenes = subs["scenes"]
     ids = [s["id"] for s in scenes]
     twist = next((scenes[ids.index(s) + 1] for s in ids[:-1] if holds.get(s, 0) >= 0.5), None)   # 반전 직전 정지는 0.5초 이상(짧은 쉼표용 HOLD 와 구별)
-    scales, mute, nobloom, bgs = set(), [], [], []
+    scales, mute, nobloom, bgs, edge = set(), [], [], [], []
     for sc in scenes:
         src = (ep / "scenes" / f"{sc['id']}.html").read_text(encoding="utf-8")
         m = BG_RE.search(src)
         bgs.append(m.group(1) if m else "?")
         scales |= {float(x) for x in SCALE_RE.findall(src)}
+        for who, x, sc_ in EDGE_RE.findall(src):   # 오른쪽 15% 안전 영역: 발 위치 x 가 918 − 80·scale 을 넘으면 얼굴이 걸칠 수 있다(2026-46 주간 리포트)
+            if float(x) > 918 - 80 * float(sc_):
+                edge.append(f"{sc['id']} {who} x{x}@{sc_}")
         if "W.bloom(" not in src:
             nobloom.append(sc["id"])
         if SVG_RE.search(src) and not LIP_RE.search(src) and any(c["scene"] == sc["id"] for c in subs["cues"]):
@@ -150,6 +154,7 @@ def main(ep):
         run = run + 1 if bgs[i] == bgs[i - 1] and bgs[i] != "?" else 1
         if run == 3: runs.append(f"{ids[i - 2]}~ {bgs[i]}")
     if runs and eid[:8] >= "20261109": warn.append(f"같은 배경 함수 3장면 이상 연속 {runs} (지침 4)")   # 2026-11-08 주간 리포트(2026-45)
+    if edge and eid[:8] >= "20261116": warn.append(f"오른쪽 15% 안전 영역에 얼굴이 걸칠 수 있는 캐릭터 위치 {edge} (지침 5: x ≤ 918 − 80·scale)")
     if nobloom and eid[:8] >= "20261107": warn.append(f"후광 블룸 없는 장면 {nobloom} (지침 9: W.stage(W.bloom(...)))")   # 2026-11-07 이전 편은 블룸 없이 승인됨
 
     # ---- 육안 점검용 격자 ----

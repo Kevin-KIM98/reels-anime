@@ -453,7 +453,7 @@
   {
     "id": "20261111-grandmas-knitting",
     "title": "Grandma's Knitting",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-11",
     "caption": "Tofu destroyed Grandma's yarn ball. Turns out she was knitting something for Tofu.\n할머니 털실을 다 풀어 놓은 Tofu, 그 털실로 뜨던 건 Tofu의 목도리였다.\n너도 망쳤다고 생각했는데 사실 너를 위한 거였던 적 있어?",
     "hashtags": "#뜨개질 #목도리",
@@ -461,10 +461,14 @@
       "episodes/20261111-grandmas-knitting/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DfoMSW4O7Lk/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-11T08:31+09:00",
-    "qa_passed_at": "2026-11-11"
+    "qa_passed_at": "2026-11-11",
+    "media_id": "18180096724382377",
+    "posted_at": "2026-11-12T13:25:41+0900",
+    "memo": "API 게시 2026-11-12 13:25 media_id 18180096724382377",
+    "purged_at": "2026-11-12T13:25:42+0900"
   },
   {
     "id": "20261111-linas-first-swing",
@@ -489,7 +493,7 @@
   {
     "id": "20261112-bamboo-leaf-duel",
     "title": "Bamboo Leaf Duel",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-11",
     "caption": "No AI images. Every frame is code. She swung at 100 leaves and hit none.\nYun은 잎 백 장을 쫓다 하나도 못 벴는데, 사부 찻잔엔 잎이 가지런히.\n쫓을 때와 기다릴 때, 너는 어떻게 구분해?",
     "hashtags": "#대나무숲 #인내심",
@@ -497,10 +501,186 @@
       "episodes/20261112-bamboo-leaf-duel/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/Dfqx4h0pRkv/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-12T08:37+09:00",
-    "qa_passed_at": "2026-11-11"
+    "qa_passed_at": "2026-11-11",
+    "media_id": "18132956128690550",
+    "posted_at": "2026-11-13T13:32:44+0900",
+    "memo": "API 게시 2026-11-13 13:32 media_id 18132956128690550",
+    "purged_at": "2026-11-13T13:32:45+0900"
+  },
+  {
+    "id": "20261113-one-leaf-umbrella",
+    "title": "One Leaf Umbrella",
+    "status": "발행완료",
+    "created_at": "2026-11-13",
+    "caption": "One leaf, two polite friends, zero dry fur. The turtle had it figured out.\n잎 하나를 서로 양보하다 둘 다 흠뻑, 등딱지 속 Moss만 뽀송했다.\n너는 양보하는 편이야, 같이 쓰자고 하는 편이야?",
+    "hashtags": "#소나기 #양보",
+    "files": [
+      "episodes/20261113-one-leaf-umbrella/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "https://www.instagram.com/reel/DftV4WzAnPp/",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-13T08:38+09:00",
+    "qa_passed_at": "2026-11-13",
+    "media_id": "18101561651401620",
+    "posted_at": "2026-11-14T13:25:35+0900",
+    "memo": "API 게시 2026-11-14 13:25 media_id 18101561651401620",
+    "purged_at": "2026-11-14T13:25:36+0900"
+  },
+  {
+    "id": "20261114-first-snow",
+    "title": "First Snow",
+    "status": "발행완료",
+    "created_at": "2026-11-14",
+    "caption": "Tofu declared war on the first snow. Then sat on it and became a hat.\n첫눈과 전쟁을 선포한 Tofu, 결국 눈사람 머리 위에 앉아 모자가 됐다.\n너는 처음 보는 건 일단 피하는 편이야, 부딪쳐 보는 편이야?",
+    "hashtags": "#첫눈 #눈사람",
+    "files": [
+      "episodes/20261114-first-snow/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "https://www.instagram.com/reel/Dfv6jJ7hAxv/",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-14T08:37+09:00",
+    "qa_passed_at": "2026-11-14",
+    "media_id": "18445273408178909",
+    "posted_at": "2026-11-15T13:24:41+0900",
+    "memo": "API 게시 2026-11-15 13:24 media_id 18445273408178909",
+    "purged_at": "2026-11-15T13:24:42+0900"
+  },
+  {
+    "id": "20261115-the-teahouse-rumor",
+    "title": "The Teahouse Rumor",
+    "status": "발행완료",
+    "created_at": "2026-11-15",
+    "caption": "The whole town knew who the greatest master was. Except his own student.\n천하제일 고수를 찾아 헤맨 Yun, 마을 사람들이 가리킨 건 외상만 하는 졸린 사부였다.\n너도 겉모습만 보고 사람을 잘못 본 적 있어?",
+    "hashtags": "#고수 #소문",
+    "files": [
+      "episodes/20261115-the-teahouse-rumor/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "https://www.instagram.com/reel/DfyfLDjhaJp/",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-15T08:30+09:00",
+    "qa_passed_at": "2026-11-15",
+    "media_id": "17956697505317659",
+    "posted_at": "2026-11-16T13:23:10+0900",
+    "memo": "API 게시 2026-11-16 13:23 media_id 17956697505317659",
+    "purged_at": "2026-11-16T13:23:11+0900"
+  },
+  {
+    "id": "20261116-the-bragging-contest",
+    "title": "The Bragging Contest",
+    "status": "발행완료",
+    "created_at": "2026-11-16",
+    "caption": "A rabbit and a squirrel bragged all day. The turtle won the last event asleep.\n달리기도 나무 타기도 1대 1, 마지막 종목 낮잠은 Moss가 자면서 우승했다.\n너는 남들보다 이건 자신 있다, 하는 거 있어?",
+    "hashtags": "#자랑대회 #낮잠",
+    "files": [
+      "episodes/20261116-the-bragging-contest/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "https://www.instagram.com/reel/Df1ERp9BcA1/",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-16T08:29+09:00",
+    "qa_passed_at": "2026-11-16",
+    "media_id": "18629691277065451",
+    "posted_at": "2026-11-17T13:25:35+0900",
+    "memo": "API 게시 2026-11-17 13:25 media_id 18629691277065451",
+    "purged_at": "2026-11-17T13:25:36+0900"
+  },
+  {
+    "id": "20261117-the-midnight-fridge",
+    "title": "The Midnight Fridge",
+    "status": "발행완료",
+    "created_at": "2026-11-17",
+    "caption": "Bean planned the perfect midnight fridge heist. Grandma had the same plan.\n한밤중 냉장고 털기 작전, 문을 연 건 잠 못 든 할머니였다.\n너는 야식을 몰래 먹는 편이야, 같이 먹는 편이야?",
+    "hashtags": "#야식 #냉장고",
+    "files": [
+      "episodes/20261117-the-midnight-fridge/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "https://www.instagram.com/reel/Df3pKc3PmlO/",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-17T08:32+09:00",
+    "qa_passed_at": "2026-11-17",
+    "media_id": "18113112116213168",
+    "posted_at": "2026-11-18T13:26:24+0900",
+    "memo": "API 게시 2026-11-18 13:26 media_id 18113112116213168",
+    "purged_at": "2026-11-18T13:26:26+0900"
+  },
+  {
+    "id": "20261118-lightness-skill",
+    "title": "Lightness Skill",
+    "status": "발행완료",
+    "created_at": "2026-11-18",
+    "caption": "Yun trained all day to run on rooftops. She did it chasing a gourd, without noticing.\n지붕 위를 달리고 싶던 Yun, 사부의 호리병을 쫓다가 자기도 모르게 경공을 해냈다.\n너도 정신없이 하다 보니 해낸 일 있어?",
+    "hashtags": "#경공 #지붕",
+    "files": [
+      "episodes/20261118-lightness-skill/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "https://www.instagram.com/reel/Df6OEcWsfmF/",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-18T08:30+09:00",
+    "qa_passed_at": "2026-11-18",
+    "media_id": "18163640122552683",
+    "posted_at": "2026-11-19T13:27:22+0900",
+    "memo": "API 게시 2026-11-19 13:27 media_id 18163640122552683",
+    "purged_at": "2026-11-19T13:27:23+0900"
+  },
+  {
+    "id": "20261119-the-mushroom-that-moved",
+    "title": "The Mushroom That Moved",
+    "status": "발행완료",
+    "created_at": "2026-11-19",
+    "caption": "A giant mushroom in the path… and two friends who won't share it. 🍄\n길 한가운데 버섯을 두고 싸운 둘, 그 버섯의 정체는?\n여러분은 다투기 전에 두 번 보나요?",
+    "hashtags": "#버섯 #착각",
+    "files": [
+      "episodes/20261119-the-mushroom-that-moved/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "https://www.instagram.com/reel/Df8y1zhBkYg/",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-19T08:42+09:00",
+    "qa_passed_at": "2026-11-19",
+    "media_id": "18048860756638870",
+    "posted_at": "2026-11-20T13:27:09+0900",
+    "memo": "API 게시 2026-11-20 13:27 media_id 18048860756638870",
+    "purged_at": "2026-11-20T13:27:11+0900"
+  },
+  {
+    "id": "20261120-mirror-rival",
+    "title": "Mirror Rival",
+    "status": "승인",
+    "created_at": "2026-11-20",
+    "caption": "Tofu met the toughest rival ever… in the mirror. 🪞\n거울 속 '낯선 고양이'와 하루 종일 결투한 Tofu의 결말은?\n너의 가장 센 라이벌은 누구야?",
+    "hashtags": "#거울 #고양이",
+    "files": [
+      "episodes/20261120-mirror-rival/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-20T08:30+09:00",
+    "qa_passed_at": "2026-11-20"
+  },
+  {
+    "id": "20261121-the-secret-manual",
+    "title": "The Secret Manual",
+    "status": "승인",
+    "created_at": "2026-11-21",
+    "caption": "Yun stole her master's secret manual. Page one: brew tea. 🍵\n사부의 비급서를 몰래 펼친 Yun, 적힌 건 차 우리는 법뿐이었다.\n너에게도 매일 하는 작은 '비법'이 있어?",
+    "hashtags": "#비급서 #수련",
+    "files": [
+      "episodes/20261121-the-secret-manual/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-21T08:30+09:00",
+    "qa_passed_at": "2026-11-21"
   },
   {
     "id": "20261112-mochi-ate-the-map",

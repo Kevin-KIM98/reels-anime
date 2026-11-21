@@ -1,0 +1,138 @@
+{
+  "total": 28.37,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.22,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.94
+    },
+    {
+      "id": "S02",
+      "start": 3.94,
+      "end": 7.19
+    },
+    {
+      "id": "S03",
+      "start": 7.19,
+      "end": 10.46
+    },
+    {
+      "id": "S04",
+      "start": 10.46,
+      "end": 14.25
+    },
+    {
+      "id": "S05",
+      "start": 14.25,
+      "end": 18.13
+    },
+    {
+      "id": "S06",
+      "start": 18.13,
+      "end": 21.32
+    },
+    {
+      "id": "S07",
+      "start": 21.32,
+      "end": 24.55
+    },
+    {
+      "id": "S08",
+      "start": 24.55,
+      "end": 28.37
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.79,
+      "en": "Sudden rain! One big leaf, two friends. Who gets it?",
+      "ko": [
+        "갑자기 소나기! 잎은 하나.",
+        "누가 쓸까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.94,
+      "end": 6.84,
+      "en": "Clover tilts the leaf to Nutmeg. You take it!",
+      "ko": [
+        "Clover가 잎을 기울인다.",
+        "\"너 써!\""
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.19,
+      "end": 10.11,
+      "en": "Nutmeg tilts it right back. No, you take it!",
+      "ko": [
+        "Nutmeg가 다시 기울인다.",
+        "\"아니, 너 써!\""
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.46,
+      "end": 13.6,
+      "en": "Back and forth, back and forth. Both get soaked.",
+      "ko": [
+        "왔다 갔다, 왔다 갔다.",
+        "둘 다 흠뻑 젖었다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.25,
+      "end": 17.58,
+      "en": "Then they spot Moss, tucked in a shell. Totally dry.",
+      "ko": [
+        "그때 Moss가 보인다.",
+        "등딱지 속에서 뽀송."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.13,
+      "end": 20.97,
+      "en": "Nutmeg gets an idea. Hold it in the middle!",
+      "ko": [
+        "Nutmeg에게 좋은 생각.",
+        "\"가운데로 들자!\""
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.32,
+      "end": 24.2,
+      "en": "One leaf, two friends. Both finally dry.",
+      "ko": [
+        "잎 하나에 둘이 함께.",
+        "드디어 둘 다 뽀송."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.55,
+      "end": 27.37,
+      "en": "Lesson: share it together, not one at a time.",
+      "ko": [
+        "교훈: 번갈아 말고",
+        "같이 쓰자."
+      ]
+    }
+  ]
+}

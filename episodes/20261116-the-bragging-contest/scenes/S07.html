@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S07 | Gold — 해 질 녘 연못가(pondScene hour 0.85). 잠든 Moss(1.6) 등딱지 위로 금메달이 내려와 걸림, 양옆에서 박수(wave) 치는 Clover·Nutmeg(1.6), 반짝. 'GOLD!' 금색.
+window.seek = (t) => {
+  let s = W.defs2() + W.pondScene(t, { hour: 0.85, wy: 1230 });
+  s += Clover.shadow({ pose: "wave", x: 260, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "wave", p: (t * 1.5) % 1, expression: "happy", x: 260, y: 1150, scale: 1.6 });
+  s += Moss.shadow({ pose: "sleep", x: 520, y: 1150, scale: 1.6 }) + Moss.svg({ pose: "sleep", p: (t * 0.4) % 1, expression: "sleepy", x: 520, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "wave", x: 770, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "wave", p: (t * 1.5) % 1, expression: "happy", x: 770, y: 1150, scale: 1.6, flip: true });
+  const k = W.easeOut(W.seg(t, 0.3, 1.2));
+  s += W.medal(520, W.lerp(400, 900, k), 1.1, Math.sin(t * 3) * 8 * (1 - k * 0.5));
+  if (k >= 1) s += W.sparks(t, 520, 880, 10, 280, W.P.gold) + W.text(520, 600, "GOLD!", 100, W.P.gold, { sw: 12 });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.03, 520, 920), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

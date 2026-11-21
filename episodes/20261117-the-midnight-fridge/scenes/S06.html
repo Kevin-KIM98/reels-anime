@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Pour — 전등 켠 부엌(cozyKitchen lamp 1, 문 닫힘). 바닥에 작은 그릇 셋, 할머니 손이 우유병을 기울여 차례로 채운다(fill 0→1), 옆에서 Bean(1.6) 앉아 기다림. 김 모락.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyKitchen(t, { lamp: 1, id: "k6" });
+  const xs = [380, 560, 740];
+  xs.forEach((x, i) => { s += W.milkBowl(x, 1150, 1.0, W.seg(t, 0.4 + i * 0.8, 1.0 + i * 0.8)); });
+  const which = Math.min(2, Math.floor(Math.max(0, t - 0.2) / 0.8)), bx = xs[which];
+  s += W.milkBottle(bx + 30, 1000, 1.0, -70) + W.grandmaHand(bx + 120, 900, 1.0, 160);
+  s += Bean.shadow({ pose: "sit", x: 200, y: 1160, scale: 1.6 }) + Bean.svg({ pose: "sit", p: 0, expression: "happy", x: 200, y: 1160, scale: 1.6 });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.05, 520, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

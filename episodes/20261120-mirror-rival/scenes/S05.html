@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S05 | Bean — 늦은 오후 거실(hour 0.65, 소파 오른쪽). 소파 위 Bean(1.6)이 고개 갸웃(look), 위에 ?. 왼쪽 작은 거울 앞 Tofu 는 아직 노려봄. 반전 전 정지 0.5초: 줌 tt=min(t,dur-0.5).
+// 거울 속 반사: 같은 동작을 flip 으로, 유리 바닥(y 1120) 위 y 1110 에 그린다.
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mirror = (mx, w, h, hr, items, id) => { const top = 1160 - 40 - h, l = mx - w / 2; return W.standMirror(mx, 1160, w, h, W.mirrorRoom(l, top, w, h, 1110, hr) + items, id); };
+window.seek = (t) => {
+  const dur = 4.19, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.65, windowX: 90, sofa: true, sofaX: 760, plantX: 2000, rugY: 1460 });
+  s += mirror(320, 240, 540, 0.65, T({ pose: "stand", p: 0, expression: "angry", x: 320, y: 1110, scale: 1.6, flip: true }), "m5");
+  s += T({ pose: "stand", p: 0, expression: "angry", x: 110, y: 1180, scale: 1.6 });
+  s += Bean.shadow({ pose: "sit", x: 740, y: 1040, scale: 1.6 }) + Bean.svg({ pose: "look", p: (t * 0.35) % 1, expression: "surprised", x: 740, y: 1040, scale: 1.6, flip: true });
+  if (t > 1.0) s += W.text(800, 640, "?", 110, "#FFD166");
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.12 * W.easeInOut(W.seg(tt, 0.4, dur - 0.5)), 620, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

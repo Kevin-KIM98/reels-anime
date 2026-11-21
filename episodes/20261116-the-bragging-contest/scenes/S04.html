@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S04 | Tie — 늦은 오후 연못가(pondScene hour 0.55, 물 y 1230 아래). 코를 맞대고 티격태격(번갈아 펄쩍), 가운데 '1 : 1' 흰 글자. 끝 0.5초 줌인 정지(반전 직전) — 줌 뒤에도 얼굴 x 790 이하.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 4.15, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.pondScene(tt, { hour: 0.55, wy: 1230 });
+  const a = Math.sin(tt * 8) > 0;
+  s += Clover.shadow({ pose: "stand", x: 400, y: 1150, scale: 1.6 }) + Clover.svg({ pose: a ? "jump" : "stand", p: 0.5, expression: "angry", x: 400, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "stand", x: 640, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: a ? "stand" : "jump", p: 0.5, expression: "angry", x: 640, y: 1150, scale: 1.6, flip: true });
+  s += W.text(520, 600, "1 : 1", 110, W.P.white, { sw: 12, opacity: W.seg(tt, 0.4, 0.7) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 520, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

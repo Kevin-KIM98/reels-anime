@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 찻집 앞 탁자(캐릭터 앞에 다시 그려 하반신을 가린다)
+const counter = (x0 = 420, x1 = 980) => `<rect x="${x0}" y="1040" width="${x1 - x0}" height="22" fill="#5A3E2E" stroke="#22223B" stroke-width="5"/>` + Array.from({ length: Math.floor((x1 - x0 - 20) / 70) + 1 }, (_, i) => `<rect x="${x0 + 20 + i * 70}" y="1062" width="14" height="88" fill="#8C6A50" stroke="#22223B" stroke-width="3"/>`).join("");
+// S02 | Big guy — 오전 장터 거리(wxStreet hour 0.3). 등에 커다란 칼을 멘 덩치 아저씨(뒷모습, 1.6)가 걸어가고, Yun(1.6)이 반짝이는 눈으로 쫓아감. 금색 '!'.
+window.seek = (t) => {
+  let s = W.defs2() + W.wxStreet(t, { hour: 0.3, id: "ws2" });
+  const bx = 720 - t * 20;
+  s += W.cleaver(bx + 10, 820, 1.4, 20) + W.villagerBack(bx, 1150, 1.6, "#5A5A6E", "#2B2735", 0, t, 0);
+  s += Yun.shadow({ x: 290, y: 1150, scale: 1.6 }) + Yun.svg({ pose: "walk", p: (t * 1.2) % 1, expression: "happy", mouth: W.lip(null), x: 290, y: 1150, scale: 1.6 });
+  if (t > 0.8) s += W.text(300, 520, "!", 130, W.P.gold, { sw: 12, opacity: W.seg(t, 0.8, 1.0) }) + W.glow(300, 480, 80, "#FFE08A", 0.5);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.04, 520, 940), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

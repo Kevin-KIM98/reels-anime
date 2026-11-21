@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S05 | Every day — 아침 찻집(teahouse hour 0.05, 아침빛). 화로에 물 끓이고(김) 탁자에서 차분히 차를 따르는 Yun(1.6). 위에 DAY 1 → DAY 9 → DAY 30. 반전 전 정지 0.5초: 줌 tt=min(t,dur-0.5).
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  const dur = 3.74, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.teahouse(t, { hour: 0.05, morning: true, id: "th5", moonX: 2000 });
+  s += W.brazier(200, 1180, 0.9, t);
+  s += Y({ pose: "stand", p: 0, expression: "neutral", mouth: W.lip(null), x: 420, y: 1150, scale: 1.6 });
+  const cyc = (t * 0.7) % 1, tilt = Math.sin(Math.PI * Math.min(1, cyc * 1.4));
+  s += W.teapot(640, 1040, 0.7, tilt, tilt > 0.6 ? 1 : 0) + W.teaCup(780, 1040, 0.8, t);
+  const day = t < 1.2 ? "DAY 1" : t < 2.4 ? "DAY 9" : "DAY 30";
+  s += W.text(560, 420, day, 96, "#FFD166");
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.1 * W.easeInOut(W.seg(tt, 0.3, dur - 0.5)), 520, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

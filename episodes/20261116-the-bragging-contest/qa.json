@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.69s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.7 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.14s vs audio 26.14s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "61 samples, min variance 713"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 미리보기에서 S01 현수막 글자가 캐릭터에 가려 현수막을 뒤로 물리고 Moss 를 왼쪽으로 옮김",
+    "cut_safe_area": "PASS 지침 5 개정(오른쪽 15%) 첫 적용: 모든 캐릭터 x ≤ 918 − 80·scale, Moss 3.2 는 머리 방향 고려 x 400, S04 줌 끝 프레임(14.75초) 스틸로 Nutmeg 얼굴 x 약 640 확인, selfcheck 위치 WARN 0건",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(현수막 글자 y 약 600), 끝 교훈 카드 자리(y 420~700)에 얼굴·글자 없음",
+    "sheet_match": "PASS Clover·Nutmeg·Moss 시트 일치",
+    "artifacts": "PASS 깨진 그림 없음",
+    "motion_readable": "PASS 결승선 질주·나무 오르기·티격태격 점프·잠든 Moss·뒤척임·메달 내려오기가 읽힘",
+    "lip_sync": "WARN 의도: Tiny Fables 는 내레이터가 읽는 형식(동물 입 움직임 없음)",
+    "twist_size": "PASS S05 잠든 Moss 3.2배(약 600px) + Zzz, 전 장면 끝 0.5초 줌 정지·S05 끝 HOLD 0.4",
+    "screen_text": "PASS 2.0s!·TOP!·NAP KING·GOLD! 금색, 1 : 1 흰색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 낮잠 반전 없음(Moss 반전은 No.5 '등딱지 속' 과 다른 내용)",
+    "bg_rule_4": "PASS 들판→들판(hour·참나무 뺌·줌 1.3)→숲→연못→빛망울→들판→연못→들판",
+    "cover": "PASS 시리즈 커버(초록 테두리), No.6·제목 읽힘, 얼굴 안 가림"
+  }
+}

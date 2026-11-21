@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// 찻집 앞 탁자(캐릭터 앞에 다시 그려 하반신을 가린다)
+const counter = (x0 = 420, x1 = 980) => `<rect x="${x0}" y="1040" width="${x1 - x0}" height="22" fill="#5A3E2E" stroke="#22223B" stroke-width="5"/>` + Array.from({ length: Math.floor((x1 - x0 - 20) / 70) + 1 }, (_, i) => `<rect x="${x0 + 20 + i * 70}" y="1062" width="14" height="88" fill="#8C6A50" stroke="#22223B" stroke-width="3"/>`).join("");
+// S05 | Point — 반전. 해 질 녘 찻집(teahouse hour 0.6). 탁자 뒤에서 꾸벅꾸벅 조는 사부 Gu(2.4, 높이 약 790px), 화면 양옆에서 손님 손가락 셋이 일제히 Gu를 가리킨다. Yun(1.2)이 입 떡. 'MASTER?!' 금색. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.92, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.teahouse(tt, { hour: 0.6, id: "h5" });
+  s += Gu.svg({ pose: "doze", p: (tt * 0.6) % 1, expression: "doze", x: 640, y: 1150, scale: 2.4 });
+  s += counter(380, 1000);
+  const k = W.easeOut(W.seg(tt, 0.3, 0.9));
+  s += Yun.shadow({ x: 200, y: 1150, scale: 1.2 }) + Yun.svg({ pose: "stand", expression: "surprised", mouth: W.lip(null), x: 200, y: 1150, scale: 1.2 });
+  s += W.pointHand(-80 + 330 * k, 620, 1.2, 10, "#6B8F5A") + W.pointHand(1160 - 260 * k, 860, 1.2, 180, "#5A5A6E");
+  if (tt > 1.4) s += W.textGlow(600, 330, "MASTER?!", 96, W.P.gold);
+  s += W.vignette(0.55);
+  const z = W.easeOut(W.seg(tt, 0.9, 1.6));
+  W.stage(W.bloom(W.camera(s, 1 + 0.08 * z, 600, 760), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

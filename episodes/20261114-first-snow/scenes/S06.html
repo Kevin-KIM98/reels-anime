@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Grandma — 노을 마당(seasonField winter hour 0.85, 나무 왼쪽). 눈사람(1.2) 머리 위 Tofu 모자(1.6, loaf). 왼쪽 아래에서 장갑 낀 할머니 손이 당근 코를 쏙 꽂는다. 'HO HO' 대신 하트 하나. Bean(1.6) 꼬리 흔듦.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0.85, tree: 120, treeS: 0.55, id: "w6" });
+  s += W.snowfall(t, 26, 0.8);
+  const SX = 560, SY = 1150, SS = 1.2, [hx, hy] = W.snowmanTop(SX, SY, SS);
+  const nose = W.easeOut(W.seg(t, 0.6, 1.3));
+  s += W.snowman(SX, SY, SS, { nose });
+  s += Tofu.svg({ pose: "loaf", p: 0, expression: "sleepy", x: hx, y: hy + 30, scale: 1.6, flip: true });
+  const hk = t < 1.3 ? W.easeOut(W.seg(t, 0.1, 0.8)) : 1 - W.easeOut(W.seg(t, 1.5, 2.2));
+  s += W.mittenHand(SX + 30 + 200 * (1 - hk) * -1 - 120, SY - 360 * SS + 40, 1.0, 200 - 10);
+  s += Bean.shadow({ pose: "wag", x: 860, y: 1150, scale: 1.6 }) + Bean.svg({ pose: "wag", p: (t * 2) % 1, expression: "happy", x: 860, y: 1150, scale: 1.6, flip: true });
+  if (t > 1.6) s += W.heart(SX + 120, hy - 90 - 30 * W.seg(t, 1.6, 2.4), 0.9 * W.pop(W.seg(t, 1.6, 2.0)));
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

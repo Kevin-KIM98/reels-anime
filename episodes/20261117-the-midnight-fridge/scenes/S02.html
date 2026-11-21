@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S02 | Sneak — 밤 거실(cozyRoom hour 1 + 남색 밤 덮개, 소파 오른쪽). 소파 위에서 자는 Tofu(1.6, loaf, Zzz), 바닥에서 살금살금 걷는 Bean(1.6, walk 느리게). 'shh...' 흰 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 1, windowX: 2000, sofa: true, sofaX: 700, plantX: 2000, rugY: 1400 });
+  s += `<rect width="1080" height="1920" fill="#101830" opacity="0.62"/>` + W.glow(240, 420, 200, "#BFD2EC", 0.3);
+  s += Tofu.svg({ pose: "loaf", p: (t * 0.5) % 1, expression: "sleepy", x: 700, y: 960, scale: 1.6, flip: true });
+  const x = W.lerp(160, 520, W.seg(t, 0.2, 3.6));
+  s += Bean.shadow({ pose: "walk", x, y: 1160, scale: 1.6 }) + Bean.svg({ pose: "walk", p: (t * 0.8) % 1, expression: "neutral", x, y: 1160, scale: 1.6 });
+  if (t > 0.8) s += W.text(x + 30, 760, "shh...", 70, W.P.white, { sw: 10, opacity: W.seg(t, 0.8, 1.0) });
+  s += W.vignette(0.75);
+  W.stage(W.bloom(W.camera(s, 1.04, 540, 940), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

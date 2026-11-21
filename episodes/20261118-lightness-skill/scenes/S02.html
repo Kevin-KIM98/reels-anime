@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S02 | Bonk — 도관 문 앞(templeGate hour 0.3). 오른쪽 담장(돌담 그림)으로 도움닫기 → 점프 → 벽에 쿵 튕겨 뒤로, 'BONK!' 흰 글자·별.
+window.seek = (t) => {
+  let s = W.defs2() + W.templeGate(t, { hour: 0.3 });
+  s += `<rect x="760" y="560" width="400" height="600" fill="#9E978A" stroke="#22223B" stroke-width="7"/>` + [0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2].map((c) => `<rect x="${770 + c * 130 + (r % 2) * 60}" y="${570 + r * 96}" width="120" height="86" rx="10" fill="#B8B0A0" stroke="#22223B" stroke-width="3"/>`).join("")).join("") + W.wxRoof(960, 570, 480, 1, 0.3);
+  const hit = 1.6;
+  let x, pose = "run", p = (t * 3) % 1, expr = "determined";
+  if (t < 1.0) x = W.lerp(200, 520, t / 1.0);
+  else if (t < hit) { x = W.lerp(520, 620, W.seg(t, 1.0, hit)); pose = "jump"; p = 0.2 + 0.3 * W.seg(t, 1.0, hit); }
+  else { const u = W.easeOut(W.seg(t, hit, hit + 0.6)); x = 620 - 260 * u; pose = "jump"; p = 0.5 + 0.5 * u; expr = "cry"; }
+  s += Yun.shadow({ x, y: 1150, scale: 1.6 }) + Yun.svg({ pose, p, expression: expr, sword: true, mouth: W.lip(null), x, y: 1150, scale: 1.6 });
+  if (t > hit) s += W.burst(720, 700, 60, "#FFFFFF", Math.max(0, 1 - (t - hit) / 0.4), 10, 0) + W.text(560, 520, "BONK!", 96, W.P.white, { sw: 12, opacity: W.seg(t, hit, hit + 0.15) }) + (t > hit + 0.7 ? W.dizzy(x, 640, 70, t) : "");
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.04, 520, 940), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

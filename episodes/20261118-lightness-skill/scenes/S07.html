@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S07 | Down — 지붕 위 클로즈업(wxRooftops hour 0.9, 지붕 꼭대기 y 1150, 줌 1.35 — S05 와 시간·카메라 다름). 아래를 내려다보는 Yun(2.4) 얼굴이 얼어붙고(surprised → cry) 땀방울, 아래로 아득한 길. '...!' 흰 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.wxRooftops(t, { hour: 0.9, id: "wr7", ridge: 1150 });
+  const k = W.seg(t, 1.2, 1.6);
+  s += Yun.svg({ pose: "look", p: 0.8, expression: t < 1.4 ? "surprised" : "cry", mouth: W.lip(null), x: 520, y: 1150, scale: 2.4 }) + W.gourd(700, 980, 1.0, 10);
+  if (t > 1.4) s += [0, 1].map((i) => { const ph = (t * 1.4 + i * 0.5) % 1; return `<path d="M${620 + i * 60} ${560 + ph * 60} q-12 18 0 26 q12 -8 0 -26" fill="#9AD4F0" stroke="#22223B" stroke-width="3" opacity="${(1 - ph).toFixed(2)}"/>`; }).join("") + W.text(760, 420, "...!", 90, W.P.white, { sw: 10, opacity: k });
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.1 * W.easeOut(W.seg(t, 0, 3.4)), 520, 860), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

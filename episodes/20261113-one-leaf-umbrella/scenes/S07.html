@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S07 | Together — 노을 연못가(pondScene hour 0.85). 잎을 가운데 똑바로 들고 딱 붙어 선 Clover·Nutmeg(1.6), 빗방울은 잎 위에서만 튄다. 하트 하나. 비가 약해진다.
+window.seek = (t) => {
+  let s = W.defs2() + W.pondScene(t, { hour: 0.85, wy: 1230 });
+  s += W.rainTint(t, 1 - 0.5 * W.seg(t, 1.0, 3.0));
+  s += W.bigLeaf(545, 970, 1.3, Math.sin(t * 1.5) * 3) + W.leafSplash(t, 545, 560, 420);
+  s += Clover.shadow({ pose: "stand", x: 430, y: 1150, scale: 1.6 }) + Clover.svg({ pose: "stand", p: 0, expression: "happy", x: 430, y: 1150, scale: 1.6 });
+  s += Nutmeg.shadow({ pose: "stand", x: 660, y: 1150, scale: 1.6 }) + Nutmeg.svg({ pose: "stand", p: 0, expression: "happy", x: 660, y: 1150, scale: 1.6, flip: true });
+  const hk = W.seg(t, 1.4, 2.0);
+  if (hk > 0) s += W.heart(540, 820 - 40 * hk, 0.9 * W.pop(hk));
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.06 * W.easeOut(W.seg(t, 0, 3.2)), 540, 920), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -27,9 +27,9 @@
 | 2 | 제작 20261104-hidden-too-well | Hidden Too Well | Nutmeg 가 겨울 도토리를 아무도 못 찾게 숨긴다 | 본인도 못 찾았다. 봄에 그 자리마다 작은 참나무 싹이 돋는다 | Some things you lose grow into something better. |
 | 3 | 제작 20261107-moss-is-late-again | Moss Is Late Again | 소풍 날, 다들 늦는 Moss 를 기다리다 지친다 | 늦게 온 Moss 등딱지 위에 모두가 깜빡한 케이크 | Slow and steady still brings the cake. |
 | 4 | 제작 20261110-the-loudest-echo | The Loudest Echo | Clover 가 동굴에 자랑을 외친다 | 메아리가 똑같이 자랑하자 화가 나서 더 크게 외친다 | What you send out comes back. |
-| 5 | 예정 | One Leaf Umbrella | 소나기, 큰 잎사귀 하나로 Clover 와 Nutmeg 가 서로에게 양보한다 | 서로 기울여 주다 둘 다 흠뻑. 등딱지 속 Moss 만 뽀송 | Share it together, not one at a time. |
-| 6 | 예정 | The Bragging Contest | 누가 최고인지 자랑 대회: 달리기 Clover, 나무 타기 Nutmeg | 마지막 종목 '낮잠'에서 Moss 압승 | Everyone is the best at something. |
-| 7 | 예정 | The Mushroom That Moved | 길 한가운데 커다란 '버섯'을 두고 둘이 다툰다 | 버섯은 이끼 낀 등딱지에 숨은 Moss 의 머리였다 | Look twice before you argue. |
+| 5 | 제작 20261113-one-leaf-umbrella | One Leaf Umbrella | 소나기, 큰 잎사귀 하나로 Clover 와 Nutmeg 가 서로에게 양보한다 | 서로 기울여 주다 둘 다 흠뻑. 등딱지 속 Moss 만 뽀송 | Share it together, not one at a time. |
+| 6 | 제작 20261116-the-bragging-contest | The Bragging Contest | 누가 최고인지 자랑 대회: 달리기 Clover, 나무 타기 Nutmeg | 마지막 종목 '낮잠'에서 Moss 압승 | Everyone is the best at something. |
+| 7 | 제작 20261119-the-mushroom-that-moved | The Mushroom That Moved | 길 한가운데 커다란 '버섯'을 두고 둘이 다툰다 | 버섯은 이끼 낀 등딱지에 숨은 Moss 의 머리였다 | Look twice before you argue. |
 | 8 | 예정 | Counting Stars | Nutmeg 가 오늘 밤 안에 별을 전부 세겠다고 한다 | 세다 잠든 Nutmeg 위로 Moss 가 담요를 덮어 준다 | You don't have to finish everything tonight. |
 | 9 | 예정 | The Borrowed Carrot | Clover 가 Moss 의 당근을 '잠깐' 빌려 다 먹는다 | 미안해서 하루 종일 땅을 파 Moss 에게 당근밭을 선물한다 | Return a little more than you borrow. |
 | 10 | 예정 | The Race, Again | 다시 경주, 이번엔 Clover 가 확실히 앞선다 | 결승선 앞에서 Moss 를 기다렸다가 같이 들어간다 | Winning together beats winning alone. |

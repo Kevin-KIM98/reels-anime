@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S04 | Gust — 늦은 오후 도관 마당(courtyard hour 0.55, 카메라 오른쪽 위로 — S01 과 시간·카메라 다름). 바람 줄(흰 곡선) 속에 사부 허리의 호리병이 휙 떠올라 본당 지붕 위로, Gu(1.6)는 깜짝, Yun(1.2)은 눈이 동그래짐. 끝 0.5초 지붕 쪽 줌인 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.5, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.courtyard(tt, { hour: 0.55, moonX: 2000 });
+  [0, 1, 2, 3].forEach((i) => { const ph = (tt * 0.9 + i * 0.25) % 1; s += `<path d="M${-100 + ph * 1300} ${880 - i * 70} q80 -40 160 0 t160 0" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="${(0.7 * Math.sin(Math.PI * ph)).toFixed(2)}"/>`; });
+  const k = W.easeOut(W.seg(tt, 0.4, 2.2));
+  s += W.gourd(W.lerp(560, 760, k), W.lerp(1050, 560, k) - 160 * Math.sin(Math.PI * k), 1.2, tt * 400);
+  s += Gu.shadow({ x: 480, y: 1150, scale: 1.6 }) + Gu.svg({ pose: tt < 0.4 ? "sip" : "stand", p: 0.5, expression: tt < 0.4 ? "neutral" : "surprised", x: 480, y: 1150, scale: 1.6 });
+  s += Yun.shadow({ x: 220, y: 1150, scale: 1.2 }) + Yun.svg({ pose: "look", p: 0.5, expression: "surprised", mouth: W.lip(null), x: 220, y: 1150, scale: 1.2 });
+  if (tt > 1.0) s += W.text(560, 420, "WHOOSH!", 84, W.P.white, { sw: 12, opacity: W.seg(tt, 1.0, 1.2) });
+  s += W.vignette(0.6);
+  const z = W.easeOut(W.seg(t, dur - 1.0, dur - 0.5));
+  W.stage(W.bloom(W.camera(s, 1 + 0.2 * z, 600, 800), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

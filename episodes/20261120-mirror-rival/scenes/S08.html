@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S08 | Lesson — 밤 거실(hour 1, 창·화분 없음, 어둡게). 거울 앞 잠든 Tofu(1.6) 옆으로 Bean(1.6)이 걸어와 같이 잠듦, 거울 속에도 둘. 끝 2.4초 교훈 카드 자리(y 420~700)에 얼굴·글자 없음.
+// 거울 속 반사: 같은 동작을 flip 으로, 유리 바닥(y 1120) 위 y 1110 에 그린다.
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mirror = (mx, w, h, hr, items, id) => { const top = 1160 - 40 - h, l = mx - w / 2; return W.standMirror(mx, 1160, w, h, W.mirrorRoom(l, top, w, h, 1110, hr) + items, id); };
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 1, windowX: 2000, plantX: 2000, rugY: 1460 });
+  const bk = W.seg(t, 0, 1.4), bx = -80 + 230 * W.easeOut(bk), arrived = t > 1.4;
+  const tf = { pose: "loaf", p: (t * 0.4) % 1, expression: "sleepy", scale: 1.6 };
+  const bn = { pose: arrived ? "sleep" : "walk", p: arrived ? (t * 0.4) % 1 : (t * 1.2) % 1, expression: arrived ? "sleepy" : "happy", scale: 1.6 };
+  const inner = T(Object.assign({}, tf, { x: 580, y: 1110, flip: true })) + (arrived ? Bean.shadow(Object.assign({}, bn, { x: 740, y: 1110 })) + Bean.svg(Object.assign({}, bn, { x: 740, y: 1110, flip: true })) : "");
+  s += mirror(640, 400, 700, 1, inner, "m8");
+  s += Bean.shadow(Object.assign({}, bn, { x: bx, y: 1190 })) + Bean.svg(Object.assign({}, bn, { x: bx, y: 1190 }));
+  s += T(Object.assign({}, tf, { x: 340, y: 1180 }));
+  s += `<rect width="1080" height="1920" fill="#1E1830" opacity="0.4"/>`;
+  s += W.glow(640, 800, 320, "#FFD9A0", 0.18);
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

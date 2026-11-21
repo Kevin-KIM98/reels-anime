@@ -37,3 +37,14 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-10 21:53 · 20261110-the-bridge-that-breaks-tomorrow · https://www.instagram.com/reel/Dfj82otouwH/
 - 2026-11-11 13:21 · 20261110-the-loudest-echo · https://www.instagram.com/reel/DflnEhoADGi/
 - 2026-11-11 21:28 · 20261111-linas-first-swing · https://www.instagram.com/reel/DfmeuFBBjFU/
+- 2026-11-12 13:25 · 20261111-grandmas-knitting · https://www.instagram.com/reel/DfoMSW4O7Lk/
+- 2026-11-13 13:32 · 20261112-bamboo-leaf-duel · https://www.instagram.com/reel/Dfqx4h0pRkv/
+- 2026-11-14 13:25 · 20261113-one-leaf-umbrella · https://www.instagram.com/reel/DftV4WzAnPp/
+{"id": "17841462769338394", "media_count": 26, "username": "pocket.fantasy"}
+24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
+- 2026-11-15 13:24 · 20261114-first-snow · https://www.instagram.com/reel/Dfv6jJ7hAxv/
+- 2026-11-16 13:23 · 20261115-the-teahouse-rumor · https://www.instagram.com/reel/DfyfLDjhaJp/
+- 2026-11-17 13:25 · 20261116-the-bragging-contest · https://www.instagram.com/reel/Df1ERp9BcA1/
+- 2026-11-18 13:26 · 20261117-the-midnight-fridge · https://www.instagram.com/reel/Df3pKc3PmlO/
+- 2026-11-19 13:27 · 20261118-lightness-skill · https://www.instagram.com/reel/Df6OEcWsfmF/
+- 2026-11-20 13:27 · 20261119-the-mushroom-that-moved · https://www.instagram.com/reel/Df8y1zhBkYg/

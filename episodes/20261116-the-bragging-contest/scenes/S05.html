@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// S05 | Nap — 반전. 노을빛 빛망울 클로즈업(bokeh). 이미 깊이 잠든 Moss(3.2, 머리가 오른쪽이라 x 400) + 금빛 'Zzz' 크게, 반짝. 끝 0.4초 정지.
+window.seek = (t) => {
+  const dur = W.ctx().dur || 3.87, tt = Math.min(t, dur - 0.4);
+  let s = W.defs2() + W.bokeh(tt, "#F2C48A", "#9A7AB8", "bk5");
+  s += `<path d="M0 1150 Q540 1120 1080 1150 V1920 H0 Z" fill="#7FAF5E"/>`;
+  const k = W.easeOut(W.seg(tt, 0.2, 1.0));
+  s += Moss.shadow({ pose: "sleep", x: 400, y: 1150, scale: 3.2 }) + Moss.svg({ pose: "sleep", p: (tt * 0.4) % 1, expression: "sleepy", x: 400, y: 1150, scale: 3.2 });
+  s += W.glow(460, 820, 260 * k + 1, "#FFF3C4", 0.45 * k);
+  s += W.zzz(tt, 560, 520, 90);
+  if (tt > 1.0) s += W.textGlow(540, 380, "NAP KING", 92, W.P.gold);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.06 * k, 500, 860), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Flop — 반전. 노을 빛망울(주황·보라) + 마루. 큰 거울(유리 440×760) 앞에서 지쳐 털썩(loaf) 눕는 Tofu(1.6), 거울 속 라이벌도 똑같이 털썩. HOLD 0.4.
+// 거울 속 반사: 같은 동작을 flip 으로, 유리 바닥(y 1120) 위 y 1110 에 그린다.
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mirror = (mx, w, h, hr, items, id) => { const top = 1160 - 40 - h, l = mx - w / 2; return W.standMirror(mx, 1160, w, h, W.mirrorRoom(l, top, w, h, 1110, hr) + items, id); };
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2A86A", "#7A5AA8", "bk6");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#8A5A3A"/><rect x="0" y="1138" width="1080" height="16" fill="#6A4428"/>`;
+  const flop = t > 0.7;
+  const o = { pose: flop ? "loaf" : "stand", p: flop ? (t * 0.4) % 1 : 0, expression: flop ? "sleepy" : "sad", scale: 1.6 };
+  s += mirror(640, 440, 760, 0.85, T(Object.assign({}, o, { x: 640, y: 1110, flip: true })), "m6");
+  s += T(Object.assign({}, o, { x: 230, y: 1180 }));
+  if (t > 0.7 && t < 1.4) s += W.dustCloud(260, 1180, W.seg(t, 0.7, 1.4), 0.8);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.06 - 0.06 * W.easeOut(W.seg(t, 0, 0.8)), 480, 1000), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>
