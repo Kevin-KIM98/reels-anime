@@ -52,5 +52,21 @@
       "detail": "63 samples, min variance 1022"
     }
   ],
-  "manual": []
+  "manual": {
+    "render_attempts": "(11-12) 최종 렌더 + 재렌더 1회 실패로 미반영. 2026-11-21 영주 지시 'EP.14 재렌더 후 게시'로 최신 main 병합 후 다시 최종 렌더 → S07 Lina 얼굴이 오른쪽 15%에 걸쳐(x 830@1.2) x 730 으로 옮겨 1회 재렌더 → 통과",
+    "cut_safe_area": "PASS 지침 5(개정): S01 Lina x 780@1.2·S06 x 770@1.6·S07 x 730@1.2 모두 x ≤ 918 − 80·scale, 오른쪽 15%에는 땋은 머리 끝만",
+    "bands": "PASS 처음 2.6초 SEASON 1 · EP.14 띠, 끝 1초 NEXT · EP.15 띠와 겹침 없음(S08 3,637 DAYS 글자는 띠 아래)",
+    "sheet_match": "PASS Adam·Lina·Mochi 시트 일치",
+    "artifacts": "PASS S01 Lina 그림자가 발 밑에 맞음(11-12 그림자 샘 해결), 깨진 그림 없음",
+    "motion_readable": "PASS GULP·흔들기 HA!HA!·생각 풍선·지렁이·BLEH·상자 열림·BURP 읽힘",
+    "lip_sync": "PASS (WARN S05: 화면에 Adam 없음, Mochi 만 나오는 내레이션 장면)",
+    "scale_warn": "이유 기록: 1.0 은 S06·S08 Mochi(작은 슬라임 원래 크기)",
+    "twist_size": "PASS S05 보물 상자 약 340px + 금빛, 반전 전후 정지",
+    "screen_text": "PASS GULP!·HA!·BLEH!·BURP!·3,637 DAYS, 외곽선으로 읽힘",
+    "wall_countdown": "PASS 시즌 1 규칙 3,651 − 14 = 3,637",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 같은 반전 없음",
+    "bg_rule_4": "PASS 방→들판→숲→들판→빛망울→숲→강가→방, 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버(노랑 테두리), SEASON 1 줄·EP.14·제목 읽힘, 제목은 Adam 모자 끝만 걸치고 얼굴은 가리지 않음"
+  }
 }
