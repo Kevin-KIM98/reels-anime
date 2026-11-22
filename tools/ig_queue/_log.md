@@ -50,3 +50,5 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-20 13:27 · 20261119-the-mushroom-that-moved · https://www.instagram.com/reel/Df8y1zhBkYg/
 - 2026-11-21 13:27 · 20261120-mirror-rival · https://www.instagram.com/reel/Df_XuHKB2bA/
 - 2026-11-21 21:26 · 20261112-mochi-ate-the-map · https://www.instagram.com/reel/DgAOcCfPfIw/
+{"id": "17841462769338394", "media_count": 34, "username": "pocket.fantasy"}
+24h 쿼터: [{"quota_usage": 2, "config": {"quota_total": 100, "quota_duration": 86400}}]
