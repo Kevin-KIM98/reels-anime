@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/oren.js"></script>
+<script>
+// S08 | Wall — 아침 방(room2, 14·15화와 같은 방, 창 없음). 벽 날짜 1화 양식 고정(지침 8): "3,635 DAYS" 갈색 한 글자씩 + 오른쪽 눈금 4묶음. Adam(1.6) 눈금 긋기 → 미소. 선반 위 오렌 같은 지팡이 그림 없음. 끝 1초 y 340 위 비움(예고 띠).
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true, mouth: W.lip(null) }, o, A));
+const OR = (O, o) => Oren.shadow(O) + Oren.svg(Object.assign({ pose: "stand", p: 0 }, o, O));
+window.seek = (t) => {
+  const d = W.ctx().dur;
+  let s = W.defs2();
+  s += W.room2(t, { windowX: 2000, shelfX: 80, lanternX: 940 }) + W.lightColumn(760, 0, 1300, 120, 360, "#FFF1C2", 0.25);
+  const full = "3,635 DAYS";
+  const n = Math.round(full.length * W.seg(t, 0.3, Math.max(0.8, d - 0.8)));
+  s += W.text(540, 390, full.slice(0, n), 116, "#5A3D2B", { stroke: "#E3C9A8", sw: 6 });
+  for (let g = 0; g < 4; g++) {
+    const gx = 600 + g * 80, on = W.seg(t, 0.6 + g * 0.5, 0.8 + g * 0.5);
+    if (on <= 0) continue;
+    let dd = "";
+    for (let i = 0; i < 4; i++) dd += `M${gx + i * 14} 860 v80 `;
+    dd += `M${gx - 8} 930 L${gx + 52} 870`;
+    s += `<path d="${dd}" stroke="#5A3D2B" stroke-width="8" stroke-linecap="round" opacity="${on}"/>`;
+  }
+  const A = { x: 300, y: 1160, scale: 1.6 };
+  s += AD(A, { expression: t < 2.6 ? "determined" : "happy", pose: t < 2.6 ? "carve" : "stand", p: (t / 1.2) % 1 });
+  s += Mochi.onHat(A, { pose: "idle", p: t * 0.5, expression: "happy" });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

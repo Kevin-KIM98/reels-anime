@@ -2135,3 +2135,14 @@
       [-0.25, 0, 0.25].map((u) => `<path d="M${w * u} ${-h * 0.82} L${w * u * 1.2} -8" stroke="#4E8A36" stroke-width="4"/>`).join("") + `</g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 시즌 1 16화 The Old Man at Dawn (2026-11-22): 노인의 큰 손(모자 토닥이기). 순수 함수.
+(function (root) {
+  const L = "#22223B";
+  // (x,y) = 손바닥 가운데. 소매는 왼쪽(-x)으로 뻗음(rot 180 이면 오른쪽에서 들어옴). 갈색 조끼 소매 + 회청색 목도리색 소맷단 + 주름진 손
+  root.W.oldHand = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-420 -60 L-90 -50 L-90 50 L-420 60 Z" fill="#8A6A4A" stroke="${L}" stroke-width="7" stroke-linejoin="round"/>` +
+    `<rect x="-112" y="-56" width="36" height="112" rx="10" fill="#6B7FA6" stroke="${L}" stroke-width="6"/>` +
+    `<path d="M-80 -44 Q-10 -62 40 -40 Q78 -22 70 6 Q64 30 30 40 Q-30 54 -80 40 Z" fill="#F2D2B8" stroke="${L}" stroke-width="6" stroke-linejoin="round"/>` +
+    `<path d="M10 -40 Q60 -50 96 -30 M20 -14 Q70 -16 104 -2 M18 12 Q62 16 92 26" fill="none" stroke="${L}" stroke-width="6" stroke-linecap="round"/>` +
+    `<path d="M-40 -20 q10 6 20 0 M-44 4 q10 6 20 0" fill="none" stroke="#C9A88A" stroke-width="3"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

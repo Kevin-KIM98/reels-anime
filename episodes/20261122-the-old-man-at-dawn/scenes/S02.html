@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/oren.js"></script>
+<script>
+// S02 | Scarf — 새벽 빛망울(살구·보라) 클로즈업. 돌아보는 Oren(1.6, look, 줌 1.15) — 회청색 목도리·흰 역삼각형 턱수염. 앞 왼쪽 Adam(1.6) 얼어붙음(surprised).
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true, mouth: W.lip(null) }, o, A));
+const OR = (O, o) => Oren.shadow(O) + Oren.svg(Object.assign({ pose: "stand", p: 0 }, o, O));
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2B8A0", "#6A5A9A", "bk2");
+  s += `<rect x="0" y="1130" width="1080" height="790" fill="#5E5A6E"/>`;
+  s += W.grassFront(t, "#4A4A5E") + [[180, 1480], [420, 1560], [760, 1500], [940, 1590]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="34" ry="14" fill="#8A8494" stroke="#22223B" stroke-width="5"/>`).join("");
+  s += OR({ x: 680, y: 1150, scale: 1.6, flip: true }, { pose: "look", p: Math.min(1, W.seg(t, 0.2, 1.2)) * 0.5, expression: "neutral" });
+  s += AD({ x: 220, y: 1170, scale: 1.6 }, { expression: "surprised" });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.15, 520, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

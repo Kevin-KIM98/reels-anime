@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/oren.js"></script>
+<script>
+// S01 | Hook — 새벽 언덕(meadow hour 1.55, 보랏빛). 앉아서 마나 호흡하는 Adam(1.6, sit, 손끝 빛, 모자 위 Mochi 졸음). 뒤 언덕길로 지팡이 짚고 지나가는 노인 Oren(1.2). 처음 2.6초 y 340 위 비움.
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true, mouth: W.lip(null) }, o, A));
+const OR = (O, o) => Oren.shadow(O) + Oren.svg(Object.assign({ pose: "stand", p: 0 }, o, O));
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 1.55, oak: false, mush: false, id: "m1", sunX: 860 });
+  const ox = 820 - 140 * W.seg(t, 0, 4.2);
+  s += OR({ x: ox, y: 1010, scale: 1.2, flip: true }, { pose: "walk", p: (t * 0.6) % 1, expression: "neutral" });
+  const A = { x: 300, y: 1170, scale: 1.6 };
+  s += AD(A, { pose: "sit", expression: t < 2.2 ? "neutral" : "surprised" });
+  s += Mochi.onHat(A, { pose: "idle", p: (t * 0.4) % 1, expression: "sleepy" });
+  s += W.glow(300, 1000, 70 + 10 * Math.sin(t * 3), "#FFF3C4", 0.7);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 4.1)), 520, 1000), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>
