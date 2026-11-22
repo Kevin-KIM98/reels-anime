@@ -53,3 +53,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 {"id": "17841462769338394", "media_count": 34, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 2, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-11-22 13:25 · 20261121-the-secret-manual · https://www.instagram.com/reel/DgB8N3jBCG3/
+- 2026-11-22 21:24 · 20261121-too-young-for-the-academy · https://www.instagram.com/reel/DgCzCBuuBoA/
