@@ -2146,3 +2146,19 @@
     `<path d="M10 -40 Q60 -50 96 -30 M20 -14 Q70 -16 104 -2 M18 12 Q62 16 92 26" fill="none" stroke="${L}" stroke-width="6" stroke-linecap="round"/>` +
     `<path d="M-40 -20 q10 6 20 0 M-44 4 q10 6 20 0" fill="none" stroke="#C9A88A" stroke-width="3"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Cozy Critters No.8 'Fetch, But Make It Weird' (2026-11-23): 물어 오는 물건들. (x,y) = 물건 가운데. 순수 함수.
+(function (root) {
+  const L = "#22223B";
+  const g = (x, y, s, rot, inner) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${inner}</g>`;
+  root.W.fetchThing = (kind, x, y, s = 1, rot = 0) => {
+    if (kind === "ball") return g(x, y, s, rot, `<circle r="26" fill="#E8574A" stroke="${L}" stroke-width="5"/><path d="M-22 -8 Q0 8 22 -8" fill="none" stroke="#FFF3DC" stroke-width="5"/>`);
+    if (kind === "slipper") return g(x, y, s, rot, `<path d="M-60 0 Q-64 -26 -30 -28 L46 -22 Q70 -18 66 2 Q62 22 40 22 L-36 22 Q-58 20 -60 0 Z" fill="#F4A7B9" stroke="${L}" stroke-width="5"/><path d="M-6 -26 Q20 -40 50 -20" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/><circle cx="22" cy="-30" r="9" fill="#FFFFFF" stroke="${L}" stroke-width="3"/>`);
+    if (kind === "sock") return g(x, y, s, rot, `<path d="M-14 -50 L14 -50 L16 6 Q40 8 44 24 Q44 40 20 40 L-10 38 Q-20 36 -18 20 Z" fill="#7FC8A9" stroke="${L}" stroke-width="5"/><rect x="-16" y="-50" width="32" height="14" fill="#FFF3DC" stroke="${L}" stroke-width="4"/><path d="M-16 -20 H16 M-16 -6 H16" stroke="#FFF3DC" stroke-width="5"/>`);
+    if (kind === "spoon") return g(x, y, s, rot, `<rect x="-6" y="-60" width="12" height="70" rx="6" fill="#C9CED6" stroke="${L}" stroke-width="4"/><ellipse cx="0" cy="26" rx="20" ry="28" fill="#DDE2EA" stroke="${L}" stroke-width="5"/><ellipse cx="-6" cy="18" rx="6" ry="10" fill="#FFFFFF" opacity="0.7"/>`);
+    if (kind === "remote") return g(x, y, s, rot, `<rect x="-18" y="-56" width="36" height="112" rx="12" fill="#3A3A4A" stroke="${L}" stroke-width="5"/><circle cx="0" cy="-36" r="7" fill="#E8574A"/>` + [-12, 2, 16, 30].map((yy) => `<circle cx="-7" cy="${yy}" r="4" fill="#9AA0B0"/><circle cx="7" cy="${yy}" r="4" fill="#9AA0B0"/>`).join(""));
+    if (kind === "glasses") return g(x, y, s, rot, `<circle cx="-34" cy="0" r="28" fill="#DDEBFF" fill-opacity="0.7" stroke="#8A5A34" stroke-width="7"/><circle cx="34" cy="0" r="28" fill="#DDEBFF" fill-opacity="0.7" stroke="#8A5A34" stroke-width="7"/><path d="M-6 -4 Q0 -10 6 -4" fill="none" stroke="#8A5A34" stroke-width="6"/><path d="M-62 -4 L-92 -16 M62 -4 L92 -16" stroke="#8A5A34" stroke-width="6" stroke-linecap="round"/><path d="M-44 -12 L-30 -18 M24 -12 L38 -18" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`);
+    if (kind === "treat") return g(x, y, s, rot, `<path d="M-20 -8 Q-28 -16 -20 -22 Q-12 -24 -10 -14 L10 -14 Q12 -24 20 -22 Q28 -16 20 -8 Q28 0 20 8 Q12 10 10 2 L-10 2 Q-12 10 -20 8 Q-28 0 -20 -8 Z" fill="#E8C08A" stroke="${L}" stroke-width="4"/>`);
+    return "";
+  };
+})(typeof window !== "undefined" ? window : globalThis);

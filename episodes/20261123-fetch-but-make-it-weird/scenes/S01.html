@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S01 | Hook — 아침 거실(cozyRoom hour 0.05, 창 왼쪽, 소파 오른쪽). 왼쪽 위에서 할머니 손이 빨간 공을 던지고(포물선, Tofu 얼굴 아래로), Bean(1.6) 신나서 달려감. 소파 위 Tofu(1.6) 지켜봄. 처음 2.6초 y 340 위 비움.
+// Bean 입 위치(서기·뛰기 머리 (62,-112)+입 (0,36), 앉기 (24,-140)+(0,36))에 물건을 얹는다
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mouth = (o, sit) => [o.x + (sit ? 24 : 62) * o.scale * (o.flip ? -1 : 1), o.y + (sit ? -104 : -76) * o.scale];
+const pile = (x, y, s, n) => ["ball", "slipper", "sock", "spoon", "remote"].slice(0, n).map((k, i) => W.fetchThing(k, x + [-70, 40, -20, 60, 0][i] * s, y - [10, 20, 50, 60, 90][i] * s, s, [0, -12, 20, -30, 8][i])).join("");
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.05, windowX: 90, sofa: true, sofaX: 820, plantX: 2000, rugY: 1420 });
+  s += T({ pose: "sit", p: 0, expression: "neutral", x: 760, y: 1000, scale: 1.6, flip: true });
+  const th = W.easeOut(W.seg(t, 0.2, 0.8));
+  s += W.grandmaHand(160 + 60 * th, 760, 1.1, -10 - 20 * th);
+  const k = W.seg(t, 0.6, 2.0);
+  if (k > 0 && k < 1) s += W.fetchThing("ball", 240 + 420 * k, 760 + 390 * k - 260 * Math.sin(Math.PI * k), 1.2, k * 400);
+  const bx = 240 + 300 * W.easeInOut(W.seg(t, 0.9, 3.0));
+  s += B({ pose: "run", p: (t * 1.8) % 1, expression: "excited", x: bx, y: 1180, scale: 1.6 });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.3)), 520, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
