@@ -737,5 +737,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-22T08:28+09:00",
     "qa_passed_at": "2026-11-22"
+  },
+  {
+    "id": "20261122-the-old-man-at-dawn",
+    "title": "The Old Man at Dawn",
+    "status": "제작중",
+    "created_at": "2026-11-22",
+    "caption": "Every dawn, the same old man walks by. Adam knows exactly who he is.\n매일 새벽 지나가는 노인, Adam은 그가 누군지 안다. 전생의 스승이다.\n너에게도 다시 만나면 꼭 지키고 싶은 사람이 있어?",
+    "hashtags": "#스승 #전생",
+    "files": [
+      "episodes/20261122-the-old-man-at-dawn/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]
