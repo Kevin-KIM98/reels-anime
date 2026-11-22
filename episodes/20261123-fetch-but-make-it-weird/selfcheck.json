@@ -1,0 +1,132 @@
+{
+  "episode": "20261123-fetch-but-make-it-weird",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#귀여운동물', '#힐링애니', '#cuteanimation', '#강아지', '#안경']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"cozy-critters\", \"number\": 8, \"title\": \"Fetch, But Make It Weird\", \"lesson\": \"Your mess can be someone's treasure.\", \"cover_at\": 12.8}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#강아지', '#안경']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: \"Your mess can be someone's treasure.\""
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 28.69,
+    "words": 63,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 62
+    },
+    "scales": [
+      1.6,
+      2.4,
+      3.2
+    ]
+  },
+  "grid": "episodes/20261123-fetch-but-make-it-weird/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.69
+    ],
+    [
+      "S02 mid",
+      4.93
+    ],
+    [
+      "S03 mid",
+      8.31
+    ],
+    [
+      "S04 mid",
+      12.07
+    ],
+    [
+      "S05 mid",
+      15.72
+    ],
+    [
+      "S06 mid",
+      19.31
+    ],
+    [
+      "S07 mid",
+      22.96
+    ],
+    [
+      "S08 mid",
+      26.51
+    ],
+    [
+      "before twist",
+      17.18
+    ],
+    [
+      "after twist",
+      17.78
+    ],
+    [
+      "last 0.5s",
+      28.19
+    ]
+  ]
+}
