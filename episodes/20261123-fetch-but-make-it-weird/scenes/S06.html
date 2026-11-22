@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S06 | Glasses — 반전. 금빛 빛망울 클로즈업 + 마루. 소파 밑에서 나온 Bean(3.2, wag)이 할머니 안경(폭 약 400px)을 물고 꼬리 흔듦, 반짝.
+// Bean 입 위치(서기·뛰기 머리 (62,-112)+입 (0,36), 앉기 (24,-140)+(0,36))에 물건을 얹는다
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mouth = (o, sit) => [o.x + (sit ? 24 : 62) * o.scale * (o.flip ? -1 : 1), o.y + (sit ? -104 : -76) * o.scale];
+const pile = (x, y, s, n) => ["ball", "slipper", "sock", "spoon", "remote"].slice(0, n).map((k, i) => W.fetchThing(k, x + [-70, 40, -20, 60, 0][i] * s, y - [10, 20, 50, 60, 90][i] * s, s, [0, -12, 20, -30, 8][i])).join("");
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#FFE7A8", "#C98A3A", "bk6");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#9A6A44"/>`;
+  const o = { pose: "wag", p: (t * 1.4) % 1, expression: "excited", x: 380, y: 1150, scale: 3.2 };
+  s += B(o);
+  const [mx, my] = mouth(o);
+  s += W.glow(mx, my, 220, "#FFF3C4", 0.4) + W.fetchThing("glasses", mx, my + 10, 2.2, -4);
+  if (t > 0.3) s += W.sparks(t - 0.3, mx, my, 12, 360, "#FFD166");
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.06 - 0.06 * W.easeOut(W.seg(t, 0, 0.6)), 560, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

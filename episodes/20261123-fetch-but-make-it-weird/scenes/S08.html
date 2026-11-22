@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S08 | Lesson — 밤 거실(hour 0.9, 창 없음, 화분 오른쪽, 어둡게) + 줌 1.1. 물건 더미 옆에 잠든 Bean(1.6, sleep)과 Tofu(1.6, loaf). 끝 2.4초 교훈 카드 자리(y 420~700)에 얼굴·글자 없음.
+// Bean 입 위치(서기·뛰기 머리 (62,-112)+입 (0,36), 앉기 (24,-140)+(0,36))에 물건을 얹는다
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mouth = (o, sit) => [o.x + (sit ? 24 : 62) * o.scale * (o.flip ? -1 : 1), o.y + (sit ? -104 : -76) * o.scale];
+const pile = (x, y, s, n) => ["ball", "slipper", "sock", "spoon", "remote"].slice(0, n).map((k, i) => W.fetchThing(k, x + [-70, 40, -20, 60, 0][i] * s, y - [10, 20, 50, 60, 90][i] * s, s, [0, -12, 20, -30, 8][i])).join("");
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.9, windowX: 2000, plantX: 990, rugY: 1360 });
+  s += pile(560, 1150, 1.1, 5);
+  s += B({ pose: "sleep", p: (t * 0.5) % 1, expression: "sleepy", x: 330, y: 1160, scale: 1.6 });
+  s += T({ pose: "loaf", p: (t * 0.4) % 1, expression: "sleepy", x: 760, y: 1160, scale: 1.6, flip: true });
+  s += `<rect width="1080" height="1920" fill="#2A1E3A" opacity="0.3"/>`;
+  s += W.vignette(0.65);
+  W.stage(W.bloom(W.camera(s, 1.1, 540, 1100), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

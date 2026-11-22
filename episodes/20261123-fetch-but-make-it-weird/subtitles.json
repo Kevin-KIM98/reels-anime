@@ -1,0 +1,138 @@
+{
+  "total": 28.29,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.14,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.37
+    },
+    {
+      "id": "S02",
+      "start": 3.37,
+      "end": 6.49
+    },
+    {
+      "id": "S03",
+      "start": 6.49,
+      "end": 10.13
+    },
+    {
+      "id": "S04",
+      "start": 10.13,
+      "end": 14.01
+    },
+    {
+      "id": "S05",
+      "start": 14.01,
+      "end": 17.43
+    },
+    {
+      "id": "S06",
+      "start": 17.43,
+      "end": 21.19
+    },
+    {
+      "id": "S07",
+      "start": 21.19,
+      "end": 24.73
+    },
+    {
+      "id": "S08",
+      "start": 24.73,
+      "end": 28.29
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.22,
+      "en": "Grandma throws the ball. What will Bean fetch?",
+      "ko": [
+        "할머니가 공을 던졌다.",
+        "Bean은 뭘 물어 올까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.37,
+      "end": 6.14,
+      "en": "Bean brings back... a slipper. Close enough?",
+      "ko": [
+        "물어 온 건… 슬리퍼.",
+        "비슷하잖아?"
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.49,
+      "end": 9.78,
+      "en": "Then a sock. Then a spoon. Then the TV remote.",
+      "ko": [
+        "다음은 양말, 숟가락,",
+        "그리고 TV 리모컨."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.13,
+      "end": 13.66,
+      "en": "The pile on the rug grows. Tofu is not impressed.",
+      "ko": [
+        "러그 위 더미가 쌓인다.",
+        "Tofu는 한심한 눈빛."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.01,
+      "end": 16.78,
+      "en": "Grandma squints at the couch. Lost something?",
+      "ko": [
+        "할머니가 실눈으로 두리번.",
+        "뭘 잃어버렸나?"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.43,
+      "end": 20.64,
+      "en": "Bean's final fetch: Grandma's lost glasses!",
+      "ko": [
+        "마지막으로 물어 온 건",
+        "할머니가 찾던 안경!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.19,
+      "end": 24.38,
+      "en": "Grandma can see again. Bean gets every treat.",
+      "ko": [
+        "할머니는 다시 잘 보이고",
+        "Bean은 간식을 독차지."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.73,
+      "end": 27.29,
+      "en": "Lesson: your mess can be someone's treasure.",
+      "ko": [
+        "교훈: 네 엉망이 누군가에겐",
+        "보물일 수 있어."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "28.69s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.14s vs audio 24.14s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "57 samples, min variance 886"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음)",
+    "cut_safe_area": "PASS 지침 5: 얼굴 모두 x ≤ 918 − 80·scale(selfcheck 위치 WARN 0건). 오른쪽 15%에는 할머니 다리·화분(배경)만",
+    "bands": "PASS 처음 2.6초 y 340 위 비움, 끝 교훈 카드 자리(y 420~700)에 얼굴·글자 없음",
+    "sheet_match": "PASS Tofu·Bean 시트 일치(캐릭터 코드 변경 없음, 물건은 world.js 소품을 입 위치에 얹음), 할머니는 다리·손만",
+    "artifacts": "PASS 깨진 그림 없음",
+    "motion_readable": "PASS 공 던지기·달려가기·슬리퍼 물고 꼬리·양말→숟가락→리모컨 펑·더미 쌓임과 Tofu ...·소파 더듬는 손과 킁킁 ?·안경 반짝·쓰다듬기와 간식·더미 옆 잠이 읽힘",
+    "lip_sync": "의도: 동물은 말하지 않고 내레이터가 속마음을 읽음(Cozy Critters 규칙), WARN 없음",
+    "twist_size": "PASS S06 Bean 3.2 + 안경 폭 약 400px·금빛, S05 끝 0.5초 줌 정지·S06 끝 HOLD 0.4",
+    "screen_text": "PASS ?·... 금색/흰색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 물어 오기·안경 반전 없음",
+    "bg_rule_4": "PASS 거실→거실(시간·창·줌 1.3)→빛망울→거실→거실(시간·소파·줌)→빛망울→거실→거실(밤·화분·줌 1.1), 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버(분홍 테두리), No.8·제목 읽힘. 지침 5(11-23 보강)대로 cover_preview 로 2.9·12.8초 비교 → cover_at 12.8, 얼굴이 제목 칸 아래(y 720 아래)"
+  }
+}

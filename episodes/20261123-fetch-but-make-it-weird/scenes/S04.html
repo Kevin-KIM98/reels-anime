@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// S04 | Pile — 오후 거실(hour 0.45, 창 왼쪽, 화분 오른쪽, 러그 위). 러그 위 물건 더미(공·슬리퍼·양말·숟가락·리모컨)가 하나씩 쌓임. 왼쪽 Tofu(1.6, sit) 한심한 눈(angry), 오른쪽 Bean(1.6) 또 하나 내려놓음.
+// Bean 입 위치(서기·뛰기 머리 (62,-112)+입 (0,36), 앉기 (24,-140)+(0,36))에 물건을 얹는다
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const mouth = (o, sit) => [o.x + (sit ? 24 : 62) * o.scale * (o.flip ? -1 : 1), o.y + (sit ? -104 : -76) * o.scale];
+const pile = (x, y, s, n) => ["ball", "slipper", "sock", "spoon", "remote"].slice(0, n).map((k, i) => W.fetchThing(k, x + [-70, 40, -20, 60, 0][i] * s, y - [10, 20, 50, 60, 90][i] * s, s, [0, -12, 20, -30, 8][i])).join("");
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0.45, windowX: 90, plantX: 990, rugY: 1300 });
+  s += pile(560, 1160, 1.4, 2 + Math.min(3, Math.floor(t / 0.9)));
+  s += T({ pose: "sit", p: 0, expression: t < 1.5 ? "neutral" : "angry", x: 260, y: 1180, scale: 1.6 });
+  s += B({ pose: "wag", p: (t * 1.4) % 1, expression: "happy", x: 760, y: 1190, scale: 1.6, flip: true });
+  if (t > 1.8) s += W.text(260, 800, "...", 90, "#FFFFFF");
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.04, 520, 1060), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
