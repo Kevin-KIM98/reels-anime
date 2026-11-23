@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.02s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.7 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.27s vs audio 24.27s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 390"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음)",
+    "cut_safe_area": "PASS 지침 5: 얼굴 모두 x ≤ 918 − 80·scale(selfcheck 위치 WARN 0건). 오른쪽 15%에는 집·깃발(배경)·빗줄기만",
+    "bands": "PASS 처음 2.6초 y 340 위 비움, 끝 교훈 카드 자리(y 420~700)에는 우산 천 윗부분만 있고 얼굴·글자 없음",
+    "sheet_match": "PASS Yun·Gu 시트 일치, 엑스트라는 마을 사람 뒷모습만, 캐릭터 코드 변경 없음",
+    "artifacts": "PASS 깨진 그림 없음. 미리보기에서 S07·S08 우산이 얼굴을 가려 위치·크기 조정, S08 우산대가 사부 얼굴을 지나가지 않게 옮김",
+    "motion_readable": "PASS 빗속 뽀송한 걸음(사부 주위만 비가 비켜 감)·수군대는 뒷모습 ?·튕겨 나가는 빗방울·금빛 아지랑이·줌이 빠지며 우산 든 까치발 Yun 공개·에취 ACHOO!·우산과 차 나누기가 읽힘",
+    "lip_sync": "PASS 말하는/내레이션 주인공 장면에 W.lip(WARN 없음)",
+    "twist_size": "PASS S05 우산 폭 약 470px + Yun·사부 함께 보이게 줌 1.35→1.0, S04 끝 0.5초 줌 정지·S05 끝 HOLD 0.4",
+    "screen_text": "PASS ?·ACHOO! 금색/흰색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 우산·빗속 반전 없음(11-13 One Leaf Umbrella 는 21일 전, 잎 우산 양보 이야기로 다름)",
+    "bg_rule_4": "PASS 거리→거리(반전·처마·사람들)→빛망울→빛망울(색·scale 2.4→1.6·카메라)→거리→빛망울→찻집→마당, 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버(빨강 테두리), No.8·제목 읽힘. cover_preview 로 2.4·6.4·16.6초 비교 → cover_at 6.4(얼굴이 제목 칸 아래, 반전 우산은 커버에 안 나옴). 최종 cover.jpg 가 미리보기와 픽셀 차이 0"
+  }
+}
