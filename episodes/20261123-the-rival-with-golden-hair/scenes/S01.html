@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+// S01 | Hook — 아침 왕립 마법학교 정문(academyGate hour 0.05). 줄 선 Lina(1.2)·Adam(1.2, 모자 위 Mochi) 앞으로 오른쪽에서 걸어 들어오는 금발 Cedric(1.6, smug). 처음 2.6초 y 340 위 비움(탑 깃발은 y 20~260).
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+window.seek = (t) => {
+  let s = W.defs2() + W.academyGate(t, { hour: 0.05, id: "ag1" });
+  s += W.villagerBack(560, 1150, 1.0, "#6B7FA6", "#5A3D2B", 0, t);
+  s += LI({ x: 150, y: 1170, scale: 1.2 }, { expression: "neutral" });
+  const A = { x: 320, y: 1175, scale: 1.2 };
+  s += AD(A, { expression: t < 2.4 ? "neutral" : "surprised", mouth: W.lip(null) });
+  s += Mochi.onHat(A, { pose: "idle", p: (t * 0.5) % 1, expression: "neutral" });
+  const k = W.easeOut(W.seg(t, 0.6, 2.8));
+  s += CE({ x: 1000 - 280 * k, y: 1180, scale: 1.6, flip: true }, { pose: k < 1 ? "walk" : "stand", p: (t * 0.9) % 1, expression: "smug" });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 4.2)), 520, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

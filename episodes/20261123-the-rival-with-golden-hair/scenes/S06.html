@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+// S06 | Recite — 오후 정문(hour 0.5, 해 왼쪽) 와이드. 눈 감고 줄줄 외우는 Adam(1.6, smug, 립싱크, 금빛 글줄이 떠오름). 오른쪽 Cedric(1.6) 책을 넘기며 surprised.
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+window.seek = (t) => {
+  let s = W.defs2() + W.academyGate(t, { hour: 0.5, id: "ag6", sunX: 160 });
+  const A = { x: 320, y: 1170, scale: 1.6 };
+  s += AD(A, { pose: "stand", expression: "smug", mouth: W.lip(null) });
+  s += Mochi.onHat(A, { pose: "bounce", p: (t * 1.2) % 1, expression: "happy" });
+  for (let i = 0; i < 4; i++) { const ph = (t * 0.5 + i / 4) % 1; s += `<rect x="${360 + i * 20}" y="${(840 - ph * 380).toFixed(1)}" width="${120 - i * 14}" height="10" rx="5" fill="#FFD166" opacity="${(Math.sin(Math.PI * ph) * 0.9).toFixed(2)}"/>`; }
+  s += CE({ x: 740, y: 1175, scale: 1.6, flip: true }, { pose: "look", p: 0.3, expression: t < 1.0 ? "smug" : "surprised" });
+  s += W.goldBook(660, 950, 0.6);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

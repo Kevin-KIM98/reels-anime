@@ -1,0 +1,138 @@
+{
+  "total": 30.67,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.52,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.28
+    },
+    {
+      "id": "S02",
+      "start": 4.28,
+      "end": 8.73
+    },
+    {
+      "id": "S03",
+      "start": 8.73,
+      "end": 11.49
+    },
+    {
+      "id": "S04",
+      "start": 11.49,
+      "end": 15.72
+    },
+    {
+      "id": "S05",
+      "start": 15.72,
+      "end": 18.94
+    },
+    {
+      "id": "S06",
+      "start": 18.94,
+      "end": 22.47
+    },
+    {
+      "id": "S07",
+      "start": 22.47,
+      "end": 25.06
+    },
+    {
+      "id": "S08",
+      "start": 25.06,
+      "end": 30.67
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.13,
+      "en": "Day 17, academy gate. A blond boy. Trouble?",
+      "ko": [
+        "17일 차, 학교 정문.",
+        "금발 소년. 문제 생겼다?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.28,
+      "end": 8.38,
+      "en": "\"Village kid? Go home,\" sneers Cedric, noble genius.",
+      "ko": [
+        "\"시골 꼬마? 집에 가.\"",
+        "귀족 천재 Cedric."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.73,
+      "end": 11.14,
+      "en": "\"This book holds the kingdom's newest theory.\"",
+      "ko": [
+        "\"이 책에 왕국 최신",
+        "마법 이론이 있지.\""
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.49,
+      "end": 15.07,
+      "en": "Adam peeks at page one. It feels... very familiar.",
+      "ko": [
+        "Adam이 첫 장을 슬쩍.",
+        "어쩐지… 낯익다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.72,
+      "end": 18.39,
+      "en": "It's the book Adam wrote. In his past life.",
+      "ko": [
+        "Adam이 쓴 책이다.",
+        "전생에서."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.94,
+      "end": 22.12,
+      "en": "Adam recites the next page. Word for word.",
+      "ko": [
+        "Adam이 다음 쪽을 외운다.",
+        "한 글자도 안 틀리고."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.47,
+      "end": 24.71,
+      "en": "Cedric turns red. \"Who are you?!\"",
+      "ko": [
+        "Cedric 얼굴이 빨개진다.",
+        "\"너 대체 뭐야?!\""
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.06,
+      "end": 29.67,
+      "en": "3,634 days left. And now, a rival.",
+      "ko": [
+        "3,634일 남았다.",
+        "그리고 이제, 라이벌."
+      ]
+    }
+  ]
+}

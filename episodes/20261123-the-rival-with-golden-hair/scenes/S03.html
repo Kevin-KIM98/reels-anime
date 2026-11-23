@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+// S03 | Book — 한낮 정문(hour 0.3) + 줌 1.3. 금박 책(CH.1·마법진)을 펼쳐 든 Cedric(1.6, smug, 립싱크), 왼쪽 Lina(1.2) 감탄(surprised).
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+window.seek = (t) => {
+  let s = W.defs2() + W.academyGate(t, { hour: 0.3, id: "ag3", sunX: 200 });
+  s += LI({ x: 280, y: 1170, scale: 1.2 }, { expression: "surprised" });
+  s += CE({ x: 660, y: 1170, scale: 1.6, flip: true }, { pose: "stand", expression: "smug", mouth: W.lip(null) });
+  s += W.glow(480, 980, 160, "#FFE08A", 0.4) + W.goldBook(480, 1060 - 20 * W.easeOut(W.seg(t, 0, 0.6)), 0.6);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.3, 520, 920), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
