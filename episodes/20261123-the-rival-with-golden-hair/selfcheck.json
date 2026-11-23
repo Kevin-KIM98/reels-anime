@@ -1,0 +1,127 @@
+{
+  "episode": "20261123-the-rival-with-golden-hair",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#라이벌', '#마법학교']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 17, \"title\": \"The Rival with Golden Hair\", \"next\": \"Entrance Exam: Light a Candle\", \"cover_at\": 2.0}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#라이벌', '#마법학교']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 31.07,
+    "words": 62,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S05",
+      "pct": 51
+    },
+    "scales": [
+      1.2,
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261123-the-rival-with-golden-hair/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      2.14
+    ],
+    [
+      "S02 mid",
+      6.51
+    ],
+    [
+      "S03 mid",
+      10.11
+    ],
+    [
+      "S04 mid",
+      13.61
+    ],
+    [
+      "S05 mid",
+      17.33
+    ],
+    [
+      "S06 mid",
+      20.7
+    ],
+    [
+      "S07 mid",
+      23.77
+    ],
+    [
+      "S08 mid",
+      27.87
+    ],
+    [
+      "before twist",
+      15.47
+    ],
+    [
+      "after twist",
+      16.07
+    ],
+    [
+      "last 0.5s",
+      30.57
+    ]
+  ]
+}
