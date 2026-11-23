@@ -2162,3 +2162,43 @@
     return "";
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 시즌 1 17화 The Rival with Golden Hair (2026-11-23): 왕립 마법학교 정문·금박 책·전생 원고. 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  const mix = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, "0")).join(""); };
+  // 정문: 하늘(hour 0 아침 → 1 노을) + 탑 둘 + 아치 문 + 보라 별 깃발 + 돌바닥(y 1150~)
+  W.academyGate = (t, o = {}) => {
+    const h = o.hour || 0, id = o.id || "ag";
+    let s = `<defs><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#8EC5E8", "#F0956A", h)}"/><stop offset="1" stop-color="${mix("#E8F4FF", "#FFD2A0", h)}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${id}S)"/>`;
+    s += W.glow(o.sunX === undefined ? 860 : o.sunX, 380 + h * 200, 200, mix("#FFF6D8", "#FFB46A", h), 0.8);
+    const stone = mix("#C9C2D6", "#B89A9A", h * 0.6), dk = mix("#8A84A0", "#7A5A6A", h * 0.6);
+    [[120, 260], [960, 260]].forEach(([x, y]) => { s += `<rect x="${x - 90}" y="${y}" width="180" height="${1150 - y}" fill="${stone}" stroke="${L}" stroke-width="7"/><path d="M${x - 110} ${y} L${x} ${y - 170} L${x + 110} ${y} Z" fill="#6A4AA8" stroke="${L}" stroke-width="7"/>` +
+      `<rect x="${x - 26}" y="${y + 90}" width="52" height="80" rx="26" fill="#3A3058" stroke="${L}" stroke-width="5"/><path d="M${x} ${y - 170} V${y - 240}" stroke="${L}" stroke-width="5"/><path d="M${x} ${y - 240} L${x + 60} ${y - 222} L${x} ${y - 204} Z" fill="#FFD166" stroke="${L}" stroke-width="4"/>`; });
+    s += `<rect x="210" y="520" width="660" height="630" fill="${stone}" stroke="${L}" stroke-width="7"/>`;
+    for (let y = 580; y < 1150; y += 70) s += `<path d="M210 ${y} H870" stroke="${dk}" stroke-width="3" opacity="0.6"/>`;
+    s += `<path d="M380 1150 V760 Q540 600 700 760 V1150 Z" fill="#3A2A20" stroke="${L}" stroke-width="8"/><path d="M400 1150 V770 Q540 630 680 770 V1150" fill="none" stroke="#FFD166" stroke-width="5" opacity="0.6"/>`;
+    s += `<path d="M540 1150 V700" stroke="#2A1E16" stroke-width="6"/>`;
+    [300, 780].forEach((x) => { s += `<path d="M${x - 50} 560 H${x + 50} V760 L${x} 730 L${x - 50} 760 Z" fill="#6A4AA8" stroke="${L}" stroke-width="5"/><path d="M${x} 610 L${x + 9} 632 L${x + 32} 634 L${x + 14} 648 L${x + 20} 670 L${x} 658 L${x - 20} 670 L${x - 14} 648 L${x - 32} 634 L${x - 9} 632 Z" fill="#FFD166"/>`; });
+    s += `<rect x="0" y="1150" width="1080" height="770" fill="${mix("#B8AFC2", "#9A8088", h * 0.6)}"/>`;
+    for (let y = 1200; y < 1920; y += 80) s += `<path d="M0 ${y} H1080" stroke="${dk}" stroke-width="3" opacity="0.5"/>`;
+    for (let i = 0; i < 12; i++) s += `<path d="M${(i * 97) % 1080} ${1150 + (i * 53) % 700} v60" stroke="${dk}" stroke-width="3" opacity="0.4"/>`;
+    return s;
+  };
+  // 마법진(원 + 별 + 룬 점). 책·원고에 같은 그림을 써서 '같은 이론'임을 보인다
+  W.theoryCircle = (x, y, r, color = "#7B5CD6") => {
+    let p = ""; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; p += `${i ? "L" : "M"}${(x + Math.cos(a) * r * 0.8).toFixed(1)} ${(y + Math.sin(a) * r * 0.8).toFixed(1)} `; }
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${color}" stroke-width="${r / 14}"/><circle cx="${x}" cy="${y}" r="${r * 0.86}" fill="none" stroke="${color}" stroke-width="${r / 30}"/><path d="${p}Z" fill="none" stroke="${color}" stroke-width="${r / 20}"/>` +
+      [0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${(x + Math.cos(i * Math.PI / 3) * r * 0.93).toFixed(1)}" cy="${(y + Math.sin(i * Math.PI / 3) * r * 0.93).toFixed(1)}" r="${r / 16}" fill="${color}"/>`).join("");
+  };
+  // 금박 책(펼침): (x,y) = 책 아래 가운데. 왼쪽 쪽 'CH.1' + 글줄, 오른쪽 쪽 마법진
+  W.goldBook = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-230 0 Q-115 -26 0 0 Q115 -26 230 0 L230 -260 Q115 -286 0 -260 Q-115 -286 -230 -260 Z" fill="#B8862A" stroke="${L}" stroke-width="7"/>` +
+    `<path d="M-214 -12 Q-108 -34 0 -12 L0 -252 Q-108 -274 -214 -252 Z M214 -12 Q108 -34 0 -12 L0 -252 Q108 -274 214 -252 Z" fill="#FFF3DC" stroke="${L}" stroke-width="4"/>` +
+    `<text x="-108" y="-212" font-family="Pretendard" font-weight="800" font-size="30" fill="#5A3A8A" text-anchor="middle">CH.1</text>` +
+    [0, 1, 2, 3, 4].map((i) => `<rect x="-190" y="${-180 + i * 30}" width="${160 - (i % 2) * 30}" height="8" rx="4" fill="#9A8AAA"/>`).join("") + W.theoryCircle(108, -136, 70) + `</g>`;
+  // 전생 원고(누런 종이 + 손글씨 줄 + 같은 마법진). (x,y) = 종이 가운데
+  W.pastManuscript = (x, y, s = 1, k = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-220 -280 L220 -270 L210 280 L-214 270 Z" fill="#E8D2A0" stroke="#5A3A20" stroke-width="7"/>` +
+    `<text x="-120" y="-220" font-family="Pretendard" font-weight="800" font-size="36" fill="#5A3A20" text-anchor="middle">CH.1</text>` +
+    [0, 1, 2, 3].map((i) => `<path d="M-180 ${-160 + i * 34} q40 -10 80 0 t80 0 t80 0" fill="none" stroke="#6A4A2A" stroke-width="5" opacity="${Math.max(0, Math.min(1, k * 4 - i)).toFixed(2)}"/>`).join("") +
+    W.theoryCircle(0, 120, 110, "#6A4A2A") + `</g>`;
+})(typeof window !== "undefined" ? window : globalThis);

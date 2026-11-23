@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+// S02 | Sneer — 빛망울(금빛·초록) 클로즈업. 코웃음 치며 손가락질(point)하는 Cedric(2.4, smug, 립싱크). 왼쪽 아래 작은 Adam(1.2) 머쓱.
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2E2B0", "#3E8A65", "bk2");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#7A8A6A"/>`;
+  s += CE({ x: 600, y: 1150, scale: 2.4, flip: true }, { pose: t > 0.4 ? "point" : "stand", p: Math.min(1, W.seg(t, 0.4, 1.0)), expression: "smug", mouth: W.lip(null) });
+  s += AD({ x: 170, y: 1170, scale: 1.2 }, { expression: "embarrassed" });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+// S07 | Red — 붉은 빛망울 클로즈업. 얼굴이 빨개져 손가락질(point)하며 소리치는 Cedric(2.4, angry, 립싱크), 머리 위 김 + ?!.
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F28A6A", "#8A2A3A", "bk7");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#6A3A3A"/>`;
+  s += CE({ x: 560, y: 1150, scale: 2.4, flip: true }, { pose: "point", p: 1, expression: "angry", mouth: W.lip(null) });
+  s += W.puff(470, 220, (t * 0.8) % 1, 0.8) + W.puff(650, 230, (t * 0.8 + 0.5) % 1, 0.8);
+  if (t > 0.8) s += W.text(820, 420, "?!", 110, "#FFD166");
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.04 * Math.sin(t * 20) * (t < 0.6 ? 1 : 0), 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

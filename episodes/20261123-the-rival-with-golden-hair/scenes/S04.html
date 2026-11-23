@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+// S04 | Peek — 따뜻한 빛망울 클로즈업. 크게 펼친 금박 책(1.5, CH.1·마법진). 왼쪽에서 슬쩍 들여다보는 Adam(1.6, look → surprised), 위에 ?. 반전 전 정지 0.5초: 줌 tt=min(t,dur-0.5).
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+window.seek = (t) => {
+  const dur = 4.23, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.bokeh(t, "#F6E2B8", "#B8862A", "bk4");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#8A6A4A"/>`;
+  s += W.goldBook(640, 980, 1.5);
+  const A = { x: 230, y: 1170, scale: 1.6 };
+  s += AD(A, { pose: "look", p: 0.75, expression: t < 1.6 ? "neutral" : "surprised", mouth: W.lip(null) });
+  s += Mochi.onHat(A, { pose: "idle", p: (t * 0.5) % 1, expression: "surprised" });
+  if (t > 1.9) s += W.text(380, 560, "?", 110, "#FFD166");
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.12 * W.easeInOut(W.seg(tt, 0.6, dur - 0.5)), 600, 820), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
