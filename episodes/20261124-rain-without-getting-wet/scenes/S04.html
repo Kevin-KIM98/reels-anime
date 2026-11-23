@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S04 | Power — 빛망울 빗속(남보라). 사부(1.6) 머리 위에서 빗줄기가 둥글게 휘어 갈라지는 것처럼 보임(금빛 아지랑이). 반전 전 정지 0.5초: 줌 tt=min(t,dur-0.5).
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  const dur = 3.11, tt = Math.min(t, dur - 0.5);
+  let s = W.defs2() + W.bokeh(t, "#4A4A7A", "#2A2A4A", "bk4");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#3E4258"/>` + W.splashes(t, 10, 1170, 1700);
+  s += G({ pose: "meditate", p: 0.5, expression: "doze", x: 540, y: 1150, scale: 1.6 });
+  s += W.rainShield(t, 1, [330, 750, 420]);
+  for (let i = 0; i < 6; i++) { const r = 230 + i * 8 + 10 * Math.sin(t * 3 + i); s += `<path d="M${540 - r} 640 Q540 ${640 - r * 0.9} ${540 + r} 640" fill="none" stroke="#FFE08A" stroke-width="3" opacity="${(0.35 - i * 0.05).toFixed(2)}"/>`; }
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.12 * W.easeInOut(W.seg(tt, 0.6, dur - 0.5)), 540, 700), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

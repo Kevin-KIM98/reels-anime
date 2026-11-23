@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S07 | Share — 빗속 찻집 앞(teahouse hour 0.5 + 빗줄기). 돌아선 사부(1.6, smile)가 우산(폭 약 570px)을 둘 사이로 기울여 함께 쓰고, Yun(1.6, happy)에게 김 나는 찻잔. 우산 아래만 비가 안 옴.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.teahouse(t, { hour: 0.5, id: "th7", moonX: 2000 });
+  s += Y({ pose: "stand", p: 0, expression: t < 1.0 ? "cry" : "happy", x: 380, y: 1160, scale: 1.6 });
+  s += G({ pose: "stand", p: 0, expression: "smile", mouth: W.lip(null), x: 680, y: 1165, scale: 1.6, flip: true });
+  const k = W.easeOut(W.seg(t, 0, 0.9));
+  s += W.paperUmbrella(600, 950, 1.1, -10 - 12 * k);
+  s += W.teaCup(500, 900, 0.7, t);
+  s += W.rainShield(t, 1, [180, 880, 470]);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

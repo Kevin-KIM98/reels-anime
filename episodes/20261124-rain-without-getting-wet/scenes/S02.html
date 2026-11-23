@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S02 | Whisper — 빗속 거리(wxStreet flip, hour 0.55). 왼쪽 처마 밑 마을 사람 뒷모습 셋이 수군수군(?), 오른쪽 멀리 뽀송하게 걸어가는 사부(1.2). 빗줄기는 사부 주위만 비켜 감.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.wxStreet(t, { hour: 0.55, id: "ws2", flip: true });
+  s += W.villagerBack(130, 1150, 1.0, "#6B7FA6", "#3A2A22", 0.4 * Math.abs(Math.sin(t * 4)), t) + W.villagerBack(270, 1160, 1.05, "#8C5A3A", "#2A1E16", 0.4 * Math.abs(Math.sin(t * 4 + 1)), t, 1) + W.villagerBack(400, 1150, 0.95, "#5A7A5A", "#3A2A22", 0, t);
+  const gx = 600 + 120 * W.seg(t, 0, 3.8);
+  s += G({ pose: "walk", p: (t * 0.7) % 1, expression: "doze", x: gx, y: 1150, scale: 1.2 });
+  s += W.splashes(t, 10, 1170, 1650) + W.rainShield(t, 1, [gx - 130, gx + 130, 560]);
+  [[210, 820, 0.4], [330, 800, 1.0]].forEach(([x, y, at]) => { if (t > at) s += W.text(x, y, "?", 80, "#FFD166"); });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

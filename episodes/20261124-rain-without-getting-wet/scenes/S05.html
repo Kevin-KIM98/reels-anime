@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S05 | Truth — 반전. 빗속 거리(wxStreet hour 0.5), 줌 1.35 → 1.0 으로 빠짐. 사부(1.2) 뒤에서 까치발로 커다란 기름종이 우산(폭 약 470px)을 받쳐 든 Yun(1.2), 본인은 흠뻑(물방울). HOLD 0.4.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.wxStreet(t, { hour: 0.5, id: "ws5" });
+  s += W.splashes(t, 12, 1170, 1650);
+  const gx = 600, yx = 360;
+  s += Y({ pose: "walk", p: (t * 0.8) % 1, expression: "embarrassed", x: yx, y: 1150 - 14, scale: 1.2 });
+  s += G({ pose: "sip", p: 0.5 + 0.5 * Math.sin(t * 1.4), expression: "doze", x: gx, y: 1160, scale: 1.2 });
+  s += W.paperUmbrella(yx + 70, 900, 0.9, 22);
+  s += W.rainShield(t, 1, [gx - 200, gx + 200, 640]) + W.wetDrops(t, yx, 620, 1.0);
+  s += W.vignette(0.5);
+  const z = 1.35 - 0.35 * W.easeOut(W.seg(t, 0, 0.9));
+  W.stage(W.bloom(W.camera(s, z, 600, 900), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

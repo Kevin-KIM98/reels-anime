@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S06 | Achoo — 빗속 빛망울 클로즈업. 흠뻑 젖은 Yun(2.4, 물방울) 에취! 하며 들썩(jump), ACHOO! 흰 글자.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#5A6A8A", "#2E3A50", "bk6");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#4A5060"/>` + W.splashes(t, 10, 1170, 1700);
+  const sn = t > 0.5 && t < 1.2;
+  s += Y({ pose: sn ? "jump" : "stand", p: sn ? W.seg(t, 0.5, 1.2) * 0.4 : 0, expression: sn ? "surprised" : "cry", mouth: W.lip(null), x: 520, y: 1150, scale: 2.4 });
+  s += W.wetDrops(t, 520, 300, 1.6) + W.rainShield(t, 0.8);
+  if (t > 0.55 && t < 2.2) s += W.text(700, 520, "ACHOO!", 100, "#FFFFFF");
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0 + (sn ? 0.03 * Math.sin(t * 40) : 0), 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

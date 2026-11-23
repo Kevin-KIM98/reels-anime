@@ -1,0 +1,138 @@
+{
+  "total": 28.62,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.27,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.51
+    },
+    {
+      "id": "S02",
+      "start": 4.51,
+      "end": 8.33
+    },
+    {
+      "id": "S03",
+      "start": 8.33,
+      "end": 11.66
+    },
+    {
+      "id": "S04",
+      "start": 11.66,
+      "end": 14.77
+    },
+    {
+      "id": "S05",
+      "start": 14.77,
+      "end": 18.17
+    },
+    {
+      "id": "S06",
+      "start": 18.17,
+      "end": 20.82
+    },
+    {
+      "id": "S07",
+      "start": 20.82,
+      "end": 24.46
+    },
+    {
+      "id": "S08",
+      "start": 24.46,
+      "end": 28.62
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.16,
+      "en": "Pouring rain. Master Gu strolls by, bone dry. How?",
+      "ko": [
+        "장대비 속, 사부 Gu는",
+        "하나도 안 젖었다. 어떻게?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.51,
+      "end": 7.98,
+      "en": "The village whispers: a legendary rain-walking skill!",
+      "ko": [
+        "마을 사람들 수군수군.",
+        "\"전설의 빗속 걷기 무공!\""
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.33,
+      "end": 11.31,
+      "en": "Not one drop touches his robe. Not one.",
+      "ko": [
+        "옷에 빗방울 하나",
+        "안 닿는다. 하나도."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.66,
+      "end": 14.12,
+      "en": "Some say his inner power bends the rain.",
+      "ko": [
+        "내공으로 비를 휘게 한다는",
+        "소문까지 돈다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.77,
+      "end": 17.62,
+      "en": "The truth: Yun tiptoes behind with an umbrella.",
+      "ko": [
+        "진실: Yun이 까치발로",
+        "뒤에서 우산을 받치고 있었다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.17,
+      "end": 20.47,
+      "en": "Achoo! Poor Yun is soaked to the bone.",
+      "ko": [
+        "에취! Yun은",
+        "쫄딱 젖었다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.82,
+      "end": 24.11,
+      "en": "Master turns, and shares the umbrella. And his tea.",
+      "ko": [
+        "사부가 돌아서",
+        "우산과 차를 나눈다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.46,
+      "end": 27.62,
+      "en": "Lesson: even masters need an umbrella holder.",
+      "ko": [
+        "교훈: 사부도 누군가",
+        "우산을 받쳐 줘야 뽀송하다."
+      ]
+    }
+  ]
+}
