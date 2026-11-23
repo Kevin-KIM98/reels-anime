@@ -2202,3 +2202,28 @@
     [0, 1, 2, 3].map((i) => `<path d="M-180 ${-160 + i * 34} q40 -10 80 0 t80 0 t80 0" fill="none" stroke="#6A4A2A" stroke-width="5" opacity="${Math.max(0, Math.min(1, k * 4 - i)).toFixed(2)}"/>`).join("") +
     W.theoryCircle(0, 120, 110, "#6A4A2A") + `</g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Wuxia Tales No.8 'Rain Without Getting Wet' (2026-11-24): 기름종이 우산·우산 아래 빗줄기 가림. 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 기름종이 우산(위에서 비스듬히 본 모양). (x,y) = 손잡이 아래 끝, s, tilt(도). 폭 약 520·s
+  W.paperUmbrella = (x, y, s = 1, tilt = 0, color = "#C9583A") => {
+    let ribs = ""; for (let i = -4; i <= 4; i++) ribs += `<path d="M0 -460 L${i * 64} -330" stroke="#8A3A22" stroke-width="4"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})"><path d="M0 0 V-460" stroke="#6A4A2A" stroke-width="10" stroke-linecap="round"/>` +
+      `<path d="M-260 -330 Q-200 -440 0 -470 Q200 -440 260 -330 Q195 -350 130 -334 Q65 -352 0 -334 Q-65 -352 -130 -334 Q-195 -350 -260 -330 Z" fill="${color}" stroke="${L}" stroke-width="7" stroke-linejoin="round"/>` +
+      ribs + `<path d="M-180 -400 Q0 -450 180 -400" fill="none" stroke="#F2B88A" stroke-width="8" opacity="0.6"/><circle cx="0" cy="-470" r="10" fill="#6A4A2A" stroke="${L}" stroke-width="4"/>` +
+      [-195, -65, 65, 195].map((u) => `<circle cx="${u}" cy="-336" r="4" fill="#B8D8FF"/>`).join("") + `</g>`;
+  };
+  // 빗줄기(쏟아짐). 우산 아래 가림 영역(dry: [x0, x1, yTop])에는 그리지 않는다
+  W.rainShield = (t, k = 1, dry = null) => {
+    let s = "";
+    for (let i = 0; i < 110; i++) {
+      const x = (i * 97 + Math.sin(i) * 30) % 1080, ph = (t * 1.6 + i * 0.137) % 1, y = -60 + ph * 2000;
+      if (dry && x > dry[0] && x < dry[1] && y > dry[2] && y < 1150) continue;
+      s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} l-10 46" stroke="#CFE2FF" stroke-width="4" stroke-linecap="round" opacity="${(0.55 * k).toFixed(2)}"/>`;
+    }
+    return `<rect width="1080" height="1920" fill="#33405E" opacity="${(0.3 * k).toFixed(2)}"/>` + s;
+  };
+  // 땅에 튀는 빗방울 고리
+  W.splashes = (t, n = 10, y0 = 1160, y1 = 1600) => { let s = ""; for (let i = 0; i < n; i++) { const ph = (t * 1.4 + i * 0.29) % 1, x = (i * 211) % 1080, y = y0 + (i * 131) % (y1 - y0); s += `<ellipse cx="${x}" cy="${y}" rx="${(8 + 30 * ph).toFixed(1)}" ry="${(3 + 9 * ph).toFixed(1)}" fill="none" stroke="#CFE2FF" stroke-width="3" opacity="${(0.7 * (1 - ph)).toFixed(2)}"/>`; } return s; };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -801,5 +801,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-23T09:52+09:00",
     "qa_passed_at": "2026-11-23"
+  },
+  {
+    "id": "20261124-rain-without-getting-wet",
+    "title": "Rain Without Getting Wet",
+    "status": "제작중",
+    "created_at": "2026-11-24",
+    "caption": "The master walks through pouring rain, bone dry. The secret is standing right behind him. ☔\n장대비 속에서도 뽀송한 사부, 그 비법은 바로 뒤에 있었다.\n너에게 몰래 우산을 받쳐 준 사람은 누구야?",
+    "hashtags": "#우산 #제자",
+    "files": [
+      "episodes/20261124-rain-without-getting-wet/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

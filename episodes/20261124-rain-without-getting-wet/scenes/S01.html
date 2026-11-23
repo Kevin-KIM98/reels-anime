@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S01 | Hook — 장대비 무협 거리(wxStreet hour 0.45 + 빗줄기). 빗속을 걸어오는 사부 Gu(1.6, walk), 몸 주위만 비가 안 닿음(dry 영역). 우산은 아직 안 보임. 처음 2.6초 y 340 위 비움.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.wxStreet(t, { hour: 0.45, id: "ws1" });
+  const gx = 300 + 220 * W.seg(t, 0, 4.4);
+  s += W.splashes(t, 12, 1170, 1650);
+  s += G({ pose: "walk", p: (t * 0.7) % 1, expression: "doze", mouth: W.lip(null), x: gx, y: 1160, scale: 1.6 });
+  s += W.rainShield(t, 1, [gx - 170, gx + 170, 360]);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.12 + 0.04 * W.seg(t, 0, 4.4), 500, 1020), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S03 | Dry — 빗속 빛망울 클로즈업(남회색). 차를 홀짝이며 걷는 사부(2.4, sip), 머리 위 둥근 경계에서 빗방울이 튕겨 나감, 옷은 뽀송.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#5A6A8A", "#2E3A50", "bk3");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#4A5060"/>` + W.splashes(t, 12, 1170, 1700);
+  s += G({ pose: "sip", p: 0.5 + 0.5 * Math.sin(t * 1.4), expression: "doze", mouth: W.lip(null), x: 540, y: 1150, scale: 2.4 });
+  s += W.rainShield(t, 1, [250, 830, 230]);
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (0.1 + 0.8 * i / 8), ph = (t * 1.5 + i * 0.3) % 1; s += `<circle cx="${(540 + Math.cos(a) * -300 * (1 + ph * 0.3)).toFixed(1)}" cy="${(260 - Math.sin(a) * 60 - ph * 40).toFixed(1)}" r="${(5 - 3 * ph).toFixed(1)}" fill="#CFE2FF" opacity="${(1 - ph).toFixed(2)}"/>`; }
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
