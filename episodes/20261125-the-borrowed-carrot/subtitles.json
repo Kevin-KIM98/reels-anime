@@ -1,0 +1,138 @@
+{
+  "total": 28.626,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.476,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.659
+    },
+    {
+      "id": "S02",
+      "start": 3.659,
+      "end": 7.614
+    },
+    {
+      "id": "S03",
+      "start": 7.614,
+      "end": 11.255
+    },
+    {
+      "id": "S04",
+      "start": 11.255,
+      "end": 14.792
+    },
+    {
+      "id": "S05",
+      "start": 14.792,
+      "end": 18.733
+    },
+    {
+      "id": "S06",
+      "start": 18.733,
+      "end": 21.895
+    },
+    {
+      "id": "S07",
+      "start": 21.895,
+      "end": 25.04
+    },
+    {
+      "id": "S08",
+      "start": 25.04,
+      "end": 28.626
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.509,
+      "en": "Can Clover borrow that carrot? Just for a second?",
+      "ko": [
+        "Moss의 당근,",
+        "잠깐만 빌려도 돼?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.659,
+      "end": 7.264,
+      "en": "One tiny bite. Okay, two. Okay... all of it.",
+      "ko": [
+        "한 입만. 아니, 두 입.",
+        "아니… 전부."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.614,
+      "end": 10.905,
+      "en": "Only the leafy top is left. Moss blinks slowly.",
+      "ko": [
+        "남은 건 이파리뿐.",
+        "Moss가 천천히 깜빡."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.255,
+      "end": 14.442,
+      "en": "Clover feels terrible. And hops away without a word.",
+      "ko": [
+        "Clover는 너무 미안했다.",
+        "말없이 깡충 사라진다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.792,
+      "end": 18.083,
+      "en": "Dig, plant, water. From morning until sunset.",
+      "ko": [
+        "파고, 심고, 물 주고.",
+        "아침부터 해 질 때까지."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.733,
+      "end": 21.345,
+      "en": "Then Clover shows Moss a whole carrot field!",
+      "ko": [
+        "Moss에게 보여 준 건",
+        "당근밭 전체!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.895,
+      "end": 24.69,
+      "en": "Moss hands one back. \"Just for a second.\"",
+      "ko": [
+        "Moss가 하나 건넨다.",
+        "\"잠깐만 빌려줄게.\""
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.04,
+      "end": 27.626,
+      "en": "Lesson: return a little more than you borrow.",
+      "ko": [
+        "교훈: 빌린 것보다",
+        "조금 더 돌려주기."
+      ]
+    }
+  ]
+}

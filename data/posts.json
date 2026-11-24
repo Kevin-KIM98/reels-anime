@@ -841,5 +841,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-24T09:58+09:00",
     "qa_passed_at": "2026-11-24T09:58+09:00"
+  },
+  {
+    "id": "20261125-the-borrowed-carrot",
+    "title": "The Borrowed Carrot",
+    "status": "제작중",
+    "created_at": "2026-11-25",
+    "caption": "Clover borrowed one carrot \"just for a second\"... and ate all of it. 🥕\n잠깐만 빌린 당근을 다 먹어 버린 Clover, 미안한 마음에 한 일은?\n너는 빌린 걸 돌려줄 때 뭘 더 얹어 줘 본 적 있어?",
+    "hashtags": "#당근 #보답",
+    "files": [
+      "episodes/20261125-the-borrowed-carrot/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

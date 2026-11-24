@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+// S07 | Share — 노을 빛망울 클로즈업. Moss(2.4) 가 웃으며 당근 하나를 Clover(2.4) 쪽으로 내밂, Clover 놀람 → 기쁨.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#FFB067", "#B9668A", "bk7");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#8A7A3E"/>`;
+  s += C({ pose: "stand", expression: t < 1.0 ? "surprised" : "happy", x: 270, y: 1150, scale: 2.4 });
+  s += M({ pose: "stand", expression: "happy", x: 770, y: 1150, scale: 1.6, flip: true, mouth: t > 1.6 ? W.lip(null) : null });
+  const k = W.easeOut(W.seg(t, 0.3, 1.0));
+  s += W.carrot(600 - 100 * k, 1010, 1.0, 100, 1);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 980), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

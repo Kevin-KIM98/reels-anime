@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+// S03 | Stub — 들판(hour 0.45). 이파리 꼭지만 든 Clover(1.6, embarrassed). Moss(1.6) 가 아주 천천히 눈 깜빡(1.2~2.0 sleepy) 후 다시 멀뚱.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.45, id: "m3", oak: false, mush: false });
+  s += C({ pose: "stand", expression: "embarrassed", x: 280, y: 1170, scale: 1.6 });
+  s += W.carrot(440, 1085, 1.0, 20, 0);
+  s += M({ pose: "stand", expression: t > 1.2 && t < 2.0 ? "sleepy" : "neutral", x: 770, y: 1170, scale: 1.6, flip: true });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.04 + 0.08 * W.easeInOut(W.seg(t, 0.8, 2.4)), 600, 1040), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

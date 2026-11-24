@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+// S01 | Hook — 오후 들판(meadow hour 0.3). 큰 당근을 옆에 둔 Moss(1.6, 왼쪽을 봄). 왼쪽에서 깡충 들어와 두 손 모아 부탁(wave)하는 Clover(1.6). 처음 2.6초 y 340 위 비움.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.3, id: "m1", oak: false, mush: false });
+  s += W.carrot(640, 1125, 0.9, -95, 1);
+  s += M({ pose: "stand", expression: "happy", x: 770, y: 1170, scale: 1.6, flip: true, mouth: W.lip(null) });
+  const k = W.easeOut(W.seg(t, 0.2, 1.4));
+  s += C({ pose: k < 1 ? "hop" : "wave", p: k < 1 ? (t * 1.6) % 1 : (t * 0.8) % 1, expression: "happy", x: 40 + 240 * k, y: 1170, scale: 1.6, mouth: W.lip(null) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.4)), 540, 1020), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
