@@ -57,3 +57,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-23 13:24 · 20261122-counting-stars · https://www.instagram.com/reel/DgEg3DjJMIu/
 - 2026-11-23 21:24 · 20261122-the-old-man-at-dawn · https://www.instagram.com/reel/DgFX0PYhiSh/
 - 2026-11-24 13:27 · 20261123-fetch-but-make-it-weird · https://www.instagram.com/reel/DgHGAQ_IlzJ/
+- 2026-11-24 21:22 · 20261123-the-rival-with-golden-hair · https://www.instagram.com/reel/DgH8b5ZhMe3/
