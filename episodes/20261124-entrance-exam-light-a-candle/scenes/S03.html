@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
+// S03 | Blaze — Cedric(1.6, cast) 지팡이 → 탁자 위 거대한 불길, 초 3개가 녹아내림(0.9~2.6초). 불빛 주황 틴트.
+window.seek = (t) => {
+  let s = W.defs2() + W.classroom(t, { window: false, deskBack: false });
+  s += BOARD();
+  const k = W.seg(t, 0.8, 1.2) * (1 - 0.6 * W.seg(t, 2.8, 3.6)), m = W.easeInOut(W.seg(t, 0.9, 2.6));
+  s += W.desk(500, 1010, 520, 40);
+  [600, 760, 920].forEach((x) => { s += W.examCandle(x, 1012, 1.0, t, { melt: m, flame: m < 0.9 ? 0 : 0 }); });
+  s += W.blaze(760, 1012, 520, 560, t, k);
+  s += `<rect width="1080" height="1920" fill="#FF8A3C" opacity="${(0.12 * k).toFixed(3)}"/>`;
+  s += CE({ x: 230, y: 1175, scale: 1.6 }, { pose: t > 0.5 ? "cast" : "stand", p: W.seg(t, 0.5, 1.0), expression: t < 2.6 ? "smug" : "surprised", mouth: W.lip(null) });
+  s += W.sparks(t, 760, 700, 12, 380, "#FFB347");
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.05 + 0.04 * W.seg(t, 0.8, 1.6), 600, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

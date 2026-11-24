@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
+// S01 | Hook — 시험장(교실, 칠판 ENTRANCE EXAM / LIGHT A CANDLE 분필 한 글자씩). 오른쪽 시험 탁자 위 초 3개. 왼쪽에 줄 선 Cedric·Adam(Mochi)·Lina(1.2). 처음 2.6초 y 340 위 비움.
+window.seek = (t) => {
+  let s = W.defs2() + W.classroom(t, { window: true });
+  s += BOARD(Math.round(34 * W.seg(t, 0.3, 2.4)));
+  s += W.desk(650, 1010, 380, 40);
+  [730, 840, 950].forEach((x) => { s += W.examCandle(x, 1012, 0.9, t, {}); });
+  s += LI({ x: 530, y: 1185, scale: 1.2 }, { expression: "neutral" });
+  const A = { x: 350, y: 1180, scale: 1.2 };
+  s += AD(A, { expression: t < 2.2 ? "neutral" : "determined", mouth: W.lip(null) });
+  s += Mochi.onHat(A, { pose: "idle", p: (t * 0.5) % 1, expression: "neutral" });
+  s += CE({ x: 165, y: 1175, scale: 1.2 }, { expression: "smug" });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.6)), 560, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
