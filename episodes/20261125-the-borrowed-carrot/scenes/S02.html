@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+// S02 | Bite — 따뜻한 빛망울 클로즈업. Clover(2.4, sit) 앞에 가로로 든 당근이 한 입(0.6)·두 입(1.5)·와작와작(2.2~3.2) 짧아짐, 부스러기.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F7C98A", "#9CCB6E", "bk2");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#6FA650"/>`;
+  const k = 1 - 0.18 * W.seg(t, 0.5, 0.7) - 0.18 * W.seg(t, 1.4, 1.6) - 0.64 * W.seg(t, 2.1, 3.2);
+  const munch = (t > 0.5 && t < 0.9) || (t > 1.4 && t < 1.8) || (t > 2.1 && t < 3.3);
+  s += C({ pose: "sit", p: (t * 0.5) % 1, expression: t < 2.1 ? "happy" : "proud", x: 420, y: 1150, scale: 2.4, mouth: munch ? Math.floor(t * 8) % 3 : null });
+  s += W.carrot(720, 900, 1.3, 90, k);
+  if (munch) for (let i = 0; i < 5; i++) { const ph = (t * 2 + i / 5) % 1; s += `<circle cx="${(560 + i * 18 + ph * 40).toFixed(1)}" cy="${(880 + ph * 220).toFixed(1)}" r="7" fill="#F08A2E" stroke="#22223B" stroke-width="2" opacity="${(1 - ph).toFixed(2)}"/>`; }
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.02 + 0.04 * W.seg(t, 0, 3.5), 540, 980), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

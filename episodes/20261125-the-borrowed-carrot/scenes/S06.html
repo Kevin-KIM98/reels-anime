@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+// S06 | Field (반전) — 노을 들판(hour 1.1). 와이드: 당근밭 4줄(폭 약 900px)이 돋음(0.2~0.9). Moss(1.6) 놀라 펄쩍(startle), Clover(1.6) 뿌듯(proud). 반전 HOLD 0.4.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 1.1, id: "m6", oak: false, mush: false });
+  s += W.carrotPatch(60, 1020, 1110, 4, W.seg(t, 0.15, 0.9), t, 72);
+  if (t > 0.6) s += W.sparks(t, 540, 900, 12, 420, "#FFD166");
+  s += C({ pose: "brag", p: W.seg(t, 0.3, 0.9), expression: "proud", x: 170, y: 1200, scale: 1.6 });
+  s += M({ pose: t > 0.7 ? "startle" : "stand", p: W.seg(t, 0.7, 1.2), expression: t > 0.7 ? "surprised" : "neutral", x: 780, y: 1200, scale: 1.6, flip: true });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.12 - 0.1 * W.easeOut(W.seg(t, 0, 1.0)), 540, 1020), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

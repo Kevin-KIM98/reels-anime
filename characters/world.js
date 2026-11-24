@@ -2267,3 +2267,53 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Tiny Fables No.9 'The Borrowed Carrot' (2026-11-25): 당근·당근밭·물뿌리개·튀는 흙. 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  const greens = (sc) => `<path d="M0 0 C-30 -40 -50 -70 -44 -96 C-26 -80 -12 -50 0 0 Z M0 0 C-6 -50 -2 -90 12 -112 C22 -86 14 -46 0 0 Z M0 0 C20 -36 44 -60 58 -78 C60 -50 34 -24 0 0 Z" fill="#6FB24E" stroke="${L}" stroke-width="${5 / sc}" stroke-linejoin="round"/>`;
+  // 당근: (x,y) = 잎이 붙은 꼭지, rot(도, 0 이면 뿌리가 아래), k 0~1 = 남은 길이(0 이면 꼭지·잎만), bite 1이면 끝이 베어 문 모양
+  W.carrot = (x, y, s = 1, rot = 0, k = 1) => {
+    const len = 230 * W.clamp(k);
+    let g = `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">` + greens(s);
+    if (len > 6) {
+      const w = 34 * Math.min(1, 0.5 + len / 230);
+      const tip = k > 0.97 ? `Q${-w * 0.6} ${len * 0.85} 0 ${len} Q${w * 0.6} ${len * 0.85}` : `L${-w * 0.7} ${len} Q0 ${len - 18} ${w * 0.7} ${len} L`;
+      g += `<path d="M${-w} 4 Q${-w * 1.05} ${len * 0.45} ${-w * 0.7} ${len * 0.75} ${tip} ${w * 0.7} ${len * 0.75} Q${w * 1.05} ${len * 0.45} ${w} 4 Q0 -8 ${-w} 4 Z" fill="#F08A2E" stroke="${L}" stroke-width="${6 / s}" stroke-linejoin="round"/>`;
+      for (let i = 1; i < 4; i++) if (len > i * 55) g += `<path d="M${-w * 0.7} ${i * 55} q10 4 18 0 M${w * 0.2} ${i * 55 + 22} q10 4 16 0" stroke="#B85E1A" stroke-width="${4 / s}" fill="none" stroke-linecap="round"/>`;
+      g += `<path d="M${-w * 0.5} 20 Q${-w * 0.55} ${len * 0.4} ${-w * 0.25} ${len * 0.7}" stroke="#FFC27A" stroke-width="${8 / s}" fill="none" stroke-linecap="round" opacity="0.8"/>`;
+    } else g += `<ellipse cx="0" cy="6" rx="26" ry="12" fill="#F08A2E" stroke="${L}" stroke-width="${6 / s}"/>`;
+    return g + `</g>`;
+  };
+  // 당근밭: 흙 이랑 rows 줄, x0~x1, 맨 앞 이랑 y. k 0~1 자라남(잎 크기·당근 머리 보임)
+  W.carrotPatch = (x0, x1, y, rows = 3, k = 1, t = 0, gap = 70) => {
+    let s = "";
+    for (let r = rows - 1; r >= 0; r--) {
+      const yy = y - r * gap, sc = 1 - r * 0.15, w = x1 - x0;
+      s += `<path d="M${x0 + r * 30} ${yy} Q${x0 + w / 2} ${yy - 34 * sc} ${x1 - r * 30} ${yy} Q${x0 + w / 2} ${yy + 22 * sc} ${x0 + r * 30} ${yy} Z" fill="#7A5434" stroke="${L}" stroke-width="5"/>`;
+      const n = Math.round(w / (110 * sc));
+      for (let i = 0; i < n; i++) {
+        const cx = x0 + r * 30 + (w - r * 60) * (i + 0.5) / n, sw = Math.sin(t * 1.8 + i + r) * 4;
+        if (k <= 0) continue;
+        s += `<g transform="translate(${cx.toFixed(1)} ${(yy - 14 * sc).toFixed(1)}) scale(${(sc * 0.9 * W.easeOut(k)).toFixed(3)}) rotate(${sw.toFixed(1)})">${greens(1)}<path d="M-30 6 Q0 -14 30 6 Q0 22 -30 6 Z" fill="#F08A2E" stroke="${L}" stroke-width="5"/></g>`;
+      }
+    }
+    return s;
+  };
+  // 물뿌리개: (x,y) = 손잡이 아래, tilt(도), pour 0~1 물줄기, t
+  W.wateringCan = (x, y, s = 1, tilt = 0, pour = 0, t = 0) => {
+    let g = `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})">` +
+      `<path d="M-60 -10 L-50 -100 L50 -100 L60 -10 Z" fill="#6FA8C9" stroke="${L}" stroke-width="6" stroke-linejoin="round"/>` +
+      `<path d="M50 -80 L130 -130 L140 -118 L60 -50 Z" fill="#6FA8C9" stroke="${L}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="138" cy="-126" rx="14" ry="20" transform="rotate(-30 138 -126)" fill="#9CC6DE" stroke="${L}" stroke-width="5"/>` +
+      `<path d="M-40 -100 Q0 -160 40 -100" fill="none" stroke="${L}" stroke-width="10"/><rect x="-36" y="-80" width="16" height="50" rx="8" fill="#FFFFFF" opacity="0.4"/>`;
+    if (pour > 0) for (let i = 0; i < 7; i++) { const ph = (t * 2.2 + i / 7) % 1; g += `<circle cx="${(150 + ph * 60 + (i % 3) * 8).toFixed(1)}" cy="${(-120 + ph * ph * 260).toFixed(1)}" r="${(7 * pour).toFixed(1)}" fill="#8FD3FF" stroke="${L}" stroke-width="2" opacity="${(1 - ph * 0.6).toFixed(2)}"/>`; }
+    return g + `</g>`;
+  };
+  // 튀는 흙덩이: (x,y) 파는 자리, k 세기, t
+  W.dirtFly = (t, x, y, k = 1, n = 8) => {
+    if (k <= 0) return "";
+    let s = "";
+    for (let i = 0; i < n; i++) { const ph = (t * 1.8 + i / n) % 1, dir = i % 2 ? 1 : -1; s += `<circle cx="${(x + dir * (40 + ph * (120 + i * 14))).toFixed(1)}" cy="${(y - 220 * ph + 300 * ph * ph).toFixed(1)}" r="${(8 + (i % 3) * 4).toFixed(1)}" fill="#7A5434" stroke="${L}" stroke-width="3" opacity="${(k * (1 - ph * 0.5)).toFixed(2)}"/>`; }
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
