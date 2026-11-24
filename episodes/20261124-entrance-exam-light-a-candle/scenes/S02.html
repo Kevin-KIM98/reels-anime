@@ -13,10 +13,11 @@ const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p:
 const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
 const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
 const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
-// S02 | Again — 2화 회상(세피아): 칠판 3개 가득한 공식 + 0점 시험지가 내려앉고 0 도장. 성냥 개비 하나.
+// S02 | Again — 2화 회상(세피아 빛망울 bokeh, 교실 3연속 피함): 작은 칠판 3개 가득한 공식 + 0점 시험지가 내려앉고 0 도장. 성냥 개비 하나.
 window.seek = (t) => {
-  let s = W.defs2() + W.classroom(t, { window: false, boards: 3, boardY: 400, boardH: 420, deskBack: false });
-  [60, 405, 750].forEach((x, i) => { s += W.chalk(x, 470, [["E=mc·r²", 34], ["Σ mana/rune", 34], ["∂f/∂t > 7", 34], ["rule 1…7", 34]]); });
+  let s = W.defs2() + W.bokeh(t, "#E8C9A0", "#6B4A3A", "bk2");
+  [40, 385, 730].forEach((x, i) => { s += `<rect x="${x}" y="400" width="310" height="360" rx="10" fill="#8C6A50" stroke="#22223B" stroke-width="8" transform="rotate(${[-4, 2, -2][i]} ${x + 155} 580)"/><rect x="${x + 14}" y="414" width="282" height="332" rx="6" fill="#2F4F3F" transform="rotate(${[-4, 2, -2][i]} ${x + 155} 580)"/>`; s += W.chalk(x + 30, 480, [["E=mc·r²", 34], ["Σ mana/rune", 34], ["∂f/∂t > 7", 34], ["rule 1…7", 34]]); });
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#8C6A50"/><line x1="0" y1="1150" x2="1080" y2="1150" stroke="#22223B" stroke-width="8"/>`;
   const k = W.easeOut(W.seg(t, 0.4, 1.2));
   s += W.testPaper(220, 640 + (1 - k) * 160, 640, 520, W.pop(W.seg(t, 1.5, 2.0)), "Nice handwriting.", -4);
   s += W.match(890, 1020, 0.7, 0, t);

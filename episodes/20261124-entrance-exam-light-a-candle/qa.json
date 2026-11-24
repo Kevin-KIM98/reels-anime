@@ -1,0 +1,69 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.48s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.3 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.8 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.93s vs audio 26.93s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 1507"
+    }
+  ],
+  "manual": {
+    "잘림": "통과 — 인물·소품 화면 안, S05 정지 줌에서도 모자까지 보임",
+    "안전 영역": "통과 — 오른쪽 15%: S07 Cedric(1.4) 발 x 800 ≤ 806, 자막 띠(y 1190~1380) 위 인물 없음",
+    "띠 겹침": "통과 — 처음 2.6초 제목 띠 아래 칠판·인물만, 끝 1초 NEXT 띠와 3,633 DAYS 겹치지 않음",
+    "캐릭터 시트 일치": "통과 — Adam·Mochi·Lina·Cedric 승인 코드 그대로, 감독관은 2화 teacherHand(손만), 새 인물 없음",
+    "그림 깨짐": "통과 — examCandle 녹음·불꽃, blaze 정상",
+    "동작이 읽히는지": "통과 — Cedric 지팡이→불길→초 녹음, 감독관 손짓, Adam 걸어와 지팡이 들기, 불꽃 피어남, PASS 도장",
+    "립싱크": "통과 — 말하는 인물 mouth W.lip",
+    "반전 크기": "통과 — S06 초 클로즈업 약 600px(기준 290px 이상), 반전 앞 정지 0.5·반전 HOLD 0.4",
+    "자막 맞춤법": "통과 — 8줄 확인(화르륵, 쾅, 입이 떡)",
+    "14일 중복": "통과 — 최근 14일 시험·촛불 소재 없음(2화 회수 의도)",
+    "WARN 처리": "첫 최종 렌더 WARN(교실 S03~S07 연속, 지침 4) → S02·S04·S06 bokeh 로 바꿔 1회 재렌더, WARN 없음",
+    "커버": "cover_preview 2.0·20.5·23.8 비교, 20.5 불꽃이 제목에 가려 제외 → 2.0(얼굴 y 720 아래)"
+  }
+}

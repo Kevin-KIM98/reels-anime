@@ -13,9 +13,9 @@ const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p:
 const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
 const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
 const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
-// S06 | Flame (반전) — 초 클로즈업(약 1.0×6 높이 ≈ 600px): 0.5초에 작은 불꽃이 피어 흔들림 없이 선다. 배경 어둡게, 금빛 후광. 정지 0.4초.
+// S06 | Flame (반전) — 초 클로즈업(약 1.0×6 높이 ≈ 600px): 0.5초에 작은 불꽃이 피어 흔들림 없이 선다. 배경 어두운 빛망울 bokeh(교실 3연속 피함), 금빛 후광. 정지 0.4초.
 window.seek = (t) => {
-  let s = W.defs2() + W.classroom(t, { window: false, board: false, deskBack: false, tint: "#1E1A33", tintOpacity: 0.55 });
+  let s = W.defs2() + W.bokeh(t, "#3A2E5A", "#14111F", "bk6");
   s += `<rect x="0" y="1090" width="1080" height="830" fill="#A9805C"/><rect x="0" y="1070" width="1080" height="40" fill="#C9A27E" stroke="#22223B" stroke-width="8"/>`;
   const f = W.easeOut(W.seg(t, 0.5, 1.4));
   s += W.glow(540, 520, 360 * f + 1, "#FFD166", 0.7 * f);

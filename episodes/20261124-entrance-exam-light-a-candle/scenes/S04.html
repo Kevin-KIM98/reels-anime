@@ -13,10 +13,10 @@ const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p:
 const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
 const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
 const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
-// S04 | Next — 녹은 촛농 웅덩이 3개 + 연기, 오른쪽에서 감독관 손이 들어와 '다음' 손짓. Cedric(1.6) 당황.
+// S04 | Next — (회색 연기 빛망울 bokeh, 교실 3연속 피함) 녹은 촛농 웅덩이 3개 + 연기, 오른쪽에서 감독관 손이 들어와 '다음' 손짓. Cedric(1.6) 당황.
 window.seek = (t) => {
-  let s = W.defs2() + W.classroom(t, { window: false, deskBack: false });
-  s += BOARD();
+  let s = W.defs2() + W.bokeh(t, "#C9C3D8", "#5A5070", "bk4");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#8C6A50"/><line x1="0" y1="1150" x2="1080" y2="1150" stroke="#22223B" stroke-width="8"/>`;
   s += W.desk(500, 1010, 520, 40);
   [600, 760, 920].forEach((x, i) => { s += W.examCandle(x, 1012, 1.0, t, { melt: 1 }); s += W.puff(x, 980, (t * 0.5 + i * 0.3) % 1, 0.6); });
   const hk = W.easeOut(W.seg(t, 0.3, 0.9));
