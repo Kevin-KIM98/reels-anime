@@ -773,7 +773,7 @@
   {
     "id": "20261123-fetch-but-make-it-weird",
     "title": "Fetch, But Make It Weird",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-23",
     "caption": "Grandma threw a ball. Bean brought back everything except the ball. 🐶\n공 대신 슬리퍼·양말·리모컨을 물어 온 Bean, 마지막 하나는?\n너희 집 강아지가 물어 온 제일 이상한 물건은 뭐야?",
     "hashtags": "#강아지 #안경",
@@ -781,10 +781,14 @@
       "episodes/20261123-fetch-but-make-it-weird/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DgHGAQ_IlzJ/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-23T08:31+09:00",
-    "qa_passed_at": "2026-11-23"
+    "qa_passed_at": "2026-11-23",
+    "media_id": "18005136504033536",
+    "posted_at": "2026-11-24T13:27:01+0900",
+    "memo": "API 게시 2026-11-24 13:27 media_id 18005136504033536",
+    "purged_at": "2026-11-24T13:27:02+0900"
   },
   {
     "id": "20261123-the-rival-with-golden-hair",
