@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
+// S06 | Flame (반전) — 초 클로즈업(약 1.0×6 높이 ≈ 600px): 0.5초에 작은 불꽃이 피어 흔들림 없이 선다. 배경 어둡게, 금빛 후광. 정지 0.4초.
+window.seek = (t) => {
+  let s = W.defs2() + W.classroom(t, { window: false, board: false, deskBack: false, tint: "#1E1A33", tintOpacity: 0.55 });
+  s += `<rect x="0" y="1090" width="1080" height="830" fill="#A9805C"/><rect x="0" y="1070" width="1080" height="40" fill="#C9A27E" stroke="#22223B" stroke-width="8"/>`;
+  const f = W.easeOut(W.seg(t, 0.5, 1.4));
+  s += W.glow(540, 520, 360 * f + 1, "#FFD166", 0.7 * f);
+  s += W.examCandle(540, 1080, 3.4, t, { flame: f, steady: 1 });
+  s += W.manaInflow(t, 540, 470, 1 - W.seg(t, 0.4, 1.0), 12, 260);
+  if (f > 0.6) s += W.sparks(t, 540, 470, 8, 260, "#FFE9A8");
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.5), 540, 900), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

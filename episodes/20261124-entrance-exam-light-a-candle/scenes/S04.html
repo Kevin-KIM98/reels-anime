@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
+// S04 | Next — 녹은 촛농 웅덩이 3개 + 연기, 오른쪽에서 감독관 손이 들어와 '다음' 손짓. Cedric(1.6) 당황.
+window.seek = (t) => {
+  let s = W.defs2() + W.classroom(t, { window: false, deskBack: false });
+  s += BOARD();
+  s += W.desk(500, 1010, 520, 40);
+  [600, 760, 920].forEach((x, i) => { s += W.examCandle(x, 1012, 1.0, t, { melt: 1 }); s += W.puff(x, 980, (t * 0.5 + i * 0.3) % 1, 0.6); });
+  const hk = W.easeOut(W.seg(t, 0.3, 0.9));
+  s += W.teacherHand(800 + 30 * Math.sin(t * 6) * W.seg(t, 1.6, 2.0), 800, hk, null, t);
+  s += CE({ x: 230, y: 1175, scale: 1.6 }, { expression: "embarrassed", mouth: W.lip(null) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.05, 600, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

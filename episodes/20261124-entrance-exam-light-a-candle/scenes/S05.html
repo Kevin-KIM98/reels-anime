@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const BOARD = (n = 1e9) => W.chalk(420, 520, [["ENTRANCE EXAM", 64], ["TASK:", 52], ["LIGHT A CANDLE", 64]], n);
+// S05 | Breath — 새 초 하나(탁자 가운데). Adam(1.6) 앞에 서서 숨 한 번, 마나 입자가 손끝으로 모임. 끝 0.5초 줌 고정(정지).
+window.seek = (t) => {
+  const d = W.ctx().dur, tt = Math.min(t, d - 0.5);
+  let s = W.defs2() + W.classroom(t, { window: false, deskBack: false });
+  s += BOARD();
+  s += W.desk(560, 1010, 440, 40);
+  s += W.examCandle(790, 1012, 1.0, t, {});
+  const A = { x: 380, y: 1175, scale: 1.6 };
+  s += AD(A, { expression: "determined", pose: tt > 1.6 ? "cast" : (tt < 0.9 ? "walk" : "stand"), p: tt < 0.9 ? (tt * 1.2) % 1 : W.seg(tt, 1.6, 2.2), mouth: W.lip(null) });
+  s += Mochi.onHat(A, { pose: "idle", p: (t * 0.5) % 1, expression: "neutral" });
+  s += W.manaInflow(tt, 580, 840, W.seg(tt, 1.2, 2.2), 16, 300);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.05 + 0.18 * W.easeInOut(W.seg(tt, 0.8, d - 0.5)), 600, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

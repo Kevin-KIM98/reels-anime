@@ -2227,3 +2227,43 @@
   // 땅에 튀는 빗방울 고리
   W.splashes = (t, n = 10, y0 = 1160, y1 = 1600) => { let s = ""; for (let i = 0; i < n; i++) { const ph = (t * 1.4 + i * 0.29) % 1, x = (i * 211) % 1080, y = y0 + (i * 131) % (y1 - y0); s += `<ellipse cx="${x}" cy="${y}" rx="${(8 + 30 * ph).toFixed(1)}" ry="${(3 + 9 * ph).toFixed(1)}" fill="none" stroke="#CFE2FF" stroke-width="3" opacity="${(0.7 * (1 - ph)).toFixed(2)}"/>`; } return s; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.18 'Entrance Exam: Light a Candle' (2026-11-24): 시험용 초(받침·녹음·불꽃)·거대한 불길. 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 시험용 초: (x,y) = 받침 바닥 가운데. o.flame 0~1(불꽃 크기), o.melt 0~1(녹은 정도: 키가 줄고 촛농 웅덩이), o.steady 1이면 흔들림 거의 없음
+  W.examCandle = (x, y, s = 1, t = 0, o = {}) => {
+    const fl = o.flame || 0, m = W.clamp(o.melt || 0), st = o.steady ? 0.15 : 1;
+    const h = 150 * (1 - 0.88 * m), wob = 1 + st * (0.07 * Math.sin(t * 13 + x) + 0.04 * Math.sin(t * 7.3 + x));
+    let g = `<g transform="translate(${x} ${y}) scale(${s})">`;
+    if (m > 0) g += `<path d="M${-34 - 50 * m} 0 Q${-30 - 40 * m} ${-14 - 6 * m} 0 ${-16 - 6 * m} Q${30 + 40 * m} ${-14 - 6 * m} ${34 + 50 * m} 0 Z" fill="#F1E6D0" stroke="${L}" stroke-width="5"/>`;
+    g += `<ellipse cx="0" cy="-6" rx="46" ry="12" fill="#C9973A" stroke="${L}" stroke-width="5"/><rect x="-24" y="-24" width="48" height="18" rx="5" fill="#E0B04A" stroke="${L}" stroke-width="5"/>`;
+    g += `<path d="M-20 -24 V${-24 - h} Q0 ${-30 - h} 20 ${-24 - h} V-24 Z" fill="#F7EEDC" stroke="${L}" stroke-width="5" stroke-linejoin="round"/>`;
+    if (m > 0.05) g += `<path d="M-20 ${-24 - h + 8} q-6 ${20 + 30 * m} 2 ${30 + 40 * m} M14 ${-24 - h + 6} q8 ${16 + 20 * m} 2 ${26 + 30 * m}" fill="none" stroke="#E8DCC4" stroke-width="8" stroke-linecap="round"/>`;
+    g += `<rect x="-11" y="${-24 - h + 4}" width="8" height="${h - 12}" rx="4" fill="#FFFFFF" opacity="0.5"/>`;
+    g += `<path d="M0 ${-26 - h} v-16" stroke="${L}" stroke-width="4" stroke-linecap="round"/>`;
+    if (fl > 0) {
+      const f = fl * wob, b = -40 - h;
+      g += `<ellipse cx="0" cy="${b - 30 * f}" rx="${60 * fl}" ry="${80 * fl}" fill="#FFD166" opacity="0.35" filter="url(#blur40)"/>` +
+        `<path d="M0 ${b + 6} Q${-16 * fl} ${b - 20 * f} 0 ${b - 62 * f} Q${16 * fl} ${b - 20 * f} 0 ${b + 6} Z" fill="#FFB347" stroke="${L}" stroke-width="4" stroke-linejoin="round"/>` +
+        `<path d="M0 ${b} Q${-8 * fl} ${b - 14 * f} 0 ${b - 36 * f} Q${8 * fl} ${b - 14 * f} 0 ${b} Z" fill="#FFF3C4"/>`;
+    }
+    return g + `</g>`;
+  };
+  // 거대한 불길: (x,y) = 불길 바닥 가운데, w 폭, hgt 높이, k 0~1(세기)
+  W.blaze = (x, y, w, hgt, t = 0, k = 1) => {
+    if (k <= 0) return "";
+    let s = W.glow(x, y - hgt * 0.45 * k, w * 0.75, "#FF9A3C", 0.55 * k);
+    const n = 7;
+    [["#E8553A", 1], ["#FFB347", 0.72], ["#FFE9A8", 0.42]].forEach(([c, sc]) => {
+      let d = `M${x - w / 2 * sc} ${y}`;
+      for (let i = 0; i < n; i++) {
+        const xa = x - w / 2 * sc + (w * sc) * (i + 0.5) / n, xb = x - w / 2 * sc + (w * sc) * (i + 1) / n;
+        const tip = hgt * k * sc * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7 + t * 9 + sc * 3))) * (i === 3 ? 1.15 : 1);
+        d += ` Q${(xa - w * sc / n * 0.3).toFixed(1)} ${(y - tip * 0.6).toFixed(1)} ${(xa + 6 * Math.sin(t * 11 + i)).toFixed(1)} ${(y - tip).toFixed(1)} Q${(xa + w * sc / n * 0.1).toFixed(1)} ${(y - tip * 0.45).toFixed(1)} ${xb.toFixed(1)} ${y}`;
+      }
+      s += `<path d="${d} Z" fill="${c}" stroke="${sc === 1 ? L : "none"}" stroke-width="6" stroke-linejoin="round" opacity="${sc === 1 ? 0.95 : 1}"/>`;
+    });
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
