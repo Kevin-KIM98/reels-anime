@@ -31,5 +31,5 @@
 | 6 | 제작 20261116-the-bragging-contest | The Bragging Contest | 누가 최고인지 자랑 대회: 달리기 Clover, 나무 타기 Nutmeg | 마지막 종목 '낮잠'에서 Moss 압승 | Everyone is the best at something. |
 | 7 | 제작 20261119-the-mushroom-that-moved | The Mushroom That Moved | 길 한가운데 커다란 '버섯'을 두고 둘이 다툰다 | 버섯은 이끼 낀 등딱지에 숨은 Moss 의 머리였다 | Look twice before you argue. |
 | 8 | 제작 20261122-counting-stars | Counting Stars | Nutmeg 가 오늘 밤 안에 별을 전부 세겠다고 한다 | 세다 잠든 Nutmeg 위로 Moss 가 담요를 덮어 준다 | You don't have to finish everything tonight. |
-| 9 | 예정 | The Borrowed Carrot | Clover 가 Moss 의 당근을 '잠깐' 빌려 다 먹는다 | 미안해서 하루 종일 땅을 파 Moss 에게 당근밭을 선물한다 | Return a little more than you borrow. |
+| 9 | 제작 20261125-the-borrowed-carrot | The Borrowed Carrot | Clover 가 Moss 의 당근을 '잠깐' 빌려 다 먹는다 | 미안해서 하루 종일 땅을 파 Moss 에게 당근밭을 선물한다 | Return a little more than you borrow. |
 | 10 | 예정 | The Race, Again | 다시 경주, 이번엔 Clover 가 확실히 앞선다 | 결승선 앞에서 Moss 를 기다렸다가 같이 들어간다 | Winning together beats winning alone. |

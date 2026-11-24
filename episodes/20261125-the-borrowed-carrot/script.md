@@ -20,7 +20,7 @@ KO: 남은 건 이파리뿐. / Moss가 천천히 깜빡.
 HOLD: 0.2
 
 ## S04 | Guilt — 숲 가장자리, 귀가 축 처진 Clover 가 말없이 깡충깡충 사라짐
-VO: Clover feels terrible. And hops away without a word.
+VO: Clover feels awful. And hops away without a word.
 KO: Clover는 너무 미안했다. / 말없이 깡충 사라진다.
 HOLD: 0.2
 

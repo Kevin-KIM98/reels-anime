@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.03s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.8 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.48s vs audio 24.48s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 818"
+    }
+  ],
+  "manual": {
+    "잘림": "통과 — 인물·소품 화면 안(S04 Clover 오른쪽 퇴장은 의도)",
+    "안전 영역": "통과 — Moss 발 x 770~780 ≤ 790(1.6), 자막 띠 위 인물 없음",
+    "띠 겹침": "통과 — 처음 2.6초 y 340 위 하늘만, 끝 교훈 카드(y 420~700) 자리에 얼굴 없음(머리 y 750 아래)",
+    "캐릭터 시트 일치": "통과 — Clover·Moss 승인 코드 그대로, 새 인물 없음",
+    "그림 깨짐": "통과 — 당근·당근밭·물뿌리개·흙 정상",
+    "동작이 읽히는지": "통과 — 깡충 등장·와작와작 당근 줄어듦·이파리만·깡충 퇴장·파기/싹/물주기·밭 등장·당근 건넴",
+    "립싱크": "의도 — 동물은 말하지 않고 내레이터가 읽음(단편 규칙), 오물오물 입만 움직임",
+    "반전 크기": "통과 — S06 당근밭 4줄 폭 약 960px, 반전 앞 정지 0.5·HOLD 0.4",
+    "화면 글자": "통과 — 교훈 카드 2줄",
+    "자막 맞춤법": "통과 — 8줄 확인",
+    "14일 중복": "통과 — 최근 14일 당근·빌리기 소재 없음",
+    "커버": "cover_preview 1.2·20.4·23.0 비교 → 20.4(당근밭 반전, 얼굴 제목 아래)",
+    "재렌더": "첫 최종 렌더 selfcheck FAIL(en_line_width S04 880px) → S04 VO 수정·음성 재생성 후 1회 재렌더, 전부 PASS·WARN 없음"
+  }
+}
