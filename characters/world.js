@@ -2317,3 +2317,25 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.19 'Duel in the Courtyard' (2026-11-25): 불덩이·방패 마법진·구경꾼 실루엣. 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 불덩이: (x,y) 가운데, r 반지름, dir 1이면 오른쪽으로 날아감(꼬리는 왼쪽), t
+  W.fireball = (x, y, r = 40, t = 0, dir = 1) => {
+    const w = 1 + 0.08 * Math.sin(t * 20 + x * 0.05);
+    const tail = (c, k) => `<path d="M${x + dir * r * 0.6} ${y - r * k} Q${x - dir * r * 2.2 * w} ${y - r * 0.9 * k} ${x - dir * r * 3.4 * w} ${y} Q${x - dir * r * 2.2 * w} ${y + r * 0.9 * k} ${x + dir * r * 0.6} ${y + r * k} Z" fill="${c}"/>`;
+    return W.glow(x, y, r * 2.6, "#FF9A3C", 0.6) + tail("#E8553A", 1) + tail("#FFB347", 0.7) +
+      `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFB347" stroke="${L}" stroke-width="6"/><circle cx="${x + dir * r * 0.15}" cy="${y - r * 0.1}" r="${r * 0.6}" fill="#FFE9A8"/>`;
+  };
+  // 방패 마법진(옆에서 본 세로 타원): (x,y) 가운데, r, k 0~1 세기, hit 0~1 맞은 번쩍임
+  W.shieldRune = (x, y, r, t = 0, k = 1, hit = 0) => k <= 0 ? "" :
+    W.glow(x, y, r * 1.4, "#B9A9F5", 0.5 * k + 0.4 * hit) + W.magicCircle(x, y, r, t * 40, k, 0.35, "#B9A9F5") +
+    `<ellipse cx="${x}" cy="${y}" rx="${r * 0.35}" ry="${r}" fill="#B9A9F5" opacity="${(0.18 * k + 0.35 * hit).toFixed(3)}" stroke="#FFFFFF" stroke-width="4"/>`;
+  // 구경꾼 줄(뒷모습 작은 실루엣): y 바닥, n 명
+  W.crowdRow = (y, n = 7, t = 0, x0 = 40, x1 = 1040, s = 0.7) => {
+    let out = ""; const cols = ["#6B7FA6", "#8A6A9A", "#5E8A6A", "#A07850", "#7A6AA8"], hair = ["#5A3D2B", "#22223B", "#C9A27E", "#7A3B2B"];
+    for (let i = 0; i < n; i++) out += W.villagerBack(x0 + (x1 - x0) * i / (n - 1), y + (i % 2) * 14, s, cols[i % 5], hair[i % 4], 0.3 * Math.max(0, Math.sin(t * 6 + i)), t);
+    return out;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

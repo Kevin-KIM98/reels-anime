@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+// S07 | Draw — 안뜰(hour 0.65). 가운데 Lina(1.6) 손 번쩍(wave) + 금색 DRAW! 글자. 왼쪽 Adam(1.2) 털썩 앉아 헥헥(sit, happy), 오른쪽 Cedric(1.2) 멍(surprised→embarrassed).
+window.seek = (t) => {
+  let s = W.defs2() + W.academyGate(t, { hour: 0.65, id: "ag7" });
+  s += W.crowdRow(1120, 7, t, 60, 1020, 0.6);
+  const A = { x: 200, y: 1190, scale: 1.2 };
+  s += AD(A, { pose: "sit", p: 0.5, expression: "happy" });
+  s += Mochi.onHat(A, { pose: "bounce", p: (t * 1.2) % 1, expression: "happy" });
+  s += LI({ x: 540, y: 1190, scale: 1.6 }, { pose: "wave", p: (t * 1.2) % 1, expression: "happy", mouth: W.lip(null) });
+  s += CE({ x: 820, y: 1190, scale: 1.2, flip: true }, { expression: t < 1.6 ? "surprised" : "embarrassed" });
+  if (t > 0.4) s += W.textGlow(540, 560, "DRAW!", 150, "#FFD166", { opacity: W.seg(t, 0.4, 0.7), glow: 0.85 * W.seg(t, 0.4, 0.7) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.02 + 0.03 * W.seg(t, 0, 3), 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

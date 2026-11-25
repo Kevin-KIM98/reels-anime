@@ -857,5 +857,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-25T08:38+09:00",
     "qa_passed_at": "2026-11-25T08:38+09:00"
+  },
+  {
+    "id": "20261125-duel-in-the-courtyard",
+    "title": "Duel in the Courtyard",
+    "status": "승인",
+    "created_at": "2026-11-25",
+    "caption": "Full mana vs. a tiny sliver. Adam didn't need to win. Just last three seconds.\n마나 가득한 Cedric vs 쥐꼬리 마나 Adam, 3초만 버티면 된다.\n너라면 이 결투, 맞서 싸울래 아니면 버틸래?",
+    "hashtags": "#결투 #마법학교",
+    "files": [
+      "episodes/20261125-duel-in-the-courtyard/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-25T09:51+09:00",
+    "qa_passed_at": "2026-11-25T09:51+09:00"
   }
 ]
