@@ -1,4 +1,4 @@
-// Cedric 3D (9살 귀족 천재, 라이벌 → 동료) — three.js 코드 조립판(characters/base3d.js 사용). 2026-11-25 시트 확인 대기(영주 승인 전 에피소드 사용 금지).
+// Cedric 3D (9살 귀족 천재, 라이벌 → 동료) — three.js 코드 조립판(characters/base3d.js 사용). 2026-11-25 영주 승인(시트 characters/sheets3d/cedric3d-sheet.png).
 // SVG(characters/cedric.js)와 같은 색: 금발 곱슬, 초록 조끼 + 흰 셔츠, 초록 망토, 남색 바지, 갈색 장화, 짙은 지팡이(금빛 끝).
 // 순수 모듈: 시계·난수 없음. Cedric3D.build() → Base3D.humanoid api (+ joints.wandTip, cape)
 (function (root) {
