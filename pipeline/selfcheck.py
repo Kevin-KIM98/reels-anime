@@ -24,6 +24,7 @@ EDGE_RE = re.compile(r"\b(Adam|Lina|Mochi|Oren|Cedric|Yun|Gu|Tofu|Bean|Clover|Mo
 SCALE_RE = re.compile(r"scale:\s*([0-9.]+)")
 LIP_RE = re.compile(r"mouth:\s*W\.lip")
 SVG_RE = re.compile(r"\.svg\(\{")
+BG3_RE = re.compile(r"//\s*BG:\s*([A-Za-z0-9_-]+)")   # 3D 장면(2026-11-25~): 배경(장소)은 맨 위 주석 `// BG: 이름` 으로 적는다(지침 4)
 
 
 def script_info(path):
@@ -130,15 +131,19 @@ def main(ep):
     scales, mute, nobloom, bgs, edge = set(), [], [], [], []
     for sc in scenes:
         src = (ep / "scenes" / f"{sc['id']}.html").read_text(encoding="utf-8")
-        m = BG_RE.search(src)
+        is3d = "three.min.js" in src   # 3D(three.js) 장면: code-anime-reels 3D 스킬
+        m = (BG3_RE if is3d else BG_RE).search(src)
         bgs.append(m.group(1) if m else "?")
         scales |= {float(x) for x in SCALE_RE.findall(src)}
         for who, x, sc_ in EDGE_RE.findall(src):   # 오른쪽 15% 안전 영역: 발 위치 x 가 918 − 80·scale 을 넘으면 얼굴이 걸칠 수 있다(2026-46 주간 리포트)
             if float(x) > 918 - 80 * float(sc_):
                 edge.append(f"{sc['id']} {who} x{x}@{sc_}")
-        if "W.bloom(" not in src:
+        if ("UnrealBloomPass" if is3d else "W.bloom(") not in src:
             nobloom.append(sc["id"])
-        if SVG_RE.search(src) and not LIP_RE.search(src) and any(c["scene"] == sc["id"] for c in subs["cues"]):
+        speaks = any(c["scene"] == sc["id"] for c in subs["cues"])
+        if is3d and ".setMouth(" in src and "CTX.mouth" not in src and speaks:   # 3D 립싱크: window.CTX.mouth 로 입 메시를 고른다
+            mute.append(sc["id"])
+        elif not is3d and SVG_RE.search(src) and not LIP_RE.search(src) and speaks:
             mute.append(sc["id"])
     if words > 75: warn.append(f"단어 {words} > 75 (지침 2)")
     if silence < 3.95: warn.append(f"무음 {silence:.1f}s < 4s (지침 2)")
