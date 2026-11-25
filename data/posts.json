@@ -885,7 +885,7 @@
   {
     "id": "20261126-the-thunder-night",
     "title": "The Thunder Night",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-11-26",
     "caption": "Thunder night. Bean hides. Tofu stands guard… with a very puffy tail. ⛈️\n천둥 치는 밤, 이불 속 Bean을 지키겠다고 앞에 앉은 Tofu, 그런데 그 꼬리가…\n너는 무서운데도 누군가 곁을 지켜 준 적 있어?",
     "hashtags": "#천둥 #용기",
@@ -893,6 +893,9 @@
       "episodes/20261126-the-thunder-night/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-11-26T08:32+09:00",
+    "qa_passed_at": "2026-11-26T08:32+09:00"
   }
 ]
