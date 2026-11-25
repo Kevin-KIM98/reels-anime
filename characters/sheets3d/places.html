@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1026}
+  *{animation:none!important;transition:none!important}
+  #c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../vendor/three.min.js"></script>
+<script src="../../vendor/three-bloom.js"></script>
+<script src="../world3d.js"></script>
+<script src="../base3d.js"></script>
+<script src="../adam3d.js"></script>
+<script src="../mochi3d.js"></script>
+<script src="../lina3d.js"></script>
+<script>
+// world3d.js 장소 미리보기: places.html?p=room|academy|classroom|library|village|forest, seek(0) 와이드 · seek(1) 두 번째 카메라
+(function(){
+  var p=new URLSearchParams(location.search).get('p')||'room';
+  var O={room:{days:'3,632 DAYS',night:true,window:true},academy:{hour:0.15},classroom:{board:['ENTRANCE EXAM','LIGHT A CANDLE']},library:{dusk:true},village:{hour:0.3},forest:{}};
+  var BG={room:{bg:0x1A1430,amb:.3,hemi:.2,sun:.25},academy:{},classroom:{sun:.5},library:{bg:0x1A1220,amb:.28,hemi:.2,sun:.2},village:{},forest:{bg:0x2A3A2A,sun:.5}};
+  var S=W3.stage(Object.assign({bloom:[.35,.45,.92]},BG[p]||{}));
+  var PL=W3.place[p](S.scene,O[p]||{});
+  var A=Adam3D.build(),M=Mochi3D.build();M.sitOn(A);S.scene.add(A.group);var sp=Object.values(PL.spots)[0];A.group.position.set(sp[0],0,sp[1]);A.setExpression('happy');
+  var L=Lina3D.build();S.scene.add(L.group);L.group.position.set(sp[0]+1.3,0,sp[1]+.3);L.setPose({turn:-.4});
+  var cams=Object.values(PL.cam);
+  window.seek=function(i){PL.update(2,{});var c=cams[Math.min(cams.length-1,Math.round(i))];S.cam(c[0],c[1]);S.render();};
+  window.ready=Promise.resolve().then(function(){window.seek(0);return true;});
+})();
+</script></body></html>
