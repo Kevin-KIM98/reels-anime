@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const ROOM = (t, flash, id, hour = 0) => W.defs2() + W.cozyRoom(t, { hour, windowX: 90, sofa: true, sofaX: 860, plantX: 60, rugY: 1330 }) + W.cozyNight(t, { windowX: 90, flash, lampX: 1010, lampY: 960, id });
+const BOOM = (t, a) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(540, 560, "BOOM!", 150, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const FL = (t, a) => t < a ? 0 : Math.exp(-(t - a) * 5);
+// S07 | Stay — 비가 잦아든 밤(번개 없음). 이불 끝으로 눈만 내민 Bean(peek) 옆에 그대로 앉아 있는 Tofu(1.6), 아직 살짝 떨림. 스탠드 불빛.
+window.seek = (t) => {
+  let s = ROOM(t * 0.5, 0, "n7");
+  s += W.blanketLump(650, 1190, 380, 0.15, t, W.easeOut(W.seg(t, 0.4, 1.2)));
+  s += T({ pose: "sit", p: 0, expression: t < 2 ? "neutral" : "sleepy", x: 400 + Math.sin(t * 30) * 2, y: 1220, scale: 1.6 });
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.06 - 0.03 * W.seg(t, 0, 3.8), 560, 1040), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

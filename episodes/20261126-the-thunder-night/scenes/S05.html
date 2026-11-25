@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const ROOM = (t, flash, id, hour = 0) => W.defs2() + W.cozyRoom(t, { hour, windowX: 90, sofa: true, sofaX: 860, plantX: 60, rugY: 1330 }) + W.cozyNight(t, { windowX: 90, flash, lampX: 1010, lampY: 960, id });
+const BOOM = (t, a) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(540, 560, "BOOM!", 150, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const FL = (t, a) => t < a ? 0 : Math.exp(-(t - a) * 5);
+// S05 | Closer — 같은 자리, 카메라가 Tofu 꼬리(몸 왼쪽 아래)로 천천히 다가감(1.0 → 1.45). 끝 0.5초 줌 고정(정지). 꼬리 끝이 살짝 떨림 시작.
+window.seek = (t) => {
+  const d = W.ctx().dur, tt = Math.min(t, d - 0.5);
+  let s = ROOM(t, 0, "n5");
+  s += W.blanketLump(650, 1190, 380, 0.6, t, 0);
+  s += T({ pose: "sit", p: 0, expression: "neutral", x: 400 + Math.sin(t * 30) * 2 * W.seg(tt, 1.5, 2.5), y: 1220, scale: 1.6 });
+  const k = W.easeInOut(W.seg(tt, 0.2, d - 0.5));
+  W.stage(W.bloom(W.camera(s + W.vignette(0.6), 1.0 + 0.45 * k, 540 - 140 * k, 1040 + 60 * k), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const ROOM = (t, flash, id, hour = 0) => W.defs2() + W.cozyRoom(t, { hour, windowX: 90, sofa: true, sofaX: 860, plantX: 60, rugY: 1330 }) + W.cozyNight(t, { windowX: 90, flash, lampX: 1010, lampY: 960, id });
+const BOOM = (t, a) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(540, 560, "BOOM!", 150, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const FL = (t, a) => t < a ? 0 : Math.exp(-(t - a) * 5);
+// S02 | Boom — 0.3초 번개 + BOOM! 글자. 러그 위에서 납작 엎드려 떨던 Bean(1.6, cower)이 0.7초에 이불 속으로 쏙 → 이불 더미가 생기고 덜덜.
+window.seek = (t) => {
+  let s = ROOM(t, FL(t, 0.05), "n2");
+  const hid = W.seg(t, 0.45, 0.7);
+  if (hid < 1) s += B({ pose: "cower", p: (t * 2) % 1, expression: "sad", x: 600, y: 1220, scale: 1.6 });
+  if (hid > 0) s += W.blanketLump(610, 1220, 380 * (0.7 + 0.3 * W.pop(hid)), 0.9, t, 0);
+  s += T({ pose: "sit", p: 0, expression: "surprised", x: 270, y: 1200, scale: 1.6 });
+  s += BOOM(t, 0.05);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.04 + 0.03 * FL(t, 0.05), 540, 1040), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

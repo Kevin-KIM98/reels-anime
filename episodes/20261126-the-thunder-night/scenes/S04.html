@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const ROOM = (t, flash, id, hour = 0) => W.defs2() + W.cozyRoom(t, { hour, windowX: 90, sofa: true, sofaX: 860, plantX: 60, rugY: 1330 }) + W.cozyNight(t, { windowX: 90, flash, lampX: 1010, lampY: 960, id });
+const BOOM = (t, a) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(540, 560, "BOOM!", 150, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const FL = (t, a) => t < a ? 0 : Math.exp(-(t - a) * 5);
+// S04 | Again — 0.4초 번개 + BOOM!. 이불 더미 앞에 앉은 Tofu(1.6, 정면) 꿈쩍 안 함(neutral). 이불은 더 크게 덜덜.
+window.seek = (t) => {
+  let s = ROOM(t, FL(t, 0.08), "n4");
+  s += W.blanketLump(650, 1190, 380, 1, t, 0);
+  s += T({ pose: "sit", p: 0, expression: "neutral", x: 400, y: 1220, scale: 1.6 });
+  s += BOOM(t, 0.08);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.04, 540, 1040), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
