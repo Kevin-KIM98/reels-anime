@@ -11,7 +11,8 @@ const { chromium } = require("playwright");
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto("file://" + path.resolve(scene));
+  const [file, query] = scene.split("?"); // 장면 경로 뒤 ?a=b 쿼리 허용(시트 페이지용)
+  await page.goto("file://" + path.resolve(file) + (query ? "?" + query : ""));
   await page.evaluate(() => window.ready);
   if (mode === "stills") {
     fs.mkdirSync(a, { recursive: true });
