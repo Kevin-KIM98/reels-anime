@@ -5,7 +5,7 @@ const { chromium } = require("playwright");
 
 (async () => {
   const [url, mode, ...a] = process.argv.slice(2);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); // 3D(WebGL) 장면도 그려지게(2026-11-25)
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
