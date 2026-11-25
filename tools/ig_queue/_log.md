@@ -59,3 +59,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-24 13:27 · 20261123-fetch-but-make-it-weird · https://www.instagram.com/reel/DgHGAQ_IlzJ/
 - 2026-11-24 21:22 · 20261123-the-rival-with-golden-hair · https://www.instagram.com/reel/DgH8b5ZhMe3/
 - 2026-11-25 13:27 · 20261124-rain-without-getting-wet · https://www.instagram.com/reel/DgJqyvruhfR/
+- 2026-11-25 21:26 · 20261124-entrance-exam-light-a-candle · https://www.instagram.com/reel/DgKhozvzfAa/
