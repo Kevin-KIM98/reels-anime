@@ -1,4 +1,4 @@
-// Mochi 3D — Adam 모자에 사는 슬라임 펫. three.js 코드 조립판. 2026-11-25 시트 확인 대기(영주 승인 전에는 에피소드에 쓰지 않는다).
+// Mochi 3D — Adam 모자에 사는 슬라임 펫. three.js 코드 조립판. 2026-11-25 영주 승인(시트 characters/sheets3d/adam3d-sheet.png).
 // 규약: 앞 = +z, 바닥 y=0, 폭 약 0.34(Adam 모자 위 크기). SVG(characters/mochi.js)와 같은 민트색, dark 면 검게(마왕 마나 탐지).
 // 순수 모듈: 시계·난수 없음. Mochi3D.build() → { group, setSquash(k), setExpression(name), setDark(on), sitOn(adamApi) }
 (function (root) {
