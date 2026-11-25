@@ -1,0 +1,196 @@
+// world3d.js — 3D(three.js) 공통 무대·배경·소품 모음. 2026-11-25 영주 요청("배경·소품도 3D 에 맞게, 예약 제작 전에 자동으로").
+// SVG 의 world.js 에 해당한다. 모든 연재 3D 장면은 여기서 장소·소품을 불러 써서 같은 장소가 편마다 같아 보이게 한다.
+// 새 장소·소품이 필요하면 장면 안에 임시로 만들지 말고 이 파일에 함수로 추가한다(CLAUDE.md 4번, 예약 작업 지시문).
+// 규약: 바닥 y=0, 캐릭터는 원점 근처, 장소는 뒤(-z)와 양옆으로 펼쳐진다. 카메라는 보통 +z 쪽. 단위 1 ≈ Adam 키(2.1)의 절반.
+// 순수 모듈: 시계·Math.random 없음(난수는 W3.rng(시드)). 텍스처는 canvas 로 그린다(외부 파일 금지).
+// 쓰는 법:
+//   const S = W3.stage({ bg: 0x1A1430, fogNear: 14, fogFar: 40, bloom: [0.4, 0.45, 0.9] });   // renderer·scene·camera·composer·기본 조명
+//   const P = W3.place.room(S.scene, { night: true, days: "3,632 DAYS" });                     // 장소: { group, update(t, o), spots, cam }
+//   window.seek = (t) => { P.update(t, { daysK: ... }); S.cam([x,y,z],[tx,ty,tz]); S.render(); };
+(function (root) {
+  const W3 = {};
+  // ---------- 공통 수학 ----------
+  W3.rng = (seed) => { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  W3.fall = (o, tau, g, floorY) => { const tl = (o.vy + Math.sqrt(o.vy * o.vy + 2 * g * Math.max(o.y - floorY, 0))) / g, tt = Math.min(tau, tl); return [o.x + o.vx * tt, Math.max(floorY, o.y + o.vy * tt - 0.5 * g * tt * tt), o.z + o.vz * tt, tt, tl]; };
+  W3.cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  W3.ss = (a, b, t) => { const k = W3.cl((t - a) / (b - a)); return k * k * (3 - 2 * k); };
+  W3.lerp = (a, b, k) => a + (b - a) * k;
+  W3.key = (tab, t) => { if (t <= tab[0][0]) return tab[0].slice(1); let i = 0; while (i < tab.length - 2 && t > tab[i + 1][0]) i++; const A = tab[i], B = tab[i + 1], k = W3.ss(A[0], B[0], t); return A.slice(1).map((v, j) => W3.lerp(v, B[j + 1], k)); };
+
+  // ---------- 재질·텍스처 ----------
+  const T = () => root.THREE;
+  const mat = (c, o = {}) => new (T().MeshStandardMaterial)(Object.assign({ color: c, roughness: 0.85, metalness: 0 }, o));
+  const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new (T().Mesh)(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; };
+  W3.mat = mat; W3.mesh = mesh;
+  const TEX = {};
+  W3.tex = (key, w, h, draw, rep) => { // 같은 key 는 한 번만 그린다(캐시)
+    if (!TEX[key]) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new (T().CanvasTexture)(c); t.wrapS = t.wrapT = T().RepeatWrapping; TEX[key] = t; }
+    const t = TEX[key].clone(); t.needsUpdate = true; if (rep) t.repeat.set(rep[0], rep[1]); return t;
+  };
+  const wood = (base, dark, seed) => (g, w, h) => { const r = W3.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h); g.strokeStyle = dark; for (let i = 0; i < 26; i++) { g.globalAlpha = 0.18 + r() * 0.2; g.lineWidth = 1 + r() * 3; const y = r() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + (r() - 0.5) * 18, w * 0.7, y + (r() - 0.5) * 18, w, y + (r() - 0.5) * 10); g.stroke(); } g.globalAlpha = 1; };
+  const planks = (base, dark, seed) => (g, w, h) => { wood(base, dark, seed)(g, w, h); g.strokeStyle = dark; g.globalAlpha = 0.7; g.lineWidth = 4; for (let y = 0; y <= h; y += h / 4) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.globalAlpha = 1; };
+  const stone = (base, line, seed, rows = 4) => (g, w, h) => { const r = W3.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(0,0,0,${(r() * 0.06).toFixed(3)})`; g.fillRect(r() * w, r() * h, 3, 3); } g.strokeStyle = line; g.lineWidth = 4; const bh = h / rows; for (let j = 0; j < rows; j++) { g.beginPath(); g.moveTo(0, j * bh); g.lineTo(w, j * bh); g.stroke(); const off = j % 2 ? w / 4 : 0; for (let x = off; x < w; x += w / 2) { g.beginPath(); g.moveTo(x, j * bh); g.lineTo(x, (j + 1) * bh); g.stroke(); } } };
+  const tiles = (a, b, line) => (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.7); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 6; g.strokeRect(0, 0, w, h); };
+  W3.texWood = (base = "#C9A27E", dark = "#8C6A50", seed = 3, rep = [2, 2]) => W3.tex(`wood${base}${seed}`, 256, 256, wood(base, dark, seed), rep);
+  W3.texPlanks = (base = "#B08D6A", dark = "#7A5A40", seed = 5, rep = [4, 4]) => W3.tex(`pl${base}${seed}`, 256, 256, planks(base, dark, seed), rep);
+  W3.texStone = (base = "#C9C2D6", line = "#8A84A0", seed = 7, rep = [4, 4]) => W3.tex(`st${base}${seed}`, 256, 256, stone(base, line, seed), rep);
+  W3.texTiles = (a = "#252E54", b = "#1E2646", line = "#151B36", rep = [48, 48]) => W3.tex(`ti${a}`, 256, 256, tiles(a, b, line), rep);
+  W3.texCircle = (color = "#8FD0FF") => W3.tex(`mc${color}`, 512, 512, (g) => { g.strokeStyle = color; g.lineWidth = 10; g.beginPath(); g.arc(256, 256, 230, 0, 7); g.stroke(); g.lineWidth = 5; g.beginPath(); g.arc(256, 256, 190, 0, 7); g.stroke(); g.beginPath(); for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI * 4 / 6; g[i ? "lineTo" : "moveTo"](256 + Math.cos(a) * 190, 256 + Math.sin(a) * 190); } g.closePath(); g.stroke(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.fillStyle = color; g.beginPath(); g.arc(256 + Math.cos(a) * 210, 256 + Math.sin(a) * 210, 7, 0, 7); g.fill(); } });
+
+  // ---------- 무대(렌더러·조명·블룸) ----------
+  // o: bg, fogNear, fogFar, fov, bloom [세기, 반경, 문턱], amb, hemi, sun, sunPos, sunColor, shadowRange
+  W3.stage = (o = {}) => {
+    const THREE = T(), W = 1080, H = 1920;
+    const renderer = new THREE.WebGLRenderer({ canvas: o.canvas || document.getElementById("c"), antialias: true });
+    renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const scene = new THREE.Scene(), bg = o.bg === undefined ? 0x0B1026 : o.bg; scene.background = new THREE.Color(bg); scene.fog = new THREE.Fog(bg, o.fogNear || 16, o.fogFar || 42);
+    const camera = new THREE.PerspectiveCamera(o.fov || 45, W / H, 0.1, 150);
+    const rt = new THREE.WebGLMultisampleRenderTarget(W, H, { format: THREE.RGBAFormat }); rt.samples = 4;
+    const composer = new THREE.EffectComposer(renderer, rt); composer.setSize(W, H); composer.addPass(new THREE.RenderPass(scene, camera));
+    const b = o.bloom || [0.4, 0.45, 0.9], bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W, H), b[0], b[1], b[2]); composer.addPass(bloom);
+    const amb = new THREE.AmbientLight(0xffffff, o.amb === undefined ? 0.38 : o.amb), hemi = new THREE.HemisphereLight(o.sky || 0xCFD8FF, o.ground || 0x2A2440, o.hemi === undefined ? 0.28 : o.hemi);
+    const sun = new THREE.DirectionalLight(o.sunColor || 0xffffff, o.sun === undefined ? 0.55 : o.sun); const sp = o.sunPos || [4, 9, 6]; sun.position.set(sp[0], sp[1], sp[2]);
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06; const r = o.shadowRange || 13, sc = sun.shadow.camera; sc.left = sc.bottom = -r; sc.right = sc.top = r;
+    scene.add(amb, hemi, sun, sun.target);
+    return {
+      renderer, scene, camera, composer, bloom, amb, hemi, sun,
+      cam(pos, target) { camera.position.set(pos[0], pos[1], pos[2]); camera.lookAt(target[0], target[1], target[2]); },
+      // 키프레임 카메라: [t, 목표x, 목표z, 목표높이, 방위각, 올려본 각, 거리] (견본 장면과 같은 표)
+      camKey(tab, t, shake = 0, seed = 900) { const c = W3.key(tab, t), R = W3.rng(seed + Math.floor(t * 30)); camera.position.set(c[0] + Math.sin(c[3]) * Math.cos(c[4]) * c[5] + (R() - 0.5) * shake, c[2] + Math.sin(c[4]) * c[5] + (R() - 0.5) * shake, c[1] + Math.cos(c[3]) * Math.cos(c[4]) * c[5]); camera.lookAt(c[0], c[2], c[1]); },
+      render() { composer.render(); },
+    };
+  };
+
+  // ---------- 소품 ----------
+  const P = (W3.prop = {});
+  P.book = (o = {}) => { const g = new (T().Group)(), c = o.color || 0x7B5CD6, w = o.w || 0.32, h = o.h || 0.42, d = o.d || 0.08;
+    g.add(mesh(new (T().BoxGeometry)(w, d, h), mat(c), 0, d / 2, 0)); g.add(mesh(new (T().BoxGeometry)(w * 0.94, d * 0.8, h * 0.96), mat(0xFFF3DC), 0.012, d / 2, 0));
+    if (o.gold) g.add(mesh(new (T().BoxGeometry)(w * 0.5, 0.005, h * 0.12), mat(0xFFD166, { roughness: 0.4, metalness: 0.3 }), -0.02, d + 0.002, -h * 0.25)); return g; };
+  P.openBook = (o = {}) => { const g = new (T().Group)(), w = o.w || 0.6, h = o.h || 0.42, page = o.page || W3.tex(`pg${o.seed || 1}`, 256, 256, (gg, ww, hh) => { gg.fillStyle = "#F3E3BC"; gg.fillRect(0, 0, ww, hh); gg.strokeStyle = "#8C6A50"; gg.lineWidth = 4; for (let i = 0; i < 9; i++) { gg.beginPath(); gg.moveTo(20, 30 + i * 24); gg.lineTo(ww - 20 - (i % 3) * 30, 30 + i * 24); gg.stroke(); } });
+    [-1, 1].forEach((s) => { const pg = mesh(new (T().PlaneGeometry)(w / 2, h), new (T().MeshStandardMaterial)({ map: page, roughness: 0.9, side: T().DoubleSide }), s * w / 4, 0.03, 0); pg.rotation.x = -Math.PI / 2; pg.rotation.y = -s * 0.12; g.add(pg); });
+    g.add(mesh(new (T().BoxGeometry)(w * 1.04, 0.025, h * 1.04), mat(o.cover || 0x6B3F2A), 0, 0.012, 0)); return g; };
+  P.candle = (o = {}) => { const g = new (T().Group)(), s = o.s || 1;
+    g.add(mesh(new (T().CylinderGeometry)(0.12 * s, 0.14 * s, 0.04 * s, 24), mat(0xE0B04A, { roughness: 0.4, metalness: 0.3 }), 0, 0.02 * s, 0));
+    const body = mesh(new (T().CylinderGeometry)(0.05 * s, 0.055 * s, 0.32 * s, 20), mat(0xF7EEDC), 0, 0.2 * s, 0); g.add(body);
+    const flame = mesh(new (T().SphereGeometry)(0.035 * s, 12, 10), new (T().MeshBasicMaterial)({ color: 0xFFC46A }), 0, 0.42 * s, 0); flame.scale.y = 1.8; flame.castShadow = false; g.add(flame);
+    const light = o.light ? new (T().PointLight)(0xFFB45A, o.light, 4 * s, 2) : null; if (light) { light.position.set(0, 0.5 * s, 0); g.add(light); }
+    return { group: g, flame, light, update(t, k = 1) { flame.visible = k > 0.01; flame.scale.set(k, 1.8 * k * (1 + 0.08 * Math.sin(t * 13 + s)), k); if (light) light.intensity = o.light * k * (1 + 0.06 * Math.sin(t * 11)); } }; };
+  P.lantern = (o = {}) => { const g = new (T().Group)(), s = o.s || 1;
+    if (o.hang !== false) g.add(mesh(new (T().CylinderGeometry)(0.01, 0.01, (o.cord || 0.6) * s, 6), mat(0x2A2440), 0, (0.3 + (o.cord || 0.6) / 2) * s, 0));
+    g.add(mesh(new (T().ConeGeometry)(0.16 * s, 0.12 * s, 6), mat(0x3A2A20), 0, 0.26 * s, 0));
+    const glass = mesh(new (T().CylinderGeometry)(0.12 * s, 0.12 * s, 0.3 * s, 6), new (T().MeshStandardMaterial)({ color: 0xFFD98A, emissive: 0xFFB45A, emissiveIntensity: 0.9, roughness: 0.3 }), 0, 0.06 * s, 0); glass.castShadow = false; g.add(glass);
+    g.add(mesh(new (T().CylinderGeometry)(0.14 * s, 0.14 * s, 0.04 * s, 6), mat(0x3A2A20), 0, -0.1 * s, 0));
+    const light = new (T().PointLight)(0xFFB45A, o.light === undefined ? 1.2 : o.light, 6 * s, 2); light.position.y = 0.06 * s; g.add(light); return { group: g, light }; };
+  P.magicCircle = (o = {}) => { const m = new (T().Mesh)(new (T().PlaneGeometry)(o.r || 1.5, o.r || 1.5), new (T().MeshBasicMaterial)({ map: W3.texCircle(o.color || "#8FD0FF"), transparent: true, depthWrite: false, blending: T().AdditiveBlending, opacity: 0 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.02; return { mesh: m, update(t, k) { m.material.opacity = k * 0.9; m.rotation.z = t * (o.spin || 1.5); } }; };
+  P.desk = (o = {}) => { const g = new (T().Group)(), w = o.w || 1.6, d = o.d || 0.7, h = o.h || 0.75, wm = new (T().MeshStandardMaterial)({ map: W3.texWood("#C9A27E", "#8C6A50", 11, [2, 1]), roughness: 0.8 });
+    g.add(mesh(new (T().BoxGeometry)(w, 0.07, d), wm, 0, h, 0)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => g.add(mesh(new (T().BoxGeometry)(0.07, h, 0.07), mat(0xA9805C), a * (w / 2 - 0.08), h / 2, b * (d / 2 - 0.08)))); return g; };
+  P.chair = (o = {}) => { const g = new (T().Group)(), m = mat(o.color || 0xA9805C); g.add(mesh(new (T().BoxGeometry)(0.45, 0.05, 0.45), m, 0, 0.45, 0)); g.add(mesh(new (T().BoxGeometry)(0.45, 0.5, 0.05), m, 0, 0.72, -0.2)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => g.add(mesh(new (T().BoxGeometry)(0.05, 0.45, 0.05), m, a * 0.19, 0.225, b * 0.19))); return g; };
+  P.bookshelf = (o = {}) => { const g = new (T().Group)(), w = o.w || 1.8, h = o.h || 3.2, d = 0.45, r = W3.rng(o.seed || 21), wm = new (T().MeshStandardMaterial)({ map: W3.texWood("#7A5434", "#4E3420", 13, [1, 2]), roughness: 0.8 });
+    g.add(mesh(new (T().BoxGeometry)(w, h, 0.05), wm, 0, h / 2, -d / 2)); [-1, 1].forEach((s) => g.add(mesh(new (T().BoxGeometry)(0.07, h, d), wm, s * w / 2, h / 2, 0)));
+    const rows = o.rows || 5, cols = [0x7B5CD6, 0xC9583A, 0x3E8A65, 0x6B7FA6, 0xE0A93A, 0x8C5A3C, 0x5E45B5];
+    for (let j = 0; j <= rows; j++) { const y = j * h / rows; g.add(mesh(new (T().BoxGeometry)(w, 0.05, d), wm, 0, y + 0.025, 0)); if (j === rows) break; let x = -w / 2 + 0.08; while (x < w / 2 - 0.12) { const bw = 0.06 + r() * 0.07, bh = h / rows * (0.62 + r() * 0.28); const b = mesh(new (T().BoxGeometry)(bw, bh, d * 0.8), mat(cols[Math.floor(r() * cols.length)], { roughness: 0.7 }), x + bw / 2, y + 0.05 + bh / 2, 0.02); if (r() < 0.12) b.rotation.z = 0.18; g.add(b); x += bw + 0.008; } }
+    return g; };
+  P.tree = (o = {}) => { const g = new (T().Group)(), s = o.s || 1; g.add(mesh(new (T().CylinderGeometry)(0.14 * s, 0.22 * s, 1.6 * s, 12), mat(0x6E5236), 0, 0.8 * s, 0));
+    const leaf = mat(o.color || 0x5E9A4A, { roughness: 0.9 }); [[0, 2.1, 0, 0.95], [-0.45, 1.8, 0.1, 0.7], [0.48, 1.85, -0.05, 0.72], [0.05, 2.65, 0, 0.6]].forEach(([x, y, z, r]) => g.add(mesh(new (T().SphereGeometry)(r * s, 20, 14), leaf, x * s, y * s, z * s))); return g; };
+  P.house = (o = {}) => { const g = new (T().Group)(), w = o.w || 2.4, h = o.h || 1.8;
+    g.add(mesh(new (T().BoxGeometry)(w, h, w * 0.8), mat(o.wall || 0xE3C9A8), 0, h / 2, 0));
+    const roof = mesh(new (T().ConeGeometry)(w * 0.82, h * 0.75, 4), mat(o.roof || 0xA0522D), 0, h + h * 0.37, 0); roof.rotation.y = Math.PI / 4; roof.scale.z = 0.85; g.add(roof);
+    g.add(mesh(new (T().BoxGeometry)(0.5, 0.9, 0.05), mat(0x5A3D2B), 0, 0.45, w * 0.4 + 0.01));
+    const win = mesh(new (T().BoxGeometry)(0.42, 0.38, 0.04), new (T().MeshStandardMaterial)({ color: 0xFFE9A8, emissive: 0xFFC46A, emissiveIntensity: o.lit || 0 }), w * 0.28, h * 0.62, w * 0.4 + 0.02); win.castShadow = false; g.add(win); return g; };
+  P.banner = (o = {}) => { const g = new (T().Group)(), c = o.color || 0x6A4AA8; const cl = mesh(new (T().PlaneGeometry)(0.6, 1.2), mat(c, { side: T().DoubleSide }), 0, 0, 0); g.add(cl);
+    const st = mesh(new (T().CircleGeometry)(0.13, 5), mat(0xFFD166, { side: T().DoubleSide, emissive: 0xFFD166, emissiveIntensity: 0.15 }), 0, 0.12, 0.01); st.rotation.z = Math.PI / 2; g.add(st); return g; };
+
+  // 벽 날짜(지침 8, 1화 양식): 갈색 "<N> DAYS" 글자 + 오른쪽 눈금 4묶음. canvas 평면을 벽에 붙인다. update(k 글자 진행 0~1, tally 0~1)
+  P.wallDays = (o = {}) => { const THREE = T(), c = document.createElement("canvas"); c.width = 1024; c.height = 512; const tex = new THREE.CanvasTexture(c);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(o.w || 3.2, (o.w || 3.2) / 2), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.9, depthWrite: false })); m.receiveShadow = true;
+    let last = "";
+    return { mesh: m, update(k = 1, tally = 1) { const full = o.text || "3,651 DAYS", n = Math.round(full.length * W3.cl(k)), key = n + ":" + Math.round(tally * 16); if (key === last) return; last = key; const g = c.getContext("2d"); g.clearRect(0, 0, 1024, 512);
+      g.font = "800 150px Pretendard, sans-serif"; g.textAlign = "center"; g.lineJoin = "round"; g.lineWidth = 12; g.strokeStyle = "#E3C9A8"; g.fillStyle = "#5A3D2B"; const s = full.slice(0, n); g.strokeText(s, 512, 190); g.fillText(s, 512, 190);
+      g.strokeStyle = "#5A3D2B"; g.lineWidth = 12; g.lineCap = "round"; for (let gi = 0; gi < 4; gi++) { const on = W3.cl(tally * 4 - gi); if (on <= 0) continue; g.globalAlpha = on; const gx = 360 + gi * 100; g.beginPath(); for (let i = 0; i < 4; i++) { g.moveTo(gx + i * 18, 300); g.lineTo(gx + i * 18, 400); } g.moveTo(gx - 10, 388); g.lineTo(gx + 66, 312); g.stroke(); } g.globalAlpha = 1; tex.needsUpdate = true; } }; };
+
+  // ---------- 장소 ----------
+  // 모든 장소는 { group, update(t, o), spots: {이름: [x, z]}, cam: {이름: [pos, target]} } 를 돌려준다. scene 에 이미 넣어 준다.
+  const PL = (W3.place = {});
+  const floorPlane = (texture, size = 40, color) => { const f = new (T().Mesh)(new (T().PlaneGeometry)(size, size), new (T().MeshStandardMaterial)({ map: texture, color: color || 0xffffff, roughness: 0.9 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; return f; };
+  const wall = (w, h, texture, x, y, z, ry = 0, color) => { const m = new (T().Mesh)(new (T().PlaneGeometry)(w, h), new (T().MeshStandardMaterial)({ map: texture, color: color || 0xffffff, roughness: 0.9 })); m.position.set(x, y, z); m.rotation.y = ry; m.receiveShadow = true; return m; };
+
+  // Adam 의 방(작은 오두막 방, 나무 벽·널빤지 바닥·보라 깔개·랜턴·책장·침대). o.night(밤), o.days("3,632 DAYS" 벽 날짜, 뒤 벽), o.window
+  PL.room = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g);
+    g.add(floorPlane(W3.texPlanks("#B08D6A", "#7A5A40", 5, [6, 6]), 14));
+    const wt = W3.texPlanks("#C9A27E", "#8C6A50", 9, [3, 2]); g.add(wall(10, 6, wt, 0, 3, -3.2), wall(8, 6, wt, -4.2, 3, 0.8, Math.PI / 2), wall(8, 6, wt, 4.2, 3, 0.8, -Math.PI / 2));
+    const rug = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48), mat(0x6A4AA8)); rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.01, 0.6); rug.scale.set(1.3, 0.75, 1); rug.receiveShadow = true; g.add(rug);
+    const rim = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.25, 48), mat(0xFFD166)); rim.rotation.x = -Math.PI / 2; rim.position.set(0, 0.015, 0.6); rim.scale.set(1.3, 0.75, 1); g.add(rim);
+    const shelf = P.bookshelf({ w: 1.4, h: 2.2, rows: 3, seed: 31 }); shelf.position.set(-3.3, 0, -2.8); g.add(shelf);
+    const bed = new THREE.Group(); bed.add(mesh(new THREE.BoxGeometry(1.4, 0.45, 2.4), mat(0x8C6A50), 0, 0.22, 0), mesh(new THREE.BoxGeometry(1.3, 0.18, 2.2), mat(0xF3EAD8), 0, 0.53, 0.05), mesh(new THREE.BoxGeometry(1.32, 0.12, 1.4), mat(0x6B7FA6), 0, 0.64, 0.45), mesh(new THREE.BoxGeometry(0.7, 0.16, 0.4), mat(0xFFF8E7), 0, 0.7, -0.8)); bed.position.set(3.2, 0, -1.6); g.add(bed);
+    const lan = P.lantern({ light: o.night ? 1.6 : 0.6, cord: 0.8 }); lan.group.position.set(2.6, 3.1, -1.6); g.add(lan.group);
+    let days = null; if (o.days) { days = P.wallDays({ text: o.days, w: 3.6 }); days.mesh.position.set(0.4, 2.7, -3.18); g.add(days.mesh); }
+    if (o.window) { const win = mesh(new THREE.BoxGeometry(1.4, 1.2, 0.05), new THREE.MeshStandardMaterial({ color: o.night ? 0x1E2A5A : 0xBFE3FF, emissive: o.night ? 0x1E2A5A : 0x8FD3FF, emissiveIntensity: 0.4 }), -2.8, 2.6, -3.15); g.add(win); }
+    return { group: g, days, lantern: lan, spots: { center: [0, 0.6], wall: [-0.6, -2.2], bed: [3.2, -0.2] }, cam: { wide: [[0, 2.2, 7.5], [0, 1.6, -1]], wallClose: [[0.2, 2.0, 3.2], [0, 1.9, -3]] },
+      update(t, u = {}) { if (days) days.update(u.daysK === undefined ? 1 : u.daysK, u.tally === undefined ? 1 : u.tally); } }; };
+
+  // 왕립 마법학교 정문·안뜰(라벤더 돌 + 보라 지붕 탑 2개 + 금별 깃발 + 아치 나무 문 + 돌바닥). o.hour 0 아침 ~ 1 노을
+  PL.academy = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g); const h = o.hour || 0;
+    g.add(floorPlane(W3.texStone("#B8AFC2", "#8A84A0", 17, [10, 10]), 50));
+    const st = new THREE.MeshStandardMaterial({ map: W3.texStone("#C9C2D6", "#8A84A0", 7, [3, 3]), roughness: 0.9 });
+    g.add(mesh(new THREE.BoxGeometry(7, 6, 1), st, 0, 3, -8)); // 성벽
+    const door = mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.2, 32, 1, false, 0, Math.PI), mat(0x3A2A20), 0, 2.4, -7.45); door.rotation.set(Math.PI / 2, 0, Math.PI / 2); door.scale.set(1, 1, 1); g.add(door);
+    g.add(mesh(new THREE.BoxGeometry(2.8, 2.4, 0.2), mat(0x3A2A20), 0, 1.2, -7.45));
+    [-1, 1].forEach((s) => { g.add(mesh(new THREE.CylinderGeometry(0.95, 1.05, 8, 24), st, s * 3.6, 4, -7.4)); const roof = mesh(new THREE.ConeGeometry(1.3, 2.4, 24), mat(0x6A4AA8), s * 3.6, 9.2, -7.4); g.add(roof);
+      g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.2, 8), mat(0x22223B), s * 3.6, 11, -7.4)); const fl = mesh(new THREE.ConeGeometry(0.25, 0.6, 3), mat(0xFFD166, { emissive: 0xFFD166, emissiveIntensity: 0.2 }), s * 3.6 + 0.3, 11.3, -7.4); fl.rotation.z = -Math.PI / 2; g.add(fl);
+      const bn = P.banner(); bn.position.set(s * 2.1, 4.2, -7.45); g.add(bn); });
+    const sky = new THREE.Color().setHSL(0.6 - 0.55 * h, 0.5, 0.75 - 0.15 * h); scene.background = sky; scene.fog.color = sky;
+    return { group: g, spots: { gate: [0, -4], left: [-2.5, 0], right: [2.5, 0] }, cam: { wide: [[0, 3.2, 13], [0, 3.6, -5]], mid: [[0, 2.2, 8], [0, 2.0, -3]], low: [[0, 1.0, 6], [0, 3.2, -6]] }, update() {} }; };
+
+  // 교실·시험장(회벽 + 칠판 + 창문 빛 + 책상 줄 + 나무 바닥). o.board = ["줄1","줄2"] 칠판 글씨(분필), update(t,{boardK})
+  PL.classroom = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g);
+    g.add(floorPlane(W3.texPlanks("#B08D6A", "#8C6A50", 6, [8, 8]), 30));
+    const wallTex = W3.tex("plaster", 256, 256, (gg, w, hh) => { const r = W3.rng(41); gg.fillStyle = "#E3DDCE"; gg.fillRect(0, 0, w, hh); for (let i = 0; i < 400; i++) { gg.fillStyle = `rgba(120,100,80,${(r() * 0.05).toFixed(3)})`; gg.fillRect(r() * w, r() * hh, 2, 2); } }, [4, 2]);
+    g.add(wall(16, 7, wallTex, 0, 3.5, -4), wall(10, 7, wallTex, -6, 3.5, 1, Math.PI / 2));
+    const bc = document.createElement("canvas"); bc.width = 1024; bc.height = 512; const btex = new THREE.CanvasTexture(bc);
+    g.add(mesh(new THREE.BoxGeometry(4.6, 2.5, 0.12), mat(0x8C6A50), 0.6, 3.0, -3.94)); const board = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 2.2), new THREE.MeshStandardMaterial({ map: btex, roughness: 0.95 })); board.position.set(0.6, 3.0, -3.87); g.add(board);
+    const win = mesh(new THREE.BoxGeometry(0.06, 2.0, 1.8), new THREE.MeshStandardMaterial({ color: 0xBFE3FF, emissive: 0x8FD3FF, emissiveIntensity: 0.5 }), -5.95, 3.0, -1.2); g.add(win);
+    const shaft = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 6), new THREE.MeshBasicMaterial({ color: 0xFFF3C4, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); shaft.position.set(-4.2, 2.2, -1.0); shaft.rotation.set(0, Math.PI / 2, -0.7); g.add(shaft);
+    [[-2.8, -1.8], [2.8, -1.8], [-2.8, -0.2], [2.8, -0.2]].forEach(([x, z]) => { const d = P.desk({ w: 1.6, d: 0.6, h: 0.72 }); d.position.set(x, 0, z); g.add(d); });
+    let last = ""; const drawBoard = (k) => { const lines = o.board || [], tot = lines.join("").length, n = Math.round(tot * W3.cl(k)), key = String(n); if (key === last) return; last = key;
+      const c = bc.getContext("2d"); c.fillStyle = "#2F4F3F"; c.fillRect(0, 0, 1024, 512); c.fillStyle = "rgba(0,0,0,0.12)"; c.fillRect(0, 0, 1024, 512); c.fillStyle = "#F4F1E8"; c.font = "700 84px Pretendard, sans-serif"; let used = 0;
+      lines.forEach((ln, i) => { const take = W3.cl(n - used, 0, ln.length); used += ln.length; if (take > 0) c.fillText(ln.slice(0, take), 60, 130 + i * 120); }); btex.needsUpdate = true; };
+    drawBoard(1);
+    return { group: g, spots: { front: [0.6, -2.6], row: [0, 0.6] }, cam: { wide: [[0, 2.4, 8], [0.3, 2.2, -2]] }, update(t, u = {}) { drawBoard(u.boardK === undefined ? 1 : u.boardK); } }; };
+
+  // 도서관(높은 책장 벽 + 등불 + 긴 책상 + 고서 독서대 + 떠도는 먼지). o.dusk(따뜻하게 어둡게)
+  PL.library = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g);
+    g.add(floorPlane(W3.texPlanks("#8C6A50", "#5A3D2B", 8, [8, 8]), 40));
+    for (let i = -3; i <= 3; i++) { const b = P.bookshelf({ w: 1.9, h: 4.4, rows: 6, seed: 50 + i }); b.position.set(i * 1.95, 0, -5); g.add(b); }
+    [-1, 1].forEach((s) => { for (let j = 0; j < 3; j++) { const b = P.bookshelf({ w: 1.9, h: 4.4, rows: 6, seed: 70 + j + s * 5 }); b.position.set(s * 6.3, 0, -3 + j * 2.1); b.rotation.y = -s * Math.PI / 2; g.add(b); } });
+    const table = P.desk({ w: 3.2, d: 1.1, h: 0.8 }); table.position.set(0, 0, -1.2); g.add(table);
+    const stand = new THREE.Group(); stand.add(mesh(new THREE.CylinderGeometry(0.06, 0.1, 1.1, 12), mat(0x5A3D2B), 0, 0.55, 0)); const top = mesh(new THREE.BoxGeometry(0.8, 0.05, 0.6), mat(0x5A3D2B), 0, 1.12, 0); top.rotation.x = 0.35; stand.add(top);
+    const tome = P.openBook({ w: 0.74, h: 0.52, seed: 3, cover: 0x4A2F20 }); tome.position.set(0, 1.17, 0.02); tome.rotation.x = 0.35; stand.add(tome); stand.position.set(1.9, 0, 0.2); g.add(stand);
+    const l1 = P.lantern({ light: o.dusk ? 1.8 : 1.1, cord: 1.4 }); l1.group.position.set(-1.2, 3.6, -1.2); g.add(l1.group);
+    const l2 = P.lantern({ light: o.dusk ? 1.4 : 0.8, cord: 1.4 }); l2.group.position.set(2.2, 3.6, 0.4); g.add(l2.group);
+    const R = W3.rng(77), N = 60, pos = new Float32Array(N * 3), seeds = []; for (let i = 0; i < N; i++) seeds.push([R() * 10 - 5, R() * 4 + 0.3, R() * 6 - 4, R() * 6]);
+    const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xFFE9A8, size: 0.04, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false })); g.add(dust);
+    return { group: g, tome, stand, spots: { table: [0, 0.2], stand: [1.9, 1.2] }, cam: { wide: [[0, 2.6, 8], [0, 2.0, -2]], tome: [[1.9, 2.1, 1.6], [1.9, 1.15, 0.2]] },
+      update(t) { seeds.forEach((s, i) => { pos[i * 3] = s[0] + Math.sin(t * 0.3 + s[3]) * 0.3; pos[i * 3 + 1] = s[1] + Math.sin(t * 0.2 + s[3] * 2) * 0.2; pos[i * 3 + 2] = s[2]; }); dg.attributes.position.needsUpdate = true; } }; };
+
+  // 마을 길(흙길 + 집 3채 + 나무 + 먼 언덕). o.hour 0 낮 ~ 1 노을 ~ 2 밤(창문 불)
+  PL.village = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g); const h = o.hour || 0;
+    g.add(floorPlane(W3.tex("grass", 256, 256, (gg, w, hh) => { const r = W3.rng(61); gg.fillStyle = "#7FAF5A"; gg.fillRect(0, 0, w, hh); for (let i = 0; i < 500; i++) { gg.fillStyle = r() < 0.5 ? "#6E9E4E" : "#8FBF66"; gg.fillRect(r() * w, r() * hh, 3, 6); } }, [20, 20]), 80));
+    const path = new THREE.Mesh(new THREE.PlaneGeometry(3, 60), mat(0xC9A97E)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.01, -10); path.receiveShadow = true; g.add(path);
+    [[-3.4, -6, 0.5, 0xE3C9A8, 0xA0522D], [3.6, -9, -0.5, 0xEDE0C8, 0x8C5A3C], [-3.8, -14, 0.4, 0xD9C2A0, 0x6A4AA8]].forEach(([x, z, ry, wc, rc]) => { const ho = P.house({ wall: wc, roof: rc, lit: h > 1.4 ? 0.9 : 0 }); ho.position.set(x, 0, z); ho.rotation.y = ry; g.add(ho); });
+    [[-2.6, -2.5], [2.8, -4], [-5, -10], [5, -14]].forEach(([x, z], i) => { const tr = P.tree({ s: 0.9 + (i % 2) * 0.2 }); tr.position.set(x, 0, z); g.add(tr); });
+    [[0, -40, 18], [-20, -38, 14], [22, -36, 16]].forEach(([x, z, r]) => { const hl = mesh(new THREE.SphereGeometry(r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x6E9E5E), x, -2, z); hl.castShadow = false; g.add(hl); });
+    const sky = h < 1 ? new THREE.Color(0x9FD4F0).lerp(new THREE.Color(0xFFB067), h) : new THREE.Color(0xFFB067).lerp(new THREE.Color(0x2A2450), h - 1); scene.background = sky; scene.fog.color = sky;
+    return { group: g, spots: { road: [0, 0], gate: [-2.2, -4] }, cam: { wide: [[0, 3.0, 10], [0, 2.2, -5]], mid: [[0, 2.0, 6], [0, 1.6, -2]] }, update() {} }; };
+
+  // 숲길(나무 둘레 + 흙길 + 덤불 + 안개). o.night(밤, 반딧불)
+  PL.forest = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g);
+    g.add(floorPlane(W3.tex("moss", 256, 256, (gg, w, hh) => { const r = W3.rng(81); gg.fillStyle = "#4E7A3E"; gg.fillRect(0, 0, w, hh); for (let i = 0; i < 500; i++) { gg.fillStyle = r() < 0.5 ? "#3E6A32" : "#5E8A4A"; gg.fillRect(r() * w, r() * hh, 4, 4); } }, [16, 16]), 80));
+    const path = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 60), mat(0x8C6A4A)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.01, -12); path.receiveShadow = true; g.add(path);
+    const R = W3.rng(91); for (let i = 0; i < 22; i++) { const side = i % 2 ? 1 : -1, tr = P.tree({ s: 1 + R() * 0.6, color: R() < 0.5 ? 0x3E6A32 : 0x4E7A3E }); tr.position.set(side * (2.2 + R() * 4), 0, -i * 1.6 + 2); g.add(tr); }
+    const bushes = []; for (let i = 0; i < 6; i++) { const b = mesh(new THREE.SphereGeometry(0.5 + R() * 0.3, 16, 12), mat(0x3E6A32), (i % 2 ? 1 : -1) * (1.6 + R()), 0.35, -i * 2.2); g.add(b); bushes.push(b); }
+    if (o.night) { scene.background = new THREE.Color(0x101A2A); scene.fog.color = new THREE.Color(0x101A2A); }
+    return { group: g, bushes, spots: { path: [0, 0], bush: [1.8, -2.2] }, cam: { wide: [[0, 2.0, 7], [0, 1.6, -4]] }, update() {} }; };
+
+  root.W3 = W3;
+})(typeof window !== "undefined" ? window : globalThis);
