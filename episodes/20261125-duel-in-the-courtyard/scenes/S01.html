@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+// S01 | Hook — 학교 안뜰(academyGate hour 0.2, 정문 앞 광장). 뒤쪽 구경꾼 실루엣 줄. 오른쪽 Cedric(1.6) 이 Adam 을 지목(point), 왼쪽 Adam(1.6, Mochi). 처음 2.6초 y 340 위 비움(깃발 y 20~260).
+window.seek = (t) => {
+  let s = W.defs2() + W.academyGate(t, { hour: 0.2, id: "ag1" });
+  s += W.crowdRow(1120, 7, t, 60, 1020, 0.6);
+  const A = { x: 290, y: 1185, scale: 1.6 };
+  s += AD(A, { expression: t < 1.6 ? "neutral" : "surprised" });
+  s += Mochi.onHat(A, { pose: "idle", p: (t * 0.5) % 1, expression: "neutral" });
+  s += CE({ x: 770, y: 1185, scale: 1.6, flip: true }, { pose: t > 0.6 ? "point" : "stand", p: W.seg(t, 0.6, 1.1), expression: "smug", mouth: W.lip(null) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1 + 0.05 * W.easeOut(W.seg(t, 0, 3.4)), 540, 1020), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

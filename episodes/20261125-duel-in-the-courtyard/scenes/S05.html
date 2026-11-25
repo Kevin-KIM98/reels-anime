@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/lina.js"></script>
+<script src="../../../characters/mochi.js"></script>
+<script src="../../../characters/cedric.js"></script>
+<script>
+const AD = (A, o) => Adam.shadow(A) + Adam.svg(Object.assign({ pose: "stand", p: 0, wand: true }, o, A));
+const CE = (A, o) => Cedric.shadow(A) + Cedric.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+const LI = (A, o) => Lina.shadow(A) + Lina.svg(Object.assign({ pose: "stand", p: 0 }, o, A));
+// S05 | Count — 안뜰 와이드(hour 0.5). 왼쪽 Adam(1.6, cast) 방패 마법진, 오른쪽 Cedric(1.6, cast) 불길 줄기. 가운데 위 초시계 1→2→3(0.6·1.4·2.2초). 끝 0.5초 줌 고정(정지).
+window.seek = (t) => {
+  const d = W.ctx().dur, tt = Math.min(t, d - 0.5);
+  let s = W.defs2() + W.academyGate(t, { hour: 0.5, id: "ag5" });
+  const A = { x: 200, y: 1185, scale: 1.6 };
+  s += AD(A, { pose: "cast", p: 1, expression: "determined", mouth: W.lip(null) });
+  s += Mochi.onHat(A, { pose: "flat", p: 0.5, expression: "surprised" });
+  s += CE({ x: 780, y: 1185, scale: 1.6, flip: true }, { pose: "cast", p: (t * 1.4) % 1, expression: "angry" });
+  for (let i = 0; i < 4; i++) { const ph = (tt * 1.6 + i / 4) % 1; s += W.fireball(660 - 190 * ph, 880 + 18 * Math.sin(i * 2), 34, t, -1); }
+  s += W.shieldRune(450, 880, 150, t, 1, 0.3 + 0.3 * Math.abs(Math.sin(t * 9)));
+  const n = tt < 0.6 ? "" : tt < 1.4 ? "1" : tt < 2.2 ? "2" : "3";
+  if (n) s += W.stopwatch(540, 470, 90, n, W.pop(W.seg(tt, 0.6, 0.9)));
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.03 + 0.08 * W.easeInOut(W.seg(tt, 1.2, d - 0.5)), 540, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
