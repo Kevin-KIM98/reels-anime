@@ -69,7 +69,7 @@
 | 16 | 제작 20261122-the-old-man-at-dawn | The Old Man at Dawn | E | 새벽마다 마주치는 노인 Oren | 전생에 Adam을 지키다 죽은 스승. 이번엔 살린다 |
 | 17 | 제작 20261123-the-rival-with-golden-hair | The Rival with Golden Hair | C | 귀족 천재 Cedric이 Adam을 무시한다 | Cedric이 자랑한 '최신 이론'은 미래에 Adam이 쓴 책의 1장 |
 | 18 | 제작 20261124-entrance-exam-light-a-candle | Entrance Exam: Light a Candle | T | 입학시험 과제가 '촛불 켜기'다 (2화 회수) | 이번엔 성냥 대신 마나로, 딱 촛불 하나. 합격 |
-| 19 | 예정 | Duel in the Courtyard | A | Cedric과 결투, 화력 차이가 크다 | 3초 버티기로 상대 마나를 바닥내 무승부 |
+| 19 | 제작 20261125-duel-in-the-courtyard | Duel in the Courtyard | A | Cedric과 결투, 화력 차이가 크다 | 3초 버티기로 상대 마나를 바닥내 무승부 |
 | 20 | 예정 | The Spell That Doesn't Exist Yet | M | 도서관 고서에 Adam이 만든 마법진이 그려져 있다 | 저자 이름 'A.', 날짜는 10년 뒤 |
 | 21 | 예정 | Grandpa's Recommendation | E | Oren이 추천서를 써 준다 | 마지막 줄: "이 아이는 내 제자를 닮았다." Oren도 무언가 기억한다? |
 
