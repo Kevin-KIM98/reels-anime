@@ -1,4 +1,4 @@
-// Lina 3D (8살 울보, 미래의 검성) — three.js 코드 조립판(characters/base3d.js 사용). 2026-11-25 시트 확인 대기(영주 승인 전 에피소드 사용 금지).
+// Lina 3D (8살 울보, 미래의 검성) — three.js 코드 조립판(characters/base3d.js 사용). 2026-11-25 영주 승인(시트 characters/sheets3d/lina3d-sheet.png).
 // SVG(characters/lina.js)와 같은 색: 주홍 머리 양갈래 + 코랄 리본, 왼뺨 반창고, 크림 튜닉 + 코랄 띠, 남색 다리, 나무 목검(오른손).
 // 순수 모듈: 시계·난수 없음. Lina3D.build() → Base3D.humanoid api (+ joints.sword, swordTip)
 (function (root) {

@@ -1,4 +1,4 @@
-// Oren 3D (새벽 산책 노인, 전생의 스승) — three.js 코드 조립판(characters/base3d.js 사용). 2026-11-25 시트 확인 대기(영주 승인 전 에피소드 사용 금지).
+// Oren 3D (새벽 산책 노인, 전생의 스승) — three.js 코드 조립판(characters/base3d.js 사용). 2026-11-25 영주 승인(시트 characters/sheets3d/oren3d-sheet.png).
 // SVG(characters/oren.js)와 같은 색: 대머리 + 흰 옆머리, 흰 역삼각형 턱수염·콧수염, 둥근 코, 회청색 목도리, 갈색 조끼 + 크림 셔츠, 회청 바지, 나무 지팡이(오른손).
 // 순수 모듈: 시계·난수 없음. Oren3D.build() → Base3D.humanoid api (+ joints.cane, caneTip)
 (function (root) {

@@ -25,10 +25,10 @@
 | 이름 | 설명 | 색 | 시트 상태 |
 | --- | --- | --- | --- |
 | Adam | 7살 몸의 대마법사. 주인공 | 보라 #7B5CD6 · 별빛 노랑 #FFD166 · 남색 #22223B | 승인 (2026-10-29; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) · **3D 승인 2026-11-25** (`characters/adam3d.js`, 시트 `characters/sheets3d/adam3d-sheet.png`) |
-| Lina | 8살 울보 꼬마. 전생에서 '검성'이 된 Adam의 동료 | 머리 #E8704F · 코랄 #FF9F80 · 크림 #FFF3DC · 남색 | 승인 (2026-10-30, 시트 `characters/sheets/lina-sheet.png`; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) · 3D 시트 확인 대기 (`characters/sheets3d/lina3d-sheet.png`) |
+| Lina | 8살 울보 꼬마. 전생에서 '검성'이 된 Adam의 동료 | 머리 #E8704F · 코랄 #FF9F80 · 크림 #FFF3DC · 남색 | 승인 (2026-10-30, 시트 `characters/sheets/lina-sheet.png`; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) · **3D 승인 2026-11-25** (`characters/lina3d.js`, 시트 `characters/sheets3d/lina3d-sheet.png`) |
 | Mochi | Adam의 모자를 집으로 삼은 슬라임 펫. 마왕 마나를 감지 | 민트 #7FD6C2 · 검게 변하면 #2C2A45 + 붉은 눈 | 승인 (2026-10-30, 시트 `characters/sheets/mochi-sheet.png`; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) · **3D 승인 2026-11-25** (`characters/mochi3d.js`, Adam 시트에 함께) |
-| Oren | 새벽마다 산책하는 노인. 전생에서 Adam을 지키다 죽은 스승 | 회청색 목도리 #6B7FA6 · 갈색 조끼 · 흰 역삼각형 턱수염 | 승인 (2026-10-30, 역삼각형 턱수염으로 수정 후, 시트 `characters/sheets/oren-sheet.png`; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) |
-| Cedric | 금발 곱슬 귀족 천재 소년. 라이벌에서 동료로 | 금발 #F2C94C · 초록 조끼 #3E8A65 · 망토 #2F6B4F | 승인 (2026-10-30, 시트 `characters/sheets/cedric-sheet.png`; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) |
+| Oren | 새벽마다 산책하는 노인. 전생에서 Adam을 지키다 죽은 스승 | 회청색 목도리 #6B7FA6 · 갈색 조끼 · 흰 역삼각형 턱수염 | 승인 (2026-10-30, 역삼각형 턱수염으로 수정 후, 시트 `characters/sheets/oren-sheet.png`; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) · **3D 승인 2026-11-25** (`characters/oren3d.js`, 시트 `characters/sheets3d/oren3d-sheet.png`) |
+| Cedric | 금발 곱슬 귀족 천재 소년. 라이벌에서 동료로 | 금발 #F2C94C · 초록 조끼 #3E8A65 · 망토 #2F6B4F | 승인 (2026-10-30, 시트 `characters/sheets/cedric-sheet.png`; 셀 셰이딩 2026-10-30 · v2 선·눈·손 2026-10-31 승인) · **3D 승인 2026-11-25** (`characters/cedric3d.js`, 시트 `characters/sheets3d/cedric3d-sheet.png`) |
 | 마왕 | 실루엣만(뿔 둘·붉은 눈). `characters/world.js`의 `demonKing` | 검정 · 붉은 눈 | 실루엣이라 시트 불필요 |
 
 새 캐릭터(인물·동물)는 **영주 승인 없이 자동 생성**한다(2026-11-01 영주 결정, 작업지시서 6장 '새 캐릭터 자동 생성').
