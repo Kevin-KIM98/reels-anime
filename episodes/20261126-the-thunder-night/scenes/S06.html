@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const ROOM = (t, flash, id, hour = 0) => W.defs2() + W.cozyRoom(t, { hour, windowX: 90, sofa: true, sofaX: 860, plantX: 60, rugY: 1330 }) + W.cozyNight(t, { windowX: 90, flash, lampX: 1010, lampY: 960, id });
+const BOOM = (t, a) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(540, 560, "BOOM!", 150, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const FL = (t, a) => t < a ? 0 : Math.exp(-(t - a) * 5);
+// S06 (반전) — 남색 빛망울 클로즈업. Tofu(3.2, startle) 꼬리·등털이 빵빵하게 부풂(0.1~0.6초) + 덜덜 떨림(좌우 흔들림·떨림 선). 몸 약 700px. 정지 0.4초.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#2A3366", "#141A3A", "bk6");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#3A2A30"/>`;
+  const p = W.seg(t, 0.1, 0.6), j = Math.sin(t * 45) * 7 * W.seg(t, 0.4, 0.7);
+  s += T({ pose: "startle", p: Math.max(0.01, p), expression: "surprised", x: 560 + j, y: 1150, scale: 3.2 });
+  s += W.shiverLines(160, 900, 220, W.seg(t, 0.5, 0.8)) + W.shiverLines(930, 900, 220, W.seg(t, 0.5, 0.8));
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.pop(W.seg(t, 0.1, 0.5)), 540, 960), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

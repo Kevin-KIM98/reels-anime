@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "28.42s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.5 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 23.57s vs audio 23.57s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "57 samples, min variance 950"
+    }
+  ],
+  "manual": {
+    "잘림": "통과 — 인물·소품 화면 안, S05 줌인에서도 Tofu 얼굴·꼬리 보임",
+    "안전 영역": "통과 — 오른쪽 15%에는 스탠드(소품)만, 자막 띠 위 캐릭터 몸 없음",
+    "띠 겹침": "통과 — 처음 2.6초 y 340 위 벽·천장만, 끝 교훈 카드(y 420~700) 자리에 얼굴 없음(Tofu 머리 y 850 아래)",
+    "캐릭터 시트 일치": "통과 — Tofu·Bean 승인 SVG 코드 그대로(3D 시트 미승인이라 SVG), 새 인물 없음",
+    "그림 깨짐": "통과 — cozyNight(창 안 비·번개)·blanketLump·shiverLines 정상",
+    "동작이 읽히는지": "통과 — 이불 덜덜·빼꼼 눈, 번개+BOOM!, Bean cower→이불 쏙, Tofu 걸어와 앉기, 꿈쩍 안 함, 꼬리 줌인, 털·꼬리 부풂+떨림, 새벽에 함께 잠듦",
+    "립싱크": "의도 — 동물은 말하지 않고 내레이터가 속마음을 읽음(단편 규칙)",
+    "반전 크기": "통과 — S06 부푼 Tofu(3.2) 약 700px, 반전 앞 정지 0.5·HOLD 0.4",
+    "화면 글자": "통과 — BOOM! 금색+남색 외곽선, 교훈 카드 2줄",
+    "자막 맞춤법": "통과 — 8줄 확인",
+    "14일 중복": "통과 — 최근 14일 천둥·밤 소재 없음",
+    "커버": "cover_preview 1.2·17.8·21.8 비교 → 17.8 제목이 Tofu 이마를 가려 제외, 21.8(시리즈 줄·No.9·제목 읽힘, 얼굴 제목 아래)",
+    "WARN 처리": "selfcheck '같은 배경 함수 3장면 연속(S01~ cozyRoom)'은 오탐 — 모든 장면 머리의 공용 ROOM() 도우미 정의 줄(W.defs2() + W.cozyRoom)을 배경으로 읽음. 실제 배경 순서: 밤 거실·밤 거실·빛망울(S03)·밤 거실·밤 거실·빛망울(S06)·밤 거실·새벽 거실 = 3연속 없음(격자 확인). 재렌더하지 않음"
+  }
+}

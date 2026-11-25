@@ -1,0 +1,138 @@
+{
+  "total": 28.02,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 23.57,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.03
+    },
+    {
+      "id": "S02",
+      "start": 4.03,
+      "end": 6.66
+    },
+    {
+      "id": "S03",
+      "start": 6.66,
+      "end": 10.62
+    },
+    {
+      "id": "S04",
+      "start": 10.62,
+      "end": 13.44
+    },
+    {
+      "id": "S05",
+      "start": 13.44,
+      "end": 16.39
+    },
+    {
+      "id": "S06",
+      "start": 16.39,
+      "end": 19.91
+    },
+    {
+      "id": "S07",
+      "start": 19.91,
+      "end": 23.65
+    },
+    {
+      "id": "S08",
+      "start": 23.65,
+      "end": 28.02
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.58,
+      "en": "A thunder night. Bean is hiding. Who will be brave?",
+      "ko": [
+        "천둥 밤, Bean은 숨었다.",
+        "누가 용감할까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.03,
+      "end": 6.31,
+      "en": "Boom! Bean dives under the blanket.",
+      "ko": [
+        "쾅! Bean은 이불 속으로",
+        "쏙."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.66,
+      "end": 10.27,
+      "en": "Tofu marches over and sits right in front. On guard.",
+      "ko": [
+        "Tofu가 바로 앞에 앉는다.",
+        "경비 시작."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.62,
+      "end": 13.09,
+      "en": "Another boom. Tofu doesn't move an inch.",
+      "ko": [
+        "또 쾅.",
+        "Tofu는 꿈쩍도 안 한다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.44,
+      "end": 15.74,
+      "en": "But look a little closer at Tofu's tail...",
+      "ko": [
+        "그런데 Tofu의 꼬리를",
+        "자세히 보면…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 16.39,
+      "end": 19.36,
+      "en": "It's puffed up and shaking. Tofu is scared too!",
+      "ko": [
+        "빵빵하게 부풀고 덜덜.",
+        "Tofu도 무서웠다!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 19.91,
+      "end": 23.3,
+      "en": "Still, Tofu doesn't leave. Not for a second, all night.",
+      "ko": [
+        "그래도 Tofu는 안 떠나.",
+        "밤새 한순간도."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 23.65,
+      "end": 27.02,
+      "en": "Lesson: brave isn't fearless. It's staying anyway.",
+      "ko": [
+        "교훈: 용기는 안 무서운 게",
+        "아니라 그래도 남는 것."
+      ]
+    }
+  ]
+}

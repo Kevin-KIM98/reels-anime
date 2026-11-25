@@ -1,0 +1,55 @@
+{
+  "voice": "af_heart",
+  "speed": 0.88,
+  "total_seconds": 23.57,
+  "files": [
+    {
+      "id": "S01-1",
+      "file": "S01-1.mp3",
+      "seconds": 3.18,
+      "words": 10
+    },
+    {
+      "id": "S02-1",
+      "file": "S02-1.mp3",
+      "seconds": 2.28,
+      "words": 6
+    },
+    {
+      "id": "S03-1",
+      "file": "S03-1.mp3",
+      "seconds": 3.61,
+      "words": 10
+    },
+    {
+      "id": "S04-1",
+      "file": "S04-1.mp3",
+      "seconds": 2.47,
+      "words": 7
+    },
+    {
+      "id": "S05-1",
+      "file": "S05-1.mp3",
+      "seconds": 2.3,
+      "words": 8
+    },
+    {
+      "id": "S06-1",
+      "file": "S06-1.mp3",
+      "seconds": 2.97,
+      "words": 9
+    },
+    {
+      "id": "S07-1",
+      "file": "S07-1.mp3",
+      "seconds": 3.39,
+      "words": 10
+    },
+    {
+      "id": "S08-1",
+      "file": "S08-1.mp3",
+      "seconds": 3.37,
+      "words": 7
+    }
+  ]
+}

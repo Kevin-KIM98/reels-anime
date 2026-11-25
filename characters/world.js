@@ -2339,3 +2339,34 @@
     return out;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Cozy Critters No.9 'The Thunder Night' (2026-11-26): 밤 거실(창밖 비·번개, 어두운 틴트, 스탠드 불빛)·이불 더미. 순수 함수.
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // cozyRoom 위에 덧그리는 밤: 창(windowX, cozyRoom 과 같은 위치) 안 밤하늘·빗줄기·번개, 방 전체 남색 틴트, 스탠드 불빛. flash 0~1 번개 번쩍임
+  W.cozyNight = (t, o = {}) => {
+    const wx = o.windowX === undefined ? 90 : o.windowX, f = W.clamp(o.flash || 0), id = o.id || "cn";
+    let s = `<defs><clipPath id="${id}W"><rect x="${wx}" y="330" width="320" height="400" rx="14"/></clipPath><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141A3A"/><stop offset="1" stop-color="#2A3366"/></linearGradient></defs>`;
+    s += `<g clip-path="url(#${id}W)"><rect x="${wx}" y="330" width="320" height="400" fill="url(#${id}S)"/>`;
+    for (let i = 0; i < 26; i++) { const x = wx + (i * 53) % 340, y = 330 + ((i * 97 + t * 900) % 440); s += `<path d="M${x} ${y} l-10 34" stroke="#9FB6E8" stroke-width="3" opacity="0.7"/>`; }
+    if (f > 0.05) s += `<rect x="${wx}" y="330" width="320" height="400" fill="#E6ECFF" opacity="${(0.7 * f).toFixed(2)}"/><path d="M${wx + 200} 330 l-40 110 l46 -6 l-56 150 l100 -180 l-46 6 l40 -80 Z" fill="#FFF8DC" stroke="${L}" stroke-width="4" opacity="${f.toFixed(2)}"/>`;
+    s += `<path d="M${wx + 160} 330 V730 M${wx} 530 H${wx + 320}" stroke="#7A5434" stroke-width="12"/></g>`;
+    s += `<rect width="1080" height="1920" fill="#141A3A" opacity="${(0.55 * (1 - 0.7 * f)).toFixed(3)}"/>`;
+    if (o.lampX !== undefined) s += W.glow(o.lampX, o.lampY || 1000, 380, "#FFC46A", 0.55) + `<g transform="translate(${o.lampX} ${(o.lampY || 1000) + 150})"><rect x="-8" y="-140" width="16" height="140" fill="#7A5434"/><path d="M-60 -140 L60 -140 L40 -220 L-40 -220 Z" fill="#FFE2A8" stroke="${L}" stroke-width="5"/><ellipse cx="0" cy="0" rx="50" ry="12" fill="#7A5434"/></g>`;
+    if (f > 0) s += `<rect width="1080" height="1920" fill="#E6ECFF" opacity="${(0.28 * f).toFixed(3)}"/>`;
+    return s;
+  };
+  // 이불 더미(속에 누가 숨음): (x,y) 바닥 가운데, w 폭, shake 0~1 떨림, t, peek 0~1 이불 끝에서 눈 두 개
+  W.blanketLump = (x, y, w = 360, shake = 0, t = 0, peek = 0) => {
+    const dx = Math.sin(t * 40) * 6 * shake, h = w * 0.42;
+    let s = `<g transform="translate(${(x + dx).toFixed(1)} ${y})"><ellipse cx="0" cy="6" rx="${w * 0.55}" ry="${w * 0.08}" fill="#000" opacity="0.18"/>`;
+    s += `<path d="M${-w / 2} 0 Q${-w / 2} ${-h} 0 ${-h * 1.05} Q${w / 2} ${-h} ${w / 2} 0 Z" fill="#6B8FD6" stroke="${L}" stroke-width="7" stroke-linejoin="round"/>`;
+    for (let i = -2; i <= 2; i++) s += `<path d="M${i * w * 0.18} ${-h * 0.95 + Math.abs(i) * h * 0.18} Q${i * w * 0.2 + 10} ${-h * 0.5} ${i * w * 0.22} 0" fill="none" stroke="#557ACB" stroke-width="5" opacity="0.7"/>`;
+    for (let i = 0; i < 6; i++) s += `<circle cx="${(-w * 0.35 + i * w * 0.14).toFixed(1)}" cy="${(-h * (0.35 + 0.25 * Math.sin(i * 1.3)) ).toFixed(1)}" r="${w * 0.025}" fill="#FFF3C4" opacity="0.8"/>`;
+    if (peek > 0) s += `<ellipse cx="${w * 0.36}" cy="${-h * 0.2}" rx="${w * 0.12}" ry="${w * 0.07 * peek}" fill="#1E1A33"/>` + [-1, 1].map((k) => `<circle cx="${w * 0.36 + k * w * 0.045}" cy="${-h * 0.2}" r="${w * 0.022 * peek}" fill="#FFFFFF"/>`).join("");
+    if (shake > 0.3) s += [-1, 1].map((k) => `<path d="M${k * (w / 2 + 20)} ${-h * 0.6} q${k * 14} 10 0 20 q${k * -14} 10 0 20" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.8"/>`).join("");
+    return s + `</g>`;
+  };
+  // 떨림 선(캐릭터 옆 '덜덜' 표시): (x,y) 중심, h 높이, k 세기
+  W.shiverLines = (x, y, h = 160, k = 1) => k <= 0 ? "" : [-1, 1].map((s) => `<path d="M${x + s * 0} ${y - h / 2} q${s * 16} ${h / 8} 0 ${h / 4} q${s * -16} ${h / 8} 0 ${h / 4} q${s * 16} ${h / 8} 0 ${h / 4} q${s * -16} ${h / 8} 0 ${h / 4}" transform="translate(${s * 0} 0)" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="${k.toFixed(2)}"/>`).join("");
+})(typeof window !== "undefined" ? window : globalThis);
