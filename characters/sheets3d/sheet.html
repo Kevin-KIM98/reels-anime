@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1026}
+  *{animation:none!important;transition:none!important}
+  #c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../vendor/three.min.js"></script>
+<script src="../../vendor/three-bloom.js"></script>
+<script src="../adam3d.js"></script>
+<script src="../mochi3d.js"></script>
+<script>
+// 3D 캐릭터 턴어라운드 시트(스킬 7장): seek(i) i = 0 정면 · 1 3/4 · 2 옆 · 3 뒤 · 4 손 흔들기 · 5 지팡이 들기(cast) · 6 걷기 · 7 깜짝 점프
+(function(){
+  var renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+  renderer.setPixelRatio(1);renderer.setSize(1080,1920,false);
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  var scene=new THREE.Scene();scene.background=new THREE.Color(0x0B1026);scene.fog=new THREE.Fog(0x0B1026,16,42);
+  var camera=new THREE.PerspectiveCamera(30,1080/1920,.1,120);
+  var rt=new THREE.WebGLMultisampleRenderTarget(1080,1920,{format:THREE.RGBAFormat});rt.samples=4;var composer=new THREE.EffectComposer(renderer,rt); // 계단 현상 방지(멀티샘플)composer.setSize(1080,1920);
+  composer.addPass(new THREE.RenderPass(scene,camera));
+  composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(1080,1920),.3,.4,.97));
+  // 바닥 타일(canvas)
+  var cv=document.createElement('canvas');cv.width=cv.height=256;var g=cv.getContext('2d');
+  var gr=g.createRadialGradient(128,128,10,128,128,180);gr.addColorStop(0,'#252E54');gr.addColorStop(1,'#1E2646');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  g.strokeStyle='#151B36';g.lineWidth=6;g.strokeRect(0,0,256,256);
+  var tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(48,48);
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(96,96),new THREE.MeshStandardMaterial({map:tex,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  scene.add(new THREE.AmbientLight(0xffffff,.36));scene.add(new THREE.HemisphereLight(0xCFD8FF,0x1E2646,.26));
+  var sun=new THREE.DirectionalLight(0xffffff,.5);sun.position.set(4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.06;
+  var sc=sun.shadow.camera;sc.left=sc.bottom=-13;sc.right=sc.top=13;scene.add(sun);
+  var rim=new THREE.DirectionalLight(0x8FD0FF,.35);rim.position.set(-5,4,-6);scene.add(rim);
+  var A=Adam3D.build(),Mo=Mochi3D.build();Mo.sitOn(A);scene.add(A.group);
+  var V=[
+    {turn:0,ex:'neutral',m:0},
+    {turn:-.7,ex:'happy',m:0},
+    {turn:-Math.PI/2,ex:'neutral',m:0},
+    {turn:Math.PI,ex:'neutral',m:0},
+    {turn:-.35,ex:'happy',m:2,p:{armL:-.3,armLout:2.3,armR:-.2}},
+    {turn:-.5,ex:'determined',m:1,p:{armR:-2.5,armRout:.5,armL:-.4,lean:-.06}},
+    {turn:-.9,ex:'neutral',m:0,p:{armR:.5,armL:-.5,legR:-.45,legL:.45,bob:.02}},
+    {turn:-.3,ex:'surprised',m:2,p:{armR:-.2,armRout:2.2,armL:-.2,armLout:2.2,legR:-.3,legL:.2},y:.35}
+  ];
+  window.seek=function(i){
+    var v=V[Math.round(i)]||V[0];A.setPose(Object.assign({turn:v.turn},v.p||{}));A.group.rotation.y=v.turn;
+    A.group.position.y=v.y||0;A.setExpression(v.ex);A.setMouth(v.m);Mo.setExpression(v.ex==='surprised'?'surprised':(v.ex==='happy'?'happy':'neutral'));
+    camera.position.set(0,1.35,7.2);camera.lookAt(0,1.1,0);composer.render();
+  };
+  window.ready=Promise.resolve().then(function(){window.seek(0);return true;});
+})();
+</script></body></html>

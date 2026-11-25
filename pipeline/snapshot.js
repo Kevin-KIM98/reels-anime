@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
     console.error("usage: node pipeline/snapshot.js <page.html> <out.png> [width height [t]]");
     process.exit(2);
   }
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); // 3D(WebGL) 장면도 그려지게(2026-11-25)
   const tab = await browser.newPage({ viewport: { width: +w, height: +h } });
   const errors = [];
   tab.on("pageerror", (e) => errors.push(e.message));

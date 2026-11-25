@@ -228,3 +228,4 @@ node_modules/
 # 영상은 저장소에 두지 않는다 (2026-10-30): 게시 직전 Actions 가 렌더, 공개는 ig-stage 브랜치로만
 episodes/*/out/final.mp4
 site/ig/*/
+episodes/*/out/*.mp4
