@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: memory
+// S04 | Memory — 기억 속 공간(W3.place.memory): 바닥과 등 뒤에 같은 마법진이 크게 떠오름(0~1.2초), 빛 입자. Adam 정면, 놀람 → 굳은 결심(determined). 카메라 천천히 다가감.
+const S = W3.stage({ lift: 320, bg: 0x140E2A, fogNear: 10, fogFar: 30, amb: 0.25, hemi: 0.15, sun: 0.25, bloom: [0.5, 0.5, 0.88] });
+const P = W3.place.memory(S.scene, { color: "#B9A9F5" });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0, 0, 0.4);
+window.seek = function (t) {
+  P.update(t, { k: W3.ss(0, 1.2, t) });
+  A.setPose({ turn: 0, headTilt: -0.1, armR: -0.2, armL: -0.2, bob: EP.breathe(t) });
+  A.setExpression(t < 1.6 ? "surprised" : "determined"); M.setExpression("surprised");
+  S.cam([0, 1.9, 6.4 - 1.2 * W3.ss(0, 3.4, t)], [0, 2.1, -1.2]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

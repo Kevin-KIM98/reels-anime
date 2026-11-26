@@ -38,13 +38,14 @@
   W3.texCircle = (color = "#8FD0FF") => W3.tex(`mc${color}`, 512, 512, (g) => { g.strokeStyle = color; g.lineWidth = 10; g.beginPath(); g.arc(256, 256, 230, 0, 7); g.stroke(); g.lineWidth = 5; g.beginPath(); g.arc(256, 256, 190, 0, 7); g.stroke(); g.beginPath(); for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI * 4 / 6; g[i ? "lineTo" : "moveTo"](256 + Math.cos(a) * 190, 256 + Math.sin(a) * 190); } g.closePath(); g.stroke(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.fillStyle = color; g.beginPath(); g.arc(256 + Math.cos(a) * 210, 256 + Math.sin(a) * 210, 7, 0, 7); g.fill(); } });
 
   // ---------- 무대(렌더러·조명·블룸) ----------
-  // o: bg, fogNear, fogFar, fov, bloom [세기, 반경, 문턱], amb, hemi, sun, sunPos, sunColor, shadowRange
+  // o: bg, fogNear, fogFar, fov, bloom [세기, 반경, 문턱], amb, hemi, sun, sunPos, sunColor, shadowRange, lift(px, 피사체를 화면 위로)
   W3.stage = (o = {}) => {
     const THREE = T(), W = 1080, H = 1920;
     const renderer = new THREE.WebGLRenderer({ canvas: o.canvas || document.getElementById("c"), antialias: true });
     renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene(), bg = o.bg === undefined ? 0x0B1026 : o.bg; scene.background = new THREE.Color(bg); scene.fog = new THREE.Fog(bg, o.fogNear || 16, o.fogFar || 42);
     const camera = new THREE.PerspectiveCamera(o.fov || 45, W / H, 0.1, 150);
+    if (o.lift) camera.setViewOffset(W, H, 0, o.lift, W, H); // lift(px): 화면을 아래로 밀어 피사체를 위로 올림(자막 띠 y 1180~1380 피하기)
     const rt = new THREE.WebGLMultisampleRenderTarget(W, H, { format: THREE.RGBAFormat }); rt.samples = 4;
     const composer = new THREE.EffectComposer(renderer, rt); composer.setSize(W, H); composer.addPass(new THREE.RenderPass(scene, camera));
     const b = o.bloom || [0.4, 0.45, 0.9], bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W, H), b[0], b[1], b[2]); composer.addPass(bloom);
@@ -104,7 +105,7 @@
   P.wallDays = (o = {}) => { const THREE = T(), c = document.createElement("canvas"); c.width = 1024; c.height = 512; const tex = new THREE.CanvasTexture(c);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(o.w || 3.2, (o.w || 3.2) / 2), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.9, depthWrite: false })); m.receiveShadow = true;
     let last = "";
-    return { mesh: m, update(k = 1, tally = 1) { const full = o.text || "3,651 DAYS", n = Math.round(full.length * W3.cl(k)), key = n + ":" + Math.round(tally * 16); if (key === last) return; last = key; const g = c.getContext("2d"); g.clearRect(0, 0, 1024, 512);
+    return { mesh: m, update(k = 1, tally = 1) { const full = o.text || "3,651 DAYS", n = Math.round(full.length * W3.cl(k)), key = n + ":" + Math.round(tally * 16) + (document.fonts && document.fonts.check("800 150px Pretendard") ? "f" : "n"); if (key === last) return; /* 글꼴이 늦게 로드되면 다시 그린다 */ last = key; const g = c.getContext("2d"); g.clearRect(0, 0, 1024, 512);
       g.font = "800 150px Pretendard, sans-serif"; g.textAlign = "center"; g.lineJoin = "round"; g.lineWidth = 12; g.strokeStyle = "#E3C9A8"; g.fillStyle = "#5A3D2B"; const s = full.slice(0, n); g.strokeText(s, 512, 190); g.fillText(s, 512, 190);
       g.strokeStyle = "#5A3D2B"; g.lineWidth = 12; g.lineCap = "round"; for (let gi = 0; gi < 4; gi++) { const on = W3.cl(tally * 4 - gi); if (on <= 0) continue; g.globalAlpha = on; const gx = 360 + gi * 100; g.beginPath(); for (let i = 0; i < 4; i++) { g.moveTo(gx + i * 18, 300); g.lineTo(gx + i * 18, 400); } g.moveTo(gx - 10, 388); g.lineTo(gx + 66, 312); g.stroke(); } g.globalAlpha = 1; tex.needsUpdate = true; } }; };
 
@@ -151,7 +152,7 @@
     const win = mesh(new THREE.BoxGeometry(0.06, 2.0, 1.8), new THREE.MeshStandardMaterial({ color: 0xBFE3FF, emissive: 0x8FD3FF, emissiveIntensity: 0.5 }), -5.95, 3.0, -1.2); g.add(win);
     const shaft = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 6), new THREE.MeshBasicMaterial({ color: 0xFFF3C4, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); shaft.position.set(-4.2, 2.2, -1.0); shaft.rotation.set(0, Math.PI / 2, -0.7); g.add(shaft);
     [[-2.8, -1.8], [2.8, -1.8], [-2.8, -0.2], [2.8, -0.2]].forEach(([x, z]) => { const d = P.desk({ w: 1.6, d: 0.6, h: 0.72 }); d.position.set(x, 0, z); g.add(d); });
-    let last = ""; const drawBoard = (k) => { const lines = o.board || [], tot = lines.join("").length, n = Math.round(tot * W3.cl(k)), key = String(n); if (key === last) return; last = key;
+    let last = ""; const drawBoard = (k) => { const lines = o.board || [], tot = lines.join("").length, n = Math.round(tot * W3.cl(k)), key = n + (document.fonts && document.fonts.check("700 84px Pretendard") ? "f" : "n"); if (key === last) return; last = key;
       const c = bc.getContext("2d"); c.fillStyle = "#2F4F3F"; c.fillRect(0, 0, 1024, 512); c.fillStyle = "rgba(0,0,0,0.12)"; c.fillRect(0, 0, 1024, 512); c.fillStyle = "#F4F1E8"; c.font = "700 84px Pretendard, sans-serif"; let used = 0;
       lines.forEach((ln, i) => { const take = W3.cl(n - used, 0, ln.length); used += ln.length; if (take > 0) c.fillText(ln.slice(0, take), 60, 130 + i * 120); }); btex.needsUpdate = true; };
     drawBoard(1);
