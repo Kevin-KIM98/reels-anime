@@ -67,7 +67,7 @@
     g.add(mesh(new (T().BoxGeometry)(w, d, h), mat(c), 0, d / 2, 0)); g.add(mesh(new (T().BoxGeometry)(w * 0.94, d * 0.8, h * 0.96), mat(0xFFF3DC), 0.012, d / 2, 0));
     if (o.gold) g.add(mesh(new (T().BoxGeometry)(w * 0.5, 0.005, h * 0.12), mat(0xFFD166, { roughness: 0.4, metalness: 0.3 }), -0.02, d + 0.002, -h * 0.25)); return g; };
   P.openBook = (o = {}) => { const g = new (T().Group)(), w = o.w || 0.6, h = o.h || 0.42, page = o.page || W3.tex(`pg${o.seed || 1}`, 256, 256, (gg, ww, hh) => { gg.fillStyle = "#F3E3BC"; gg.fillRect(0, 0, ww, hh); gg.strokeStyle = "#8C6A50"; gg.lineWidth = 4; for (let i = 0; i < 9; i++) { gg.beginPath(); gg.moveTo(20, 30 + i * 24); gg.lineTo(ww - 20 - (i % 3) * 30, 30 + i * 24); gg.stroke(); } });
-    [-1, 1].forEach((s) => { const pg = mesh(new (T().PlaneGeometry)(w / 2, h), new (T().MeshStandardMaterial)({ map: page, roughness: 0.9, side: T().DoubleSide }), s * w / 4, 0.03, 0); pg.rotation.x = -Math.PI / 2; pg.rotation.y = -s * 0.12; g.add(pg); });
+    [-1, 1].forEach((s) => { const pg = mesh(new (T().PlaneGeometry)(w / 2, h), new (T().MeshStandardMaterial)({ map: (s < 0 ? o.pageL : o.pageR) || page, roughness: 0.9, side: T().DoubleSide, emissive: o.glow ? 0xFFE9A8 : 0x000000, emissiveIntensity: o.glow || 0 }), s * w / 4, 0.03, 0); pg.rotation.x = -Math.PI / 2; pg.rotation.y = -s * 0.12; g.add(pg); });
     g.add(mesh(new (T().BoxGeometry)(w * 1.04, 0.025, h * 1.04), mat(o.cover || 0x6B3F2A), 0, 0.012, 0)); return g; };
   P.candle = (o = {}) => { const g = new (T().Group)(), s = o.s || 1;
     g.add(mesh(new (T().CylinderGeometry)(0.12 * s, 0.14 * s, 0.04 * s, 24), mat(0xE0B04A, { roughness: 0.4, metalness: 0.3 }), 0, 0.02 * s, 0));
@@ -164,7 +164,7 @@
     [-1, 1].forEach((s) => { for (let j = 0; j < 3; j++) { const b = P.bookshelf({ w: 1.9, h: 4.4, rows: 6, seed: 70 + j + s * 5 }); b.position.set(s * 6.3, 0, -3 + j * 2.1); b.rotation.y = -s * Math.PI / 2; g.add(b); } });
     const table = P.desk({ w: 3.2, d: 1.1, h: 0.8 }); table.position.set(0, 0, -1.2); g.add(table);
     const stand = new THREE.Group(); stand.add(mesh(new THREE.CylinderGeometry(0.06, 0.1, 1.1, 12), mat(0x5A3D2B), 0, 0.55, 0)); const top = mesh(new THREE.BoxGeometry(0.8, 0.05, 0.6), mat(0x5A3D2B), 0, 1.12, 0); top.rotation.x = 0.35; stand.add(top);
-    const tome = P.openBook({ w: 0.74, h: 0.52, seed: 3, cover: 0x4A2F20 }); tome.position.set(0, 1.17, 0.02); tome.rotation.x = 0.35; stand.add(tome); stand.position.set(1.9, 0, 0.2); g.add(stand);
+    const tome = P.openBook({ w: 0.74, h: 0.52, seed: 3, cover: 0x4A2F20, pageL: o.pageL, pageR: o.pageR, glow: o.tomeGlow }); tome.position.set(0, 1.17, 0.02); tome.rotation.x = 0.35; stand.add(tome); stand.position.set(1.9, 0, 0.2); g.add(stand);
     const l1 = P.lantern({ light: o.dusk ? 1.8 : 1.1, cord: 1.4 }); l1.group.position.set(-1.2, 3.6, -1.2); g.add(l1.group);
     const l2 = P.lantern({ light: o.dusk ? 1.4 : 0.8, cord: 1.4 }); l2.group.position.set(2.2, 3.6, 0.4); g.add(l2.group);
     const R = W3.rng(77), N = 60, pos = new Float32Array(N * 3), seeds = []; for (let i = 0; i < N; i++) seeds.push([R() * 10 - 5, R() * 4 + 0.3, R() * 6 - 4, R() * 6]);
@@ -192,5 +192,39 @@
     if (o.night) { scene.background = new THREE.Color(0x101A2A); scene.fog.color = new THREE.Color(0x101A2A); }
     return { group: g, bushes, spots: { path: [0, 0], bush: [1.8, -2.2] }, cam: { wide: [[0, 2.0, 7], [0, 1.6, -4]] }, update() {} }; };
 
+
+  // ===== S1 EP.20 'The Spell That Doesn't Exist Yet' (2026-11-26) 추가 =====
+  // 고서 쪽 텍스처: kind "text"(글줄) · "circle"(갈색 잉크 마법진 + 룬) · "sign"(글줄 + 큰 서명 + 날짜). o.sign, o.date
+  W3.texPage = (kind = "text", o = {}) => W3.tex(`page-${kind}-${o.sign || ""}-${o.date || ""}`, 512, 704, (g, w, h) => {
+    const r = W3.rng(kind.length * 97 + 5); g.fillStyle = "#EAD6A6"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(120,80,40,${(r() * 0.06).toFixed(3)})`; g.fillRect(r() * w, r() * h, 3, 3); }
+    const grd = g.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w * 0.8); grd.addColorStop(0, "rgba(0,0,0,0)"); grd.addColorStop(1, "rgba(90,58,30,0.35)"); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "#6A4A2A"; g.lineCap = "round";
+    const lines = (y0, n) => { g.lineWidth = 6; for (let i = 0; i < n; i++) { const y = y0 + i * 40; g.beginPath(); g.moveTo(50, y); for (let x = 50; x < w - 60 - (i % 3) * 40; x += 30) g.lineTo(x + 30, y + Math.sin(x * 0.2 + i) * 3); g.stroke(); } };
+    if (kind === "text") lines(70, 14);
+    if (kind === "circle") { const cx = w / 2, cy = h * 0.5, R = 190; g.lineWidth = 9; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke(); g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, R * 0.82, 0, 7); g.stroke();
+      g.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; g[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * R * 0.8, cy + Math.sin(a) * R * 0.8); } g.closePath(); g.stroke();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.save(); g.translate(cx + Math.cos(a) * R * 0.91, cy + Math.sin(a) * R * 0.91); g.rotate(a + Math.PI / 2); g.lineWidth = 4; g.beginPath(); g.moveTo(-10, -8); g.lineTo(0, 8); g.lineTo(10, -8); g.stroke(); g.restore(); }
+      lines(40, 1); lines(h - 70, 1); }
+    if (kind === "sign") { lines(70, 7); g.fillStyle = "#4A2F1A"; g.font = "italic 800 150px Georgia, serif"; g.textAlign = "right"; g.fillText(o.sign || "— A.", w - 60, h - 190); g.font = "700 46px Georgia, serif"; g.fillText(o.date || "", w - 60, h - 100); }
+  });
+  // 넘어가는 한 장: 책등(x=0)을 축으로 0(오른쪽에 펼침) → 1(왼쪽으로 넘어감). update(k)
+  W3.prop.flipPage = (o = {}) => { const THREE = T(), pivot = new THREE.Group(), w = o.w || 0.37, h = o.h || 0.52;
+    const front = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: o.front || W3.texPage("text"), roughness: 0.9, side: THREE.FrontSide })); front.position.x = w / 2; front.rotation.x = -Math.PI / 2;
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: o.back || W3.texPage("text"), roughness: 0.9, side: THREE.FrontSide })); back.position.x = w / 2; back.rotation.x = Math.PI / 2; back.rotation.z = Math.PI;
+    pivot.add(front, back); pivot.position.y = 0.035;
+    return { group: pivot, update(k) { const kk = W3.ss(0, 1, k); pivot.rotation.z = Math.PI * kk; pivot.position.y = 0.035 + Math.sin(Math.PI * kk) * 0.02; } }; };
+  // 기억 속 공간(전생 회상): 짙은 보라 허공 + 바닥의 빛나는 마법진 + 세로로 선 큰 마법진 + 떠도는 빛 입자. update(t, {k})
+  W3.place.memory = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g); const col = o.color || "#B9A9F5";
+    scene.background = new THREE.Color(0x140E2A); scene.fog.color = new THREE.Color(0x140E2A);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x1E163A, roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; g.add(fl);
+    const ground = W3.prop.magicCircle({ r: 5, color: col, spin: 0.2 }); g.add(ground.mesh);
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ map: W3.texCircle(col), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); wall.position.set(0, 3.4, -3.5); g.add(wall);
+    const R = W3.rng(123), N = 90, pos = new Float32Array(N * 3), seeds = []; for (let i = 0; i < N; i++) seeds.push([R() * 12 - 6, R() * 6, R() * 8 - 6, R() * 6]);
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: new THREE.Color(col), size: 0.07, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false })));
+    const light = new THREE.PointLight(new THREE.Color(col), 1.4, 12, 2); light.position.set(0, 2.5, -1); g.add(light);
+    return { group: g, wall, ground, light, spots: { center: [0, 0] }, cam: { wide: [[0, 2.2, 7], [0, 2.4, -2]] },
+      update(t, u = {}) { const k = u.k === undefined ? 1 : u.k; ground.update(t, 0.6 * k); wall.material.opacity = 0.85 * k; wall.rotation.z = -t * 0.3; light.intensity = 1.4 * k;
+        seeds.forEach((s2, i) => { pos[i * 3] = s2[0] + Math.sin(t * 0.4 + s2[3]) * 0.4; pos[i * 3 + 1] = (s2[1] + t * 0.35) % 6; pos[i * 3 + 2] = s2[2]; }); pg.attributes.position.needsUpdate = true; } }; };
   root.W3 = W3;
 })(typeof window !== "undefined" ? window : globalThis);
