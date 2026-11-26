@@ -138,7 +138,7 @@ def main(ep):
         for who, x, sc_ in EDGE_RE.findall(src):   # 오른쪽 15% 안전 영역: 발 위치 x 가 918 − 80·scale 을 넘으면 얼굴이 걸칠 수 있다(2026-46 주간 리포트)
             if float(x) > 918 - 80 * float(sc_):
                 edge.append(f"{sc['id']} {who} x{x}@{sc_}")
-        if ("UnrealBloomPass" if is3d else "W.bloom(") not in src:
+        if not (("UnrealBloomPass" in src or "W3.stage(" in src) if is3d else "W.bloom(" in src):   # 3D: W3.stage 가 블룸을 넣는다
             nobloom.append(sc["id"])
         speaks = any(c["scene"] == sc["id"] for c in subs["cues"])
         if is3d and ".setMouth(" in src and "CTX.mouth" not in src and speaks:   # 3D 립싱크: window.CTX.mouth 로 입 메시를 고른다

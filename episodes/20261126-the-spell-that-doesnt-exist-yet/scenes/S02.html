@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: library-shelf
+// S02 | Dusty — 책장 앞(같은 도서관). Adam 이 팔을 뻗어(0.3~1.0초) 빛나는 고서를 꺼내 가슴 앞으로(1.0~2.0초). 책에서 먼지 입자(닫힌 식)가 흩날림. 옆 3/4 카메라.
+const S = W3.stage({ lift: 320, bg: 0x1A1220, fogNear: 12, fogFar: 34, amb: 0.3, hemi: 0.22, sun: 0.3, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.library(S.scene, { dusk: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.3, 0, -3.75);
+const gb = W3.prop.book({ color: 0x4A2F20, gold: true, w: 0.3, h: 0.42, d: 0.1 }); S.scene.add(gb);
+const gl = new THREE.PointLight(0xFFD166, 1.2, 3, 2); S.scene.add(gl);
+const R = W3.rng(202), D = []; for (let i = 0; i < 40; i++) D.push({ x: 0, y: 0, z: 0, vx: (R() - 0.5) * 0.8, vy: R() * 0.6, vz: (R() - 0.5) * 0.8, t0: 1.0 + R() * 0.8 });
+const dg = new THREE.BufferGeometry(), dp = new Float32Array(D.length * 3); dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+S.scene.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xE8D8B0, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false })));
+const shelf = new THREE.Vector3(-0.55, 2.95, -4.72), chest = new THREE.Vector3(-0.3, 1.25, -3.3);
+window.seek = function (t) {
+  P.update(t);
+  const up = W3.ss(0.3, 1.0, t), down = W3.ss(1.1, 2.0, t), face = W3.ss(1.6, 2.6, t);
+  A.setPose({ turn: (Math.PI - 0.5) * (1 - face) + 0.35 * face, armR: -2.7 * up + 1.55 * down, armRout: 0.15 - 0.35 * down, armL: -1.15 * down, armLout: -0.3 * down, headTilt: -0.35 * up * (1 - down) + 0.2 * down, wand: false, bob: EP.breathe(t) });
+  A.group.updateMatrixWorld(true); const hand = A.joints.armR.localToWorld(new THREE.Vector3(0, -0.42, 0.08));
+  A.setExpression(down > 0.5 ? "surprised" : "neutral"); M.setExpression(down > 0.5 ? "surprised" : "neutral");
+  const p = up < 1 ? shelf.clone() : (down < 0.02 ? shelf.clone() : hand.clone()); if (up >= 1 && down < 0.02) p.copy(shelf); if (t > 1.0) p.copy(shelf.clone().lerp(hand, W3.ss(1.0, 1.15, t))); gb.position.copy(p); gb.rotation.set(Math.PI / 2 * (1 - down), A.group.rotation.y * down, Math.PI / 2 * (1 - down));
+  gl.position.set(p.x, p.y - 0.3, p.z + 0.25); gl.intensity = (0.6 + 0.15 * Math.sin(t * 3)) * (1 - 0.6 * W3.ss(1.2, 2.0, t));
+  D.forEach((d, i) => { const tau = t - d.t0; if (tau < 0 || tau > 2.4) { dp[i * 3 + 1] = -10; return; } const q = W3.fall({ x: p.x, y: p.y + 0.1, z: p.z, vx: d.vx, vy: d.vy, vz: d.vz }, tau, 0.25, 0); dp[i * 3] = q[0]; dp[i * 3 + 1] = q[1]; dp[i * 3 + 2] = q[2]; }); dg.attributes.position.needsUpdate = true;
+  S.cam([2.3 - 0.2 * W3.ss(0, 4, t), 1.5, 0.3], [-0.35, 1.7, -4.2]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

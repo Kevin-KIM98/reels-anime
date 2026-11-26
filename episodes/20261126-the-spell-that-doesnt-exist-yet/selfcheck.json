@@ -1,0 +1,123 @@
+{
+  "episode": "20261126-the-spell-that-doesnt-exist-yet",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#미스터리', '#도서관']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 20, \"title\": \"The Spell That Doesn't Exist Yet\", \"next\": \"Grandpa's Recommendation\", \"cover_at\": 23.8}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#미스터리', '#도서관']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 31.51,
+    "words": 65,
+    "silence": 4.55,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 59
+    },
+    "scales": []
+  },
+  "grid": "episodes/20261126-the-spell-that-doesnt-exist-yet/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      2.0
+    ],
+    [
+      "S02 mid",
+      6.08
+    ],
+    [
+      "S03 mid",
+      9.87
+    ],
+    [
+      "S04 mid",
+      13.3
+    ],
+    [
+      "S05 mid",
+      16.71
+    ],
+    [
+      "S06 mid",
+      20.29
+    ],
+    [
+      "S07 mid",
+      23.64
+    ],
+    [
+      "S08 mid",
+      28.1
+    ],
+    [
+      "before twist",
+      18.14
+    ],
+    [
+      "after twist",
+      18.74
+    ],
+    [
+      "last 0.5s",
+      31.01
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: library
+// S01 | Hook — 해 질 녘 도서관(W3.place.library dusk). 책장 맨 위 칸에서 한 권이 금빛으로 은은히 빛남(맥동). Adam(+Mochi) 이 올려다봄. 카메라 낮게 올려다보며 천천히 다가감. 처음 2.6초 y 340 위는 책장 윗부분만.
+const S = W3.stage({ lift: 320, bg: 0x1A1220, fogNear: 12, fogFar: 34, amb: 0.3, hemi: 0.22, sun: 0.3, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.library(S.scene, { dusk: true, pageL: W3.texPage("circle"), pageR: W3.texPage("sign", { sign: "— A.", date: "Spring of 1372" }) });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.3, 0, 0.6);
+const gb = W3.prop.book({ color: 0x4A2F20, gold: true, w: 0.3, h: 0.42, d: 0.1 }); gb.rotation.set(Math.PI / 2, 0, Math.PI / 2); gb.position.set(-0.55, 3.62, -4.72); S.scene.add(gb);
+const gl = new THREE.PointLight(0xFFD166, 1.2, 3.5, 2); gl.position.set(-0.55, 3.75, -4.4); S.scene.add(gl);
+const halo = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), new THREE.MeshBasicMaterial({ color: 0xFFD98A, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); halo.position.set(-0.55, 3.65, -4.6); S.scene.add(halo);
+window.seek = function (t) {
+  P.update(t); const pulse = 0.75 + 0.25 * Math.sin(t * 3.2); gl.intensity = 1.6 * pulse; halo.material.opacity = 0.45 * pulse; halo.scale.setScalar(1 + 0.15 * pulse);
+  const look = W3.ss(0.6, 1.6, t);
+  A.setPose({ turn: -0.45 * look, headTilt: -0.45 * look, headTurn: 0.2 * look, armR: -0.15, armL: -0.1, bob: EP.breathe(t) });
+  A.setExpression(t < 1.2 ? "neutral" : "surprised"); M.setExpression(t < 1.4 ? "neutral" : "surprised"); M.setSquash(-0.15 * W3.ss(1.3, 1.6, t) * (1 - W3.ss(2.2, 2.6, t)));
+  S.camKey([[0, -0.2, 0.2, 1.7, 0.35, 0.02, 5.6], [4, -0.3, -0.4, 2.0, 0.25, 0.05, 4.9]], t);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

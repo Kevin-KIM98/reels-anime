@@ -1,0 +1,138 @@
+{
+  "total": 31.109,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.959,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.998
+    },
+    {
+      "id": "S02",
+      "start": 3.998,
+      "end": 8.162
+    },
+    {
+      "id": "S03",
+      "start": 8.162,
+      "end": 11.568
+    },
+    {
+      "id": "S04",
+      "start": 11.568,
+      "end": 15.027
+    },
+    {
+      "id": "S05",
+      "start": 15.027,
+      "end": 18.394
+    },
+    {
+      "id": "S06",
+      "start": 18.394,
+      "end": 22.183
+    },
+    {
+      "id": "S07",
+      "start": 22.183,
+      "end": 25.093
+    },
+    {
+      "id": "S08",
+      "start": 25.093,
+      "end": 31.109
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.848,
+      "en": "Day 20, the library. Why is one book glowing?",
+      "ko": [
+        "20일 차, 학교 도서관.",
+        "왜 한 권만 빛나지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.998,
+      "end": 7.812,
+      "en": "Adam pulls it down. Dusty, ancient, strangely warm.",
+      "ko": [
+        "꺼내 보니 먼지투성이 고서.",
+        "이상하게 따뜻하다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.162,
+      "end": 11.218,
+      "en": "Inside, a magic circle. Adam freezes.",
+      "ko": [
+        "안에는 마법진 하나.",
+        "Adam이 얼어붙는다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.568,
+      "end": 14.677,
+      "en": "He invented this circle. Nobody else should know it.",
+      "ko": [
+        "이건 Adam이 만든 마법진.",
+        "아무도 모를 텐데."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.027,
+      "end": 17.744,
+      "en": "Who wrote this? He turns to the last page...",
+      "ko": [
+        "그럼 이 책은 누가?",
+        "마지막 장을 넘긴다…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.394,
+      "end": 21.633,
+      "en": "Signed only \"A.\" And dated ten years from now.",
+      "ko": [
+        "서명은 'A.' 하나.",
+        "날짜는 10년 뒤."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.183,
+      "end": 24.743,
+      "en": "Someone else knows the future. But who?",
+      "ko": [
+        "미래를 아는 누군가가",
+        "또 있다. 누구지?"
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.093,
+      "end": 30.109,
+      "en": "3,631 days left. Someone else is counting too.",
+      "ko": [
+        "3,631일 남았다.",
+        "누군가도 세고 있다."
+      ]
+    }
+  ]
+}

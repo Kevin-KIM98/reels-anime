@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: library-tome
+// S03 | Circle — 독서대 위 펼친 고서 클로즈업(왼쪽 면 갈색 잉크 마법진, 오른쪽 글줄). 책 너머 Adam 얼굴, 1.0초에 굳음(surprised). 마법진 면이 은은히 빛남. 책 폭 화면의 약 70%.
+const S = W3.stage({ lift: 320, bg: 0x1A1220, fogNear: 10, fogFar: 30, amb: 0.3, hemi: 0.22, sun: 0.3, bloom: [0.45, 0.45, 0.92] });
+const P = W3.place.library(S.scene, { dusk: true, pageL: W3.texPage("circle"), pageR: W3.texPage("text") });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0.95, 0, 0.05);
+const gl = new THREE.PointLight(0xFFE9A8, 0, 2.2, 2); gl.position.set(2.2, 2.1, 1.3); S.scene.add(gl);
+window.seek = function (t) {
+  P.update(t);
+  A.setPose({ turn: 1.1, headTilt: 0.3, headTurn: -0.2, armR: -0.8, armL: -0.5, wand: false, bob: EP.breathe(t) });
+  A.setExpression(t < 1.0 ? "neutral" : "surprised"); M.setExpression(t < 1.2 ? "neutral" : "surprised");
+  gl.intensity = 1.2 * W3.ss(0.6, 1.4, t) * (0.85 + 0.15 * Math.sin(t * 4));
+  S.cam([2.75 - 0.1 * W3.ss(0, 3, t), 2.1, 2.85 - 0.3 * W3.ss(0, 3, t)], [1.55, 1.2, 0.1]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
