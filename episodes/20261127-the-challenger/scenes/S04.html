@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S04 | Bow — 도관 문 앞(templeGate hour 0.35, 카메라 1.15 가까이). Yun(1.2) 이 꽈당 넘어졌다가(THUD!) 일어나 공손히 포권 인사(salute), 두 번 되풀이. 고수(1.2)는 오른쪽에서 지켜봄.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const SH = (x, y, s) => `<ellipse cx="${x}" cy="${y + 4}" rx="${70 * s}" ry="${14 * s}" fill="#22223B" opacity="0.28"/>`;
+// 몸 전체를 발밑(x,y) 기준으로 a도 기울임(넘어짐), dy 아래로
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+window.seek = (t) => {
+  let s = W.defs2() + W.templeGate(t, { hour: 0.35 });
+  s += SH(760, 1160, 1.2) + W.wanderer(760, 1160, 1.2, { pose: "stand", flip: true, t });
+  const cyc = t < 1.75 ? t : t - 1.75;  // 한 번 = 넘어짐 0~0.35, 누움 ~0.8, 일어남 ~1.05, 인사 1.1~1.7
+  const fall = W.easeIn(W.seg(cyc, 0, 0.3)) * (1 - W.easeOut(W.seg(cyc, 0.8, 1.05)));
+  const bow = cyc > 1.05;
+  const yun = Y({ pose: bow ? "salute" : "stand", p: bow ? W.seg(cyc, 1.05, 1.5) : 0, expression: fall > 0.3 ? "embarrassed" : bow ? "determined" : "surprised", mouth: W.lip(null), x: 560, y: 1160, scale: 1.2 });
+  s += TILT(yun, -80 * fall, 560, 1160);
+  if (cyc > 0.3 && cyc < 0.9) s += W.text(400, 1000, "THUD!", 64, W.P.white, { sw: 9, opacity: W.seg(cyc, 0.3, 0.4) }) + W.dizzy(360, 1090, 50, t);
+  if (bow) s += W.text(560, 700, t < 1.75 ? "*bow*" : "*bow* x2", 58, W.P.gold, { sw: 9, opacity: W.seg(cyc, 1.15, 1.3) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.15, 590, 1060), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

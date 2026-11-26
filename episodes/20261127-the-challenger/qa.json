@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.22s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.1 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "9 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.12s vs audio 25.12s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 965"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음)",
+    "cut_safe_area": "PASS 지침 5: 얼굴 모두 x ≤ 918 − 80·scale(selfcheck 위치 WARN 0건). S05 넘어지는 방향을 왼쪽으로 바꿔 머리가 오른쪽 15%에 가지 않게 함(미리보기 단계)",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(CHALLENGE! 는 2.65초 뒤), 끝 교훈 카드 자리(y 420~700)에는 소나무 가지·삿갓 끝만, 얼굴·글자 없음",
+    "sheet_match": "PASS Yun·Gu 시트 일치, 고수는 기존 엑스트라 실루엣 W.wanderer(얼굴 없음, hat:false 옵션만 추가), 캐릭터 코드 변경 없음",
+    "artifacts": "PASS 깨진 그림 없음. 미리보기에서 S05 삿갓 이중(머리+날아가는 삿갓)·S04 넘어진 Yun 왼쪽 잘림·S03 *step* 겹침을 고침",
+    "motion_readable": "PASS 문으로 걸어오는 고수·조는 사부 Zzz·목검 집기·HYAAA 돌진과 슬쩍 비키기·THUD 넘어짐→*bow* x2·이끼 계단 WHOOPS 철퍼덕(삿갓 날아감)·손 내밀어 일으키기·I LOSE 깊은 인사·빗자루질 swish 가 읽힘",
+    "lip_sync": "PASS 내레이션 장면에 Yun/Gu W.lip(WARN 없음). 고수는 얼굴 없는 실루엣이라 입 없음",
+    "twist_size": "PASS S07 인사하는 고수 높이 약 700px(화면 36%) + I LOSE! 120px, S06 끝 0.5초 줌인 정지·S07 끝 0.4초 줌인 정지",
+    "screen_text": "PASS CHALLENGE!·HYAAA!·THUD!·*bow*·WHOOPS!·I LOSE!·TEACH ME!·?!·swish swish 모두 금색/흰색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 도전자·인사 반전 없음(11-09 The Sword That Bowed 는 18일 전, 검이 휘는 반전으로 다름)",
+    "bg_rule_4": "PASS 도관 문→마당→빛망울→도관 문(줌 1.15)→돌계단→도관 문(노을)→빛망울→마당(저녁)→소나무, 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버(빨강 테두리), No.9·제목 읽힘. cover_preview 로 8.4·21.4·25.0초 비교 → cover_at 8.4(Yun 눈은 제목 칸 아래, 반전 안 보임)"
+  }
+}

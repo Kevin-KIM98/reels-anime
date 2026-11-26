@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S03 | Charge — 빛망울(주홍→보라) 집중선. 기합 'HYAAA!' 지르며 오른쪽으로 돌진하는 Yun(1.6, run). 고수(1.6)는 1.0초에 한 발 뒤·옆으로 슬쩍 비켜 Yun 이 지나쳐 감.
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const SH = (x, y, s) => `<ellipse cx="${x}" cy="${y + 4}" rx="${70 * s}" ry="${14 * s}" fill="#22223B" opacity="0.28"/>`;
+// 몸 전체를 발밑(x,y) 기준으로 a도 기울임(넘어짐), dy 아래로
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2A86A", "#8A4A7A", "bk3");
+  s += W.speedLines(t, 540, 900, "#FFF3DC", 34, 0.4);
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#6A3E5E" opacity="0.55"/>`;
+  const sd = W.easeInOut(W.seg(t, 0.9, 1.25)), wx = 560 + 210 * sd, wy = 1150 - 40 * sd;
+  s += SH(wx, wy, 1.6) + W.wanderer(wx, wy, 1.6, { pose: "stand", flip: true, t });
+  const yx = 80 + 560 * W.easeIn(W.seg(t, 0.3, 1.6)) + 80 * W.easeOut(W.seg(t, 1.6, 2.4));
+  s += Y({ pose: "run", p: (t * 2.4) % 1, expression: "angry", mouth: W.lip(2), sword: true, x: yx, y: 1160, scale: 1.6 });
+  if (t > 0.4) s += W.text(330, 560, "HYAAA!", 100, W.P.gold, { sw: 12, opacity: W.seg(t, 0.4, 0.6), transform: `rotate(-6 330 560)` });
+  if (t > 1.2) s += W.text(700, 1260 - 560, "*step*", 60, W.P.white, { sw: 9, opacity: W.seg(t, 1.2, 1.4) * (1 - W.seg(t, 2.6, 3.0)) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "total": 29.82,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.12,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.76
+    },
+    {
+      "id": "S02",
+      "start": 3.76,
+      "end": 7.16
+    },
+    {
+      "id": "S03",
+      "start": 7.16,
+      "end": 10.58
+    },
+    {
+      "id": "S04",
+      "start": 10.58,
+      "end": 14.09
+    },
+    {
+      "id": "S05",
+      "start": 14.09,
+      "end": 16.77
+    },
+    {
+      "id": "S06",
+      "start": 16.77,
+      "end": 19.92
+    },
+    {
+      "id": "S07",
+      "start": 19.92,
+      "end": 23.39
+    },
+    {
+      "id": "S08",
+      "start": 23.39,
+      "end": 26.32
+    },
+    {
+      "id": "S09",
+      "start": 26.32,
+      "end": 29.82
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.41,
+      "en": "A champion wants Master's title! Who defends?",
+      "ko": [
+        "무림 고수가 사부 자리를",
+        "노린다. 누가 막지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.76,
+      "end": 6.81,
+      "en": "Master's asleep. Yun grabs her wooden sword.",
+      "ko": [
+        "사부는 쿨쿨.",
+        "Yun이 목검을 집어 든다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.16,
+      "end": 10.23,
+      "en": "Yun charges, yelling! He simply steps aside.",
+      "ko": [
+        "Yun이 기합과 함께 돌진!",
+        "고수는 슬쩍 비킨다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.58,
+      "end": 13.74,
+      "en": "She falls, stands, and bows politely. Again.",
+      "ko": [
+        "넘어지고, 일어나서",
+        "공손히 인사. 또다시."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.09,
+      "end": 16.42,
+      "en": "Then the champion slips on a mossy step!",
+      "ko": [
+        "그때 고수가 이끼 낀",
+        "계단에서 미끄러진다!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 16.77,
+      "end": 19.27,
+      "en": "Yun runs over, helps him up, and bows.",
+      "ko": [
+        "Yun이 달려가 일으켜 주고",
+        "또 공손히 인사한다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 19.92,
+      "end": 22.84,
+      "en": "He bows low: \"I lose! Make me your student!\"",
+      "ko": [
+        "고수가 고개를 숙인다.",
+        "졌소! 제자로 받아 주시오!"
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 23.39,
+      "end": 25.97,
+      "en": "Master wakes up to a new disciple, sweeping.",
+      "ko": [
+        "깨어난 사부 앞에는",
+        "마당 쓰는 새 제자가."
+      ]
+    },
+    {
+      "id": "S09-1",
+      "scene": "S09",
+      "start": 26.32,
+      "end": 28.82,
+      "en": "Lesson: a bow can win more than a sword.",
+      "ko": [
+        "교훈: 공손한 인사가",
+        "검보다 많이 이긴다."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S09 | Lesson — 노을 소나무 아래(pineNook hour 0.85). 방석 가운데 차를 마시는 사부 Gu(1.2, sip), 왼쪽 Yun(1.2, happy), 오른쪽 새 제자(1.2, 살짝 인사) 가 찻잔을 든다. 끝 2.4초 교훈 카드 자리(y 420~700)에 얼굴·글자 없음(삿갓 끝만).
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const SH = (x, y, s) => `<ellipse cx="${x}" cy="${y + 4}" rx="${70 * s}" ry="${14 * s}" fill="#22223B" opacity="0.28"/>`;
+// 몸 전체를 발밑(x,y) 기준으로 a도 기울임(넘어짐), dy 아래로
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.85, id: "pn9", matX: 520 });
+  s += Y({ pose: "stand", expression: "happy", mouth: W.lip(null), x: 300, y: 1165, scale: 1.2 }) + W.teaCup(360, 990, 0.5, t);
+  s += G({ pose: "sip", p: 0.5 + 0.5 * Math.sin(t * 1.2), expression: "smile", x: 520, y: 1155, scale: 1.2 });
+  s += SH(760, 1165, 1.2) + W.wanderer(760, 1165, 1.2, { pose: "bow", p: 0.25 + 0.1 * Math.sin(t * 1.5), flip: true, t }) + W.teaCup(680, 1000, 0.5, t + 1);
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.03 * W.seg(t, 0, 3.5), 540, 1000), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

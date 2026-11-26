@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// S08 | Wake — 저녁 도관 마당(courtyard hour 0.75, 등불 켜짐, 카메라 1.1). 사부 Gu(1.2) 가 0.4초에 눈 뜸('?!'). 오른쪽에서 새 제자(고수, 1.2) 가 빗자루로 마당을 쓴다(먼지).
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const SH = (x, y, s) => `<ellipse cx="${x}" cy="${y + 4}" rx="${70 * s}" ry="${14 * s}" fill="#22223B" opacity="0.28"/>`;
+// 몸 전체를 발밑(x,y) 기준으로 a도 기울임(넘어짐), dy 아래로
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 0.75, id: "cy8", moonX: 900 });
+  s += `<ellipse cx="320" cy="1160" rx="150" ry="30" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+  const awake = t > 0.4;
+  s += G({ pose: awake ? "stand" : "doze", p: 0.5, expression: awake ? "open" : "doze", mouth: W.lip(null), x: 320, y: 1160, scale: 1.2 });
+  if (awake) s += W.text(330, 700, "?!", 90, W.P.gold, { sw: 12, opacity: W.seg(t, 0.4, 0.55) });
+  const wx = 690, wy = 1165, sw = Math.sin(t * 6);
+  s += SH(wx, wy, 1.2) + W.wanderer(wx, wy, 1.2, { pose: "stand", flip: true, t });
+  s += W.broom(wx - 30, wy - 300, wx - 120 + 50 * sw, wy - 60, 1);
+  s += W.puff(wx - 140 + 50 * sw, wy - 20, (t * 1.5) % 1, 0.6) + W.puff(wx - 90 - 40 * sw, wy - 10, (t * 1.5 + 0.5) % 1, 0.5);
+  if (t > 1.0) s += W.text(700, 650, "swish swish", 54, W.P.white, { sw: 8, opacity: W.seg(t, 1.0, 1.2) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.1, 520, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

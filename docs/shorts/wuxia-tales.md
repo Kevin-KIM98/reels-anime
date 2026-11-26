@@ -30,5 +30,5 @@
 | 6 | 제작 20261118-lightness-skill | Lightness Skill | 경공을 배워 지붕 위를 달리고 싶은 Yun | 첫 성공은 사부의 호리병을 쫓다가. 본인은 모른다 | You learn fastest when you forget to worry. |
 | 7 | 제작 20261121-the-secret-manual | The Secret Manual | 사부의 비급서를 몰래 펼친 Yun | 비급서에 적힌 건 찻잎 우리는 법. 그대로 했더니 내공이 늘었다 | No secret. Just tea, patience, and every day. |
 | 8 | 제작 20261124-rain-without-getting-wet | Rain Without Getting Wet | 빗속을 젖지 않고 걷는 사부 | 비법은 무공이 아니라 Yun이 몰래 받쳐 준 우산이었다 | Even masters stay dry because someone holds the umbrella. |
-| 9 | 예정 | The Challenger | 무림 고수가 사부에게 도전하러 산에 오른다 | 사부 대신 나간 Yun에게 지고, 고수는 제자로 들어오고 싶어 한다 | Respect wins more than victory. |
+| 9 | 제작 20261127-the-challenger | The Challenger | 무림 고수가 사부에게 도전하러 산에 오른다 | 사부 대신 나간 Yun에게 지고, 고수는 제자로 들어오고 싶어 한다 | Respect wins more than victory. |
 | 10 | 예정 | Master's Birthday | Yun이 사부 생일 선물로 첫 검무를 준비한다 | 엉망인 검무를 끝까지 본 사부가 처음으로 눈을 뜬다 | Effort is the best gift. |
