@@ -1,0 +1,75 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.51s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.96s vs audio 26.96s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 443"
+    }
+  ],
+  "manual": {
+    "방식": "3D(three.js) 첫 연재 편 — adam3d·mochi3d(3D 승인), 무대 world3d.js(library·memory·room)",
+    "잘림": "통과 — S03 Adam 얼굴 왼쪽이 화면 가장자리에 걸치나 눈·입은 보임, 나머지 잘림 없음",
+    "안전 영역": "통과 — 오른쪽 15%·위 8%에 얼굴·글자 없음(커버 포함)",
+    "띠 겹침": "통과 — 처음 2.6초 제목 띠 아래 Adam 얼굴, 끝 1초 NEXT 띠와 3,631 DAYS 겹치지 않음. 참고: S01·S04·S08 Adam 몸통 아래쪽이 자막 띠 뒤에 걸침(자막은 외곽선으로 읽힘, 다음 3D 편부터 lift 를 더 키워 줄일 것)",
+    "캐릭터 시트 일치": "통과 — 3D 시트(adam3d-sheet.png)와 같은 모양·색, 새 인물 없음",
+    "배경이 world3d 장소와 같은지": "통과 — 모든 장면이 W3.place.library/memory/room·W3.prop 사용, 장면 안 일회용 배경 없음",
+    "그림 깨짐": "통과 — 줄무늬 그림자·계단 현상·면 뚫림 없음(멀티샘플)",
+    "과다 노출": "주의 통과 — S05·S06 왼쪽 면이 밝게 빛나지만 서명 'A.'·날짜·글줄은 읽힘(조명 0.3으로 낮춤)",
+    "가림·화면 밖": "통과 — 책은 손 위치를 따라가 얼굴을 가리지 않음, Adam 화면 안",
+    "동작이 읽히는지": "통과 — 올려다봄·팔 뻗어 꺼냄·돌아서 책 들기·굳음·마법진 떠오름·장 넘기다 멈춤·마저 넘어가며 서명·뒤돌아봄·벽 글자 한 글자씩",
+    "립싱크": "해당 없음 — 내레이션만, 캐릭터 대사 없음",
+    "반전 크기": "통과 — S06 서명 면 화면 폭 약 60%, 반전 앞 정지 0.5(장 반쯤 선 채)·HOLD 0.4, 0.45초 번쩍 0.15",
+    "화면 글자": "통과 — TEN YEARS FROM NOW 흰색 800 + 남색 외곽선(스킬 5장 글자 기준), 벽 3,631 DAYS 1화 양식(지침 8)",
+    "자막 맞춤법": "통과 — 8줄 확인",
+    "14일 중복": "통과 — 최근 14일 도서관·고서 소재 없음",
+    "결정성": "통과 — 같은 t(6.5초) 두 번 렌더 픽셀 동일",
+    "커버": "cover_preview 1.5·20.8·23.8 비교 → 20.8 제목이 서명 글자와 겹쳐 제외, 23.8(시즌 줄·EP.20·제목 읽힘, 얼굴 제목 아래)",
+    "WARN 처리": "첫 selfcheck WARN '블룸 없는 장면'은 selfcheck 가 3D 장면의 W3.stage 블룸을 못 알아본 오탐 → selfcheck.py 가 W3.stage 를 블룸으로 인정하도록 고치고 다시 실행해 WARN 없음(영상 재렌더 없음)"
+  }
+}
