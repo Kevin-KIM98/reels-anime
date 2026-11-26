@@ -1562,7 +1562,7 @@
     const armL = `<g transform="translate(-62 -284) rotate(14)"><rect x="-16" y="0" width="32" height="120" rx="14" fill="${C.sil}" stroke="${C.silRim}" stroke-width="4"/></g>`;
     const armRg = `<g transform="translate(62 -284) rotate(${armR})"><rect x="-16" y="0" width="32" height="124" rx="14" fill="${C.sil}" stroke="${C.silRim}" stroke-width="4"/>` +
       (o.sword === "drawn" ? W.droopSword(0, 118, 0.9, 90, o.bend || 0, 300) : "") + `</g>`;
-    const body = sheath + leg(-28, ll) + leg(28, rl) + armL + coat + scarf + head + hat + armRg;
+    const body = sheath + leg(-28, ll) + leg(28, rl) + armL + coat + scarf + head + (o.hat === false ? "" : hat) + armRg; // o.hat=false: 삿갓 벗음(2026-11-27)
     return `<g transform="translate(${x} ${y}) scale(${fl * s} ${s})"><g transform="rotate(${-lean} 0 -110)">${body}</g></g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
@@ -2369,4 +2369,25 @@
   };
   // 떨림 선(캐릭터 옆 '덜덜' 표시): (x,y) 중심, h 높이, k 세기
   W.shiverLines = (x, y, h = 160, k = 1) => k <= 0 ? "" : [-1, 1].map((s) => `<path d="M${x + s * 0} ${y - h / 2} q${s * 16} ${h / 8} 0 ${h / 4} q${s * -16} ${h / 8} 0 ${h / 4} q${s * 16} ${h / 8} 0 ${h / 4} q${s * -16} ${h / 8} 0 ${h / 4}" transform="translate(${s * 0} 0)" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="${k.toFixed(2)}"/>`).join("");
+})(typeof window !== "undefined" ? window : globalThis);
+// ===== Wuxia Tales No.9 The Challenger (2026-11-27): 대나무 빗자루·이끼 낀 돌·날아가는 삿갓. 전부 순수 함수. =====
+(function (root) {
+  const W = root.W, P = W.P, C = { line: "#22223B", bamboo: "#C9A65A", bambooDk: "#8C6E34", straw: "#D9B86A", strawDk: "#A8843E", moss: "#6E9A4E", mossHi: "#9CC46E" };
+  // 대나무 빗자루: (x1,y1)=손잡이 끝, (x2,y2)=빗자루 머리(바닥 쪽), s=두께 배율
+  W.broom = (x1, y1, x2, y2, s = 1) => {
+    const a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI - 90;
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    return `<g transform="translate(${x1} ${y1}) rotate(${a.toFixed(1)}) scale(${s})">` +
+      `<rect x="-7" y="0" width="14" height="${(L / s).toFixed(1)}" rx="6" fill="${C.bamboo}" stroke="${C.line}" stroke-width="4"/>` +
+      [0.25, 0.5, 0.75].map((k) => `<line x1="-7" y1="${(k * L / s).toFixed(1)}" x2="7" y2="${(k * L / s).toFixed(1)}" stroke="${C.bambooDk}" stroke-width="3"/>`).join("") +
+      `<g transform="translate(0 ${(L / s).toFixed(1)})"><path d="M-14 -10 L14 -10 L46 70 Q0 84 -46 70 Z" fill="${C.straw}" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/>` +
+      `<path d="M-6 -4 L-24 72 M6 -4 L22 72 M0 -4 V76" stroke="${C.strawDk}" stroke-width="3"/><rect x="-16" y="-16" width="32" height="12" rx="4" fill="#C9583A" stroke="${C.line}" stroke-width="3"/></g></g>`;
+  };
+  // 이끼 낀 돌 얼룩(미끄러운 자리): (x,y) 가운데, w 폭, shine(0~1 반짝임)
+  W.mossPatch = (x, y, w = 140, shine = 0) => `<ellipse cx="${x}" cy="${y}" rx="${w / 2}" ry="${w / 7}" fill="${C.moss}" stroke="${C.line}" stroke-width="4"/>` +
+    `<ellipse cx="${x - w * 0.12}" cy="${y - w * 0.03}" rx="${w * 0.28}" ry="${w * 0.06}" fill="${C.mossHi}"/>` +
+    (shine > 0 ? `<path d="M${x + w * 0.2} ${y - 18} l6 -16 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 Z" fill="#FFFFFF" opacity="${shine.toFixed(2)}"/>` : "");
+  // 날아가는 삿갓(떠돌이 검객 W.wanderer 와 같은 모양): (x,y), s, rot
+  W.flyingHat = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-120 0 Q0 -110 120 0 Q0 16 -120 0 Z" fill="${C.straw}" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M-80 -14 Q0 -70 80 -14 M-40 -2 L-14 -80 M40 -2 L14 -80" stroke="${C.strawDk}" stroke-width="3" fill="none"/><circle cx="0" cy="-86" r="7" fill="${C.strawDk}"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
