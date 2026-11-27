@@ -71,7 +71,7 @@
 | 18 | 제작 20261124-entrance-exam-light-a-candle | Entrance Exam: Light a Candle | T | 입학시험 과제가 '촛불 켜기'다 (2화 회수) | 이번엔 성냥 대신 마나로, 딱 촛불 하나. 합격 |
 | 19 | 제작 20261125-duel-in-the-courtyard | Duel in the Courtyard | A | Cedric과 결투, 화력 차이가 크다 | 3초 버티기로 상대 마나를 바닥내 무승부 |
 | 20 | 제작 20261126-the-spell-that-doesnt-exist-yet | The Spell That Doesn't Exist Yet | M | 도서관 고서에 Adam이 만든 마법진이 그려져 있다 | 저자 이름 'A.', 날짜는 10년 뒤 |
-| 21 | 예정 | Grandpa's Recommendation | E | Oren이 추천서를 써 준다 | 마지막 줄: "이 아이는 내 제자를 닮았다." Oren도 무언가 기억한다? |
+| 21 | 제작 20261127-grandpas-recommendation | Grandpa's Recommendation | E | Oren이 추천서를 써 준다 | 마지막 줄: "이 아이는 내 제자를 닮았다." Oren도 무언가 기억한다? |
 
 ### Arc 4 — The Shadow (22~28화)
 

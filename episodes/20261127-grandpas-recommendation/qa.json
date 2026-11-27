@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.85s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.8 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.10s vs audio 25.10s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 593"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음)",
+    "determinism": "PASS 같은 t(18.50초)를 두 번 뽑아 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 x ≤ 918. 미리보기에서 S02 Oren 얼굴이 오른쪽 15%에 걸려 카메라·위치 조정, S03 Adam 얼굴이 왼쪽에서 잘려 화면 밖으로 이동. S08 Adam 모자 챙 끝만 왼쪽 가장자리에 살짝 걸림(얼굴·눈은 안쪽)",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(DUE: SUNSET 은 2.7초 뒤 y 470), 끝 1초 NEXT 띠 아래 벽 3,630 DAYS 글자는 y 약 440(띠와 겹치지 않음). 얼굴은 lift 로 자막 띠(y 1180~1380) 위",
+    "sheet_match": "PASS Adam·Mochi·Oren 3D 시트(2026-11-25 승인)와 일치, 캐릭터 모듈 변경 없음",
+    "world3d_places": "PASS 배경은 모두 world3d 장소(academy·village·cottage(새)·memory·room), 장면 안 일회용 배경 없음",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음. 미리보기에서 은빛 배지가 금속 반사 없이 검게 보여 금속도를 낮춤",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음. 미리보기에서 S06 편지가 블룸으로 바래 조명·블룸 문턱(0.98) 조정",
+    "occlusion": "PASS 미리보기에서 S04 Oren 얼굴이 기울인 머리에 가려 숙임을 줄이고 카메라를 넓힘. 캐릭터가 소품·효과에 가리지 않음",
+    "motion_readable": "PASS 양식 들고 고개 들기·걸어와 양식 내밀기·HO HO! 웃으며 배지 꺼내 윙크·깃펜으로 줄이 하나씩 생기는 추천서·걸으며 읽다 멈춤·마지막 줄 금빛·고개 숙인 Oren·벽 날짜가 읽힘",
+    "lip_sync": "해당 없음: 내레이터 3인칭 내레이션이라 입을 움직이지 않음(EP.20 과 같은 방식, selfcheck WARN 없음)",
+    "twist_size": "PASS S06 편지 높이 화면의 약 60%, 마지막 줄 글자 2줄(높이 각 약 60px 이상) + 금빛 밑칠. S05 끝 0.5초 정지+줌인, S06 끝 0.4초 줌인 정지",
+    "screen_text": "PASS DUE: SUNSET 금색·HO HO! 흰색, 800 굵기 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 추천서·편지 반전 없음(EP.20 고서 서명과는 다른 소품·감정 편)",
+    "bg_rule_4": "PASS academy-gate→village-dawn→village-bench→cottage→village-road→letter-close→memory→room, 같은 장소 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버(노랑 테두리), SEASON 1 줄·EP.21·제목 읽힘. cover_preview 로 2.0·9.6·26.0초 비교 → cover_at 2.0(제목은 모자 위, 눈은 y 약 780 으로 제목 칸 아래)"
+  }
+}
