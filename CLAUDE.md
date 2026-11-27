@@ -1,6 +1,6 @@
 # reels-anime — Claude Code 작업 규칙
 
-영어 내레이션 + 한글 자막(번인) 코드 애니메이션 인스타그램 릴스를 아이디어부터 게시·성과 관리까지 자동으로 만드는 저장소다. 2026-11-01부터 여러 장르 채널: 시리즈 목록은 `config/series.json`(연재 Adam = night 레인 21:00, 단편 Pocket Shorts = noon 레인 12:30). **2026-11-27부터 하루 1편, 연재·단편을 하루씩 번갈아**(`config/series.json` 의 `rotation`, 오늘 차례는 `python3 tools/ig_lane.py today` — GitHub Actions 무료 실행 시간 절약). 전체 설계는 `docs/work-order.md`(작업지시서)에 있고, 이 파일은 매 세션 시작 때 지킬 요약이다. 둘이 다르면 작업지시서를 따른다.
+영어 내레이션 + 한글 자막(번인) 코드 애니메이션 인스타그램 릴스를 아이디어부터 게시·성과 관리까지 자동으로 만드는 저장소다. 2026-11-01부터 여러 장르 채널: 시리즈 목록은 `config/series.json`(연재 Adam = night 레인 21:00, 단편 Pocket Shorts = noon 레인 12:30). **2026-11-27부터 하루 1편, 연재·단편을 하루씩 번갈아**(2026-11-28 연재부터, `config/series.json` 의 `rotation`, 오늘 차례는 `python3 tools/ig_lane.py today` — GitHub Actions 무료 실행 시간 절약). 전체 설계는 `docs/work-order.md`(작업지시서)에 있고, 이 파일은 매 세션 시작 때 지킬 요약이다. 둘이 다르면 작업지시서를 따른다.
 
 ## 세션 시작 시
 
