@@ -254,9 +254,9 @@
     return { group: g, set(oo) { const k = JSON.stringify(oo); if (k === key) return; key = k; m.map = W3.texLetter(oo); m.needsUpdate = true; } }; };
   // 낡은 은빛 마법사 배지: 은 원판 + 금별 + 짙은 보라 리본 두 갈래. s 배율, shine(0~1 반짝임)
   P.badge = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1;
-    const silver = mat(0xC9CED8, { roughness: 0.35, metalness: 0.7 }), gold = mat(0xFFD166, { roughness: 0.35, metalness: 0.5, emissive: 0xFFD166, emissiveIntensity: 0.1 });
+    const silver = mat(0xD9DEE8, { roughness: 0.4, metalness: 0.15, emissive: 0x30343C, emissiveIntensity: 0.4 }), gold = mat(0xFFD166, { roughness: 0.35, metalness: 0.5, emissive: 0xFFD166, emissiveIntensity: 0.1 });
     const disc = mesh(new THREE.CylinderGeometry(0.11 * s, 0.11 * s, 0.022 * s, 40), silver); disc.rotation.x = Math.PI / 2; g.add(disc);
-    const rim = mesh(new THREE.TorusGeometry(0.11 * s, 0.012 * s, 10, 40), mat(0x9AA0AE, { roughness: 0.4, metalness: 0.7 })); g.add(rim);
+    const rim = mesh(new THREE.TorusGeometry(0.11 * s, 0.012 * s, 10, 40), mat(0xAAB0BE, { roughness: 0.4, metalness: 0.15 })); g.add(rim);
     const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = (i % 2 ? 0.032 : 0.075) * s; star[i ? "lineTo" : "moveTo"](Math.cos(a) * rr, Math.sin(a) * rr); }
     const st = mesh(new THREE.ExtrudeGeometry(star, { depth: 0.01 * s, bevelEnabled: false }), gold, 0, 0, 0.011 * s); g.add(st);
     [-1, 1].forEach((k) => { const rb = mesh(new THREE.BoxGeometry(0.05 * s, 0.14 * s, 0.006 * s), mat(0x4A3A7A), k * 0.04 * s, -0.15 * s, -0.004 * s); rb.rotation.z = k * 0.25; g.add(rb); });
@@ -300,6 +300,6 @@
     const candle = P.candle({ s: 0.8, light: 0.9 }); candle.group.position.set(-0.1, 0.815, -0.75); g.add(candle.group);
     const ink = mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.08, 16), mat(0x22223B, { roughness: 0.3 }), 0.85, 0.855, -0.75); g.add(ink);
     scene.background = new THREE.Color(0x2A1C14); scene.fog.color = new THREE.Color(0x2A1C14);
-    return { group: g, desk, candle, deskTop: [0.4, 0.815, -0.6], spots: { desk: [0.4, 0.15], hearth: [-2.6, -1.8] }, cam: { wide: [[0.6, 2.4, 6.5], [0, 1.4, -1.5]], desk: [[1.6, 1.8, 1.6], [0.35, 0.9, -0.55]] },
+    return { group: g, desk, chair, candle, deskTop: [0.4, 0.815, -0.6], spots: { desk: [0.4, 0.15], hearth: [-2.6, -1.8] }, cam: { wide: [[0.6, 2.4, 6.5], [0, 1.4, -1.5]], desk: [[1.6, 1.8, 1.6], [0.35, 0.9, -0.55]] },
       update(t) { candle.update(t, 1); const f = 1 + 0.08 * Math.sin(t * 9) + 0.05 * Math.sin(t * 23); fire.scale.set(1, f, 1); fire2.scale.set(1, 2 - f, 1); fl2.intensity = 1.3 * f; } }; };
 })(typeof window !== "undefined" ? window : globalThis);

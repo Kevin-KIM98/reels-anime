@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: letter-close
+// S06 | Last line (반전) — 편지 클로즈업(노을 마을 흐림). 편지가 화면 높이의 약 60% 를 채우고, 마지막 줄 'This child reminds me / of my disciple.' 뒤로 금빛 밑칠이 번진다. 금빛 먼지 입자(닫힌 식). 끝 0.4초 더 다가간 정지.
+const S = W3.stage({ lift: 250, fogNear: 2.5, fogFar: 14, sunColor: 0xFFC890, sunPos: [-3, 4, 6], amb: 0.28, hemi: 0.18, sun: 0.4, bloom: [0.25, 0.4, 0.98] });
+const P = W3.place.village(S.scene, { hour: 1.0 });
+const L = W3.prop.letter({ lines: 7, last: true, glow: 0 }); L.group.position.set(0, 1.5, 0); S.scene.add(L.group);
+const gl = new THREE.PointLight(0xFFD98A, 0, 2.5, 2); gl.position.set(0, 1.4, 0.4); S.scene.add(gl);
+const R = W3.rng(2106), D = []; for (let i = 0; i < 36; i++) D.push([R() * 0.9 - 0.45, R() * 0.7 - 0.35, R() * 0.3 + 0.05, R() * 6]);
+const dg = new THREE.BufferGeometry(), dp = new Float32Array(D.length * 3); dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+S.scene.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xFFE2A0, size: 0.012, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending })));
+window.seek = function (t) {
+  const g = W3.ss(0.5, 1.6, t);
+  L.set({ lines: 7, last: true, glow: g }); gl.intensity = 0.35 * g;
+  L.group.rotation.set(-0.06, 0.05 * Math.sin(t * 0.8), 0.03);
+  D.forEach((d, i) => { dp[i * 3] = d[0] + Math.sin(t * 0.7 + d[3]) * 0.03; dp[i * 3 + 1] = 1.5 + ((d[1] + 0.35 + t * 0.06) % 0.7) - 0.35; dp[i * 3 + 2] = d[2]; }); dg.attributes.position.needsUpdate = true;
+  const z = W3.ss(0, 2.4, t) * 0.08 + W3.ss(2.5, 2.9, t) * 0.06;
+  S.cam([0.05, 1.47, 0.98 - z], [0, 1.47, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

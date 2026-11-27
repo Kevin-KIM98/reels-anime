@@ -1,0 +1,138 @@
+{
+  "total": 29.45,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.1,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.06
+    },
+    {
+      "id": "S02",
+      "start": 4.06,
+      "end": 7.46
+    },
+    {
+      "id": "S03",
+      "start": 7.46,
+      "end": 10.88
+    },
+    {
+      "id": "S04",
+      "start": 10.88,
+      "end": 14.13
+    },
+    {
+      "id": "S05",
+      "start": 14.13,
+      "end": 17.55
+    },
+    {
+      "id": "S06",
+      "start": 17.55,
+      "end": 20.62
+    },
+    {
+      "id": "S07",
+      "start": 20.62,
+      "end": 24.06
+    },
+    {
+      "id": "S08",
+      "start": 24.06,
+      "end": 29.45
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.71,
+      "en": "Day 21. He needs a mage's letter. Who'd sign?",
+      "ko": [
+        "21일째. 마법사 추천서가",
+        "필요해. 누가 써 줄까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.06,
+      "end": 7.11,
+      "en": "Adam asks Oren, the only grown-up he trusts.",
+      "ko": [
+        "Adam은 유일하게 믿는",
+        "어른, Oren에게 부탁한다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.46,
+      "end": 10.53,
+      "en": "Oren chuckles and pulls out an old mage badge.",
+      "ko": [
+        "Oren은 껄껄 웃더니",
+        "낡은 마법사 배지를 꺼낸다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.88,
+      "end": 13.78,
+      "en": "He writes slowly, every line in careful ink.",
+      "ko": [
+        "한 줄 한 줄,",
+        "정성스러운 잉크로 천천히."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.13,
+      "end": 16.9,
+      "en": "On the way, Adam reads it. The last line...",
+      "ko": [
+        "돌아오는 길에 읽어 본다.",
+        "그런데 마지막 줄…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.55,
+      "end": 20.07,
+      "en": "\"This child reminds me of my disciple.\"",
+      "ko": [
+        "\"이 아이는",
+        "내 제자를 닮았다.\""
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.62,
+      "end": 23.71,
+      "en": "Oren never had a disciple. Not in this life.",
+      "ko": [
+        "Oren에겐 제자가 없었다.",
+        "이번 생에서는."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.06,
+      "end": 28.45,
+      "en": "3,630 days left. Does Oren remember, too?",
+      "ko": [
+        "3,630일 남았다.",
+        "Oren도 기억하는 걸까?"
+      ]
+    }
+  ]
+}

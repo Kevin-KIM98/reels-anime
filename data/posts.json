@@ -937,5 +937,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-11-27T08:34+09:00",
     "qa_passed_at": "2026-11-27T08:34+09:00"
+  },
+  {
+    "id": "20261127-grandpas-recommendation",
+    "title": "Grandpa's Recommendation",
+    "status": "제작중",
+    "created_at": "2026-11-27",
+    "caption": "Adam needed one letter to enter the academy. The last line changed everything. ✉️\n추천서를 써 준 노인 Oren, 마지막 줄에 \"이 아이는 내 제자를 닮았다\"고 적었다.\n제자가 없던 Oren은 무엇을 기억하는 걸까?",
+    "hashtags": "#추천서 #스승",
+    "files": [
+      "episodes/20261127-grandpas-recommendation/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]
