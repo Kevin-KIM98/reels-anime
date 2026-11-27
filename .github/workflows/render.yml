@@ -1,5 +1,5 @@
 name: Render episode
-# 영상은 저장소에 두지 않는다(2026-10-30). 확인용으로 한 편을 렌더해 Actions 아티팩트(7일)로만 남긴다.
+# 영상은 저장소에 두지 않는다(2026-10-30). 확인용으로 한 편을 렌더해 Actions 아티팩트(1일, 2026-11-27 영주 결정: 보관하지 않음)로만 남긴다.
 # 실제 게시 때의 렌더는 ig-post.yml 이 같은 방법으로 직접 한다.
 on:
   workflow_dispatch:
@@ -26,4 +26,4 @@ jobs:
             episodes/${{ github.event.inputs.id }}/out/final.mp4
             episodes/${{ github.event.inputs.id }}/out/cover.jpg
             episodes/${{ github.event.inputs.id }}/qa.json
-          retention-days: 7
+          retention-days: 1

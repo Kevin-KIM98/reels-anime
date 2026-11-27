@@ -36,4 +36,4 @@
 ## 커밋
 
 - 에피소드 하나 = 커밋 하나 이상, 메시지는 `episode <id>: <단계>` 형식.
-- 영상(`final.mp4`)은 저장소에 커밋하지 않는다(`.gitignore`, 2026-10-30 영주 결정). 제작 세션은 검수용으로만 렌더하고, 게시 날 `ig-post.yml`이 장면 코드·음성으로 다시 렌더·자동 검수 → 임시 브랜치 `ig-stage`(Cloudflare 미리보기 `ig-stage.reels-anime.pages.dev`)로 공개 → 게시 → 브랜치 삭제. main 기록에 영상이 남지 않는다. 확인용 렌더는 `render.yml`(Actions 아티팩트 7일).
+- 영상(`final.mp4`)은 저장소에 커밋하지 않는다(`.gitignore`, 2026-10-30 영주 결정). 제작 세션은 검수용으로만 렌더하고, 게시 날 `ig-post.yml`이 장면 코드·음성으로 다시 렌더·자동 검수 → 임시 브랜치 `ig-stage`(Cloudflare 미리보기 `ig-stage.reels-anime.pages.dev`)로 공개 → 게시 → 브랜치 삭제. main 기록에 영상이 남지 않는다. 확인용 렌더는 `render.yml`(Actions 아티팩트 1일 — 저장 공간 절약, 2026-11-27 영주 결정: 게시 후 보관하지 않음).
