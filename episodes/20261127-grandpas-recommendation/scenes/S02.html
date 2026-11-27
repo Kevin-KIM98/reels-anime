@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-dawn
+// S02 | Ask — 동틀 녘 마을 길(W3.place.village hour 0.75 + 새 W3.prop.bench). 벤치 옆에 지팡이 짚고 선 Oren, 왼쪽에서 걸어 들어온 Adam 이 1.4초부터 양식을 내민다. 3/4 앞 카메라.
+const S = W3.stage({ lift: 300, fogNear: 16, fogFar: 44, sunColor: 0xFFD2A0, sunPos: [-6, 5, 5], bloom: [0.35, 0.45, 0.92] });
+const P = W3.place.village(S.scene, { hour: 0.75 });
+const bench = W3.prop.bench(); bench.position.set(1.4, 0, -1.6); bench.rotation.y = -0.3; S.scene.add(bench);
+const O = EP.oren(); S.scene.add(O.group); O.group.position.set(0.55, 0, -1.0);
+const { A, M } = EP.adam(); S.scene.add(A.group);
+const L = W3.prop.letter({ lines: 0 }); S.scene.add(L.group);
+window.seek = function (t) {
+  const w = W3.ss(0, 1.3, t), give = W3.ss(1.3, 2.0, t);
+  A.group.position.set(-2.4 + 1.9 * w, 0, -0.5);
+  const ph = t * 7 * (1 - give);
+  A.setPose({ turn: 1.25 - 0.15 * give, legR: 0.35 * Math.sin(ph) * (1 - w * 0.9 - give * 0.1), legL: -0.35 * Math.sin(ph) * (1 - w * 0.9 - give * 0.1), armR: -0.95 - 0.55 * give, armL: -0.95 - 0.55 * give, armRout: -0.3, armLout: -0.3, headTilt: -0.15 * give, wand: false, bob: Math.abs(Math.sin(ph)) * 0.04 * (1 - give) });
+  A.setExpression(give > 0.5 ? "determined" : "neutral");
+  EP.hold(A, L, { tilt: 0.1, dz: 0.12 });
+  O.setPose({ turn: -0.9, armR: -0.25, headTilt: 0.1 + 0.15 * give, headTurn: 0.0, bob: EP.breathe(t) });
+  O.setExpression(give > 0.6 ? "surprised" : "neutral");
+  S.cam([1.0, 1.5, 6.0], [-0.45, 1.4, -1.0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

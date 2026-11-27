@@ -12,11 +12,11 @@
 <script src="../mochi3d.js"></script>
 <script src="../lina3d.js"></script>
 <script>
-// world3d.js 장소 미리보기: places.html?p=room|academy|classroom|library|village|forest, seek(0) 와이드 · seek(1) 두 번째 카메라
+// world3d.js 장소 미리보기: places.html?p=room|academy|classroom|library|village|forest|memory|cottage, seek(0) 와이드 · seek(1) 두 번째 카메라
 (function(){
   var p=new URLSearchParams(location.search).get('p')||'room';
-  var O={room:{days:'3,632 DAYS',night:true,window:true},academy:{hour:0.15},classroom:{board:['ENTRANCE EXAM','LIGHT A CANDLE']},library:{dusk:true},village:{hour:0.3},forest:{},memory:{}};
-  var BG={room:{bg:0x1A1430,amb:.3,hemi:.2,sun:.25},academy:{},classroom:{sun:.5},library:{bg:0x1A1220,amb:.28,hemi:.2,sun:.2},village:{},forest:{bg:0x2A3A2A,sun:.5},memory:{bg:0x140E2A,amb:.25,hemi:.15,sun:.2}};
+  var O={room:{days:'3,632 DAYS',night:true,window:true},academy:{hour:0.15},classroom:{board:['ENTRANCE EXAM','LIGHT A CANDLE']},library:{dusk:true},village:{hour:0.3},forest:{},memory:{},cottage:{}};
+  var BG={room:{bg:0x1A1430,amb:.3,hemi:.2,sun:.25},academy:{},classroom:{sun:.5},library:{bg:0x1A1220,amb:.28,hemi:.2,sun:.2},village:{},forest:{bg:0x2A3A2A,sun:.5},memory:{bg:0x140E2A,amb:.25,hemi:.15,sun:.2},cottage:{bg:0x2A1C14,amb:.3,hemi:.2,sun:.25}};
   var S=W3.stage(Object.assign({bloom:[.35,.45,.92]},BG[p]||{}));
   var PL=W3.place[p](S.scene,O[p]||{});
   var A=Adam3D.build(),M=Mochi3D.build();M.sitOn(A);S.scene.add(A.group);var sp=Object.values(PL.spots)[0];A.group.position.set(sp[0],0,sp[1]);A.setExpression('happy');

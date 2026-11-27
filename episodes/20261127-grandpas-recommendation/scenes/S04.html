@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: cottage
+// S04 | Write — Oren 의 오두막(새 W3.place.cottage, 촛불·벽난로). 책상 뒤에 선 Oren 이 깃펜(새 W3.prop.quill)으로 추천서를 쓰고, 잉크 줄이 0→7줄로 하나씩 생김(W3.texLetter). 위에서 내려다보는 3/4 카메라가 천천히 다가감.
+const S = W3.stage({ lift: 80, bg: 0x2A1C14, fogNear: 10, fogFar: 26, amb: 0.3, hemi: 0.2, sun: 0.25, bloom: [0.4, 0.45, 0.92] });
+const P = W3.place.cottage(S.scene, {}); P.chair.visible = false;
+const O = EP.oren(); S.scene.add(O.group); O.group.position.set(0.5, 0, -1.12); O.joints.cane.visible = false;
+const L = W3.prop.letter({ lines: 0 }); L.group.rotation.set(-Math.PI / 2, 0, 0.12); L.group.position.set(0.45, 0.822, -0.5); S.scene.add(L.group);
+const Q = W3.prop.quill({ s: 1.2 }); S.scene.add(Q);
+window.seek = function (t) {
+  P.update(t);
+  const n = Math.floor(W3.cl((t - 0.3) / 2.6) * 7.999), ln = W3.cl((t - 0.3) / 2.6) * 7 - n; // 지금 쓰는 줄 n, 줄 안 진행 ln
+  L.set({ lines: n });
+  const done = t > 2.95;
+  const sx = done ? 0 : (ln - 0.5) * 0.25;
+  O.setPose({ lean: 0.1, armR: -0.9 + 0.05 * Math.sin(t * 10), armRout: -0.12 + sx, armL: -0.7, armLout: -0.25, headTilt: 0.22 - 0.25 * W3.ss(2.95, 3.2, t), bob: EP.breathe(t) });
+  O.setExpression(done ? "happy" : "neutral");
+  O.group.updateMatrixWorld(true); const h = O.joints.handR.getWorldPosition(new THREE.Vector3());
+  Q.position.set(h.x - 0.02, Math.max(0.826, h.y - 0.08), h.z + 0.05); Q.rotation.set(0.35, 0.4, -0.45);
+  const k = W3.ss(0, 3.25, t);
+  S.cam([1.9 - 0.3 * k, 2.3 - 0.1 * k, 2.9 - 0.5 * k], [0.45, 1.2, -0.85]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
