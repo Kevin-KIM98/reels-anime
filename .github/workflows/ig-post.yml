@@ -3,17 +3,14 @@ on:
   push:
     branches: [main, "claude/**"]
     paths: ["tools/ig_queue/*.json"]
-  schedule:   # 하루 2편(2026-11-01): 레인마다 '승인' 중 가장 오래된 1편 — config/series.json lanes
+  schedule:   # 2026-11-27: 하루 1편, 연재(night)·단편(noon) 하루씩 번갈아 — config/series.json rotation. 레인 차례가 아닌 날은 due 가 빈 출력이라 바로 끝난다.
+    # 2026-11-27: Actions 무료 실행 시간 절약을 위해 예비 실행 8개 → 4개(보조 점검 예약 작업 13:13·14:13·21:13·22:13 이 따로 있다).
     # 2026-11-03: GitHub 예약이 8~9시간 늦게 도착해도 되도록 레인은 실행 시각이 아니라 슬롯으로 판단(tools/ig_lane.py due).
     # 정각·30분은 GitHub 혼잡 시간이라 피한다. 어느 실행이든 밀린 레인(슬롯 뒤 12시간 안)을 게시한다.
     - cron: "37 3 * * *"    # 12:37 KST noon 레인(Pocket Shorts 단편)
-    - cron: "11 4 * * *"    # 13:11 예비
     - cron: "47 5 * * *"    # 14:47 예비
-    - cron: "17 8 * * *"    # 17:17 예비(noon 늦은 게시)
     - cron: "7 12 * * *"    # 21:07 KST night 레인(연재 시리즈)
-    - cron: "41 12 * * *"   # 21:41 예비
     - cron: "19 14 * * *"   # 23:19 예비 — 그 슬롯에서 이미 게시한 레인은 아무것도 안 함(레인당 하루 1편)
-    - cron: "23 17 * * *"   # 02:23 예비(night 늦은 게시)
   workflow_dispatch:   # 수동·예비 실행. id 를 비우면 예약 실행과 똑같이 밀린 레인마다 '승인' 중 가장 오래된 1편(이번 슬롯에 이미 게시한 레인은 건너뜀)
     inputs:
       id: {description: "ledger id (비우면 예약과 같은 자동 선택)", required: false, default: ""}

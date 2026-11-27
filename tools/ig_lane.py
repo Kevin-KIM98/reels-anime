@@ -6,6 +6,7 @@
   python3 tools/ig_lane.py pick <lane>         그 레인에서 게시할 1편 id(이번 슬롯에 이미 게시했으면 빈 출력, 시간 창 무시)
   python3 tools/ig_lane.py lane-now            (예전 호환) 지금 시각의 레인: 09~17시 noon, 그 밖 night
   python3 tools/ig_lane.py status              레인별 슬롯·게시 여부·대기 편 요약(점검용)
+  python3 tools/ig_lane.py today               오늘(KST) 제작·게시하는 레인 이름(번갈아 운영 때 1개, 아니면 모든 레인을 줄마다)
 
 슬롯 기준(2026-11-03): GitHub 예약 실행이 8~9시간씩 늦게 돌아(12:30 noon 실행이 20:15 에 도착) '지금 시각'으로
 레인을 정하면 noon 실행이 night 로 잘못 판단돼 단편이 11/2·11/3 이틀 게시되지 않았다. 그래서 실행 시각이 아니라
@@ -14,6 +15,9 @@
                  + 그 레인 '승인' 편 있음.
   - 시간 창을 넘긴 슬롯은 건너뛴다(예: 새벽 3시에 단편을 올리지 않는다, #48). 다음 슬롯에 그대로 올라간다.
   - 같은 레인 '승인' 중 가장 오래된(approved_at) 1편. 대장 항목에 "queue_first": true 면 그 편이 먼저.
+번갈아 운영(2026-11-27 영주 결정: 하루 1편, 연재·단편 하루씩 번갈아): config/series.json 의 "rotation"
+{"start": "YYYY-MM-DD", "order": ["noon", "night"]} 이 있으면 날짜(KST)마다 order[(날짜 - start) % len] 레인만 슬롯이 있다.
+그 레인의 '가장 최근 슬롯'은 그 레인 차례인 날의 슬롯만 센다(다른 레인 날에는 게시하지 않는다).
 레인은 episodes/<id>/episode.json 의 series → config/series.json 의 lane. 시리즈가 없거나 모르면 default 시리즈의 레인.
 """
 import datetime, json, os, sys
@@ -46,10 +50,26 @@ def now_kst():
     return when(o).astimezone(KST) if o else datetime.datetime.now(KST)
 
 
+def lane_on(day):
+    """그 날짜(KST date)에 슬롯이 있는 레인 목록. rotation 이 없으면 모든 레인."""
+    r = SC.get("rotation")
+    if not r:
+        return list(SC["lanes"])
+    start = datetime.date.fromisoformat(r["start"])
+    order = r["order"]
+    return [order[(day - start).days % len(order)]]
+
+
 def last_slot(lane, now):
     h, m = map(int, SC["lanes"][lane]["time_kst"].split(":"))
     s = now.replace(hour=h, minute=m, second=0, microsecond=0)
-    return s if s <= now else s - datetime.timedelta(days=1)
+    if s > now:
+        s -= datetime.timedelta(days=1)
+    for _ in range(14):          # 그 레인 차례인 가장 최근 날의 슬롯
+        if lane in lane_on(s.date()):
+            return s
+        s -= datetime.timedelta(days=1)
+    return s
 
 
 def ledger():
@@ -110,5 +130,7 @@ if __name__ == "__main__":
         print("\n".join(due()))
     elif cmd == "status":
         due()
+    elif cmd == "today":
+        print("\n".join(lane_on(now_kst().date())))
     else:
         sys.exit(__doc__)

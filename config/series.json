@@ -1,5 +1,5 @@
 {
-  "_doc": "채널의 시리즈 목록(2026-11-01 영주 결정: 여러 장르 · 하루 2편). episodes/<id>/episode.json 의 \"series\" 가 이 키를 가리킨다(없으면 default). kind: serial(시즌 연재, EP.N) | anthology(한 편 완결 단편, No.N). lane: 게시 시간대(lanes). fixed_tags: 고정 해시태그 3개(+편마다 주제 2개). label: 커버 맨 위 줄·영상 제목 띠에 쓰는 시리즈 이름(영어 대문자). status: active(제작·게시) | draft(승인 전, 제작하지 않음). anthology_order: noon 레인 단편 순서(직전 단편의 다음 active 시리즈, 2026-11-01). cover_color: 커버 테두리 색(2026-11-01 영주 승인: 연재 노랑 유지, 단편은 시리즈별 색으로 프로필 격자에서 구분, 없으면 노랑).",
+  "_doc": "채널의 시리즈 목록(2026-11-01 영주 결정: 여러 장르 · 하루 1편 번갈아(2026-11-27, rotation)). episodes/<id>/episode.json 의 \"series\" 가 이 키를 가리킨다(없으면 default). kind: serial(시즌 연재, EP.N) | anthology(한 편 완결 단편, No.N). lane: 게시 시간대(lanes). fixed_tags: 고정 해시태그 3개(+편마다 주제 2개). label: 커버 맨 위 줄·영상 제목 띠에 쓰는 시리즈 이름(영어 대문자). status: active(제작·게시) | draft(승인 전, 제작하지 않음). anthology_order: noon 레인 단편 순서(직전 단편의 다음 active 시리즈, 2026-11-01). cover_color: 커버 테두리 색(2026-11-01 영주 승인: 연재 노랑 유지, 단편은 시리즈별 색으로 프로필 격자에서 구분, 없으면 노랑).",
   "default": "reborn-archmage",
   "lanes": {
     "night": {
@@ -10,6 +10,14 @@
       "time_kst": "12:30",
       "note": "Pocket Shorts 단편"
     }
+  },
+  "rotation": {
+    "_doc": "2026-11-27 영주 결정: 하루 1편, 연재·단편을 하루씩 번갈아(GitHub Actions 무료 실행 시간 절약). 날짜(KST) - start 가 짝수면 order[0], 홀수면 order[1] 레인만 제작·게시. 지우면 다시 하루 2편(레인마다 매일).",
+    "start": "2026-11-28",
+    "order": [
+      "noon",
+      "night"
+    ]
   },
   "series": {
     "reborn-archmage": {
