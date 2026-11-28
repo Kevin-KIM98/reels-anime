@@ -909,7 +909,7 @@
   {
     "id": "20261126-the-spell-that-doesnt-exist-yet",
     "title": "The Spell That Doesn't Exist Yet",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-26",
     "caption": "An ancient book holds a spell only Adam invented. Signed \"A.\" Dated ten years from now. 📖\n고서에 Adam만 아는 마법진이, 서명은 'A.', 날짜는 10년 뒤.\n너는 이 'A.'가 누구라고 생각해?",
     "hashtags": "#미스터리 #도서관",
@@ -917,10 +917,14 @@
       "episodes/20261126-the-spell-that-doesnt-exist-yet/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DgSXthRBdF4/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-26T10:02+09:00",
-    "qa_passed_at": "2026-11-26T10:02+09:00"
+    "qa_passed_at": "2026-11-26T10:02+09:00",
+    "media_id": "17947669917379297",
+    "posted_at": "2026-11-28T22:33:19+0900",
+    "memo": "API 게시 2026-11-28 22:33 media_id 17947669917379297",
+    "purged_at": "2026-11-28T22:33:20+0900"
   },
   {
     "id": "20261127-the-challenger",
