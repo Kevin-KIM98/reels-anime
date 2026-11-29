@@ -65,3 +65,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-28 22:33 · 20261126-the-spell-that-doesnt-exist-yet · https://www.instagram.com/reel/DgSXthRBdF4/
 {"id": "17841462769338394", "media_count": 45, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
+- 2026-11-29 13:22 · 20261126-the-thunder-night · https://www.instagram.com/reel/DgT9cm3zLNZ/
