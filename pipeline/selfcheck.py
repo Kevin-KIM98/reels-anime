@@ -132,7 +132,12 @@ def main(ep):
     for sc in scenes:
         src = (ep / "scenes" / f"{sc['id']}.html").read_text(encoding="utf-8")
         is3d = "three.min.js" in src   # 3D(three.js) 장면: code-anime-reels 3D 스킬
-        m = (BG3_RE if is3d else BG_RE).search(src)
+        # 배경 이름: `// BG: 이름` 주석이 있으면 그것(3D 필수, SVG 도 공용 배경 도우미를 쓸 때 장면별 자리 이름을 적는다 — 2026-48 주간 리포트).
+        # SVG 에 주석이 없으면 window.seek 본문의 첫 배경 함수(머리의 도우미 정의 줄을 배경으로 잘못 읽던 오탐, Cozy No.9 S01~).
+        m = BG3_RE.search(src)
+        if not m and not is3d:
+            seek_src = src[src.find("window.seek"):] if "window.seek" in src else src
+            m = BG_RE.search(seek_src)
         bgs.append(m.group(1) if m else "?")
         scales |= {float(x) for x in SCALE_RE.findall(src)}
         for who, x, sc_ in EDGE_RE.findall(src):   # 오른쪽 15% 안전 영역: 발 위치 x 가 918 − 80·scale 을 넘으면 얼굴이 걸칠 수 있다(2026-46 주간 리포트)
