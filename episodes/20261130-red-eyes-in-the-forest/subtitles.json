@@ -1,0 +1,138 @@
+{
+  "total": 30.79,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.44,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.68
+    },
+    {
+      "id": "S02",
+      "start": 4.68,
+      "end": 8.36
+    },
+    {
+      "id": "S03",
+      "start": 8.36,
+      "end": 11.87
+    },
+    {
+      "id": "S04",
+      "start": 11.87,
+      "end": 14.61
+    },
+    {
+      "id": "S05",
+      "start": 14.61,
+      "end": 17.61
+    },
+    {
+      "id": "S06",
+      "start": 17.61,
+      "end": 21.4
+    },
+    {
+      "id": "S07",
+      "start": 21.4,
+      "end": 25.12
+    },
+    {
+      "id": "S08",
+      "start": 25.12,
+      "end": 30.79
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.33,
+      "en": "Day 22. Red eyes glow in the dark forest. Whose?",
+      "ko": [
+        "22일째. 어두운 숲속에",
+        "붉은 눈이 빛난다. 누구지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.68,
+      "end": 8.01,
+      "en": "Adam freezes. Demon scouts had eyes like that.",
+      "ko": [
+        "Adam이 얼어붙는다.",
+        "마왕의 정찰병 눈이 저랬다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.36,
+      "end": 11.52,
+      "en": "In his past life, red eyes meant war was coming.",
+      "ko": [
+        "전생에서 붉은 눈은",
+        "전쟁이 온다는 뜻이었다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.87,
+      "end": 14.26,
+      "en": "He readies a light spell and steps closer.",
+      "ko": [
+        "빛 마법을 준비하고",
+        "한 걸음 다가간다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.61,
+      "end": 16.96,
+      "en": "The bush shakes. Something jumps out...",
+      "ko": [
+        "덤불이 흔들린다.",
+        "뭔가 튀어나오는데…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.61,
+      "end": 20.85,
+      "en": "Just a lost little rabbit. Red eyes, white fur.",
+      "ko": [
+        "길 잃은 아기 토끼였다.",
+        "붉은 눈, 하얀 털."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.4,
+      "end": 24.77,
+      "en": "But beside its tracks... human footprints. Big ones.",
+      "ko": [
+        "그런데 토끼 발자국 옆에…",
+        "사람 발자국. 그것도 커다란."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.12,
+      "end": 29.79,
+      "en": "3,629 days left. Who else walks here at night?",
+      "ko": [
+        "3,629일 남았다.",
+        "밤 숲을 걷는 건 또 누구지?"
+      ]
+    }
+  ]
+}

@@ -303,3 +303,36 @@
     return { group: g, desk, chair, candle, deskTop: [0.4, 0.815, -0.6], spots: { desk: [0.4, 0.15], hearth: [-2.6, -1.8] }, cam: { wide: [[0.6, 2.4, 6.5], [0, 1.4, -1.5]], desk: [[1.6, 1.8, 1.6], [0.35, 0.9, -0.55]] },
       update(t) { candle.update(t, 1); const f = 1 + 0.08 * Math.sin(t * 9) + 0.05 * Math.sin(t * 23); fire.scale.set(1, f, 1); fire2.scale.set(1, 2 - f, 1); fl2.intensity = 1.3 * f; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.22 'Red Eyes in the Forest' (2026-11-30) 추가: 아기 토끼(붉은 눈) · 발자국 자국 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE, mat = W3.mat, mesh = W3.mesh, P = W3.prop;
+  // 길 잃은 아기 토끼(숲 동물 소품, 표정 없음): 하얀 털 몸·머리·긴 귀 둘(안쪽 분홍)·솜꼬리·붉은 눈(빛남)·분홍 코. 앞 = +z, 바닥 y=0, 키 약 0.5·s
+  // update(t, {ear 0~1 귀 쫑긋, glow 0~1 눈 빛, hop 0~1 뛰어오름 높이, twitch 코 씰룩})
+  P.bunny = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1, body = new THREE.Group(); g.add(body);
+    const fur = mat(0xFAF7F2, { roughness: 0.95 }), pink = mat(0xF4A7B4, { roughness: 0.9 });
+    const b = mesh(new THREE.SphereGeometry(0.17 * s, 32, 24), fur, 0, 0.16 * s, -0.02 * s); b.scale.set(1, 0.9, 1.15); body.add(b);
+    const head = new THREE.Group(); head.position.set(0, 0.3 * s, 0.12 * s); body.add(head);
+    const h = mesh(new THREE.SphereGeometry(0.12 * s, 32, 24), fur); h.scale.set(1, 0.95, 1); head.add(h);
+    [-1, 1].forEach((k) => { const ck = mesh(new THREE.SphereGeometry(0.05 * s, 16, 12), fur, k * 0.07 * s, -0.04 * s, 0.05 * s); head.add(ck); });
+    const ears = [-1, 1].map((k) => { const e = new THREE.Group(); e.position.set(k * 0.05 * s, 0.08 * s, -0.02 * s); head.add(e);
+      const outer = mesh(new THREE.SphereGeometry(0.045 * s, 16, 12), fur, 0, 0.13 * s, 0); outer.scale.set(0.8, 3.2, 0.45); e.add(outer);
+      const inner = mesh(new THREE.SphereGeometry(0.03 * s, 12, 10), pink, 0, 0.13 * s, 0.014 * s); inner.scale.set(0.7, 3.0, 0.3); e.add(inner); return e; });
+    const eyeM = new THREE.MeshStandardMaterial({ color: 0xC81E32, emissive: 0xE0283C, emissiveIntensity: 0.4, roughness: 0.3 });
+    [-1, 1].forEach((k) => { const ey = mesh(new THREE.SphereGeometry(0.026 * s, 16, 12), eyeM, k * 0.065 * s, 0.025 * s, 0.095 * s); ey.castShadow = false; head.add(ey);
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.008 * s, 8, 6), new THREE.MeshBasicMaterial({ color: 0xFFFFFF })); hl.position.set(k * 0.065 * s - 0.008 * s, 0.035 * s, 0.118 * s); head.add(hl); });
+    const nose = mesh(new THREE.SphereGeometry(0.015 * s, 12, 10), pink, 0, -0.02 * s, 0.118 * s); head.add(nose);
+    const tail = mesh(new THREE.SphereGeometry(0.06 * s, 16, 12), fur, 0, 0.14 * s, -0.2 * s); body.add(tail);
+    [-1, 1].forEach((k) => { const f = mesh(new THREE.SphereGeometry(0.05 * s, 16, 12), fur, k * 0.08 * s, 0.03 * s, 0.1 * s); f.scale.set(0.8, 0.5, 1.4); body.add(f); });
+    return { group: g, head, ears, update(t, u = {}) { const ear = u.ear === undefined ? 1 : u.ear; ears.forEach((e, i) => { e.rotation.z = (i ? -1 : 1) * (0.5 - 0.35 * ear); e.rotation.x = -0.6 * (1 - ear); });
+      eyeM.emissiveIntensity = 0.15 + 0.6 * (u.glow || 0); body.position.y = (u.hop || 0) * 0.35 * s; nose.position.y = -0.02 * s + 0.004 * s * Math.sin(t * 25) * (u.twitch === undefined ? 1 : u.twitch); } }; };
+  // 발자국 자국(바닥에 찍힌 흙 자국): kind "human"(큰 신발, 좌우 번갈아) | "bunny"(작은 앞발2·뒷발2 묶음). n 개, 간격 step, 방향 +z → -z 로 이어짐. update(k 0~1 앞에서부터 드러남)
+  W3.texPrint = (kind) => W3.tex(`print-${kind}`, 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "rgba(40,28,20,0.85)";
+    if (kind === "human") { g.beginPath(); g.ellipse(128, 92, 52, 70, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(128, 196, 40, 46, 0, 0, 7); g.fill(); g.fillStyle = "rgba(40,28,20,0.4)"; g.fillRect(92, 140, 72, 20); }
+    else { [[100, 60, 16, 22], [156, 60, 16, 22], [96, 170, 22, 44], [160, 170, 22, 44]].forEach(([x, y, rx, ry]) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); }); } });
+  P.footprints = (o = {}) => { const THREE = T(), g = new THREE.Group(), kind = o.kind || "human", n = o.n || 8, step = o.step || (kind === "human" ? 0.75 : 0.35), size = o.size || (kind === "human" ? 0.42 : 0.2);
+    const tex = W3.texPrint(kind), list = [];
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 0.62, size), new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 1, opacity: 0 }));
+      m.rotation.x = -Math.PI / 2; m.position.set(kind === "human" ? (i % 2 ? 0.16 : -0.16) : 0, 0.012 + i * 0.0005, -i * step); m.receiveShadow = true; g.add(m); list.push(m); }
+    return { group: g, list, update(k = 1) { list.forEach((m, i) => { m.material.opacity = 0.9 * W3.cl(k * n - i); }); } }; };
+})(typeof window !== "undefined" ? window : globalThis);

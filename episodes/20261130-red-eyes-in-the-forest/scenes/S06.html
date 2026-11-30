@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-bunny
+// S06 | Bunny (반전) — 빛 아래 클로즈업. 덤불에서 하얀 아기 토끼(새 W3.prop.bunny, 붉은 눈)가 깡충 튀어나와(0.15~0.6초) 앉고 귀를 쫑긋, 코를 씰룩. 토끼 높이 화면의 약 30%. 끝 0.4초 더 다가간 정지.
+// 숲 공통: 밤 숲(W3.place.forest night) + Adam 왼손 랜턴(W3.prop.lantern hang:false) + 덤불 속 붉은 눈 한 쌍(작은 발광 구, 반전 토끼의 눈)
+const lanternFor = (S, A) => { const L = W3.prop.lantern({ hang: false, light: 1.5, s: 0.8 }); S.scene.add(L.group); return () => { A.group.updateMatrixWorld(true); const h = A.joints.armL.localToWorld(new THREE.Vector3(0, -0.5, 0.08)); L.group.position.set(h.x, h.y - 0.12, h.z); }; };
+const redEyes = (S, x, y, z) => { const m = new THREE.MeshBasicMaterial({ color: 0xFF3048 }); const g = new THREE.Group(); [-1, 1].forEach((k) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), m); e.position.x = k * 0.075; g.add(e); }); g.position.set(x, y, z); S.scene.add(g); return g; };
+const S = W3.stage({ lift: 260, bg: 0x101A2A, fogNear: 3, fogFar: 14, amb: 0.3, hemi: 0.2, sun: 0.2, sunColor: 0x9FB4FF, bloom: [0.4, 0.45, 0.92] });
+const P = W3.place.forest(S.scene, { night: true });
+const b0 = P.bushes[1].position.clone();
+const B = W3.prop.bunny({ s: 1.2 }); S.scene.add(B.group);
+const glow = new THREE.PointLight(0xFFE9A8, 1.4, 5, 2); glow.position.set(b0.x - 1.0, 1.2, b0.z + 2.0); S.scene.add(glow);
+window.seek = function (t) {
+  const d = EP.dur(), j = W3.cl((t - 0.15) / 0.45), hop = Math.sin(Math.PI * j);
+  B.group.position.set(b0.x - 0.3 - 0.55 * j, 0, b0.z + 0.35 + 0.75 * j); B.group.rotation.y = -0.45 + 0.25 * j;
+  B.update(t, { ear: W3.ss(0.7, 1.0, t) + (t > 1.6 && t < 1.75 ? -0.3 : 0), glow: 0.55, hop: hop * 0.9, twitch: t > 0.8 ? 1 : 0 });
+  const z = W3.ss(d - 0.6, d - 0.2, t), bp = B.group.position;
+  S.cam([bp.x + 0.25, 0.5 + 0.02 * z, bp.z + 1.45 - 0.25 * z], [bp.x, 0.33, bp.z]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

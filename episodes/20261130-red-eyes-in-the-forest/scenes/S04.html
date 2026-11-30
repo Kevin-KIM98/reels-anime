@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-low
+// S04 | Ready — 숲길 낮은 카메라(올려다봄). Adam 이 지팡이를 들어 빛 마법을 모으고(0.3~1.4초 팔 올림), 발밑에 금빛 마법진이 돌며 지팡이 끝이 밝아짐. 한 걸음 앞으로.
+// 숲 공통: 밤 숲(W3.place.forest night) + Adam 왼손 랜턴(W3.prop.lantern hang:false) + 덤불 속 붉은 눈 한 쌍(작은 발광 구, 반전 토끼의 눈)
+const lanternFor = (S, A) => { const L = W3.prop.lantern({ hang: false, light: 1.5, s: 0.8 }); S.scene.add(L.group); return () => { A.group.updateMatrixWorld(true); const h = A.joints.armL.localToWorld(new THREE.Vector3(0, -0.5, 0.08)); L.group.position.set(h.x, h.y - 0.12, h.z); }; };
+const redEyes = (S, x, y, z) => { const m = new THREE.MeshBasicMaterial({ color: 0xFF3048 }); const g = new THREE.Group(); [-1, 1].forEach((k) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), m); e.position.x = k * 0.075; g.add(e); }); g.position.set(x, y, z); S.scene.add(g); return g; };
+const S = W3.stage({ lift: 280, bg: 0x101A2A, fogNear: 6, fogFar: 22, amb: 0.2, hemi: 0.14, sun: 0.15, sunColor: 0x9FB4FF, bloom: [0.5, 0.45, 0.9] });
+const P = W3.place.forest(S.scene, { night: true });
+const { A, M } = EP.adam(); S.scene.add(A.group);
+const lan = lanternFor(S, A);
+const mc = W3.prop.magicCircle({ r: 2.2, color: "#FFD166", spin: 0.6 }); S.scene.add(mc.mesh);
+const tipL = new THREE.PointLight(0xFFE9A8, 0, 5, 2); S.scene.add(tipL);
+window.seek = function (t) {
+  const up = W3.ss(0.3, 1.4, t), step = W3.ss(1.6, 2.4, t);
+  A.group.position.set(-0.2, 0, 0.2 - 0.35 * step); A.group.rotation.y = 0;
+  A.setPose({ turn: -0.35, armR: -1.5 * up, armRout: 0.15 + 0.45 * up, armL: -0.75, armLout: 0.1, legR: -0.3 * Math.sin(Math.PI * step), wand: true, headTilt: -0.15 * up });
+  A.setExpression(up > 0.5 ? "determined" : "surprised"); M.setExpression("surprised"); lan();
+  mc.mesh.position.set(A.group.position.x, 0.03, A.group.position.z); mc.update(t, 0.75 * up);
+  A.group.updateMatrixWorld(true); const tip = A.joints.wandTip ? A.joints.wandTip.getWorldPosition(new THREE.Vector3()) : A.joints.armR.localToWorld(new THREE.Vector3(0, -0.9, 0.2));
+  tipL.position.copy(tip).add(new THREE.Vector3(0.3, 0.2, 0.3)); tipL.intensity = 1.0 * up;
+  S.cam([1.3, 0.55, 3.2], [-0.2, 1.6, -0.5]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
