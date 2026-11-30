@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.19s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.5 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.44s vs audio 26.44s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 324"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2(11-30 추가) 대로 최종 렌더 전 selfcheck 예비 점검: 영상 없음 FAIL 3건 외 대본·코드 항목 PASS, WARN 0",
+    "determinism": "PASS 같은 t(19.00초) 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 x ≤ 918. 미리보기에서 S01 Adam 왼쪽 잘림·붉은 눈 화면 밖 → 카메라·위치 조정. S08 Adam 모자 챙 끝만 왼쪽 가장자리(얼굴은 안쪽)",
+    "bands": "PASS 처음 2.6초 y 340 위에는 모자 끝만(얼굴·글자 없음), 끝 1초 NEXT 띠 아래 벽 3,629 DAYS(y 약 440). 얼굴은 lift(280~300·클로즈업 240~290·바닥 120)로 자막 띠 위",
+    "sheet_match": "PASS Adam·Mochi 3D 시트와 일치, 캐릭터 모듈 변경 없음. 토끼는 world3d 소품(W3.prop.bunny, 표정·대사 없음)",
+    "world3d_places": "PASS 배경 forest(밤)·memory(붉은색)·room 모두 world3d 장소, 새 소품 bunny·footprints 는 world3d.js 에 추가",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음",
+    "overexposure": "PASS 미리보기 S04 지팡이 빛이 얼굴을 하얗게 날려 팔 각도·빛 위치·세기 조정. 최종본 과다 노출 없음(랜턴 아래 빛은 따뜻하게 남김)",
+    "occlusion": "반전 직후 17.96초 토끼가 깡충 뛰는 0.2초 동안 머리가 화면 위로 나감(뛰어나오는 동작). 앉은 뒤 S06 전체에서 토끼 전신·눈·귀가 화면 안 — 의도된 동작으로 둠",
+    "motion_readable": "PASS 랜턴 들고 걷는 Adam·덤불 속 깜빡이는 붉은 눈·굳은 Adam과 떠는 Mochi·붉은 눈 여러 쌍이 다가오는 기억·지팡이 들고 금빛 마법진·흔들리는 덤불·튀어나와 귀 쫑긋하는 토끼·토끼 발자국 옆 큰 사람 발자국·벽 날짜가 읽힘",
+    "lip_sync": "해당 없음: 내레이터 3인칭(EP.20·21 과 같음, selfcheck WARN 없음)",
+    "twist_size": "PASS S06 토끼 높이 화면의 약 30%, 붉은 눈 또렷. S05 끝 0.5초 정지+줌인, S06 끝 0.4초 줌인",
+    "screen_text": "PASS ?! 금색 + 남색 외곽선(800 굵기 DOM)",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 붉은 눈·토끼·발자국 반전 없음",
+    "bg_rule_4": "PASS forest-night→forest-adam→memory-red→forest-low→forest-bush→forest-bunny→forest-ground→room. 숲이 S04~S07 네 장면이지만 장면마다 카메라 거리·높이·대상(전신 낮은 앵글→덤불 클로즈업→토끼 클로즈업→바닥 내려다보기)이 달라 BG 이름을 나눔(지침 4 3D 규칙)",
+    "cover": "PASS 시리즈 커버(노랑 테두리), SEASON 1 줄·EP.22·제목 읽힘. cover_preview 2.2·15.6·19.5·27.0 비교 → cover_at 15.6(덤불 속 붉은 눈, 얼굴 없음·반전 안 보임)"
+  }
+}
