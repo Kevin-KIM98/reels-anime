@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// S08 | Lesson — 해 질 녘(meadow hour 1.6, 참나무 가운데 540 크게). 나무 아래 나란히 앉은 Clover(1.6, sit)·Moss(1.6)·Nutmeg(1.6, sit). 끝 2.4초 교훈 카드 자리(y 420~700)에 얼굴·글자 없음(참나무 가지만).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 1.6, horizon: 1020, oak: 540, oakY: 1060, oakS: 0.9, mush: false, id: "m8", sunX: 900 });
+  s += W.glow(540, 1110, 260, "#FFC46B", 0.35);
+  s += C({ pose: "sit", p: 0.3, expression: "happy", x: 320, y: 1160, scale: 1.6 });
+  s += M({ pose: t > 2.8 ? "sleep" : "stand", p: t * 0.4, expression: "sleepy", x: 540, y: 1165, scale: 1.6 });
+  s += N({ pose: "sit", p: 0.3, expression: "happy", x: 760, y: 1160, scale: 1.6, flip: true });
+  s += W.vignette(0.7);
+  W.stage(W.bloom(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.8), 540, 1050), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// S07 | Together — 노을 결승선 와이드(meadow hour 0.85, 참나무 160). FINISH 깃발 아래로 손잡은 Clover(1.6)·Moss(1.6) 가 함께 걸어 들어오고 1.6초 꽃가루, 왼쪽 끝 Nutmeg(1.6, jump), 참나무 오른쪽 930, Clover 가 Moss 왼쪽 'TIE!'(금색).
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.85, oak: 930, oakY: 1000, oakS: 0.55, id: "m7" });
+  s += W.finishFlag(540, 1160, 0.85, t, 640);
+  const k = W.seg(t, 0, 1.8), mx = 420 + 140 * k;
+  s += M({ pose: k < 1 ? "walk" : "stand", p: (t * 0.8) % 1, expression: "happy", x: mx, y: 1160, scale: 1.6 });
+  s += C({ pose: k < 1 ? "walk" : "jump", p: (t * 1.5) % 1, expression: "happy", x: mx - 170, y: 1160, scale: 1.6 });
+  s += `<path d="M${mx - 110} 1040 q40 -20 80 0" stroke="#22223B" stroke-width="5" fill="none" opacity="0.6"/>`;
+  s += N({ pose: t > 1.6 ? "jump" : "wave", p: (t * 1.2) % 1, expression: "happy", x: 130, y: 1170, scale: 1.6 });
+  s += W.confetti(t, 540, 700, 18, 360, W.seg(t, 1.6, 1.8));
+  if (t > 1.7) s += W.text(540, 560, "TIE!", 120, W.P.gold, { sw: 14, opacity: W.seg(t, 1.7, 1.9) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
