@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-bush
+// S05 | Rustle — 덤불 클로즈업(Adam 어깨 너머). 지팡이 빛이 비추는 덤불이 0.4초부터 흔들리고, 붉은 눈이 깜빡. 끝 0.5초 정지 + 줌인(반전 직전).
+// 숲 공통: 밤 숲(W3.place.forest night) + Adam 왼손 랜턴(W3.prop.lantern hang:false) + 덤불 속 붉은 눈 한 쌍(작은 발광 구, 반전 토끼의 눈)
+const lanternFor = (S, A) => { const L = W3.prop.lantern({ hang: false, light: 1.5, s: 0.8 }); S.scene.add(L.group); return () => { A.group.updateMatrixWorld(true); const h = A.joints.armL.localToWorld(new THREE.Vector3(0, -0.5, 0.08)); L.group.position.set(h.x, h.y - 0.12, h.z); }; };
+const redEyes = (S, x, y, z) => { const m = new THREE.MeshBasicMaterial({ color: 0xFF3048 }); const g = new THREE.Group(); [-1, 1].forEach((k) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), m); e.position.x = k * 0.075; g.add(e); }); g.position.set(x, y, z); S.scene.add(g); return g; };
+const S = W3.stage({ lift: 240, bg: 0x101A2A, fogNear: 4, fogFar: 16, amb: 0.22, hemi: 0.16, sun: 0.15, sunColor: 0x9FB4FF, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.forest(S.scene, { night: true });
+const bush = P.bushes[1], b0 = bush.position.clone(), eyes = redEyes(S, b0.x - 0.35, 0.5, b0.z + 0.85);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(b0.x - 2.25, 0, b0.z + 2.8); A.setPose({ turn: 2.7, armR: -1.6, armRout: 0.1, armL: -0.6, wand: true }); A.setExpression("determined");
+const glow = new THREE.PointLight(0xFFE9A8, 1.6, 5, 2); S.scene.add(glow);
+window.seek = function (t) {
+  const d = EP.dur(), sh = W3.ss(0.4, 0.6, t) * (1 - W3.ss(d - 0.6, d - 0.5, t));
+  bush.position.set(b0.x + 0.05 * Math.sin(t * 31) * sh, b0.y + 0.03 * Math.abs(Math.sin(t * 23)) * sh, b0.z); bush.rotation.z = 0.08 * Math.sin(t * 27) * sh;
+  eyes.scale.set(1, (Math.sin(t * 3) > 0.92 ? 0.1 : 1), 1);
+  A.group.updateMatrixWorld(true); glow.position.copy(A.joints.armR.localToWorld(new THREE.Vector3(0, -0.9, 0.3)));
+  const z = W3.ss(d - 0.6, d - 0.15, t);
+  S.cam([b0.x - 1.7 + 0.35 * z, 1.05 - 0.1 * z, b0.z + 3.4 - 0.8 * z], [b0.x - 0.3, 0.5, b0.z + 0.7]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

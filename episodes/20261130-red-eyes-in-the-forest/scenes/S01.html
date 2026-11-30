@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-night
+// S01 | Hook — 밤 숲길 와이드(W3.place.forest night). 랜턴 든 Adam(+Mochi) 이 길을 걸어오고, 오른쪽 뒤 덤불 속에 붉은 눈 한 쌍이 1.2초부터 빛나며 깜빡. 처음 2.6초 y 340 위 비움.
+// 숲 공통: 밤 숲(W3.place.forest night) + Adam 왼손 랜턴(W3.prop.lantern hang:false) + 덤불 속 붉은 눈 한 쌍(작은 발광 구, 반전 토끼의 눈)
+const lanternFor = (S, A) => { const L = W3.prop.lantern({ hang: false, light: 1.5, s: 0.8 }); S.scene.add(L.group); return () => { A.group.updateMatrixWorld(true); const h = A.joints.armL.localToWorld(new THREE.Vector3(0, -0.5, 0.08)); L.group.position.set(h.x, h.y - 0.12, h.z); }; };
+const redEyes = (S, x, y, z) => { const m = new THREE.MeshBasicMaterial({ color: 0xFF3048 }); const g = new THREE.Group(); [-1, 1].forEach((k) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), m); e.position.x = k * 0.075; g.add(e); }); g.position.set(x, y, z); S.scene.add(g); return g; };
+const S = W3.stage({ lift: 300, bg: 0x101A2A, fogNear: 6, fogFar: 22, amb: 0.22, hemi: 0.16, sun: 0.18, sunColor: 0x9FB4FF, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.forest(S.scene, { night: true });
+const { A, M } = EP.adam(); S.scene.add(A.group);
+const lan = lanternFor(S, A);
+const b = P.bushes[1].position, eyes = redEyes(S, b.x - 0.45, 0.5, b.z + 0.85);
+window.seek = function (t) {
+  const w = W3.cl(t / 4.6), ph = t * 6;
+  A.group.position.set(0.05, 0, -1.4 + 1.6 * w);
+  A.setPose({ legR: 0.32 * Math.sin(ph), legL: -0.32 * Math.sin(ph), armL: -0.7, armLout: 0.1, armR: 0.15 * Math.sin(ph), wand: false, bob: Math.abs(Math.sin(ph)) * 0.03, headTurn: 0.25 * W3.ss(2.6, 3.6, t) });
+  A.setExpression("neutral"); M.setExpression(t > 2.8 ? "surprised" : "neutral"); lan();
+  const on = W3.ss(1.2, 1.6, t), blink = (t > 2.4 && t < 2.55) ? 0.1 : 1; eyes.scale.set(1, on * blink + 0.001, 1); eyes.visible = on > 0.01;
+  S.cam([0.6, 1.7, 5.8 - 0.5 * W3.ss(0, 4.6, t)], [0.75, 1.2, -1.8]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

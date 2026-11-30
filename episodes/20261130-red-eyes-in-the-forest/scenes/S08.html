@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room
+// S08 | Wall — 밤 Adam 의 방(W3.place.room night, 창). 뒤 벽 '3,629 DAYS' 1화 양식(한 글자씩 + 눈금 4묶음, 지침 8). 랜턴을 든 Adam 이 창 쪽(숲)을 보다가 정면을 봄. 끝 1초 y 340 위 비움(NEXT 띠).
+// 숲 공통: 밤 숲(W3.place.forest night) + Adam 왼손 랜턴(W3.prop.lantern hang:false) + 덤불 속 붉은 눈 한 쌍(작은 발광 구, 반전 토끼의 눈)
+const lanternFor = (S, A) => { const L = W3.prop.lantern({ hang: false, light: 1.5, s: 0.8 }); S.scene.add(L.group); return () => { A.group.updateMatrixWorld(true); const h = A.joints.armL.localToWorld(new THREE.Vector3(0, -0.5, 0.08)); L.group.position.set(h.x, h.y - 0.12, h.z); }; };
+const redEyes = (S, x, y, z) => { const m = new THREE.MeshBasicMaterial({ color: 0xFF3048 }); const g = new THREE.Group(); [-1, 1].forEach((k) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), m); e.position.x = k * 0.075; g.add(e); }); g.position.set(x, y, z); S.scene.add(g); return g; };
+const S = W3.stage({ lift: 230, bg: 0x1A1430, fogNear: 14, fogFar: 40, amb: 0.3, hemi: 0.2, sun: 0.25, bloom: [0.4, 0.45, 0.92] });
+const P = W3.place.room(S.scene, { night: true, days: "3,629 DAYS", window: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.3, 0, 1.2);
+const lan = lanternFor(S, A);
+window.seek = function (t) {
+  const d = EP.dur(), back = W3.ss(2.8, 3.6, t);
+  P.update(t, { daysK: W3.ss(0.3, Math.max(0.8, d - 1.6), t) * 1.0001, tally: W3.cl((t - 0.6) / 2) });
+  A.setPose({ turn: -0.6 + 0.65 * back, armL: -0.7, armLout: 0.1, armR: -0.1, headTurn: -0.35 * (1 - back), headTilt: 0.05, wand: false, bob: EP.breathe(t) });
+  A.setExpression(back > 0.5 ? "determined" : "neutral"); M.setExpression(back > 0.5 ? "neutral" : "sleepy"); lan();
+  S.cam([0.4, 1.75, 6.0], [0.2, 1.95, -1.5]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
