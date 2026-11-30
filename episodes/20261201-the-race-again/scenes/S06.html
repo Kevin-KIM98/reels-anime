@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// S06 | Wait (반전) — 빛망울 노을(주황→보라로 바뀜). 결승선 깃대 옆에 앉아 기다리는 Clover(2.4, sit), 'LATER...' 글자, 해가 지는 동안 왼쪽에서 Moss(1.6, walk) 가 드디어 도착하자 Clover 가 일어나 손을 흔듦(wave). 끝 0.4초 줌인.
+window.seek = (t) => {
+  const k = W.seg(t, 0, 3.4);
+  let s = W.defs2() + W.bokeh(t, k < 0.5 ? "#F2A86A" : "#C98AB8", k < 0.5 ? "#8A6A9A" : "#4A3A6A", k < 0.5 ? "bk6a" : "bk6b");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="${k < 0.5 ? "#7A8A4A" : "#4E5A4A"}"/>`;
+  s += `<rect x="780" y="620" width="18" height="540" rx="6" fill="#8C5A3C" stroke="#22223B" stroke-width="4"/><path d="M798 630 h150 l-30 40 l30 40 h-150 Z" fill="#FFF8EE" stroke="#22223B" stroke-width="4"/>` + W.text(870, 685, "FINISH", 34, "#22223B", { sw: 0 });
+  const up = t > 2.9;
+  s += C({ pose: up ? "wave" : "sit", p: up ? (t * 2) % 1 : 0.3, expression: up ? "happy" : (t > 1.2 ? "sleepy" : "neutral"), x: 560, y: 1160, scale: 2.4, flip: true });
+  if (t > 0.3 && t < 2.4) s += W.text(540, 520, t < 1.3 ? "LATER..." : "MUCH LATER...", 76, W.P.gold, { sw: 11, opacity: W.seg(t, 0.3, 0.5) * (1 - W.seg(t, 2.2, 2.4)) });
+  const mw = W.seg(t, 1.6, 3.2);
+  s += M({ pose: mw < 1 ? "walk" : "stand", p: (t * 0.8) % 1, expression: mw < 1 ? "neutral" : "happy", x: -120 + 320 * mw, y: 1170, scale: 1.6 });
+  s += W.vignette(0.55);
+  const d = W.ctx().dur, z = W.easeOut(W.seg(t, d - 0.5, d - 0.1));
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.12 * z, 420, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

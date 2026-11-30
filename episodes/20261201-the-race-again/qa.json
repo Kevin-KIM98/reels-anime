@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.08s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.8 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.33s vs audio 24.33s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 903"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2 예비 점검: 최종 렌더 전 selfcheck — 영상 없음 FAIL 3건 외 대본·코드 항목 PASS, WARN 0. 대본 단계에서 영어 자막 길이(55자 2줄)를 미리 줄임",
+    "cut_safe_area": "PASS 얼굴 모두 x ≤ 918 − 80·scale(selfcheck 위치 WARN 0). S02 Clover 는 오른쪽으로 달려 나가며 화면 밖으로 사라짐(퇴장 동작)",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(REMATCH! 는 2.7초 뒤 y 560), 끝 교훈 카드 자리(y 420~700)에는 참나무 가지만, 얼굴·글자 없음",
+    "sheet_match": "PASS Clover·Moss·Nutmeg 시트 일치, 캐릭터 코드 변경 없음",
+    "artifacts": "PASS 깨진 그림 없음. 미리보기에서 S07 Nutmeg 가 Moss·Clover 와 겹쳐 위치 조정(Nutmeg 왼쪽 끝, Clover 가 Moss 왼쪽), S01 Moss 머리 가림 조정",
+    "motion_readable": "PASS 출발선 자랑·GO! 먼지 날리며 퇴장·SHORTCUT 표지판 지나치며 NOPE!·뒤돌아보니 점 같은 Moss·결승 앞 멈춤 ...·LATER→MUCH LATER 노을이 보라로·Moss 도착에 손 흔듦·함께 결승선 TIE! 꽃가루가 읽힘",
+    "lip_sync": "PASS selfcheck 립싱크 WARN 없음(동물 대사 없음, 내레이터)",
+    "twist_size": "PASS S06 결승선 앞에 앉아 기다리는 Clover(2.4, 높이 약 600px) + 도착하는 Moss, S05 끝 0.5초 정지+줌인 1.3, S06 끝 0.4초 줌인",
+    "screen_text": "PASS REMATCH!·GO!·NOPE!·MOSS ↓·...·LATER.../MUCH LATER...·TIE! 금색/흰색 + 남색 외곽선",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS 14일 안 경주 반전 없음(1화 The Shortcut 은 30일 전 — 이번 편은 그 재경기로 의도된 회수)",
+    "bg_rule_4": "PASS 들판→빛망울→숲 가장자리→들판(와이드)→들판(결승 클로즈업·줌 1.3·참나무 뺌)→빛망울→들판(노을)→들판(해 질 녘·참나무 가운데), 3장면 연속 없음",
+    "cover": "PASS 시리즈 커버(초록 테두리), No.10·제목 읽힘. cover_preview 2.0·12.5·16.0 비교 → cover_at 12.5(앞선 Clover와 멀리 작은 Moss, 얼굴은 제목 칸 아래, 반전 안 보임)"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// S04 | Lead — 들판 와이드(meadow hour 0.45, 참나무 왼쪽 200). 앞선 Clover(1.6, look, 뒤돌아봄) 와 저 멀리 작은 점 같은 Moss(0.4) + 'MOSS' 화살표. 카메라 1.0.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.45, oak: 200, oakY: 1000, oakS: 0.5, id: "m4" });
+  s += `<path d="M1080 1240 Q700 1180 540 1070 Q420 1010 300 1000" stroke="#D9B98A" stroke-width="60" fill="none" opacity="0.7"/>`;
+  s += M({ pose: "walk", p: (t * 0.3) % 1, expression: "neutral", x: 330, y: 1004, scale: 0.4 });
+  if (t > 1.4) s += W.text(330, 900, "MOSS ↓", 46, W.P.white, { sw: 8, opacity: W.seg(t, 1.4, 1.6) });
+  s += C({ pose: t < 1.0 ? "run" : "look", p: t < 1.0 ? (t * 3) % 1 : 0.5, expression: t < 1.0 ? "proud" : "surprised", x: 640 + 60 * W.seg(t, 0, 1.0), y: 1180, scale: 1.6, flip: true });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

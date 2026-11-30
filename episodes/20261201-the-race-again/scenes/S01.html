@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// S01 | Hook — 금빛 오후 들판 출발선(meadow hour 0.1, 참나무 멀리 820). 몸 푸는 Clover(1.6, brag→stand, 자신만만), 졸린 Moss(1.6), 깃발 든 심판 Nutmeg(1.6, wave). 처음 2.6초 y 340 위 비움.
+window.seek = (t) => {
+  const line = `<path d="M100 1160 L980 1160" stroke="#FFF8EE" stroke-width="10" stroke-dasharray="26 18" stroke-linecap="round" opacity="0.85"/>`;
+  let s = W.defs2() + W.meadow(t, { hour: 0.1, oak: 820, oakY: 1000, oakS: 0.45, line, id: "m1" });
+  s += C({ pose: t < 2.2 ? "brag" : "stand", p: t * 0.6, expression: "proud", x: 250, y: 1150, scale: 1.6 });
+  s += M({ pose: "stand", expression: t < 2.0 ? "neutral" : "sleepy", x: 500, y: 1150, scale: 1.6 });
+  s += N({ pose: "wave", p: (t * 0.8) % 1, expression: "happy", x: 790, y: 1150, scale: 1.6, flip: true });
+  if (t > 2.7) s += W.text(540, 560, "REMATCH!", 90, W.P.gold, { sw: 12, opacity: W.seg(t, 2.7, 2.95) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, 3.5), 520, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

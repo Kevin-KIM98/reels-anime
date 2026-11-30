@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// S02 | Go — 빛망울(연두·주황) 집중선. GO! 와 함께 Clover(1.6, run) 가 먼지를 날리며 오른쪽으로 쌩 사라지고, 앞쪽 Moss(2.4, walk) 는 한 걸음.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F7C98A", "#9CCB6E", "bk2") + W.speedLines(t, 540, 900, "#FFF3DC", 30, 0.35);
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#6FA650"/>`;
+  const go = W.easeIn(W.seg(t, 0.35, 1.2)), cx = 420 + 900 * go;
+  for (let i = 0; i < 4; i++) s += W.puff(cx - 120 - i * 70, 1140, W.seg(t, 0.45 + i * 0.12, 1.5 + i * 0.12), 0.7);
+  s += C({ pose: "run", p: (t * 3) % 1, expression: "proud", x: cx, y: 1150, scale: 1.6 });
+  s += M({ pose: "walk", p: W.seg(t, 0.8, 3.0) * 0.5, expression: "neutral", x: 300 + 30 * W.seg(t, 0.8, 3.0), y: 1170, scale: 2.4 });
+  s += W.text(560, 560, "GO!", 120, W.P.gold, { sw: 14, opacity: W.seg(t, 0.1, 0.3) * (1 - W.seg(t, 1.6, 2.0)), transform: `scale(${(0.9 + 0.1 * W.pop(W.seg(t, 0.1, 0.4))).toFixed(3)})` });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

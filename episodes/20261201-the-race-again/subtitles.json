@@ -1,0 +1,138 @@
+{
+  "total": 28.68,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.33,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.59
+    },
+    {
+      "id": "S02",
+      "start": 3.59,
+      "end": 6.95
+    },
+    {
+      "id": "S03",
+      "start": 6.95,
+      "end": 10.48
+    },
+    {
+      "id": "S04",
+      "start": 10.48,
+      "end": 13.99
+    },
+    {
+      "id": "S05",
+      "start": 13.99,
+      "end": 17.46
+    },
+    {
+      "id": "S06",
+      "start": 17.46,
+      "end": 21.36
+    },
+    {
+      "id": "S07",
+      "start": 21.36,
+      "end": 24.82
+    },
+    {
+      "id": "S08",
+      "start": 24.82,
+      "end": 28.68
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.24,
+      "en": "A rematch with Moss! Will Clover win this time?",
+      "ko": [
+        "Moss와 재경기!",
+        "이번엔 Clover가 이길까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.59,
+      "end": 6.6,
+      "en": "Go! Clover sprints straight ahead. No detours!",
+      "ko": [
+        "출발! Clover가",
+        "곧장 길을 따라 달린다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.95,
+      "end": 10.13,
+      "en": "She even ignores the shortcut sign. So proud!",
+      "ko": [
+        "지름길 표지판도",
+        "그냥 지나친다. 뿌듯!"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.48,
+      "end": 13.64,
+      "en": "Way ahead, she looks back. Moss is a tiny dot.",
+      "ko": [
+        "한참 앞에서 돌아보니",
+        "Moss는 작은 점이다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.99,
+      "end": 16.81,
+      "en": "One hop from the finish... Clover stops.",
+      "ko": [
+        "결승선 한 걸음 앞에서…",
+        "Clover가 멈춘다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.46,
+      "end": 20.81,
+      "en": "She waits, and waits, until Moss finally catches up.",
+      "ko": [
+        "기다리고, 또 기다린다.",
+        "Moss가 따라올 때까지."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.36,
+      "end": 24.47,
+      "en": "They cross together, side by side. A tie!",
+      "ko": [
+        "그리고 함께 결승선을",
+        "넘는다. 무승부!"
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.82,
+      "end": 27.68,
+      "en": "Lesson: winning together beats winning all alone.",
+      "ko": [
+        "교훈: 혼자 이기는 것보다",
+        "함께 이기는 게 좋다."
+      ]
+    }
+  ]
+}
