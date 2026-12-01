@@ -933,7 +933,7 @@
   {
     "id": "20261127-the-challenger",
     "title": "The Challenger",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-11-27",
     "caption": "A champion climbs the mountain to beat Master Gu. Yun's secret weapon? Manners. 🙇\n사부 대신 나선 Yun, 넘어져도 꼬박꼬박 인사했더니 고수가 제자가 되겠단다.\n너는 이기는 것보다 더 값진 걸 얻어 본 적 있어?",
     "hashtags": "#예의 #제자",
@@ -941,10 +941,14 @@
       "episodes/20261127-the-challenger/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DgZHNBwPOku/",
     "approved_by": "auto-qa",
     "approved_at": "2026-11-27T08:34+09:00",
-    "qa_passed_at": "2026-11-27T08:34+09:00"
+    "qa_passed_at": "2026-11-27T08:34+09:00",
+    "media_id": "18017132186763111",
+    "posted_at": "2026-12-01T13:23:49+0900",
+    "memo": "API 게시 2026-12-01 13:23 media_id 18017132186763111",
+    "purged_at": "2026-12-01T13:23:50+0900"
   },
   {
     "id": "20261127-grandpas-recommendation",
