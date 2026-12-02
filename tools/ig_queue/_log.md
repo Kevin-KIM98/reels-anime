@@ -68,3 +68,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-11-29 13:22 · 20261126-the-thunder-night · https://www.instagram.com/reel/DgT9cm3zLNZ/
 - 2026-11-30 21:30 · 20261127-grandpas-recommendation · https://www.instagram.com/reel/DgXaEbABPYX/
 - 2026-12-01 13:23 · 20261127-the-challenger · https://www.instagram.com/reel/DgZHNBwPOku/
+- 2026-12-02 21:32 · 20261130-red-eyes-in-the-forest · https://www.instagram.com/reel/Dgcj32Push4/
