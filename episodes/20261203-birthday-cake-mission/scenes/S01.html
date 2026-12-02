@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyKitchen-floor
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const K = (t, id) => W.defs2() + W.cozyKitchen(t, { lamp: 1, id });
+const BANG = (t, a, str, x = 540, y = 560) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(x, y, str, 140, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S01 | Hook — 낮 부엌(cozyKitchen 전등). 바닥 뒤쪽에 밀가루 봉지·달걀 셋·크림 그릇·빈 케이크 접시가 나란히, 앞에 비장하게 앉은 Tofu(hunt)·Bean(excited). 1.5초 'MISSION' 도장. 천천히 다가감.
+window.seek = (t) => {
+  let s = K(t, "k1");
+  s += `<g transform="translate(0 -150)">`; // 자막 띠(y 1180~1380) 위로 올림
+  s += W.flourBag(170, 1170, 1.0) + W.egg(360, 1170, 1.1) + W.egg(420, 1172, 1.1, 0, 8) + W.egg(480, 1170, 1.1, 0, -6) + W.creamBowl(680, 1176, 0.9, 1);
+  s += `<ellipse cx="900" cy="1166" rx="120" ry="20" fill="#FFFFFF" stroke="#22223B" stroke-width="6"/>`;
+  s += T({ pose: "sit", p: 0, expression: "hunt", x: 330, y: 1330, scale: 1.6 });
+  s += B({ pose: "sit", p: (t * 1.5) % 1, expression: "excited", x: 720, y: 1340, scale: 1.6, flip: true });
+  s += W.stamp(540, 600, "MISSION", W.seg(t, 1.5, 1.8), -8, 80);
+  s += `</g>`;
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.06 + 0.05 * W.seg(t, 0, DUR()), 540, 1080), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

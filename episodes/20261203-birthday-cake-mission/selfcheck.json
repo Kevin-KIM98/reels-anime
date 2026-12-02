@@ -1,0 +1,135 @@
+{
+  "episode": "20261203-birthday-cake-mission",
+  "auto_pass": false,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": false,
+      "detail": "실패: qa.json 없음"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#귀여운동물', '#힐링애니', '#cuteanimation', '#생일케이크', '#반려동물']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"cozy-critters\", \"number\": 10, \"title\": \"Birthday Cake Mission\", \"lesson\": \"Love beats looking perfect.\", \"cover_at\": 25.2}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#생일케이크', '#반려동물']"
+    },
+    {
+      "check": "series_cover",
+      "pass": false,
+      "detail": "out/cover.jpg 없음(render.py 가 만든다)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "1줄: 'Love beats looking perfect.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    },
+    {
+      "check": "final_mp4",
+      "pass": false,
+      "detail": "out/final.mp4 없음 — render.py 먼저"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 30.04,
+    "words": 64,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 62
+    },
+    "scales": [
+      1.6
+    ]
+  },
+  "grid": null,
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.75
+    ],
+    [
+      "S02 mid",
+      5.14
+    ],
+    [
+      "S03 mid",
+      8.79
+    ],
+    [
+      "S04 mid",
+      12.69
+    ],
+    [
+      "S05 mid",
+      16.49
+    ],
+    [
+      "S06 mid",
+      20.21
+    ],
+    [
+      "S07 mid",
+      23.67
+    ],
+    [
+      "S08 mid",
+      27.48
+    ],
+    [
+      "before twist",
+      18.16
+    ],
+    [
+      "after twist",
+      18.76
+    ],
+    [
+      "last 0.5s",
+      29.54
+    ]
+  ]
+}

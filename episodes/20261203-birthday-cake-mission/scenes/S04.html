@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyKitchen-cream
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const K = (t, id) => W.defs2() + W.cozyKitchen(t, { lamp: 1, id });
+const BANG = (t, a, str, x = 540, y = 560) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(x, y, str, 140, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S04 | Frosting — 크림 그릇(W.creamBowl 새 소품)으로 점프한 Bean(1.6) → 1.0초 철퍽! 'SPLAT!' 크림이 튀어 케이크(W.birthdayCake mess 0.4)에도 조금, 대부분은 Bean 머리·등(W.creamBlob). 옆 Tofu 는 무표정.
+window.seek = (t) => {
+  let s = K(t, "k4");
+  s += `<g transform="translate(0 -150)">`; // 자막 띠(y 1180~1380) 위로 올림
+  const hit = W.seg(t, 0.95, 1.05);
+  s += W.birthdayCake(800, 1250, 0.85, { mess: 0.4 * hit, t });
+  s += W.creamBowl(420, 1260, 1.5, 1 - 0.6 * hit);
+  const air = W.seg(t, 0.3, 1.0), bx = W.lerp(160, 420, air), by = 1330 - Math.sin(Math.PI * air) * 260 * (t < 1.0);
+  s += B({ pose: t < 1.0 ? "jump" : "sit", p: air, expression: t < 1.0 ? "excited" : "happy", x: t < 1.0 ? bx : 420, y: t < 1.0 ? by : 1290, scale: 1.6 });
+  if (hit > 0) { s += W.creamBlob(400, 1050, 1.6 * W.pop(hit), -10) + W.creamBlob(470, 1130, 1.2 * W.pop(hit), 20) + W.creamBlob(350, 1170, 1.0 * W.pop(hit), 0);
+    s += W.creamBlob(780, 1080, 1.1 * W.pop(W.seg(t, 1.05, 1.3)), 15); }
+  s += W.flourDust(420, 1190, 110, 100, 0.8, 13);
+  s += T({ pose: "sit", p: 0, expression: t > 1.1 ? "embarrassed" : "neutral", x: 120, y: 1320, scale: 1.6 });
+  s += BANG(t, 1.0, "SPLAT!");
+  s += `</g>`;
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.08, 520, 1060), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

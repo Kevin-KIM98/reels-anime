@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyKitchen-cake
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const K = (t, id) => W.defs2() + W.cozyKitchen(t, { lamp: 1, id });
+const BANG = (t, a, str, x = 540, y = 560) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(x, y, str, 140, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S06 | Keep (반전) — 케이크 클로즈업(줌 2). 할머니 손(W.grandmaHand)이 발자국을 고치지 않고 하얀 아이싱 하트(heart 0→1)로 두름. 끝 0.4초 줌인 정지(지침 1).
+window.seek = (t) => {
+  const d = DUR();
+  let s = K(t, "k6");
+  s += `<g transform="translate(0 -150)">`; // 자막 띠(y 1180~1380) 위로 올림
+  const hk = W.seg(t, 0.4, 2.4);
+  s += W.birthdayCake(540, 1250, 1.1, { mess: 1, prints: 4, heart: hk, t });
+  // 하트 그리는 손끝: 윗단 옆면 하트 둘레를 따라 돈다(케이크 좌표 → 화면 좌표, 기울기 근사)
+  const a = Math.PI * 2 * hk, hx = 540 + 1.1 * (24 + 100 * Math.sin(a)), hy = 1250 + 1.1 * (-190 + 38 * Math.cos(a));
+  if (t < 2.7) s += W.grandmaHand(hx + 6, hy - 4, 0.55, -60);
+  const z = W.seg(t, d - 0.5, d - 0.1);
+  s += `</g>`;
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 2.0 + 0.15 * z + 0.05 * W.seg(t, 0, d), 560, 850), 0.32));
+};
+window.seek(0);
+</script>
+</body>
+</html>
