@@ -1,0 +1,138 @@
+{
+  "total": 29.64,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.29,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.49
+    },
+    {
+      "id": "S02",
+      "start": 3.49,
+      "end": 6.79
+    },
+    {
+      "id": "S03",
+      "start": 6.79,
+      "end": 10.8
+    },
+    {
+      "id": "S04",
+      "start": 10.8,
+      "end": 14.57
+    },
+    {
+      "id": "S05",
+      "start": 14.57,
+      "end": 18.41
+    },
+    {
+      "id": "S06",
+      "start": 18.41,
+      "end": 22.02
+    },
+    {
+      "id": "S07",
+      "start": 22.02,
+      "end": 25.32
+    },
+    {
+      "id": "S08",
+      "start": 25.32,
+      "end": 29.64
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.14,
+      "en": "Grandma's birthday. Can they bake a cake?",
+      "ko": [
+        "할머니 생일.",
+        "케이크를 구울 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.49,
+      "end": 6.44,
+      "en": "Step one, flour. Bean pulls the bag. Poof!",
+      "ko": [
+        "1단계, 밀가루.",
+        "Bean이 당긴다. 펑!"
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.79,
+      "end": 10.45,
+      "en": "Step two, eggs. Tofu tests gravity. Three times.",
+      "ko": [
+        "2단계, 달걀.",
+        "Tofu의 중력 실험 3번."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.8,
+      "end": 14.22,
+      "en": "Step three, frosting. It mostly lands on the dog.",
+      "ko": [
+        "3단계, 크림.",
+        "대부분 강아지 위에."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.57,
+      "end": 17.76,
+      "en": "The cake is a disaster. Then Grandma walks in...",
+      "ko": [
+        "케이크는 엉망진창.",
+        "그때 할머니가 들어오고…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.41,
+      "end": 21.47,
+      "en": "She doesn't fix it. She frames every paw print.",
+      "ko": [
+        "고치지 않는다.",
+        "발자국마다 하트를 두른다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.02,
+      "end": 24.97,
+      "en": "One candle on top. Her favorite cake ever.",
+      "ko": [
+        "초 하나를 꽂는다.",
+        "인생 최고의 케이크래."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.32,
+      "end": 28.64,
+      "en": "Lesson: love beats perfect. Frosting optional.",
+      "ko": [
+        "교훈: 사랑이 완벽보다 낫다.",
+        "크림은 선택."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyKitchen-lesson
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const K = (t, id) => W.defs2() + W.cozyKitchen(t, { lamp: 1, id });
+const BANG = (t, a, str, x = 540, y = 560) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(x, y, str, 140, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S08 | Lesson — 촛불 케이크 양옆에 나란히 앉은 밀가루·크림 범벅 Tofu·Bean(happy). 끝 2.4초 교훈 카드 자리 y 420~700 비움(촛불 끝 y 약 810, 머리 y 900 아래).
+window.seek = (t) => {
+  let s = K(t, "k8");
+  s += `<g transform="translate(0 -110)">`; // 자막 띠(y 1180~1380) 위로 올림
+  s += W.birthdayCake(540, 1250, 1.1, { mess: 1, prints: 4, heart: 1, candle: 1, flame: 1, t });
+  s += T({ pose: "sit", p: 0, expression: "happy", x: 230, y: 1330, scale: 1.6 });
+  s += W.flourDust(230, 1190, 100, 90, 0.7, 17);
+  s += B({ pose: "sit", p: (t * 1.2) % 1, expression: "happy", x: 840, y: 1340, scale: 1.6, flip: true });
+  s += W.flourDust(840, 1200, 110, 100, 0.8, 13) + W.creamBlob(820, 1050, 1.2, -10);
+  s += `</g>`;
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

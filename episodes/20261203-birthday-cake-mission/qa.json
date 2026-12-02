@@ -1,0 +1,72 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.04s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.6 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.29s vs audio 25.29s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 1423"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 렌더 전 selfcheck 예비 점검에서 ko_lines(S02·S03·S01)·en_line_width(S01 1107px·S08 893px) FAIL → 자막 줄 줄이고 S01·S08 VO 짧게 바꿔 두 문장만 다시 녹음(manifest 전체 재작성), 이후 영상 없음 3건 외 PASS",
+    "determinism": "PASS 같은 t(21.90초) 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 화면 안·오른쪽 15% 안쪽. Bean 꼬리 끝만 S07 오른쪽 가장자리 근처",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(MISSION 도장은 1.5초부터 y 약 450). 끝 2.4초 교훈 카드(y 약 440~600) 아래 촛불 끝 y 약 730·머리 y 860. 미리보기에서 몸통이 자막 띠에 가려 바닥 장면 전체를 150px(S08 110px) 올림",
+    "sheet_match": "PASS Tofu·Bean '푹신' 시트와 일치(색·귀 끝·목줄), 캐릭터 코드 변경 없음. 밀가루 가루·크림은 위에 덧그린 소품",
+    "artifacts": "PASS 그림 깨짐 없음",
+    "motion_readable": "PASS 점프해 봉지 당김→펑(S02), 달걀 밀기 1·2·3(S03), 크림 그릇 점프 철퍽(S04), 할머니 다리 등장(S05), 손끝이 하트 그리기(S06), 초 꽂고 불 켜짐(S07)",
+    "lipsync": "해당 없음(동물은 말하지 않고 내레이터가 읽음 — 의도)",
+    "twist_size": "PASS 반전 = 케이크 클로즈업 줌 2(화면 폭 거의 전체), 발자국을 두르는 흰 아이싱 하트(남색 외곽선). S05 끝 0.5초 정지+줌인, S06 끝 0.4초 줌인. 미리보기에서 윗면 하트가 납작해 안 보여 발자국·하트를 윗단 옆면으로 옮김",
+    "screen_text": "PASS POOF!·SPLAT!·1·2·3·MISSION 금색 + 남색 외곽선",
+    "spelling": "PASS 자막 8개 맞춤법·띄어쓰기 확인",
+    "dup_14days": "PASS 최근 14일 단편(Thunder Night·Challenger·Race Again)과 소재·구도 겹침 없음",
+    "cover": "PASS cover_at 24.0 — 촛불 케이크와 웃는 Tofu·Bean, 시리즈 줄·No.10·제목 읽힘, 얼굴과 안 겹침",
+    "pronunciation": "확인 단어 없음(Tofu·Bean 기존)"
+  },
+  "manual_pass": true
+}

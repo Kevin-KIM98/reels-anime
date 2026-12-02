@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyKitchen-wide
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const K = (t, id) => W.defs2() + W.cozyKitchen(t, { lamp: 1, id });
+const BANG = (t, a, str, x = 540, y = 560) => { const k = W.seg(t, a, a + 0.15) * (1 - W.seg(t, a + 0.9, a + 1.2)); return k > 0 ? W.text(x, y, str, 140, "#FFD166", { opacity: k.toFixed(2) }) : ""; };
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S05 | Disaster — 엉망 케이크(W.birthdayCake mess 1, 발자국 4) 가운데, 밀가루·크림 범벅으로 뿌듯하게 앉은 Tofu·Bean. 1.6~2.6초 오른쪽에서 할머니 다리(W.grandmaLegs)가 걸어 들어옴. 끝 0.6초 정지 + 케이크로 줌인.
+window.seek = (t) => {
+  const d = DUR();
+  let s = K(t, "k5");
+  s += `<g transform="translate(0 -150)">`; // 자막 띠(y 1180~1380) 위로 올림
+  s += W.birthdayCake(540, 1250, 1.1, { mess: 1, prints: 4, t });
+  s += W.grandmaLegs(W.lerp(1300, 1010, W.easeOut(W.seg(t, 1.6, 2.6))), 1330, 0.8);
+  s += T({ pose: "sit", p: 0, expression: "happy", x: 210, y: 1330, scale: 1.6 });
+  s += W.flourDust(210, 1190, 100, 90, 0.7, 17);
+  s += B({ pose: "sit", p: (t * 1.5) % 1, expression: t > 2.2 ? "surprised" : "happy", x: 820, y: 1340, scale: 1.6, flip: true });
+  s += W.flourDust(820, 1200, 110, 100, 0.8, 13) + W.creamBlob(800, 1050, 1.2, -10) + W.creamBlob(860, 1150, 0.9, 20);
+  const z = W.seg(t, d - 0.6, d - 0.1);
+  s += `</g>`;
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.14 * z, 540, 1080), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

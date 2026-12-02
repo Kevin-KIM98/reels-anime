@@ -2391,3 +2391,53 @@
   W.flyingHat = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-120 0 Q0 -110 120 0 Q0 16 -120 0 Z" fill="${C.straw}" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/>` +
     `<path d="M-80 -14 Q0 -70 80 -14 M-40 -2 L-14 -80 M40 -2 L14 -80" stroke="${C.strawDk}" stroke-width="3" fill="none"/><circle cx="0" cy="-86" r="7" fill="${C.strawDk}"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Cozy Critters No.10 'Birthday Cake Mission' (2026-12-03) 추가: 밀가루 봉지·밀가루 구름·밀가루 가루·달걀·크림 그릇·크림 덩이·생일 케이크 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  const R = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  // 밀가루 봉지(종이 자루, 'FLOUR' 글자): (x,y)=바닥 가운데, tip(0 세움 ~ 1 옆으로 쓰러짐)
+  W.flourBag = (x, y, s = 1, tip = 0) => `<g transform="translate(${x} ${y}) rotate(${(-80 * tip).toFixed(1)}) scale(${s})"><path d="M-70 0 L-62 -190 Q-40 -214 0 -206 Q40 -214 62 -190 L70 0 Z" fill="#F4E6CC" stroke="${L}" stroke-width="6" stroke-linejoin="round"/>` +
+    `<path d="M-62 -190 Q-30 -170 0 -186 Q30 -170 62 -190" fill="none" stroke="${L}" stroke-width="5"/><rect x="-48" y="-130" width="96" height="56" rx="10" fill="#F2A43A" stroke="${L}" stroke-width="4"/>` +
+    `<text x="0" y="-92" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="800" font-size="26" fill="#FFF8F0">FLOUR</text></g>`;
+  // 밀가루 구름: k 0→1 동안 부풀며 옅어지는 흰 덩이들(같은 seed 면 같은 모양)
+  W.flourCloud = (x, y, k, s = 1, seed = 7) => { if (k <= 0 || k >= 1) return ""; const r = R(seed); let g = "";
+    for (let i = 0; i < 9; i++) { const a = r() * Math.PI * 2, d = (40 + r() * 110) * (0.4 + k), rr = (50 + r() * 50) * (0.5 + k * 0.9);
+      g += `<circle cx="${(Math.cos(a) * d).toFixed(1)}" cy="${(Math.sin(a) * d * 0.7 - k * 60).toFixed(1)}" r="${rr.toFixed(1)}" fill="#FFFFFF"/>`; }
+    return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${(0.95 * (1 - k * k)).toFixed(2)}">${g}</g>`; };
+  // 밀가루 가루(흰 점 얼룩): 가운데 (x,y), 반지름 w×h, k 불투명도
+  W.flourDust = (x, y, w, h, k = 1, seed = 11) => { if (k <= 0) return ""; const r = R(seed); let g = "";
+    for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()); g += `<circle cx="${(x + Math.cos(a) * d * w).toFixed(1)}" cy="${(y + Math.sin(a) * d * h).toFixed(1)}" r="${(4 + r() * 9).toFixed(1)}" fill="#FFFFFF"/>`; }
+    return `<g opacity="${(0.85 * k).toFixed(2)}">${g}</g>`; };
+  // 달걀: state 0 온전, 1 깨져 바닥에 철퍼덕(흰자 + 노른자 + 껍질 조각)
+  W.egg = (x, y, s = 1, state = 0, rot = 0) => state < 1 ? `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><ellipse cx="0" cy="-34" rx="26" ry="34" fill="#FFF3E0" stroke="${L}" stroke-width="5"/><ellipse cx="-8" cy="-46" rx="7" ry="10" fill="#FFFFFF" opacity="0.8"/></g>` :
+    `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-62 0 Q-70 -18 -40 -22 Q-20 -36 6 -24 Q40 -34 58 -14 Q74 2 40 6 Q0 14 -40 8 Z" fill="#FFFFFF" stroke="${L}" stroke-width="4"/><ellipse cx="-2" cy="-10" rx="20" ry="14" fill="#F7B733" stroke="${L}" stroke-width="4"/>` +
+    `<path d="M48 -30 l16 -10 l6 18 Z M-58 -26 l-14 -14 l20 -2 Z" fill="#FFF3E0" stroke="${L}" stroke-width="4" stroke-linejoin="round"/></g>`;
+  // 크림 그릇(분홍 크림): fill 0~1
+  W.creamBowl = (x, y, s = 1, fill = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-110 -70 Q-110 10 0 14 Q110 10 110 -70 Z" fill="#8FC3E8" stroke="${L}" stroke-width="6"/>` +
+    (fill > 0 ? `<path d="M${(-100 * fill).toFixed(1)} -70 Q${(-60 * fill).toFixed(1)} ${(-70 - 40 * fill).toFixed(1)} 0 ${(-70 - 52 * fill).toFixed(1)} Q${(60 * fill).toFixed(1)} ${(-70 - 40 * fill).toFixed(1)} ${(100 * fill).toFixed(1)} -70 Z" fill="#FFC8D6" stroke="${L}" stroke-width="5"/>` : "") +
+    `<ellipse cx="0" cy="-70" rx="110" ry="20" fill="none" stroke="${L}" stroke-width="6"/></g>`;
+  // 크림 덩이(캐릭터 위에 얹는 분홍 크림)
+  W.creamBlob = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-36 6 Q-44 -14 -22 -18 Q-18 -38 2 -34 Q22 -42 28 -20 Q48 -16 38 6 Q0 16 -36 6 Z" fill="#FFC8D6" stroke="${L}" stroke-width="4"/><path d="M-10 -22 q8 -6 14 0" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  // 생일 케이크(접시 + 분홍 2단): (x,y)=접시 바닥 가운데. o.mess(0 반듯 ~ 1 윗단 기울고 크림 흘러내림·스프링클 흩어짐), o.prints(윗단 옆면에 찍힌 동물 발자국 0~6),
+  // o.heart(0~1 윗단 옆면 발자국을 두르는 하얀 아이싱 하트가 그려짐), o.candle(0~1 초가 꽂힘), o.flame(0~1 불꽃), o.t(불꽃 흔들림)
+  W.birthdayCake = (x, y, s = 1, o = {}) => { const m = o.mess || 0, t = o.t || 0, r = R(31);
+    let g = `<ellipse cx="0" cy="-6" rx="230" ry="34" fill="#FFFFFF" stroke="${L}" stroke-width="6"/>`;
+    g += `<path d="M-180 -20 L-180 -140 Q0 -170 180 -140 L180 -20 Q0 6 -180 -20 Z" fill="#F7A8B8" stroke="${L}" stroke-width="6"/>` +
+      `<path d="M-180 -140 Q-150 -110 -120 -136 Q-90 -108 -60 -138 Q-30 -110 0 -140 Q30 -110 60 -138 Q90 -108 120 -136 Q150 -110 180 -140" fill="#FFF0F4" stroke="${L}" stroke-width="5"/>`;
+    const tx = 30 * m, rot = -9 * m;
+    let top = `<path d="M-120 -140 L-120 -240 Q0 -264 120 -240 L120 -140 Q0 -120 -120 -140 Z" fill="#FFC8D6" stroke="${L}" stroke-width="6"/>` +
+      `<ellipse cx="0" cy="-246" rx="122" ry="22" fill="#FFF0F4" stroke="${L}" stroke-width="5"/>`;
+    if (m > 0) top += [-100, 100].map((dx, i) => `<path d="M${dx - 18} -232 Q${dx} ${-232 + (60 + i * 25) * m} ${dx + 18} -232 Z" fill="#FFF0F4" stroke="${L}" stroke-width="4"/>`).join("");
+    const pc = Math.min(6, Math.floor(o.prints || 0)), pp = [[-48, -206], [-6, -184], [36, -210], [62, -176], [-70, -176], [10, -222]];
+    for (let i = 0; i < pc; i++) { const [px, py] = pp[i]; top += `<g transform="translate(${px} ${py}) scale(0.9)" fill="#B07A4A" opacity="0.9"><ellipse cx="0" cy="6" rx="12" ry="10"/><circle cx="-12" cy="-9" r="5"/><circle cx="0" cy="-13" r="5"/><circle cx="12" cy="-9" r="5"/></g>`; }
+    const hk = Math.max(0, Math.min(1, o.heart || 0));
+    if (hk > 0) { const hp = "M0 -150 C-60 -166 -112 -196 -98 -222 C-84 -244 -26 -238 0 -216 C26 -238 84 -244 98 -222 C112 -196 60 -166 0 -150 Z", da = `stroke-dasharray="${(600 * hk).toFixed(0)} 700"`;
+      top += `<path d="${hp}" fill="none" stroke="${L}" stroke-width="14" stroke-linecap="round" ${da}/><path d="${hp}" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" ${da}/>`; }
+    const ck = Math.max(0, Math.min(1, o.candle || 0));
+    if (ck > 0) { const cy = -250 - 80 * ck; top += `<rect x="-10" y="${cy}" width="20" height="80" rx="6" fill="#8FD3FF" stroke="${L}" stroke-width="4"/><path d="M-10 ${cy + 20} l20 -10 M-10 ${cy + 44} l20 -10" stroke="#FFFFFF" stroke-width="4"/>`;
+      const fk = Math.max(0, Math.min(1, o.flame || 0)); if (fk > 0) top += W.glow(0, cy - 26, 70, "#FFD58A", 0.8 * fk) + `<path transform="translate(0 ${cy - 6}) scale(${(fk * (1 + 0.08 * Math.sin(t * 13))).toFixed(3)})" d="M0 0 Q-16 -18 0 -44 Q16 -18 0 0 Z" fill="#FFB347" stroke="#E8703A" stroke-width="3"/>`; }
+    g += `<g transform="translate(${tx.toFixed(1)} 0) rotate(${rot.toFixed(1)} 0 -140)">${top}</g>`;
+    const sc = ["#FFD166", "#7DBB5A", "#8FD3FF", "#FF8FA8"]; for (let i = 0; i < 14; i++) { const sx = (r() - 0.5) * (220 + 260 * m), sy = -150 - r() * 90 * (1 - m) + (m ? r() * 140 : 0); g += `<rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="12" height="5" rx="2" fill="${sc[i % 4]}" transform="rotate(${(r() * 180).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})"/>`; }
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`; };
+})(typeof window !== "undefined" ? window : globalThis);
