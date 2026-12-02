@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: journal
+// S02 | Notebook — 일기장 클로즈업(위에서). 'DAY 90 — FIRST SNOW' 줄에 0.7초 금빛 밑줄(W3.texJournal mark 3), 깃펜 끝이 그 줄을 짚음. 카메라가 그 줄로 천천히 다가감.
+const S = W3.stage({ lift: 90, bg: 0x2A2240, fogNear: 8, fogFar: 24, sunColor: 0xFFE2B8, sunPos: [-4, 7, 5], sun: 0.4, amb: 0.32, bloom: [0.25, 0.4, 0.98] });
+const P = W3.place.room(S.scene, { window: true });
+const D = W3.prop.desk({ w: 1.5, d: 0.75 }); D.position.set(0, 0, -0.6); S.scene.add(D);
+const J = EP.journal({ mark: -1 }); J.group.position.set(0.05, 0.79, -0.5); J.group.rotation.y = 0.05; S.scene.add(J.group);
+const Q = W3.prop.quill({ s: 1.2 }); S.scene.add(Q);
+const glow = new THREE.PointLight(0xFFD166, 0, 1.2, 2); glow.position.set(0.25, 0.95, -0.47); S.scene.add(glow);
+window.seek = function (t) {
+  P.update(t);
+  const m = W3.ss(0.6, 0.9, t); J.set({ mark: m > 0.5 ? 3 : -1 }); glow.intensity = 0.25 * m;
+  const tap = W3.ss(0.3, 0.8, t);
+  Q.position.set(0.56 - 0.03 * tap, 0.83, -0.1 - 0.04 * tap + 0.006 * Math.sin(t * 8) * tap); Q.rotation.set(-0.9, 0.0, 0.9);
+  const k = W3.ss(0, EP.dur(), t);
+  S.cam([0.2, 2.1 - 0.2 * k, -0.15 - 0.08 * k], [0.2, 0.79, -0.5 + 0.03 * k]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

@@ -1,30 +1,30 @@
 [
   {
-    "title": "The Calendar Is Wrong",
-    "season_ep": 23,
-    "type": "T",
-    "source": "docs/season-1.md",
-    "added": "2026-11-30"
-  },
-  {
     "title": "Mochi Turns Black",
     "season_ep": 24,
     "type": "M",
     "source": "docs/season-1.md",
-    "added": "2026-11-30"
+    "added": "2026-12-02"
   },
   {
     "title": "Lina Won't Cry",
     "season_ep": 25,
     "type": "E",
     "source": "docs/season-1.md",
-    "added": "2026-11-30"
+    "added": "2026-12-02"
   },
   {
     "title": "Oren's Last Lesson",
     "season_ep": 26,
     "type": "E",
     "source": "docs/season-1.md",
-    "added": "2026-11-30"
+    "added": "2026-12-02"
+  },
+  {
+    "title": "Cedric's Secret",
+    "season_ep": 27,
+    "type": "M",
+    "source": "docs/season-1.md",
+    "added": "2026-12-02"
   }
 ]

@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-snow
+// S04 | Snow (반전) — 마을(W3.place.village) 이 하얗게 덮임(새 W3.prop.snowCover) + 함박눈(새 W3.prop.snow), 회청색 하늘. 문 앞 길에 선 Adam(surprised) 얼굴에서 시작해 크게 뒤로 빠지며 마을 전체를 보여 줌. '67 DAYS EARLY' 화면 글자(금색, 지침 3). 끝 0.5초 살짝 줌인(지침 1).
+const S = W3.stage({ lift: 320, fogNear: 12, fogFar: 40, sunColor: 0xE6ECFF, sun: 0.45, amb: 0.45, bloom: [0.3, 0.45, 0.95] });
+const P = W3.place.village(S.scene, { hour: 0 }); EP.snowSky(S);
+const CV = W3.prop.snowCover({ r: 34 }); S.scene.add(CV.mesh);
+const SN = W3.prop.snow({ n: 1400, w: 16, h: 8, d: 18, at: [0, 0, -4], size: 0.1, speed: 0.8, seed: 401 }); S.scene.add(SN.points);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0, 0, 1.2);
+window.seek = function (t) {
+  const d = EP.dur(); CV.update(0.92); SN.update(t + 4, 1);
+  A.setPose({ turn: 0.15, armL: -0.35, armLout: 0.35, armR: -0.35, armRout: 0.35, headTilt: -0.25, wand: false, bob: EP.breathe(t) });
+  A.setExpression("surprised"); M.setExpression("surprised");
+  const k = W3.ss(0.2, d - 0.7, t), z = W3.ss(d - 0.6, d - 0.1, t) * 0.12; // 반전 뒤 0.5초 살짝 줌인 정지(지침 1)
+  const cp = [0.3 + 0.9 * k, 1.75 + 1.0 * k, 3.3 + 6.5 * k], ct = [0.0, 1.7 + 0.2 * k, 1.0 - 4 * k];
+  S.cam(cp.map((v, i) => v + (ct[i] - v) * z), ct);
+  EP.text([{ x: 540, y: 520, text: "67 DAYS EARLY", size: 84, color: "#FFD166", op: W3.ss(1.6, 1.9, t) }]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

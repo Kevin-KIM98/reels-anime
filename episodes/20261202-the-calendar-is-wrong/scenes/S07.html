@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-snow
+// S07 | Footprints — 눈 덮인 숲길(W3.place.forest + 새 snowCover·snow, 회청색 하늘). 갓 내린 눈 위로 커다란 사람 발자국(W3.prop.footprints human)이 가까운 쪽부터 숲 안쪽으로 이어지고, 카메라가 발자국을 따라 낮게 전진. 왼쪽 앞에 뒤돌아선 Adam.
+const S = W3.stage({ lift: 90, fogNear: 6, fogFar: 26, sunColor: 0xD8E2FF, sun: 0.4, amb: 0.42, bloom: [0.3, 0.45, 0.95] });
+const P = W3.place.forest(S.scene, {}); EP.snowSky(S, 0xB8C4DA);
+const CV = W3.prop.snowCover({ r: 34 }); S.scene.add(CV.mesh);
+const SN = W3.prop.snow({ n: 900, w: 10, h: 6, d: 16, at: [0, 0, -5], size: 0.08, speed: 0.7, seed: 701 }); S.scene.add(SN.points);
+const FP = W3.prop.footprints({ kind: "human", n: 14, step: 0.8, size: 0.48 }); FP.group.position.set(0.55, 0.02, 0.9); FP.group.rotation.y = 0.04; S.scene.add(FP.group);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.4, 0, -1.2);
+window.seek = function (t) {
+  const d = EP.dur(); CV.update(0.95); SN.update(t + 12, 1); FP.update(W3.ss(0.1, d - 0.6, t));
+  A.setPose({ turn: Math.PI - 0.35, headTilt: 0.2, armL: -0.15, armR: -0.15, wand: false, bob: EP.breathe(t) });
+  A.setExpression("determined"); M.setExpression("surprised");
+  const k = W3.ss(0, d, t);
+  S.cam([0.3, 1.55 - 0.1 * k, 4.6 - 1.2 * k], [0.4, 0.5, -4.0 - 2 * k]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
