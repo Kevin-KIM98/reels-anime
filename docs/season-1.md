@@ -78,7 +78,7 @@
 | # | 상태 | 제목 | 유형 | 로그라인 | 반전·떡밥 |
 | --- | --- | --- | --- | --- | --- |
 | 22 | 제작 20261130-red-eyes-in-the-forest | Red Eyes in the Forest | M | 숲속에 붉은 눈 두 개 | 길 잃은 토끼였다. 그런데 옆 발자국은 사람 크기 |
-| 23 | 예정 | The Calendar Is Wrong | T | 기억보다 사건이 일찍 일어난다 | 누군가 미래를 바꾸고 있다. Adam 말고 또 한 명 |
+| 23 | 제작 20261202-the-calendar-is-wrong | The Calendar Is Wrong | T | 기억보다 사건이 일찍 일어난다 | 누군가 미래를 바꾸고 있다. Adam 말고 또 한 명 |
 | 24 | 예정 | Mochi Turns Black | M | Mochi가 갑자기 검게 변한다 | 마왕의 마나 냄새를 맡았다. Mochi는 탐지기 |
 | 25 | 예정 | Lina Won't Cry | E | 마을에 그림자 습격, Lina가 처음으로 울지 않는다 | Adam을 지키려고. 미래의 검성이 깨어난다 |
 | 26 | 예정 | Oren's Last Lesson | E | 전생에서 Oren이 죽던 바로 그날 | 이번엔 Adam이 막는다. Oren: "이번엔 내가 배웠구나" |

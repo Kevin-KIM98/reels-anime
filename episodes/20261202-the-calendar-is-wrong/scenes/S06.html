@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: memory-blue
+// S06 | Memory — 기억 속 공간(W3.place.memory, 하늘색). 전생의 일기장 쪽(W3.texJournal mark 3)이 허공에 떠 천천히 돌고, Adam 이 올려다봄. 아래에서 눈 같은 빛 입자가 오름.
+const S = W3.stage({ lift: 300, bg: 0x140E2A, fogNear: 12, fogFar: 34, amb: 0.25, hemi: 0.15, sun: 0.22, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.memory(S.scene, { color: "#9FD8FF" });
+const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.24), new THREE.MeshStandardMaterial({ map: W3.texJournal({ mark: 3 }), roughness: 0.9, side: THREE.DoubleSide, emissive: 0xFFF2D0, emissiveIntensity: 0.25, emissiveMap: W3.texJournal({ mark: 3 }) })); S.scene.add(pg);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.35, 0, 0.7);
+window.seek = function (t) {
+  P.update(t, { k: W3.ss(0, 0.5, t) });
+  pg.position.set(0.75, 2.4 + 0.06 * Math.sin(t * 1.5), -0.3); pg.rotation.set(0.05, -0.35 + 0.12 * Math.sin(t * 0.8), 0.04 * Math.sin(t * 1.1));
+  A.setPose({ turn: 0.45, armL: -0.25, armR: -0.25, headTilt: -0.35, headTurn: 0.2, wand: false, bob: EP.breathe(t) });
+  A.setExpression("neutral"); M.setExpression("sleepy");
+  const a = 0.15 - 0.2 * W3.ss(0, EP.dur(), t);
+  S.cam([Math.sin(a) * 6.0, 1.75, Math.cos(a) * 6.0], [0.15, 1.65, -0.2]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

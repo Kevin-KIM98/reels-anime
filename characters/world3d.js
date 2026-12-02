@@ -336,3 +336,39 @@
       m.rotation.x = -Math.PI / 2; m.position.set(kind === "human" ? (i % 2 ? 0.16 : -0.16) : 0, 0.012 + i * 0.0005, -i * step); m.receiveShadow = true; g.add(m); list.push(m); }
     return { group: g, list, update(k = 1) { list.forEach((m, i) => { m.material.opacity = 0.9 * W3.cl(k * n - i); }); } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.23 'The Calendar Is Wrong' (2026-12-02) 추가: 미래 일기장 쪽 · 함박눈 · 눈 덮개 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE, P = W3.prop;
+  // 미래 일기장 쪽 텍스처(openBook 의 pageL/pageR 로 쓴다): 맨 위 'FUTURE', 줄마다 'DAY n — 사건'. o.mark(금빛 밑줄 칠 줄 번호), o.strike(붉은 줄 긋기 0~1, mark 줄에), 4단계 캐시
+  W3.texJournal = (o = {}) => { const rows = o.rows || [["DAY 30", "EXAM"], ["DAY 41", "STORM"], ["DAY 57", "FESTIVAL"], ["DAY 90", "FIRST SNOW"], ["DAY 99", "FLOOD"]];
+    const mk = o.mark === undefined ? -1 : o.mark, st = Math.round((o.strike || 0) * 4);
+    return W3.tex(`journal-${rows.map((r) => r.join(":")).join("|")}-${mk}-${st}`, 512, 704, (g, w, h) => {
+      const r = W3.rng(233); g.fillStyle = "#F3E3BC"; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(120,80,40,${(r() * 0.05).toFixed(3)})`; g.fillRect(r() * w, r() * h, 3, 3); }
+      g.fillStyle = "#6A4AA8"; g.font = "800 58px Georgia, serif"; g.textAlign = "center"; g.fillText("FUTURE", w / 2, 92);
+      g.strokeStyle = "#B8945A"; g.lineWidth = 4; g.beginPath(); g.moveTo(60, 116); g.lineTo(w - 60, 116); g.stroke();
+      rows.forEach(([d, e], i) => { const y = 200 + i * 104;
+        if (i === mk) { const grd = g.createLinearGradient(0, y - 50, 0, y + 30); grd.addColorStop(0, "rgba(255,209,102,0)"); grd.addColorStop(0.6, "rgba(255,209,102,0.7)"); grd.addColorStop(1, "rgba(255,209,102,0)"); g.fillStyle = grd; g.fillRect(36, y - 52, w - 72, 84); }
+        g.textAlign = "left"; g.fillStyle = "#3A2A4A"; g.font = "800 44px Georgia, serif"; g.fillText(d, 50, y); g.font = "italic 700 38px Georgia, serif"; g.textAlign = "right"; g.fillText(e, w - 46, y);
+        if (i === mk && st) { g.strokeStyle = "#C0303A"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(44, y - 14); g.lineTo(44 + (w - 88) * st / 4, y - 18); g.stroke(); } });
+    }); };
+  // 함박눈: 상자(w×h×d, 가운데 o.at) 안에서 내리는 눈송이(Points). 닫힌 식: 높이 = h - (속도·t + 씨앗) mod h, 좌우 흔들림 sin. update(t, k) k = 불투명도
+  P.snow = (o = {}) => { const THREE = T(), n = o.n || 900, w = o.w || 14, h = o.h || 7, d = o.d || 14, at = o.at || [0, 0, 0], R = W3.rng(o.seed || 241), sd = [];
+    for (let i = 0; i < n; i++) sd.push([R() * w - w / 2, R() * h, R() * d - d / 2, 0.6 + R() * 0.6, R() * 6.28]);
+    const pos = new Float32Array(n * 3), geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const dot = W3.tex("snowdot", 64, 64, (g, ww) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 30); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.5, "rgba(255,255,255,0.85)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.clearRect(0, 0, ww, ww); g.fillStyle = gr; g.fillRect(0, 0, ww, ww); });
+    const m = new THREE.PointsMaterial({ map: dot, color: o.color || 0xFFFFFF, size: o.size || 0.09, transparent: true, depthWrite: false, opacity: 0 }), pts = new THREE.Points(geo, m); pts.position.set(at[0], at[1], at[2]); pts.frustumCulled = false;
+    const sp = o.speed || 0.7;
+    return { points: pts, update(t, k = 1) { m.opacity = k; sd.forEach((s, i) => { const y = h - ((s[1] + t * sp * s[3]) % h); pos[i * 3] = s[0] + Math.sin(t * 0.9 + s[4]) * 0.25; pos[i * 3 + 1] = y; pos[i * 3 + 2] = s[2] + Math.cos(t * 0.7 + s[4]) * 0.15; }); geo.attributes.position.needsUpdate = true; } }; };
+  // 눈 덮개: 땅 위에 깔리는 흰 판(가장자리 얼룩). r(반지름), update(k) k = 덮인 정도(불투명도). 발자국은 이 위(y 0.03)에 둔다.
+  P.snowCover = (o = {}) => { const THREE = T(), r = o.r || 30, tex = W3.tex("snowcover", 256, 256, (g, w, h) => { const R = W3.rng(251); g.fillStyle = "#F4F7FF"; g.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { g.fillStyle = R() < 0.5 ? "rgba(200,212,240,0.35)" : "rgba(255,255,255,0.6)"; g.beginPath(); g.arc(R() * w, R() * h, 2 + R() * 6, 0, 7); g.fill(); } }, [r / 2, r / 2]);
+    const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, transparent: true, opacity: 0, depthWrite: false }), pl = new THREE.Mesh(new THREE.CircleGeometry(r, 64), m); pl.rotation.x = -Math.PI / 2; pl.position.y = 0.02; pl.receiveShadow = true; pl.renderOrder = -1;
+    return { mesh: pl, update(k = 1) { m.opacity = k; } }; };
+  // 창밖 풍경판: 방의 창(W3.place.room window) 앞에 덧대는 흐린 하늘 판 + 먼 지붕 실루엣. 눈송이가 잘 보이게. w×h, o.color(하늘), o.roof(실루엣)
+  P.windowView = (o = {}) => { const THREE = T(), w = o.w || 1.36, h = o.h || 1.16, sky = o.color || "#8E9CBC", roof = o.roof || "#5E6A88";
+    const tex = W3.tex(`winview${sky}${roof}`, 256, 220, (g, ww, hh) => { const gr = g.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, sky); gr.addColorStop(1, "#C9D3E6"); g.fillStyle = gr; g.fillRect(0, 0, ww, hh);
+      g.fillStyle = roof; [[20, 150, 70], [110, 165, 60], [180, 140, 80]].forEach(([x, y, s]) => { g.beginPath(); g.moveTo(x, hh); g.lineTo(x, y); g.lineTo(x + s / 2, y - s * 0.45); g.lineTo(x + s, y); g.lineTo(x + s, hh); g.fill(); });
+      g.fillStyle = "#EEF2FA"; g.fillRect(0, hh - 22, ww, 22); g.strokeStyle = "#6E4A30"; g.lineWidth = 8; g.strokeRect(4, 4, ww - 8, hh - 8); g.beginPath(); g.moveTo(ww / 2, 0); g.lineTo(ww / 2, hh); g.moveTo(0, hh / 2); g.lineTo(ww, hh / 2); g.stroke(); });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); return { mesh: m }; };
+})(typeof window !== "undefined" ? window : globalThis);

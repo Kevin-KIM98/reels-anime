@@ -1,0 +1,138 @@
+{
+  "total": 30.51,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.16,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.59
+    },
+    {
+      "id": "S02",
+      "start": 4.59,
+      "end": 7.76
+    },
+    {
+      "id": "S03",
+      "start": 7.76,
+      "end": 11.02
+    },
+    {
+      "id": "S04",
+      "start": 11.02,
+      "end": 15.04
+    },
+    {
+      "id": "S05",
+      "start": 15.04,
+      "end": 17.95
+    },
+    {
+      "id": "S06",
+      "start": 17.95,
+      "end": 21.12
+    },
+    {
+      "id": "S07",
+      "start": 21.12,
+      "end": 24.42
+    },
+    {
+      "id": "S08",
+      "start": 24.42,
+      "end": 30.51
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.24,
+      "en": "Day 23. Adam wrote down every future he knows.",
+      "ko": [
+        "23일째. Adam은 기억나는",
+        "미래를 전부 적어 뒀다."
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.59,
+      "end": 7.41,
+      "en": "First snow comes on day ninety. He's sure.",
+      "ko": [
+        "첫눈은 90일째.",
+        "확실히 기억한다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.76,
+      "end": 10.37,
+      "en": "That morning, he looks outside and freezes.",
+      "ko": [
+        "그날 아침, 창밖을 보고",
+        "그대로 얼어붙는다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.02,
+      "end": 14.49,
+      "en": "Snow, on day 23. Sixty-seven days early.",
+      "ko": [
+        "눈이다. 23일째에.",
+        "67일이나 이르다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.04,
+      "end": 17.6,
+      "en": "Did he change it? He only changed himself.",
+      "ko": [
+        "내가 바꿨나?",
+        "바꾼 건 나 자신뿐인데."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.95,
+      "end": 20.77,
+      "en": "In his past life, nothing ever came early.",
+      "ko": [
+        "전생에선 무엇도",
+        "일찍 온 적이 없었다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.12,
+      "end": 24.07,
+      "en": "Someone besides Adam is changing the future.",
+      "ko": [
+        "누군가 미래를 바꾸고 있다.",
+        "Adam 말고 또 한 명."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.42,
+      "end": 29.51,
+      "en": "3,628 days left. The calendar isn't only his.",
+      "ko": [
+        "3,628일 남았다.",
+        "달력은 그만의 게 아니다."
+      ]
+    }
+  ]
+}

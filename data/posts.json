@@ -1001,5 +1001,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-01T08:32+09:00",
     "qa_passed_at": "2026-12-01T08:32+09:00"
+  },
+  {
+    "id": "20261202-the-calendar-is-wrong",
+    "title": "The Calendar Is Wrong",
+    "status": "승인",
+    "created_at": "2026-12-02",
+    "caption": "Adam wrote down every future he remembers. Then it snowed 67 days early… ❄️\n기억 속 첫눈은 90일째. 그런데 23일째에 눈이 내린다. 미래를 바꾸는 건 Adam만이 아니다.\n미래를 몰래 바꾸는 또 한 명은 누구일까?",
+    "hashtags": "#첫눈 #미스터리",
+    "files": [
+      "episodes/20261202-the-calendar-is-wrong/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-02T10:01+09:00",
+    "qa_passed_at": "2026-12-02T10:01+09:00"
   }
 ]
