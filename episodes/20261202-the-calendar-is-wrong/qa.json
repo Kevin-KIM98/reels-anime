@@ -1,0 +1,75 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.91s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.2 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.16s vs audio 26.16s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 624"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 최종 렌더 전 selfcheck 예비 점검 → en_line_width S01 921px FAIL 발견, 문장을 'every future he knows'로 줄여 S01 만 다시 녹음(manifest 전체 재작성) 후 PASS. 영상 없음 FAIL 3건 외 모두 PASS, WARN 0",
+    "determinism": "PASS 같은 t(24.00초) 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 오른쪽 15% 안쪽. 미리보기에서 S01 모자에 얼굴 가림·S07 Adam 화면 밖/머리 잘림 → 카메라 높이·lift·위치 조정. S07 Adam 은 왼쪽 뒷모습(몸 전체 화면 안)",
+    "bands": "PASS 처음 2.6초 제목 띠는 모자 끝과만 겹침(얼굴 아래). 끝 1초 NEXT 띠(y ~300) 아래 벽 3,628 DAYS(y 약 430) — 미리보기에서 겹쳐 S08 lift 230→150·카메라 뒤로",
+    "sheet_match": "PASS Adam·Mochi 3D 시트와 일치, 캐릭터 모듈 변경 없음",
+    "world3d_places": "PASS 배경 room(아침)·village·memory(하늘색)·forest 모두 world3d 장소. 새 소품 texJournal·snow·snowCover·windowView 는 world3d.js 에 추가(장면 안 일회용 배경 없음)",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음. 미리보기에서 openBook 쪽 안쪽이 표지에 묻혀 글자 잘림 → 이 편 common.js 에서 쪽을 평평하게(기존 openBook 은 그대로)",
+    "overexposure": "PASS 미리보기 S02 일기장·S03 낮 창이 하얗게 날아감 → S02 블룸 문턱 0.98·조명↓, S03/S08 창에 windowView 흐린 하늘 판. 눈 장면 흰 땅은 디테일(얼룩) 남음",
+    "occlusion": "PASS S02 깃펜이 'DAY 90' 줄을 가리던 것 → 오른쪽 아래로 옮김. 캐릭터가 소품·효과에 가리지 않음",
+    "motion_readable": "PASS 쓰기(S01) → 금빛 밑줄(S02) → 창밖 보고 몸 젖힘(S03) → 눈 덮인 마을 크게 빠지기(S04) → 손바닥 눈송이(S05) → 떠도는 일기장 쪽(S06) → 앞에서부터 드러나는 발자국(S07) → 줄 긋기·고개 듦(S08)",
+    "lipsync": "해당 없음(내레이터 3인칭, Adam 대사 없음)",
+    "twist_size": "PASS 반전 = 화면 전체가 눈 덮인 마을 + '67 DAYS EARLY' 84px 금색. S03 끝 0.5초 정지+창 쪽 줌인, S04 끝 0.5초 살짝 줌인 정지(지침 1)",
+    "screen_text": "PASS '67 DAYS EARLY' 금색 #FFD166 + 남색 외곽선, 일기장 글자(FUTURE·DAY n — 사건) 읽힘, 벽 3,628 DAYS 1화 양식",
+    "spelling": "PASS 자막 8개 맞춤법·띄어쓰기 확인, 숫자 23·90·67·3,628 일치(90−23=67, 3,651−23=3,628)",
+    "dup_14days": "PASS 최근 14일 연재(문·추천서·붉은 눈) 와 소재·구도 겹침 없음. 눈 장면·일기장은 시리즈 첫 등장",
+    "cover": "PASS cover_at 12.4 — 눈 속 Adam 정면, SEASON 1 줄·EP.23·제목이 읽히고 얼굴과 안 겹침(제목은 모자 위)",
+    "pronunciation": "Adam·Mochi(기존), 'Sixty-seven' 'day 23' 정상 낭독 확인 필요 단어: Sixty-seven, 3,628"
+  },
+  "manual_pass": true
+}
