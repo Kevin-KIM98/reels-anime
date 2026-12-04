@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: courtyard-sunset
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const MAT = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${150 * s}" ry="${30 * s}" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const NEEDLES = (x, y, k = 1) => k <= 0 ? "" : [[-30, -6, 30], [-6, -14, -20], [20, -4, 60], [36, -12, 10]].map(([dx, dy, r]) => `<rect x="${x + dx}" y="${y + dy}" width="26" height="6" rx="3" fill="#3E6A58" stroke="#22223B" stroke-width="2" transform="rotate(${r} ${x + dx} ${y + dy})" opacity="${k}"/>`).join("");
+// S08 | Lesson — 노을 도관 마당(courtyard hour 0.9). 방석 위 사부(1.2, smile)와 Yun(1.6, happy)이 복숭아 찐빵을 나눠 먹음(접시 3→1개). Yun 머리에 솔잎 그대로. 끝 2.4초 교훈 카드 자리 y 420~700 비움(Yun 머리 y 약 730 아래).
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 0.9, id: "cy8" });
+  s += MAT(360, 1330) + G({ pose: "sip", p: (t * 0.5) % 1, expression: "smile", x: 360, y: 1330, scale: 1.2 });
+  s += W.peachBuns(560, 1380, 0.85, 3 - Math.floor(W.seg(t, 0.6, 1.8) * 2));
+  s += Y({ pose: "stand", p: 0, expression: "happy", x: 760, y: 1340, scale: 1.6, flip: true });
+  s += NEEDLES(770, 770, 1);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

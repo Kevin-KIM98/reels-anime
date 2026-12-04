@@ -1061,5 +1061,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-04T09:58+09:00",
     "qa_passed_at": "2026-12-04T09:58+09:00"
+  },
+  {
+    "id": "20261205-masters-birthday",
+    "title": "Master's Birthday",
+    "status": "제작중",
+    "created_at": "2026-12-05",
+    "caption": "Yun's birthday gift for Master: her first sword dance. Spin, crash, BONG… 🎂⚔️\n엉망진창 첫 검무를 끝까지 본 사부, 처음으로 눈을 떴다.\n서툴러도 정성껏 준비한 선물, 받아 본 적 있어?",
+    "hashtags": "#검무 #사부님",
+    "files": [
+      "episodes/20261205-masters-birthday/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

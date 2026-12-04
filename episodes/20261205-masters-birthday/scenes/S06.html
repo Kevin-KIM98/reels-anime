@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: pineNook-bow
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const MAT = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${150 * s}" ry="${30 * s}" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const NEEDLES = (x, y, k = 1) => k <= 0 ? "" : [[-30, -6, 30], [-6, -14, -20], [20, -4, 60], [36, -12, 10]].map(([dx, dy, r]) => `<rect x="${x + dx}" y="${y + dy}" width="26" height="6" rx="3" fill="#3E6A58" stroke="#22223B" stroke-width="2" transform="rotate(${r} ${x + dx} ${y + dy})" opacity="${k}"/>`).join("");
+// S06 | Bow — 소나무 아래(pineNook hour 0.55, 노을 시작). 머리에 솔잎 붙은 Yun(1.6, embarrassed)이 공손히 포권 인사, 사부(1.2)는 그대로 눈 감음. 끝 0.5초 정지 + 사부 쪽 줌인.
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.pineNook(t, { hour: 0.55, matX: 720, id: "pn6" });
+  s += G({ pose: "meditate", p: 0, expression: "doze", x: 720, y: 1150, scale: 1.2 });
+  s += Y({ pose: "salute", p: W.seg(t, 0.1, 0.6), expression: "embarrassed", x: 320, y: 1160, scale: 1.6 });
+  s += NEEDLES(330, 590, 1);
+  s += `<ellipse cx="300" cy="700" rx="46" ry="20" fill="#FF8FA8" opacity="${(0.35 * W.seg(t, 0.3, 0.8)).toFixed(2)}"/>`;
+  const z = W.seg(t, d - 0.6, d - 0.1);
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.18 * z, 540 + 160 * z, 980 - 60 * z), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

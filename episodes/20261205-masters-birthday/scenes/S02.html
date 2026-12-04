@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: pineNook
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const MAT = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${150 * s}" ry="${30 * s}" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const NEEDLES = (x, y, k = 1) => k <= 0 ? "" : [[-30, -6, 30], [-6, -14, -20], [20, -4, 60], [36, -12, 10]].map(([dx, dy, r]) => `<rect x="${x + dx}" y="${y + dy}" width="26" height="6" rx="3" fill="#3E6A58" stroke="#22223B" stroke-width="2" transform="rotate(${r} ${x + dx} ${y + dy})" opacity="${k}"/>`).join("");
+// S02 | Plan — 소나무 아래 자리(pineNook hour 0.3). 방석 위 눈 감은 사부(1.2), 왼쪽에서 Yun(1.6)이 포권(salute)하고 1.6초 guard 자세로 검무 시작. 'FIRST SWORD DANCE' 금색 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.3, matX: 720, id: "pn2" });
+  s += G({ pose: "meditate", p: 0, expression: "doze", x: 720, y: 1150, scale: 1.2 });
+  const g = t > 1.6;
+  s += Y({ pose: g ? "guard" : "salute", p: g ? W.seg(t, 1.6, 2.1) : W.seg(t, 0.1, 0.6), expression: "determined", x: 300, y: 1160, scale: 1.6 });
+  s += W.textGlow(540, 560, "FIRST SWORD DANCE", 78, W.P.gold, { sw: 10, opacity: W.seg(t, 0.8, 1.1) * (1 - W.seg(t, 3.6, 4.0)) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
