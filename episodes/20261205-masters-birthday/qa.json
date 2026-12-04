@@ -1,0 +1,72 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.96s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.5 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.21s vs audio 25.21s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 736"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 렌더 전 selfcheck 예비 점검에서 en_line_width(S02 975px·S06 899px)·블룸 누락(S05) → 두 문장 줄여 다시 녹음(manifest 전체 재작성), S05 W.bloom 추가 후 영상 없음 3건 외 PASS",
+    "lipsync_warn": "WARN S07 립싱크 — 사부는 말하지 않고 내레이터가 읽는 장면(눈을 뜨는 반응만), 의도",
+    "determinism": "PASS 같은 t(15.60초) 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 화면 안·오른쪽 15% 안쪽. S04 Yun 은 솔가지에 몸이 가려 얼굴만 보이는 의도된 개그",
+    "bands": "PASS 처음 2.6초 y 340 위 비움. 끝 2.4초 교훈 카드(y 약 440~600) 아래 Yun 머리 y 약 730",
+    "sheet_match": "PASS Yun·Gu 시트와 일치(옥색 무복·주홍 허리띠·회색 도포·호리병), 캐릭터 코드 변경 없음. 사부 '눈 뜸'은 시트 표정 open",
+    "artifacts": "PASS 그림 깨짐 없음",
+    "motion_readable": "PASS 포권→회전·어질어질(S03)→도약해 솔가지에 걸림(S04)→검이 날아가 징 BONG(S05)→빨개진 인사(S06)→눈 뜸·눈물(S07)",
+    "twist_size": "PASS 반전 사부 클로즈업 2.4 배율 + 금빛 반짝 + 눈물. S06 끝 0.5초 정지+줌인, S07 끝 0.4초 줌인",
+    "screen_text": "PASS FIRST SWORD DANCE·BONG!·? 금색 + 남색 외곽선",
+    "spelling": "PASS 자막 8개 맞춤법·띄어쓰기 확인",
+    "dup_14days": "주의: 12-05 게시 Cozy Critters No.10 Birthday Cake Mission 과 '생일 + 서툰 선물' 소재 겹침. 무대·출연진·반전·교훈 문장은 다름. 시리즈 문서의 승인된 마지막 아이디어라 제작하고 보고에 알림",
+    "cover": "PASS cover_at 26.4 — 웃는 사부·Yun, 시리즈 줄·No.10·제목 읽힘, 얼굴과 안 겹침",
+    "pronunciation": "확인 단어 없음(Yun·기존)"
+  },
+  "manual_pass": true
+}

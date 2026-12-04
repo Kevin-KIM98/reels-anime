@@ -2441,3 +2441,14 @@
     const sc = ["#FFD166", "#7DBB5A", "#8FD3FF", "#FF8FA8"]; for (let i = 0; i < 14; i++) { const sx = (r() - 0.5) * (220 + 260 * m), sy = -150 - r() * 90 * (1 - m) + (m ? r() * 140 : 0); g += `<rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="12" height="5" rx="2" fill="${sc[i % 4]}" transform="rotate(${(r() * 180).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})"/>`; }
     return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Wuxia Tales No.10 "Master's Birthday" (2026-12-05) 추가: 생신 복숭아 찐빵 접시 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 복숭아 찐빵(수타오) 세 개를 담은 흰 접시: (x,y)=접시 바닥 가운데, n(1~3, 먹으면 줄어듦)
+  W.peachBuns = (x, y, s = 1, n = 3) => { const bun = (bx, by) => `<g transform="translate(${bx} ${by})"><path d="M-46 0 Q-56 -50 -10 -80 Q0 -96 6 -84 Q54 -60 46 0 Q0 14 -46 0 Z" fill="#FFF1E6" stroke="${L}" stroke-width="5"/>` +
+      `<path d="M-30 -20 Q-34 -60 0 -84 Q-6 -50 -30 -20 Z" fill="#F7A8B8" opacity="0.85"/><path d="M6 -84 Q2 -50 -8 -14" fill="none" stroke="#E88AA0" stroke-width="4"/>` +
+      `<path d="M8 -84 Q30 -100 44 -88 Q30 -78 8 -84 Z" fill="#7DBB5A" stroke="${L}" stroke-width="4"/></g>`;
+    const pos = [[-60, -14], [60, -14], [0, -40]].slice(0, Math.max(0, Math.min(3, n)));
+    return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="130" ry="28" fill="#FFFFFF" stroke="${L}" stroke-width="6"/><ellipse cx="0" cy="-4" rx="100" ry="18" fill="none" stroke="#8FC3E8" stroke-width="4"/>` + pos.map(([bx, by]) => bun(bx, by)).join("") + `</g>`; };
+})(typeof window !== "undefined" ? window : globalThis);

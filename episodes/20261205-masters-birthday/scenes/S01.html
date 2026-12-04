@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: courtyard
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const MAT = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${150 * s}" ry="${30 * s}" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const NEEDLES = (x, y, k = 1) => k <= 0 ? "" : [[-30, -6, 30], [-6, -14, -20], [20, -4, 60], [36, -12, 10]].map(([dx, dy, r]) => `<rect x="${x + dx}" y="${y + dy}" width="26" height="6" rx="3" fill="#3E6A58" stroke="#22223B" stroke-width="2" transform="rotate(${r} ${x + dx} ${y + dy})" opacity="${k}"/>`).join("");
+// S01 | Hook — 도관 마당(courtyard hour 0.2). 방석 위 눈 감은 사부 Gu(1.2, meditate·doze) 앞에 생신 복숭아 찐빵 접시(새 W.peachBuns). 오른쪽에서 목검을 꼭 쥔 Yun(1.6)이 고민, 1.4초 '?' 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 0.2, id: "cy1" });
+  s += MAT(320, 1170) + G({ pose: "meditate", p: 0, expression: "doze", x: 320, y: 1170, scale: 1.2 });
+  s += W.peachBuns(530, 1200, 0.8, 3);
+  s += Y({ pose: "look", p: 0.5, expression: "determined", x: 760, y: 1180, scale: 1.6, flip: true, sword: true });
+  s += W.text(860, 640, "?", 120, W.P.gold, { opacity: W.seg(t, 1.4, 1.7).toFixed(2) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, DUR()), 540, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

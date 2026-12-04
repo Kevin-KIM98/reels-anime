@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: bellPavilion
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const MAT = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${150 * s}" ry="${30 * s}" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const NEEDLES = (x, y, k = 1) => k <= 0 ? "" : [[-30, -6, 30], [-6, -14, -20], [20, -4, 60], [36, -12, 10]].map(([dx, dy, r]) => `<rect x="${x + dx}" y="${y + dy}" width="26" height="6" rx="3" fill="#3E6A58" stroke="#22223B" stroke-width="2" transform="rotate(${r} ${x + dx} ${y + dy})" opacity="${k}"/>`).join("");
+// S05 | Bonk — 종각(bellPavilion hour 0.45). Yun(1.6)이 마무리 베기(0.1~0.6초) → 목검이 손을 떠나 빙글빙글 날아가 0.95초 징(W.gong)에 쾅 'BONG!' + 화면 흔들림. Yun 은 빈손으로 surprised.
+window.seek = (t) => {
+  let s = W.defs2() + W.bellPavilion(t, { hour: 0.45 });
+  const hit = 0.95, sw = t > hit ? 10 * Math.exp(-(t - hit) * 2) * Math.sin((t - hit) * 12) : 0, ring = t > hit ? W.clamp((t - hit) / 1.6) : 0;
+  s += W.gong(640, 900, 0.95, sw, ring > 0 && ring < 1 ? ring : 0);
+  const thrown = t > 0.55;
+  s += Y({ pose: thrown ? "look" : "slash", p: W.seg(t, 0.1, 0.55), expression: thrown ? "surprised" : "determined", x: 250, y: 1160, scale: 1.6 });
+  if (thrown && t < hit) { const k = W.seg(t, 0.55, hit), sx = W.lerp(330, 600, k), sy = 820 - Math.sin(Math.PI * k) * 200 + 60 * k;
+    s += `<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${(k * 900).toFixed(0)})"><rect x="-90" y="-9" width="180" height="18" rx="8" fill="#B8864E" stroke="#22223B" stroke-width="4"/><rect x="-100" y="-16" width="26" height="32" rx="6" fill="#8A5A34" stroke="#22223B" stroke-width="4"/></g>`; }
+  if (t >= hit) s += `<g transform="translate(640 1150) rotate(8)"><rect x="-90" y="-9" width="180" height="18" rx="8" fill="#B8864E" stroke="#22223B" stroke-width="4"/><rect x="-100" y="-16" width="26" height="32" rx="6" fill="#8A5A34" stroke="#22223B" stroke-width="4"/></g>`;
+  const bk = W.seg(t, hit, hit + 0.25);
+  if (bk > 0) s += `<g transform="translate(640 430) scale(${W.pop(bk).toFixed(3)}) rotate(-6)">` + W.textGlow(0, 0, "BONG!", 150, W.P.gold, { sw: 16, opacity: 1 - W.seg(t, 2.2, 2.6) }) + `</g>`;
+  s += W.vignette(0.6);
+  W.stage(W.bloom(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.2), 560, 960, t > hit && t < hit + 0.3 ? Math.sin(t * 90) * 8 : 0, 0), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: bokeh-eyes
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const MAT = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${150 * s}" ry="${30 * s}" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const NEEDLES = (x, y, k = 1) => k <= 0 ? "" : [[-30, -6, 30], [-6, -14, -20], [20, -4, 60], [36, -12, 10]].map(([dx, dy, r]) => `<rect x="${x + dx}" y="${y + dy}" width="26" height="6" rx="3" fill="#3E6A58" stroke="#22223B" stroke-width="2" transform="rotate(${r} ${x + dx} ${y + dy})" opacity="${k}"/>`).join("");
+// S07 | Eyes (반전) — 금빛 빛망울(W.bokeh) 앞 사부 Gu 클로즈업(2.4). 0.4초 감은 눈 → 처음으로 눈을 뜸(open) + 금빛 반짝(W.burst). 끝 0.4초 얼굴로 줌인(지침 1). 1.0초부터 감동의 눈물(W.tears).
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.bokeh(t, "#F2C46A", "#8A5AA8", "bk7");
+  const open = t > 0.5;
+  s += Gu.svg({ pose: "meditate", p: 0, expression: open ? "open" : "doze", x: 540, y: 1150, scale: 2.4 });
+  if (open) s += W.burst(540, 520, 260, W.P.gold, 0.8 * (1 - W.seg(t, 0.5, 1.6)), 14, t * 20);
+  if (t > 1.0) s += W.tears(452, 570, 2.2, t - 1.0) + W.tears(628, 570, 2.2, t - 1.0); // 감동의 눈물(뭉클)
+  const z = W.seg(t, d - 0.5, d - 0.1);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, d) + 0.12 * z, 540, 620), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

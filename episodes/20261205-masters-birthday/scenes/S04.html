@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: pineNook-leap
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const MAT = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${150 * s}" ry="${30 * s}" fill="#D9B87A" stroke="#22223B" stroke-width="5"/>`;
+const TILT = (svg, a, x, y, dy = 0) => `<g transform="translate(0 ${dy}) rotate(${a} ${x} ${y})">${svg}</g>`;
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const NEEDLES = (x, y, k = 1) => k <= 0 ? "" : [[-30, -6, 30], [-6, -14, -20], [20, -4, 60], [36, -12, 10]].map(([dx, dy, r]) => `<rect x="${x + dx}" y="${y + dy}" width="26" height="6" rx="3" fill="#3E6A58" stroke="#22223B" stroke-width="2" transform="rotate(${r} ${x + dx} ${y + dy})" opacity="${k}"/>`).join("");
+// S04 | Leap — 소나무 아래(pineNook hour 0.4). Yun(1.6)이 힘껏 뛰어올라(0.3~1.1초) 소나무 가지 속으로 쏙 — 위로 다리만 대롱대롱, 솔잎이 우수수(W.leafRain). 'WHOOSH' 대신 소리 없이 솔잎.
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.4, matX: 820, id: "pn4" });
+  const air = W.seg(t, 0.3, 1.1), stuck = t > 1.1;
+  const x = W.lerp(300, 560, air), y = stuck ? 760 + 6 * Math.sin(t * 9) : 1160 - Math.sin(Math.PI * air * 0.55) * 700 / 0.98 * (air < 1 ? 1 : 0);
+  s += Y({ pose: "jump", p: air, expression: "determined", x: x, y: stuck ? 760 + 6 * Math.sin(t * 9) : Math.min(1160, y), scale: 1.6, sword: true });
+  if (stuck) s += `<ellipse cx="560" cy="470" rx="200" ry="70" fill="#3E6A58" stroke="#22223B" stroke-width="5"/><ellipse cx="545" cy="455" rx="140" ry="34" fill="#5E8A6E"/><ellipse cx="640" cy="420" rx="150" ry="50" fill="#3E6A58" stroke="#22223B" stroke-width="5"/>`;
+  if (stuck) s += W.leafRain(t - 1.1, 12, 400, 720, 500, 1150, 1.2);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 940, 0, stuck ? 0 : 0), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
