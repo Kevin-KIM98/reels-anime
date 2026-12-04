@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-bed
+// S01 | Hook — 아침 Adam 의 방(W3.place.room 창 + windowView·snow). 침대 베개 위 새까만 Mochi(EP.mochiDark 1), 침대 머리맡 옆에서 카메라 쪽을 보던 Adam 이 0.9초 화들짝 뒤로 젖힘. '?!' 글자.
+const S = W3.stage({ lift: 230, bg: 0x2A2240, fogNear: 14, fogFar: 40, sunColor: 0xDDE6FF, sunPos: [-5, 7, 6], amb: 0.36, sun: 0.45, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.room(S.scene, { window: true });
+const WV = W3.prop.windowView(); WV.mesh.position.set(-2.8, 2.6, -3.11); S.scene.add(WV.mesh);
+const SN = W3.prop.snow({ n: 160, w: 1.3, h: 1.1, d: 0.04, at: [-2.8, 2.05, -3.08], size: 0.06, speed: 0.35, seed: 901 }); S.scene.add(SN.points);
+const { A, M } = EP.adam(false); S.scene.add(A.group, M.group); A.group.position.set(2.05, 0, -1.75);
+M.group.position.set(3.2, 0.78, -2.25); M.group.rotation.y = -0.5;
+window.seek = function (t) {
+  P.update(t); SN.update(t + 3, 1); EP.mochiDark(M, 1);
+  const jump = W3.ss(0.8, 1.05, t);
+  A.setPose({ turn: 0.75, lean: -0.15 * jump, armL: -0.3 - 0.9 * jump, armLout: 0.3 * jump, armR: -0.3 - 0.9 * jump, armRout: 0.3 * jump, headTilt: 0.15, wand: false, bob: EP.breathe(t) + 0.04 * Math.sin(Math.PI * W3.ss(0.8, 1.2, t)) });
+  A.setExpression(jump > 0.5 ? "surprised" : "neutral"); M.setExpression("sleepy"); M.setSquash(1 + 0.03 * Math.sin(t * 2));
+  S.cam([2.25, 1.35, 1.8 - 0.3 * W3.ss(0, EP.dur(), t)], [2.5, 0.95, -1.9]);
+  EP.text([{ x: 760, y: 470, text: "?!", size: 120, color: "#FFD166", op: W3.ss(0.9, 1.1, t) }]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

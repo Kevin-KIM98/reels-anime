@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-detector
+// S07 | Detector — 숲길 앞쪽 카메라. 두 손으로 내민 검은 Mochi 가 0.6초부터 몸을 돌려 숲 안쪽(오른쪽 뒤 발자국)을 가리키고, 발자국 연기(darkWisps)가 그쪽으로 흐름. 1.6초 'DETECTOR' 글자(금색).
+const S = W3.stage({ lift: 260, fogNear: 6, fogFar: 26, sunColor: 0xD8E2FF, sun: 0.4, amb: 0.4, bloom: [0.32, 0.45, 0.94] });
+const P = W3.place.forest(S.scene, {}); EP.snowSky(S, 0xB0BCD4);
+const CV = W3.prop.snowCover({ r: 34 }); S.scene.add(CV.mesh);
+const SN = W3.prop.snow({ n: 700, w: 10, h: 6, d: 14, at: [0, 0, -4], size: 0.07, speed: 0.6, seed: 971 }); S.scene.add(SN.points);
+const FP = W3.prop.footprints({ kind: "human", n: 10, step: 0.8, size: 0.48 }); FP.group.position.set(0.35, 0.03, -0.6); S.scene.add(FP.group);
+const DW = W3.prop.darkWisps({ r: 0.5, h: 1.2, at: [0.35, 0.02, -3.4], seed: 973 }); S.scene.add(DW.points);
+const { A, M } = EP.adam(false); S.scene.add(A.group, M.group); A.group.position.set(-0.4, 0, 0.7);
+window.seek = function (t) {
+  CV.update(0.95); SN.update(t + 12, 1); FP.update(1); DW.update(t, 1);
+  A.setPose({ turn: 0.35, armL: -1.45, armLout: -0.25, armR: -1.45, armRout: -0.25, headTilt: 0.05, wand: false, bob: EP.breathe(t) });
+  EP.holdMochi(A, M, 0.06, 0.1); EP.mochiDark(M, 1); M.group.rotation.y = A.group.rotation.y + 1.5 * W3.ss(0.6, 1.1, t); // 코끝이 숲(오른쪽 뒤)을 가리킴 M.setExpression("neutral");
+  M.group.rotation.x = 0; A.setExpression("determined");
+  S.cam([0.7, 1.4, 3.0], [-0.1, 1.05, 0.2]);
+  EP.text([{ x: 540, y: 380, text: "DETECTOR", size: 96, color: "#FFD166", op: W3.ss(1.6, 1.9, t) }]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
