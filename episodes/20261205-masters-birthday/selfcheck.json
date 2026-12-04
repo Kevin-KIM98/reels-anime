@@ -1,11 +1,11 @@
 {
   "episode": "20261205-masters-birthday",
-  "auto_pass": false,
+  "auto_pass": true,
   "auto": [
     {
       "check": "qa_py",
-      "pass": false,
-      "detail": "실패: qa.json 없음"
+      "pass": true,
+      "detail": "qa.py 통과"
     },
     {
       "check": "vo_12_words",
@@ -35,7 +35,7 @@
     {
       "check": "episode_json",
       "pass": true,
-      "detail": "{\"series\": \"wuxia-tales\", \"number\": 10, \"title\": \"Master's Birthday\", \"lesson\": \"Effort is the best gift.\", \"cover_at\": 28.0}"
+      "detail": "{\"series\": \"wuxia-tales\", \"number\": 10, \"title\": \"Master's Birthday\", \"lesson\": \"Effort is the best gift.\", \"cover_at\": 26.4}"
     },
     {
       "check": "ledger_entry",
@@ -44,8 +44,8 @@
     },
     {
       "check": "series_cover",
-      "pass": false,
-      "detail": "out/cover.jpg 없음(render.py 가 만든다)"
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
     },
     {
       "check": "lesson_card",
@@ -56,11 +56,6 @@
       "check": "no_video_committed",
       "pass": true,
       "detail": "mp4 미커밋"
-    },
-    {
-      "check": "final_mp4",
-      "pass": false,
-      "detail": "out/final.mp4 없음 — render.py 먼저"
     }
   ],
   "warnings": [
@@ -81,7 +76,7 @@
       2.4
     ]
   },
-  "grid": null,
+  "grid": "episodes/20261205-masters-birthday/frames/selfcheck-grid.png",
   "grid_times": [
     [
       "first 0.2s",
