@@ -372,3 +372,23 @@
       g.fillStyle = "#EEF2FA"; g.fillRect(0, hh - 22, ww, 22); g.strokeStyle = "#6E4A30"; g.lineWidth = 8; g.strokeRect(4, 4, ww - 8, hh - 8); g.beginPath(); g.moveTo(ww / 2, 0); g.lineTo(ww / 2, hh); g.moveTo(0, hh / 2); g.lineTo(ww, hh / 2); g.stroke(); });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); return { mesh: m }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.24 'Mochi Turns Black' (2026-12-04) 추가: 나무 대야 · 검은 마나 연기 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE, P = W3.prop, mat = W3.mat, mesh = W3.mesh;
+  // 나무 대야(물 + 거품 몇 개): 지름 o.r(기본 0.42), update(t, {splash}) 물결
+  P.basin = (o = {}) => { const THREE = T(), g = new THREE.Group(), r = o.r || 0.42, wm = new THREE.MeshStandardMaterial({ map: W3.texWood("#B08D6A", "#7A5A40", 23, [3, 1]), roughness: 0.85 });
+    const tub = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.86, r * 0.6, 32, 1, true), wm); tub.position.y = r * 0.3; tub.castShadow = true; tub.material.side = THREE.DoubleSide; g.add(tub);
+    g.add(mesh(new THREE.CylinderGeometry(r * 0.86, r * 0.86, 0.03, 32), wm, 0, 0.015, 0));
+    [0.12, 0.48].forEach((h) => { const band = mesh(new THREE.TorusGeometry(r * (0.92 + 0.08 * h), 0.012, 8, 40), mat(0x6E6A78, { metalness: 0.4, roughness: 0.5 }), 0, r * 0.6 * h + 0.02, 0); band.rotation.x = Math.PI / 2; g.add(band); });
+    const water = new THREE.Mesh(new THREE.CircleGeometry(r * 0.95, 32), new THREE.MeshStandardMaterial({ color: 0x8FC8E8, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.85 })); water.rotation.x = -Math.PI / 2; water.position.y = r * 0.48; g.add(water);
+    const R = W3.rng(o.seed || 29), bubbles = []; for (let i = 0; i < 9; i++) { const a = R() * 6.28, d = R() * r * 0.8, b = mesh(new THREE.SphereGeometry(0.02 + R() * 0.03, 10, 8), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.2, transparent: true, opacity: 0.9 }), Math.cos(a) * d, r * 0.5, Math.sin(a) * d); g.add(b); bubbles.push([b, R() * 6.28]); }
+    return { group: g, water, update(t, u = {}) { const s = u.splash || 0; water.position.y = r * 0.48 + 0.01 * Math.sin(t * 9) * s; bubbles.forEach(([b, ph]) => { b.position.y = r * 0.5 + 0.015 * Math.sin(t * 4 + ph) + 0.05 * s * Math.abs(Math.sin(t * 7 + ph)); }); } }; };
+  // 검은 마나 연기: 바닥 가운데에서 가는 보라·검은 연기 가닥이 피어올라 흔들림(Points). o.at, o.r(퍼짐), o.h(높이), update(t, k) k = 진하기
+  P.darkWisps = (o = {}) => { const THREE = T(), n = o.n || 260, r = o.r || 0.6, h = o.h || 1.6, R = W3.rng(o.seed || 37), sd = [];
+    for (let i = 0; i < n; i++) sd.push([R() * 6.28, Math.sqrt(R()) * r, R(), 0.5 + R() * 0.7, R() * 6.28]);
+    const pos = new Float32Array(n * 3), geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const dot = W3.tex("wispdot", 64, 64, (g, w) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 30); gr.addColorStop(0, "rgba(120,60,170,1)"); gr.addColorStop(0.5, "rgba(50,20,80,0.7)"); gr.addColorStop(1, "rgba(20,10,40,0)"); g.clearRect(0, 0, w, w); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+    const m = new THREE.PointsMaterial({ map: dot, size: o.size || 0.16, transparent: true, depthWrite: false, opacity: 0 }), pts = new THREE.Points(geo, m), at = o.at || [0, 0, 0]; pts.position.set(at[0], at[1], at[2]); pts.frustumCulled = false;
+    return { points: pts, update(t, k = 1) { m.opacity = 0.85 * k; sd.forEach((s, i) => { const f = (s[2] + t * 0.25 * s[3]) % 1, sw = Math.sin(t * 1.6 + s[4] + f * 4) * 0.12 * (0.3 + f); pos[i * 3] = Math.cos(s[0]) * s[1] * (1 - 0.5 * f) + sw; pos[i * 3 + 1] = f * h; pos[i * 3 + 2] = Math.sin(s[0]) * s[1] * (1 - 0.5 * f) + sw * 0.5; }); geo.attributes.position.needsUpdate = true; } }; };
+})(typeof window !== "undefined" ? window : globalThis);
