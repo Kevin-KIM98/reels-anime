@@ -1,0 +1,123 @@
+{
+  "episode": "20261204-mochi-turns-black",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#모찌', '#미스터리']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 24, \"title\": \"Mochi Turns Black\", \"next\": \"Lina Won't Cry\", \"cover_at\": 5.6}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#모찌', '#미스터리']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 30.88,
+    "words": 61,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 56
+    },
+    "scales": []
+  },
+  "grid": "episodes/20261204-mochi-turns-black/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      2.19
+    ],
+    [
+      "S02 mid",
+      5.75
+    ],
+    [
+      "S03 mid",
+      8.78
+    ],
+    [
+      "S04 mid",
+      11.91
+    ],
+    [
+      "S05 mid",
+      15.27
+    ],
+    [
+      "S06 mid",
+      18.96
+    ],
+    [
+      "S07 mid",
+      22.55
+    ],
+    [
+      "S08 mid",
+      27.41
+    ],
+    [
+      "before twist",
+      16.91
+    ],
+    [
+      "after twist",
+      17.51
+    ],
+    [
+      "last 0.5s",
+      30.38
+    ]
+  ]
+}

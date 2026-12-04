@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-basin
+// S03 | Bath — 러그 위 나무 대야(새 W3.prop.basin) 거품 목욕. 물에 잠긴 검은 Mochi(sad, 납작 setSquash), 뒤에서 Adam 이 두 손으로 문질러 줌. 끝에 '...' 글자.
+const S = W3.stage({ lift: 110, bg: 0x2A2240, fogNear: 10, fogFar: 30, sunColor: 0xDDE6FF, sunPos: [-5, 7, 6], amb: 0.36, sun: 0.42, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.room(S.scene, { window: true });
+const B = W3.prop.basin({ r: 0.42 }); B.group.position.set(0, 0, 0.6); S.scene.add(B.group);
+const { A, M } = EP.adam(false); S.scene.add(A.group, M.group); A.group.position.set(0, 0, -0.15);
+M.group.position.set(0, 0.12, 0.62);
+window.seek = function (t) {
+  P.update(t); EP.mochiDark(M, 1); B.update(t, { splash: 1 - W3.ss(1.6, 2.2, t) });
+  const rub = Math.sin(t * 10) * (1 - W3.ss(1.6, 2.0, t));
+  A.setPose({ lean: 0.35, armL: -1.0 + 0.08 * rub, armLout: -0.28, armR: -1.0 - 0.08 * rub, armRout: -0.28, headTilt: 0.35, wand: false, bob: EP.breathe(t) });
+  A.setExpression("neutral"); M.setExpression("sad"); M.setSquash(0.88 + 0.03 * rub);
+  S.cam([0.95, 1.2, 2.75], [0.0, 0.6, 0.3]);
+  EP.text([{ x: 760, y: 560, text: "...", size: 110, color: "#FFFFFF", op: W3.ss(1.9, 2.1, t) }]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

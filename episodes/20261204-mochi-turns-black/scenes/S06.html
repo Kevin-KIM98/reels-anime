@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: memory-red
+// S06 | Memory (반전) — 기억 속 공간(W3.place.memory 붉은색). 전생의 새까만 Mochi 가 가운데 크게 떠 있고 뒤로 거대한 검은 마나 연기(W3.prop.darkWisps 크게)가 하늘을 뒤덮음. 'DEMON KING' 글자 없이 연기만. 끝 0.4초 줌인 정지(지침 1).
+const S = W3.stage({ lift: 300, bg: 0x140E2A, fogNear: 10, fogFar: 30, amb: 0.3, hemi: 0.15, sun: 0.25, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.memory(S.scene, { color: "#FF6B6B" });
+const DW = W3.prop.darkWisps({ n: 600, r: 3.2, h: 5, at: [0, 0, -2.2], size: 0.45, seed: 961 }); S.scene.add(DW.points);
+const M = Mochi3D.build(); S.scene.add(M.group); M.group.scale.setScalar(2.2); // 기억 속 장면: 크게 떠오른 모습(형태·색은 시트 그대로)
+window.seek = function (t) {
+  const d = EP.dur(); P.update(t, { k: W3.ss(0, 0.4, t) }); DW.update(t, W3.ss(0.1, 1.0, t));
+  EP.mochiDark(M, 1); M.setExpression("surprised"); M.group.position.set(0, 1.25 + 0.05 * Math.sin(t * 2), 0.0); M.group.rotation.y = 0.2 * Math.sin(t * 0.8);
+  const z = W3.ss(d - 0.5, d - 0.1, t);
+  S.cam([0.3, 1.75, 3.4 - 0.5 * W3.ss(0, d, t) - 0.25 * z], [0, 1.55, 0.0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

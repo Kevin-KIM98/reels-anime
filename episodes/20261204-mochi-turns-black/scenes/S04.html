@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-walk
+// S04 | Outside — 눈 덮인 마을(W3.place.village + snowCover·snow, 회청색 하늘). Mochi 를 두 손에 안은 Adam 이 숲(카메라 뒤쪽) 방향으로 걸어옴, Mochi 색이 0.55 → 0.9 로 점점 더 까매짐. 옆 따라가는 카메라.
+const S = W3.stage({ lift: 300, fogNear: 10, fogFar: 36, sunColor: 0xE6ECFF, sun: 0.45, amb: 0.45, bloom: [0.3, 0.45, 0.95] });
+const P = W3.place.village(S.scene, { hour: 0 }); EP.snowSky(S);
+const CV = W3.prop.snowCover({ r: 34 }); S.scene.add(CV.mesh);
+const SN = W3.prop.snow({ n: 900, w: 12, h: 7, d: 16, at: [0, 0, -4], size: 0.08, speed: 0.7, seed: 941 }); S.scene.add(SN.points);
+const { A, M } = EP.adam(false); S.scene.add(A.group, M.group);
+window.seek = function (t) {
+  const d = EP.dur(), z = -1.2 + 1.1 * W3.ss(0, d, t); CV.update(0.92); SN.update(t + 6, 1);
+  A.group.position.set(0.2, 0, z); const w = Math.sin(t * 7);
+  A.setPose({ turn: 0.2, armL: -1.15, armLout: -0.3, armR: -1.15, armRout: -0.3, legL: 0.35 * w, legR: -0.35 * w, headTilt: 0.25, wand: false, bob: 0.02 * Math.abs(w) });
+  EP.holdMochi(A, M, 0.05, 0.05); EP.mochiDark(M, 0.55 + 0.35 * W3.ss(0.3, d - 0.3, t)); M.setExpression("neutral");
+  A.setExpression("surprised");
+  S.cam([0.9, 1.4, z + 2.7], [0.1, 1.05, z]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

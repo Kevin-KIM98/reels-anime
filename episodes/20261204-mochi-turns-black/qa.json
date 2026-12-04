@@ -1,0 +1,75 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.88s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.7 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.13s vs audio 26.13s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 297"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 렌더 전 selfcheck 예비 점검에서 ko_lines(S01) FAIL → 줄 나눔 고친 뒤 영상 없음 3건 외 PASS. 처음 길이 34.3초라 문장 7개를 줄여 다시 녹음(manifest 전체 재작성) → 30.88초",
+    "determinism": "PASS 같은 t(16.40초) 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 대부분 화면 안. S02 는 Adam 을 왼쪽 가장자리에 반쯤 걸친 구도(주인공은 마법진 위 Mochi, 의도). S07 'DETECTOR' 글자가 모자 챙과 살짝 겹침(얼굴 위, 읽힘)",
+    "bands": "PASS 처음 2.6초 제목 띠는 모자와만 겹침. 끝 1초 NEXT 띠(y ~300) 아래 벽 3,627 DAYS(y 약 430)",
+    "sheet_match": "PASS Adam·Mochi 3D 시트와 일치, 캐릭터 모듈 변경 없음. Mochi 검정은 모듈의 setDark 색(승인 범위) 사이 보간만, S06 기억 장면에서 2.2배",
+    "world3d_places": "PASS 배경 room·village·forest·memory 모두 world3d 장소, 새 소품 basin·darkWisps 는 world3d.js 에 추가",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음. S06 기억 공간 빛 입자(기존 memory 장소의 사각 점) 하나가 카메라 가까이서 작은 분홍 사각으로 보임 — 기존 장소 그대로라 둠",
+    "overexposure": "PASS 과다 노출 없음(눈밭 흰 땅은 얼룩 디테일 남음)",
+    "occlusion": "PASS 미리보기에서 S04·S05·S07 Adam 뒷모습이 Mochi 를 가려 카메라를 앞·옆으로 옮김. 최종본 모든 장면에서 Mochi 가 보임",
+    "motion_readable": "PASS 화들짝(S01) → 초록 치유 마법진(S02) → 대야 목욕(S03) → 걸을수록 진해짐(S04) → 발자국 검은 연기·떨림(S05) → 기억 속 검은 Mochi(S06) → 몸 돌려 숲 가리킴(S07) → 벽 날짜(S08)",
+    "lipsync": "해당 없음(내레이터 3인칭)",
+    "twist_size": "PASS 반전 S06 검은 Mochi 화면 높이 약 40% + 하늘 덮는 검은 연기. S05 끝 0.5초 정지+줌인, S06 끝 0.4초 줌인",
+    "screen_text": "PASS '?!'·'...'·'DETECTOR' 금/흰색 + 남색 외곽선",
+    "spelling": "PASS 자막 8개 맞춤법·띄어쓰기, 3,651−24=3,627 확인",
+    "dup_14days": "PASS 최근 14일 연재(문·추천서·붉은 눈·달력)와 소재 겹침 없음. 눈 배경은 23화와 이어지는 의도",
+    "cover": "PASS cover_at 5.6 — 마법진 위 검은 Mochi, SEASON 1 줄·EP.24·제목 읽힘(12.0 은 제목이 얼굴을 가려 제외)",
+    "pronunciation": "Mochi(기존), 3,627"
+  },
+  "manual_pass": true
+}
