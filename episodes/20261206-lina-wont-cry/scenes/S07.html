@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-smile
+// S07 | Smile — Lina 정면(뒤로 흩어진 그림자 자리 대신 해 질 녘 마을). 0.5초 뒤돌아 씩 웃음(happy, 눈물 없음), 오른쪽 아래 엉덩방아 Adam 이 놀라 올려다봄. 'NO TEARS' 없이 표정만.
+const S = W3.stage({ lift: 260, fogNear: 10, fogFar: 34, sunColor: 0xFFB070, sunPos: [-6, 3, -4], sun: 0.5, amb: 0.36, hemi: 0.22, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.village(S.scene, { hour: 1.25 }); EP.duskSky(S);
+const CV = W3.prop.snowCover({ r: 34 }); S.scene.add(CV.mesh); CV.update(0.55);
+const { A, M } = EP.adam(); const L = EP.lina(); S.scene.add(A.group, L.group); L.group.position.set(-0.2, 0, 0.2); A.group.position.set(0.45, 0, 0.7);
+window.seek = function (t) {
+  const turn = W3.ss(0.3, 0.8, t);
+  L.setPose({ turn: Math.PI * (1 - turn) + 0.2 * turn, armR: -0.3, armL: -0.1, headTilt: -0.05, bob: EP.breathe(t) }); L.setExpression(turn > 0.6 ? "happy" : "neutral");
+  EP.sit(A, { turn: -0.6, headTilt: -0.3 }); A.setExpression("surprised"); M.setExpression("happy");
+  S.cam([0.3, 1.25, 3.7], [0.1, 0.9, 0.3]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

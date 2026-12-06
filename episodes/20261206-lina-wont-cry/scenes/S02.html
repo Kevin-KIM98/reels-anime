@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-road
+// S02 | Knocked — 마을 길 옆 카메라. Adam 이 지팡이로 빛 마법(빛이 깜빡깜빡), 1.2초 그림자 촉수가 뻗어 1.6초 Adam 이 엉덩방아. 
+const S = W3.stage({ lift: 280, fogNear: 10, fogFar: 34, sunColor: 0xFFB070, sunPos: [-6, 3, -4], sun: 0.5, amb: 0.36, hemi: 0.22, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.village(S.scene, { hour: 1.25 }); EP.duskSky(S);
+const CV = W3.prop.snowCover({ r: 34 }); S.scene.add(CV.mesh); CV.update(0.55);
+const SH = W3.prop.shadowMass({ s: 1.2 }); S.scene.add(SH.group); SH.group.position.set(0, 0, -2.6);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0, 0, 0.6);
+const lt = new THREE.PointLight(0xFFF1B0, 0, 4, 2); S.scene.add(lt);
+window.seek = function (t) {
+  SH.update(t, { k: 1, reach: W3.ss(1.0, 1.5, t) * (1 - W3.ss(2.0, 2.6, t)) });
+  const fall = W3.ss(1.45, 1.75, t);
+  if (fall < 0.5) A.setPose({ turn: Math.PI, armR: -1.5, armRout: 0.05, armL: -0.3, wand: true, bob: EP.breathe(t) });
+  else EP.sit(A, { turn: Math.PI });
+  A.group.position.z = 0.6 + 0.5 * fall;
+  A.setExpression(fall > 0.5 ? "surprised" : "determined"); M.setExpression(fall > 0.5 ? "surprised" : "neutral");
+  A.group.updateMatrixWorld(true); lt.position.copy(A.joints.wandTip.getWorldPosition(new THREE.Vector3()));
+  lt.intensity = fall > 0.5 ? 0 : 1.6 * (Math.sin(t * 23) > 0.2 ? 1 : 0.15) * W3.ss(0.1, 0.4, t);
+  S.cam([2.4, 1.5, 4.8], [-0.2, 0.8, -0.4]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

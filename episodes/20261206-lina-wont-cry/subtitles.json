@@ -1,0 +1,138 @@
+{
+  "total": 29.66,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.31,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.54
+    },
+    {
+      "id": "S02",
+      "start": 4.54,
+      "end": 7.71
+    },
+    {
+      "id": "S03",
+      "start": 7.71,
+      "end": 11.01
+    },
+    {
+      "id": "S04",
+      "start": 11.01,
+      "end": 14.31
+    },
+    {
+      "id": "S05",
+      "start": 14.31,
+      "end": 17.68
+    },
+    {
+      "id": "S06",
+      "start": 17.68,
+      "end": 20.71
+    },
+    {
+      "id": "S07",
+      "start": 20.71,
+      "end": 23.62
+    },
+    {
+      "id": "S08",
+      "start": 23.62,
+      "end": 29.66
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.19,
+      "en": "Day 25. A shadow creeps in. Who will stop it?",
+      "ko": [
+        "25일째. 그림자가 마을로",
+        "기어든다. 누가 막지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.54,
+      "end": 7.36,
+      "en": "Adam's spell flickers. Then he's knocked down.",
+      "ko": [
+        "Adam의 마법이 흔들리고",
+        "그대로 넘어진다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.71,
+      "end": 10.66,
+      "en": "Lina is shaking. Her eyes are already wet.",
+      "ko": [
+        "Lina는 덜덜 떤다.",
+        "눈에 벌써 눈물이 고였다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.01,
+      "end": 13.96,
+      "en": "In his past life, Lina cried at every fight.",
+      "ko": [
+        "전생에서 Lina는",
+        "싸울 때마다 울었다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.31,
+      "end": 17.03,
+      "en": "Tonight, she wipes her eyes... and steps up.",
+      "ko": [
+        "오늘 밤은 눈물을 닦고…",
+        "앞으로 나선다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.68,
+      "end": 20.16,
+      "en": "One swing. The shadow splits in two.",
+      "ko": [
+        "한 번 휘두르자",
+        "그림자가 둘로 갈라진다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.71,
+      "end": 23.27,
+      "en": "She didn't cry. She was protecting Adam.",
+      "ko": [
+        "울지 않았다.",
+        "Adam을 지키려고."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 23.62,
+      "end": 28.66,
+      "en": "3,626 days left. The Sword Saint just woke up.",
+      "ko": [
+        "3,626일 남았다.",
+        "검성이 지금 막 깨어났다."
+      ]
+    }
+  ]
+}

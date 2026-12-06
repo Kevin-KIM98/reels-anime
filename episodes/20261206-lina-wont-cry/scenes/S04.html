@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: memory-coral
+// S04 | Memory — 기억 속 공간(W3.place.memory 코랄빛). 전생의 우는 Lina(cry)가 목검을 떨군 채 서 있고, 빛 입자가 오름. 카메라 천천히 돎.
+const S = W3.stage({ lift: 300, bg: 0x140E2A, fogNear: 12, fogFar: 34, amb: 0.28, hemi: 0.15, sun: 0.22, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.memory(S.scene, { color: "#FF9F80" });
+const L = EP.lina(); S.scene.add(L.group); L.group.position.set(0, 0, 0.3);
+window.seek = function (t) {
+  P.update(t, { k: W3.ss(0, 0.5, t) });
+  L.setPose({ armR: 0.1, armL: 0.1, headTilt: 0.25, bob: EP.breathe(t) }); L.setExpression("cry");
+  const a = 0.25 - 0.3 * W3.ss(0, EP.dur(), t);
+  S.cam([Math.sin(a) * 4.6, 1.5, Math.cos(a) * 4.6], [0, 1.15, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
