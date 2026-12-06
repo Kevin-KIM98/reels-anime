@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.06s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.1 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.31s vs audio 25.31s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 689"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 렌더 전 selfcheck 예비 점검에서 ko_lines·en_line_width FAIL → S01·S02·S05 문장을 줄여 다시 녹음(manifest 전체 재작성) → 30.06초",
+    "determinism": "PASS 같은 t 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 화면 안. S08 Adam 은 왼쪽 가장자리에 반쯤 걸친 구도(벽 날짜가 주인공, 의도). 자막 띠 위 얼굴 겹침 없음",
+    "bands": "PASS 처음 2.6초 제목 띠는 하늘과만 겹침. 끝 1초 NEXT 띠 아래 벽 3,626 DAYS",
+    "sheet_match": "PASS Adam·Mochi·Lina 3D 시트와 일치, 캐릭터 모듈 변경 없음",
+    "world3d_places": "PASS 배경 village·memory·room 모두 world3d 장소, 새 소품 shadowMass·slashArc 는 world3d.js 에 추가",
+    "artifacts": "PASS 줄무늬 그림자·면 뚫림 없음",
+    "overexposure": "PASS 검기 번쩍 0.3 으로 과다 노출 없음",
+    "occlusion": "PASS S05·S07 Lina·Adam 얼굴 모두 보임, S06 옆 구도로 Lina 와 그림자 함께 보임",
+    "motion_readable": "PASS 그림자 등장(S01) → Adam 쓰러짐(S02) → 우는 Lina(S03) → 전생 기억 눈물(S04) → 눈물 닦고 나섬(S05) → 금빛 초승달 검기에 그림자 둘로 갈라짐(S06) → 웃는 Lina(S07) → 벽 날짜(S08)",
+    "lipsync": "해당 없음(내레이터 3인칭)",
+    "twist_size": "PASS 반전 S06 금빛 검기 화면 폭 약 70% + 그림자 갈라짐 + 번쩍. S05 끝 0.5초 정지+줌인, S06 끝 0.4초 줌인",
+    "screen_text": "PASS 화면 글자는 벽 날짜만",
+    "spelling": "PASS 자막 8개 맞춤법·띄어쓰기, 3,627−1=3,626 확인",
+    "dup_14days": "PASS 최근 14일 연재(추천서·붉은 눈·달력·검은 Mochi)와 소재 겹침 없음. 검은 Mochi 가 맡은 그림자와 이어지는 의도",
+    "cover": "PASS cover_at 27.0 — 벽 날짜 앞 Adam·Mochi, SEASON 1 줄·EP.25·제목 읽힘(18.3·21.3 은 제목이 얼굴을 가려 제외)"
+  },
+  "manual_passed": true
+}

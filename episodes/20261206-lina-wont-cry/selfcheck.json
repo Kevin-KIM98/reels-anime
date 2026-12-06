@@ -1,11 +1,11 @@
 {
   "episode": "20261206-lina-wont-cry",
-  "auto_pass": false,
+  "auto_pass": true,
   "auto": [
     {
       "check": "qa_py",
-      "pass": false,
-      "detail": "실패: qa.json 없음"
+      "pass": true,
+      "detail": "qa.py 통과"
     },
     {
       "check": "vo_12_words",
@@ -35,7 +35,7 @@
     {
       "check": "episode_json",
       "pass": true,
-      "detail": "{\"season\": 1, \"number\": 25, \"title\": \"Lina Won't Cry\", \"next\": \"Oren's Last Lesson\", \"cover_at\": 19.85}"
+      "detail": "{\"season\": 1, \"number\": 25, \"title\": \"Lina Won't Cry\", \"next\": \"Oren's Last Lesson\", \"cover_at\": 27.0}"
     },
     {
       "check": "ledger_entry",
@@ -44,18 +44,13 @@
     },
     {
       "check": "series_cover",
-      "pass": false,
-      "detail": "out/cover.jpg 없음(render.py 가 만든다)"
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
     },
     {
       "check": "no_video_committed",
       "pass": true,
       "detail": "mp4 미커밋"
-    },
-    {
-      "check": "final_mp4",
-      "pass": false,
-      "detail": "out/final.mp4 없음 — render.py 먼저"
     }
   ],
   "warnings": [],
@@ -70,7 +65,7 @@
     },
     "scales": []
   },
-  "grid": null,
+  "grid": "episodes/20261206-lina-wont-cry/frames/selfcheck-grid.png",
   "grid_times": [
     [
       "first 0.2s",
