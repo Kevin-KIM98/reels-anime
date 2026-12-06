@@ -1,6 +1,8 @@
 """제작 후 자체 점검 → episodes/<id>/selfcheck.json + frames/selfcheck-grid.png (2026-10-31 영주 결정: 승인 절차 없이 자동 게시).
 
 사용법: python3 pipeline/selfcheck.py episodes/<id>
+       python3 pipeline/selfcheck.py episodes/<id> --script   ← 대본 단계(음성 만들기 전) 점검만: VO 12단어·KO 16자 2줄·영어 줄 폭 880px·단어 수·예상 길이
+                                                               (2026-49 주간 리포트, 지침 2: 줄 길이 FAIL 로 음성을 다시 만드는 일을 없앤다)
 전제: render.py 와 qa.py 를 먼저 돌렸다(out/final.mp4, qa.json).
 
 1) 자동 항목(실패 = 게시 금지): qa.json 통과, VO 12단어 이하, KO 한 줄 16자·2줄 이하, 캡션(영어 훅·한국어·질문 줄), 해시태그 ≤ 5,
@@ -210,7 +212,38 @@ def main(ep):
     return 0 if ok else 1
 
 
+def script_only(ep):
+    """대본 단계 점검(2026-12-06): script.md 만 읽는다. selfcheck.json 은 쓰지 않는다."""
+    vo, ko, holds, lead = script_info(ep / "script.md")
+    bad = []
+    long_vo = [f"{s}: {len(t.split())}w" for s, t in vo if len(t.split()) > 12]
+    bad_ko = [f"{s}: {ln!r} {len(ln)}자" for s, ls in ko for ln in ls if len(ln) > 16] + [f"{s}: {len(ls)}줄" for s, ls in ko if len(ls) > 2]
+    try:
+        from PIL import ImageFont
+        fnt = ImageFont.truetype(str(FONT), 36)
+        width = lambda txt: fnt.getlength(txt)
+    except Exception:
+        width = lambda txt: len(txt) * 17.5
+    wide = [f"{s}: {width(t):.0f}px" for s, t in vo if width(t) > 880]
+    for name, items, okmsg in (("vo_12_words", long_vo, "12단어 이하"), ("ko_lines", bad_ko, "한 줄 16자·2줄 이하"),
+                               ("en_line_width", wide, "영어 줄 880px 이하")):
+        print(("FAIL " if items else "PASS ") + f"{name}: " + ("; ".join(items) or okmsg))
+        bad += items
+    words = sum(len(t.split()) for _, t in vo)
+    silence = lead + 0.15 * max(len(vo) - 1, 0) + sum(holds.values()) + 0.4
+    # 말 속도 2.3~2.8 단어/초(2026-11-20~12-06 21편 실측 2.08~2.84, 숫자가 많으면 느림)
+    lo, hi = words / 2.8 + silence, words / 2.3 + silence
+    print(f"INFO 단어 {words} · 무음(리드인+간격+HOLD+꼬리) {silence:.2f}s · 예상 길이 {lo:.1f}~{hi:.1f}s")
+    if words > 75: print(f"WARN 단어 {words} > 75 (지침 2)")
+    if lo > 32.0: print(f"WARN 예상 길이 {lo:.1f}s 이상 — 32초를 넘기 쉽다. 문장을 줄인 뒤 음성을 만든다")
+    if hi < 28.0: print(f"WARN 예상 길이 {hi:.1f}s 이하 — 28초보다 짧기 쉽다")
+    print("SCRIPT", "FAIL" if bad else "PASS")
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[2] == "--script":
+        sys.exit(script_only(Path(sys.argv[1]).resolve()))
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     sys.exit(main(Path(sys.argv[1]).resolve()))
