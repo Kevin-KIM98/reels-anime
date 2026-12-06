@@ -392,3 +392,35 @@
     const m = new THREE.PointsMaterial({ map: dot, size: o.size || 0.16, transparent: true, depthWrite: false, opacity: 0 }), pts = new THREE.Points(geo, m), at = o.at || [0, 0, 0]; pts.position.set(at[0], at[1], at[2]); pts.frustumCulled = false;
     return { points: pts, update(t, k = 1) { m.opacity = 0.85 * k; sd.forEach((s, i) => { const f = (s[2] + t * 0.25 * s[3]) % 1, sw = Math.sin(t * 1.6 + s[4] + f * 4) * 0.12 * (0.3 + f); pos[i * 3] = Math.cos(s[0]) * s[1] * (1 - 0.5 * f) + sw; pos[i * 3 + 1] = f * h; pos[i * 3 + 2] = Math.sin(s[0]) * s[1] * (1 - 0.5 * f) + sw * 0.5; }); geo.attributes.position.needsUpdate = true; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.25 "Lina Won't Cry" (2026-12-06) 추가: 그림자 덩어리 · 검기(금빛 초승달 궤적) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE, P = W3.prop;
+  // 그림자 덩어리: 얼굴 없는 검보라 연기 덩어리(구 여러 개 + 촉수 4개 + 보라 테두리 빛). o.s 크기.
+  // update(t, {k 진하기, split 0~1 좌우로 갈라지며 사라짐, reach 0~1 촉수 한 개가 앞으로 뻗음})
+  P.shadowMass = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1, R = W3.rng(o.seed || 251);
+    const m = new THREE.MeshStandardMaterial({ color: 0x1A1028, roughness: 1, emissive: 0x3A1E5A, emissiveIntensity: 0.35, transparent: true, opacity: 1 });
+    const halves = [new THREE.Group(), new THREE.Group()]; halves.forEach((h) => g.add(h));
+    const blobs = []; for (let i = 0; i < 14; i++) { const side = i % 2, r = (0.28 + R() * 0.25) * s, b = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), m);
+      const x = (side ? 1 : -1) * R() * 0.45 * s, y = (0.35 + R() * 1.1) * s, z = (R() - 0.5) * 0.5 * s; b.position.set(x, y, z); halves[side].add(b); blobs.push([b, x, y, z, R() * 6.28]); }
+    const tents = []; for (let i = 0; i < 4; i++) { const tg = new THREE.Group(), segs = []; for (let j = 0; j < 6; j++) { const sp = new THREE.Mesh(new THREE.SphereGeometry((0.13 - j * 0.017) * s, 12, 10), m); tg.add(sp); segs.push(sp); }
+      tg.position.set((i - 1.5) * 0.3 * s, 0.5 * s, 0.2 * s); halves[i < 2 ? 0 : 1].add(tg); tents.push([tg, segs, (i - 1.5) * 0.6, R() * 6.28]); }
+    const glow = new THREE.PointLight(0x8A4AD0, 0.8, 4 * s, 2); glow.position.set(0, 0.9 * s, 0.6 * s); g.add(glow);
+    return { group: g, update(t, u = {}) { const k = u.k === undefined ? 1 : u.k, sp = u.split || 0, reach = u.reach || 0;
+      m.opacity = k * (1 - sp); glow.intensity = 0.8 * k * (1 - sp);
+      blobs.forEach(([b, x, y, z, ph]) => { const w = 1 + 0.08 * Math.sin(t * 3 + ph); b.scale.setScalar(w * (1 - 0.4 * sp)); b.position.set(x + 0.04 * Math.sin(t * 2 + ph), y + 0.05 * Math.sin(t * 1.7 + ph), z); });
+      halves[0].position.set(-0.9 * sp * s, -0.2 * sp * s, 0); halves[0].rotation.z = 0.4 * sp; halves[1].position.set(0.9 * sp * s, -0.2 * sp * s, 0); halves[1].rotation.z = -0.4 * sp;
+      tents.forEach(([tg, segs, a, ph], i) => { const ext = (i === 1 ? reach : 0); segs.forEach((sg, j) => { const f = j / 5; sg.position.set(Math.sin(a) * f * 0.6 * s + 0.08 * s * Math.sin(t * 3 + ph + j), -f * 0.35 * s + 0.1 * s * Math.sin(t * 2.4 + ph + j), f * (0.4 + 1.6 * ext) * s); }); });
+      g.visible = k * (1 - sp) > 0.02; } }; };
+  // 검기: 금빛 초승달 리본(가산 혼합). o.r 반지름, o.color. update(k) 0→1 휘둘러지며 그려지고 1 뒤 fade 로 사라짐
+  P.slashArc = (o = {}) => { const THREE = T(), r = o.r || 1.4, th = o.th || 0.16, segs = 48;
+    const geo = new THREE.BufferGeometry(), pos = new Float32Array((segs + 1) * 2 * 3), idx = [];
+    for (let i = 0; i < segs; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(idx);
+    const m = new THREE.MeshBasicMaterial({ color: o.color || 0xFFD166, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, opacity: 0 });
+    const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false;
+    return { mesh, update(k = 0, fade = 0) { const span = Math.PI * 1.1 * W3.cl(k), a0 = Math.PI * 0.95;
+      for (let i = 0; i <= segs; i++) { const f = i / segs, a = a0 - span * f, w = th * Math.sin(Math.PI * f) * (0.4 + 0.6 * f);
+        pos[i * 6] = Math.cos(a) * (r + w); pos[i * 6 + 1] = Math.sin(a) * (r + w); pos[i * 6 + 2] = 0; pos[i * 6 + 3] = Math.cos(a) * (r - w); pos[i * 6 + 4] = Math.sin(a) * (r - w); pos[i * 6 + 5] = 0; }
+      geo.attributes.position.needsUpdate = true; m.opacity = k > 0 ? 0.95 * (1 - W3.cl(fade)) : 0; } }; };
+})(typeof window !== "undefined" ? window : globalThis);
