@@ -1,12 +1,5 @@
 [
   {
-    "title": "Lina Won't Cry",
-    "season_ep": 25,
-    "type": "E",
-    "source": "docs/season-1.md",
-    "added": "2026-12-04"
-  },
-  {
     "title": "Oren's Last Lesson",
     "season_ep": 26,
     "type": "E",
@@ -26,5 +19,12 @@
     "type": "A",
     "source": "docs/season-1.md",
     "added": "2026-12-04"
+  },
+  {
+    "title": "He Remembers Too",
+    "season_ep": 29,
+    "type": "M",
+    "source": "docs/season-1.md",
+    "added": "2026-12-06"
   }
 ]

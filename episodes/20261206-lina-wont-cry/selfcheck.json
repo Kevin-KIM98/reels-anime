@@ -1,0 +1,123 @@
+{
+  "episode": "20261206-lina-wont-cry",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#검성', '#리나']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 25, \"title\": \"Lina Won't Cry\", \"next\": \"Oren's Last Lesson\", \"cover_at\": 27.0}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#검성', '#리나']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 30.06,
+    "words": 65,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 60
+    },
+    "scales": []
+  },
+  "grid": "episodes/20261206-lina-wont-cry/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      2.27
+    ],
+    [
+      "S02 mid",
+      6.12
+    ],
+    [
+      "S03 mid",
+      9.36
+    ],
+    [
+      "S04 mid",
+      12.66
+    ],
+    [
+      "S05 mid",
+      16.0
+    ],
+    [
+      "S06 mid",
+      19.2
+    ],
+    [
+      "S07 mid",
+      22.16
+    ],
+    [
+      "S08 mid",
+      26.64
+    ],
+    [
+      "before twist",
+      17.43
+    ],
+    [
+      "after twist",
+      18.03
+    ],
+    [
+      "last 0.5s",
+      29.56
+    ]
+  ]
+}

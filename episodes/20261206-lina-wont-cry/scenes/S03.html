@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-corner
+// S03 | Shaking — 집 모퉁이 앞 Lina 클로즈업. 목검을 두 손으로 꼭 쥐고 덜덜(작은 떨림), 눈물이 고인 얼굴(cry). 뒤로 해 질 녘 지붕.
+const S = W3.stage({ lift: 240, fogNear: 10, fogFar: 34, sunColor: 0xFFB070, sunPos: [-6, 3, -4], sun: 0.5, amb: 0.36, hemi: 0.22, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.village(S.scene, { hour: 1.25 }); EP.duskSky(S);
+const CV = W3.prop.snowCover({ r: 34 }); S.scene.add(CV.mesh); CV.update(0.55);
+const L = EP.lina(); S.scene.add(L.group); L.group.position.set(1.0, 0, 0.5);
+window.seek = function (t) {
+  const sh = 0.012 * Math.sin(t * 38);
+  L.group.position.x = 1.0 + sh;
+  L.setPose({ turn: 0.35, armR: -1.0, armRout: -0.25, armL: -1.0, armLout: -0.25, headTilt: 0.12, bob: EP.breathe(t) });
+  L.setExpression(t > 1.0 ? "cry" : "sad");
+  S.cam([1.8, 1.25, 2.6], [1.0, 1.05, 0.5]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
