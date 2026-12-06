@@ -74,3 +74,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-12-05 13:22 · 20261203-birthday-cake-mission · https://www.instagram.com/reel/DgjaL2HxW0x/
 {"id": "17841462769338394", "media_count": 52, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
+- 2026-12-06 21:29 · 20261204-mochi-turns-black · https://www.instagram.com/reel/Dgm2xvJBX5m/

@@ -1053,7 +1053,7 @@
   {
     "id": "20261204-mochi-turns-black",
     "title": "Mochi Turns Black",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-12-04",
     "caption": "Mochi woke up pitch black. Healing spell, bath… nothing worked. Then the forest. 🖤\n새까매진 Mochi, 숲에 가까워질수록 더 까매진다. 전생에서 딱 한 번 본 색이다.\nMochi가 맡은 냄새의 주인은 누구일까?",
     "hashtags": "#모찌 #미스터리",
@@ -1061,10 +1061,14 @@
       "episodes/20261204-mochi-turns-black/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/Dgm2xvJBX5m/",
     "approved_by": "auto-qa",
     "approved_at": "2026-12-04T09:58+09:00",
-    "qa_passed_at": "2026-12-04T09:58+09:00"
+    "qa_passed_at": "2026-12-04T09:58+09:00",
+    "media_id": "18002290023028933",
+    "posted_at": "2026-12-06T21:29:38+0900",
+    "memo": "API 게시 2026-12-06 21:29 media_id 18002290023028933",
+    "purged_at": "2026-12-06T21:29:40+0900"
   },
   {
     "id": "20261205-masters-birthday",
