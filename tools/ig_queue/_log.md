@@ -75,3 +75,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 {"id": "17841462769338394", "media_count": 52, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-12-06 21:29 · 20261204-mochi-turns-black · https://www.instagram.com/reel/Dgm2xvJBX5m/
+- 2026-12-07 13:22 · 20261205-masters-birthday · https://www.instagram.com/reel/Dgoj14fObfZ/
