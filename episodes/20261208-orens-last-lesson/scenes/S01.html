@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-dawn
+// S01 | Hook — 새벽 마을(W3.place.village, 분홍빛 새벽 하늘). 오른쪽 뒤 집 앞에서 지팡이 짚고 걸어 나오는 Oren(happy), 왼쪽 앞에서 기다리던 Adam 이 굳은 얼굴로 Oren 을 봄. 처음 2.6초 y 340 위 비움.
+const S = W3.stage({ lift: 290, fogNear: 12, fogFar: 38, sunColor: 0xFFC2A0, sunPos: [6, 2.5, -6], sun: 0.55, amb: 0.4, hemi: 0.25, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.village(S.scene, { hour: 1.05 }); EP.dawnSky(S);
+const O = EP.oren(); S.scene.add(O.group);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.4, 0, 0.3);
+window.seek = function (t) {
+  const w = W3.ss(0.2, 2.6, t);
+  O.group.position.set(0.55, 0, -1.6 + 1.2 * w);
+  const st = Math.sin(t * 6) * (1 - W3.ss(2.4, 2.8, t));
+  O.setPose({ turn: -0.25, legL: 0.3 * st, legR: -0.3 * st, armR: -0.25 - 0.15 * st, armL: 0.15 * st, bob: 0.02 * Math.abs(st) });
+  O.setExpression("happy");
+  A.setPose({ turn: 0.55, armL: -0.15, armR: -0.15, headTilt: -0.05, wand: false, bob: EP.breathe(t) });
+  A.setExpression(t > 1.0 ? "determined" : "neutral"); M.setExpression("neutral");
+  S.cam([0.1 - 0.05 * w, 1.5, 5.6 - 0.3 * w], [0.05, 1.3, -0.5]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

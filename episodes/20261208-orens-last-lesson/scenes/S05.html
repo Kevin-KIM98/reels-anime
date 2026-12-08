@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-step
+// S05 | Again — 옆에서 본 숲길(오른쪽 그림자, 가운데 Oren, 왼쪽 Adam). 0.3~0.9초 Oren 이 한 걸음 나서며 팔을 활짝 벌려 Adam 앞을 막음(전생과 같은 자세, stern), 그림자 촉수가 Oren 쪽으로 뻗어 옴. 끝 0.5초 정지 + Oren 얼굴 쪽 줌인(지침 1).
+const S = W3.stage({ lift: 270, fogNear: 8, fogFar: 26, sunColor: 0xD8B8C8, sunPos: [5, 3, -6], sun: 0.45, amb: 0.34, hemi: 0.2, bloom: [0.38, 0.45, 0.92] });
+const P = W3.place.forest(S.scene, {}); EP.dawnSky(S, 0x8A7896);
+const SH = W3.prop.shadowMass({ s: 1.0, seed: 271 }); S.scene.add(SH.group); SH.group.position.set(1.05, 0, -0.3); SH.group.rotation.y = -Math.PI / 2;
+const O = EP.oren(); S.scene.add(O.group);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.8, 0, 0.35);
+window.seek = function (t) {
+  const d = EP.dur(), hold = d - 0.5, tt = Math.min(t, hold), step = W3.ss(0.3, 0.9, tt);
+  O.group.position.set(-0.55 + 0.6 * step, 0, -0.2 + 0.25 * step);
+  if (step < 0.4) O.setPose({ turn: Math.PI / 2 - 0.6, legL: 0.4 * step, armR: -0.25, bob: EP.breathe(tt) });
+  else EP.shield(O, { turn: Math.PI / 2 - 0.55, headTurn: -0.25 });
+  O.setExpression(step > 0.3 ? "stern" : "surprised");
+  SH.update(tt, { k: 1, reach: W3.ss(0.8, 2.6, tt) * 0.8 });
+  A.setPose({ turn: Math.PI / 2 - 0.7, armL: -0.3, armR: -0.3, wand: false, bob: EP.breathe(tt) }); A.setExpression("surprised"); M.setExpression("surprised");
+  const z = W3.ss(hold - 0.35, hold, t);
+  S.cam([0.1 - 0.1 * z, 1.35 + 0.4 * z, 5.6 - 1.6 * z], [0.1 - 0.1 * z, 1.05 + 0.65 * z, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

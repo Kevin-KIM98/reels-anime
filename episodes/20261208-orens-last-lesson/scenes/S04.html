@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-bush
+// S04 | Returns — 숲 깊은 곳(같은 숲, 더 어둡고 안개 짙게). 덤불 사이 땅에서 그림자 덩어리가 솟아오르며 커지고, 보랏빛이 번짐. 낮은 카메라가 천천히 다가감. 덤불 사이에 작은 검은 연기 입자.
+const S = W3.stage({ lift: 260, fogNear: 6, fogFar: 22, sunColor: 0xD8B8C8, sunPos: [5, 3, -6], sun: 0.35, amb: 0.3, hemi: 0.18, bloom: [0.4, 0.45, 0.92] });
+const P = W3.place.forest(S.scene, {}); EP.dawnSky(S, 0x6E5C7A);
+const SH = W3.prop.shadowMass({ s: 1.15, seed: 271 }); S.scene.add(SH.group); SH.group.position.set(0.15, 0, -1.4);
+const DW = W3.prop.darkWisps({ n: 160, r: 0.9, h: 1.8, seed: 41 }); S.scene.add(DW.points); DW.points.position.set(0.15, 0, -1.4);
+window.seek = function (t) {
+  const r = W3.ss(0.3, 2.0, t);
+  SH.group.position.y = -1.6 * (1 - r); SH.group.scale.setScalar(0.6 + 0.4 * r);
+  SH.update(t, { k: W3.ss(0.2, 0.8, t), reach: 0.25 * W3.ss(2.0, 2.6, t) });
+  DW.update(t, W3.ss(0.0, 1.0, t));
+  S.cam([0.55, 0.75, 3.6 - 0.5 * W3.ss(0, 2.6, t)], [0.1, 1.0, -1.2]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

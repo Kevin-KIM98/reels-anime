@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: memory-red
+// S02 | Memory — 기억 속 공간(W3.place.memory 붉은빛 #FF8A80). 전생: 팔을 활짝 벌려 뒤의 Adam 을 감싸 막는 Oren(stern), 오른쪽 앞에서 그림자 덩어리가 촉수(발톱)를 Oren 쪽으로 뻗음. 천천히 도는 카메라.
+const S = W3.stage({ lift: 300, bg: 0x140E2A, fogNear: 12, fogFar: 34, amb: 0.25, hemi: 0.15, sun: 0.22, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.memory(S.scene, { color: "#FF8A80" });
+const O = EP.oren(); S.scene.add(O.group); O.group.position.set(-0.35, 0, 0.2);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.95, 0, -0.1);
+const SH = W3.prop.shadowMass({ s: 1.05, seed: 263 }); S.scene.add(SH.group); SH.group.position.set(1.15, 0, -0.2); SH.group.rotation.y = -Math.PI / 2;
+window.seek = function (t) {
+  P.update(t, { k: W3.ss(0, 1.2, t) });
+  SH.update(t, { k: W3.ss(0.1, 0.8, t), reach: W3.ss(1.0, 2.2, t) });
+  EP.shield(O, { turn: 0.9, headTilt: -0.05 }); O.setExpression("stern");
+  A.setPose({ turn: 0.6, armL: -0.4, armR: -0.4, headTilt: -0.1, wand: false }); A.setExpression("surprised"); M.setExpression("surprised");
+  const a = 0.2 - 0.25 * W3.ss(0, 3.5, t);
+  S.cam([Math.sin(a) * 5.8, 1.6, Math.cos(a) * 5.8], [0.0, 1.15, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

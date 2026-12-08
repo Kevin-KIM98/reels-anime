@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-walk
+// S03 | Glued — 새벽 숲길(W3.place.forest, 분홍빛 하늘). 길을 따라 카메라 쪽으로 걸어오는 Oren(happy) 과, 왼손으로 Oren 목도리 꼬리 쪽 소매를 꼭 붙잡고 바짝 붙어 걷는 Adam(determined). 카메라가 함께 뒤로 물러남.
+const S = W3.stage({ lift: 300, fogNear: 10, fogFar: 32, sunColor: 0xFFC9A8, sunPos: [5, 3, -6], sun: 0.6, amb: 0.42, hemi: 0.28, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.forest(S.scene, {}); EP.dawnSky(S, 0xB8A4B4);
+const O = EP.oren(); S.scene.add(O.group);
+const { A, M } = EP.adam(); S.scene.add(A.group);
+window.seek = function (t) {
+  const z = -2.0 + 0.55 * t, st = Math.sin(t * 6);
+  O.group.position.set(0.35, 0, z - 0.25); A.group.position.set(-0.35, 0, z + 0.2);
+  O.setPose({ turn: -0.1, legL: 0.3 * st, legR: -0.3 * st, armR: -0.25 - 0.12 * st, armL: -0.35, armLout: 0.3, headTilt: 0.12, headTurn: -0.35, bob: 0.02 * Math.abs(st) });
+  O.setExpression("happy");
+  const sa = Math.sin(t * 6 + 1.2);
+  A.setPose({ turn: 0.1, legL: 0.4 * sa, legR: -0.4 * sa, armL: -0.7, armLout: -0.55, armR: 0.2 * sa, headTurn: 0.2, wand: false, bob: 0.025 * Math.abs(sa) });
+  A.setExpression("determined"); M.setExpression("neutral");
+  S.cam([0.15, 1.5, z + 4.9], [0.05, 1.3, z - 0.2]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
