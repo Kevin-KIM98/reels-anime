@@ -76,3 +76,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-12-06 21:29 · 20261204-mochi-turns-black · https://www.instagram.com/reel/Dgm2xvJBX5m/
 - 2026-12-07 13:22 · 20261205-masters-birthday · https://www.instagram.com/reel/Dgoj14fObfZ/
+- 2026-12-08 21:26 · 20261206-lina-wont-cry · https://www.instagram.com/reel/DgsABALBy7A/
