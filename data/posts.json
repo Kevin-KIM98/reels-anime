@@ -1105,5 +1105,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-06T09:58+09:00",
     "qa_passed_at": "2026-12-06T09:58+09:00"
+  },
+  {
+    "id": "20261208-orens-last-lesson",
+    "title": "Oren's Last Lesson",
+    "status": "승인",
+    "created_at": "2026-12-08",
+    "caption": "In his past life, Oren died on this very day. This time, Adam was ready. 🛡️\n전생에서 Oren이 죽은 바로 그날, 이번엔 Adam이 먼저 방패를 펼쳤다.\n누군가에게 꼭 갚고 싶은 은혜가 있어?",
+    "hashtags": "#스승 #오렌",
+    "files": [
+      "episodes/20261208-orens-last-lesson/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-08T09:54+09:00",
+    "qa_passed_at": "2026-12-08T09:54+09:00"
   }
 ]

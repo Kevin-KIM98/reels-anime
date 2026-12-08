@@ -424,3 +424,22 @@
         pos[i * 6] = Math.cos(a) * (r + w); pos[i * 6 + 1] = Math.sin(a) * (r + w); pos[i * 6 + 2] = 0; pos[i * 6 + 3] = Math.cos(a) * (r - w); pos[i * 6 + 4] = Math.sin(a) * (r - w); pos[i * 6 + 5] = 0; }
       geo.attributes.position.needsUpdate = true; m.opacity = k > 0 ? 0.95 * (1 - W3.cl(fade)) : 0; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.26 'Oren's Last Lesson' (2026-12-08) 추가: 금빛 방패 마법(세로로 선 마법진 + 반투명 돔 + 맞을 때 번지는 고리) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 방패: 앞 = +z 쪽을 막는 세로 마법진(가산 혼합, 금빛). update(t, {k 0~1 펼쳐짐, hit 0~1 부딪힘 물결})
+  W3.prop.barrier = (o = {}) => { const THREE = T(), g = new THREE.Group(), r = o.r || 1.1, col = o.color || "#FFD166";
+    const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
+    const disc = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial(Object.assign({ map: W3.texCircle(col), opacity: 0 }, add))); g.add(disc);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial(Object.assign({ color: new THREE.Color(col), opacity: 0 }, add)));
+    dome.rotation.x = Math.PI / 2; dome.scale.z = 0.35; g.add(dome);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 48), new THREE.MeshBasicMaterial(Object.assign({ color: 0xFFF3C4, opacity: 0 }, add))); ring.position.z = 0.02; g.add(ring);
+    const light = new THREE.PointLight(new THREE.Color(col), 0, 4, 2); light.position.z = 0.4; g.add(light);
+    return { group: g, update(t, u = {}) { const k = W3.cl(u.k === undefined ? 1 : u.k), h = W3.cl(u.hit || 0), s = 0.2 + 0.8 * W3.ss(0, 1, k);
+      g.scale.setScalar(s); g.visible = k > 0.01;
+      disc.material.opacity = 0.85 * k * (1 + 0.4 * h); disc.rotation.z = t * 1.2;
+      dome.material.opacity = (0.1 + 0.25 * h) * k;
+      ring.scale.setScalar(r * (0.3 + 1.4 * h)); ring.material.opacity = h > 0 ? 0.9 * (1 - h) * k : 0;
+      light.intensity = (0.9 + 1.6 * h * (1 - h) * 4) * k; } }; };
+})(typeof window !== "undefined" ? window : globalThis);

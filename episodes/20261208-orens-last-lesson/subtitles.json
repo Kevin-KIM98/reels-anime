@@ -1,0 +1,138 @@
+{
+  "total": 30.88,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.53,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.97
+    },
+    {
+      "id": "S02",
+      "start": 4.97,
+      "end": 8.31
+    },
+    {
+      "id": "S03",
+      "start": 8.31,
+      "end": 11.31
+    },
+    {
+      "id": "S04",
+      "start": 11.31,
+      "end": 13.96
+    },
+    {
+      "id": "S05",
+      "start": 13.96,
+      "end": 17.7
+    },
+    {
+      "id": "S06",
+      "start": 17.7,
+      "end": 21.26
+    },
+    {
+      "id": "S07",
+      "start": 21.26,
+      "end": 24.87
+    },
+    {
+      "id": "S08",
+      "start": 24.87,
+      "end": 30.88
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.62,
+      "en": "Day 26. In his past life, Oren died today. Again?",
+      "ko": [
+        "26일째. 전생에서 Oren이",
+        "죽은 날이다. 또?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.97,
+      "end": 7.96,
+      "en": "Last time, he jumped in front of a shadow's claw.",
+      "ko": [
+        "그때 Oren은 그림자의",
+        "발톱 앞으로 뛰어들었다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.31,
+      "end": 10.96,
+      "en": "So today, Adam stays glued to his side.",
+      "ko": [
+        "그래서 오늘 Adam은",
+        "딱 붙어서 안 떨어진다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.31,
+      "end": 13.61,
+      "en": "Deep in the woods, the shadow returns.",
+      "ko": [
+        "숲 깊은 곳에서",
+        "그림자가 돌아온다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.96,
+      "end": 17.05,
+      "en": "Oren steps in front of Adam. Just like before.",
+      "ko": [
+        "Oren이 앞을 막아선다.",
+        "그때와 똑같이."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.7,
+      "end": 20.71,
+      "en": "But Adam's shield is faster. The shadow bursts.",
+      "ko": [
+        "하지만 Adam의 방패가",
+        "더 빨랐다. 그림자가 터진다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.26,
+      "end": 24.52,
+      "en": "Oren smiles. \"This time, I'm the one who learned.\"",
+      "ko": [
+        "Oren이 웃는다.",
+        "\"이번엔 내가 배웠구나.\""
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.87,
+      "end": 29.88,
+      "en": "3,625 days left. Oren lives past today.",
+      "ko": [
+        "3,625일 남았다.",
+        "Oren은 오늘을 넘긴다."
+      ]
+    }
+  ]
+}
