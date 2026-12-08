@@ -81,7 +81,7 @@
 | 23 | 제작 20261202-the-calendar-is-wrong | The Calendar Is Wrong | T | 기억보다 사건이 일찍 일어난다 | 누군가 미래를 바꾸고 있다. Adam 말고 또 한 명 |
 | 24 | 제작 20261204-mochi-turns-black | Mochi Turns Black | M | Mochi가 갑자기 검게 변한다 | 마왕의 마나 냄새를 맡았다. Mochi는 탐지기 |
 | 25 | 제작 20261206-lina-wont-cry | Lina Won't Cry | E | 마을에 그림자 습격, Lina가 처음으로 울지 않는다 | Adam을 지키려고. 미래의 검성이 깨어난다 |
-| 26 | 예정 | Oren's Last Lesson | E | 전생에서 Oren이 죽던 바로 그날 | 이번엔 Adam이 막는다. Oren: "이번엔 내가 배웠구나" |
+| 26 | 제작 20261208-orens-last-lesson | Oren's Last Lesson | E | 전생에서 Oren이 죽던 바로 그날 | 이번엔 Adam이 막는다. Oren: "이번엔 내가 배웠구나" |
 | 27 | 예정 | Cedric's Secret | M | Cedric이 밤마다 숲에 간다 | 숭배자가 아니라 병든 동생의 약초를 구하러. 동료가 된다 |
 | 28 | 예정 | Four Against a Shadow | A | Adam·Lina·Cedric·Mochi의 첫 팀 전투 | 이긴 뒤 그림자가 남긴 말: "Long time no see, Adam." |
 
