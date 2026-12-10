@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-herbs
+// S06 | Herbs (반전) — 클로즈업. 일어선 Cedric 이 두 손으로 한 아름 들어 올린 달빛꽃 다발(W3.prop.moonflower s 2.4)이 0.2~0.6초 확 밝아지며 얼굴을 비춤(번쩍 0.25). 놀람에서 머쓱한 얼굴(embarrassed)로. 끝 0.4초 꽃다발 쪽 줌인 정지(지침 1).
+const S = W3.stage({ lift: 270, fogNear: 6, fogFar: 22, sunColor: 0x8A9AD0, sunPos: [-4, 6, 2], sun: 0.25, amb: 0.26, hemi: 0.16, bloom: [0.3, 0.4, 0.97] });
+const P = W3.place.forest(S.scene, { night: true });
+const C = EP.cedric(); S.scene.add(C.group); C.group.position.set(0, 0, -0.4);
+const MF = W3.prop.moonflower({ n: 9, s: 1.7, seed: 281 }); S.scene.add(MF.group);
+const hit = new THREE.PointLight(0x8FD0FF, 0, 6, 2); S.scene.add(hit);
+window.seek = function (t) {
+  const d = EP.dur(), up = W3.ss(0.0, 0.4, t), gl = W3.ss(0.2, 0.6, t);
+  C.setPose({ turn: -0.15, armL: -0.75 - 0.25 * up, armR: -0.75 - 0.25 * up, armLout: -0.25, armRout: -0.25, headTilt: 0.1, bob: EP.breathe(t) });
+  C.setExpression(t > 1.2 ? "embarrassed" : "surprised");
+  C.group.updateMatrixWorld(true); const l = C.joints.handL.getWorldPosition(new THREE.Vector3()), r = C.joints.handR.getWorldPosition(new THREE.Vector3());
+  MF.group.position.set((l.x + r.x) / 2, (l.y + r.y) / 2 - 0.05, (l.z + r.z) / 2 + 0.08);
+  MF.update(t, { glow: 0.3 + 0.4 * gl });
+  hit.position.copy(MF.group.position).add(new THREE.Vector3(0, 0.4, 0.4)); hit.intensity = 1.4 * Math.exp(-Math.max(0, t - 0.45) * 4) * (t > 0.45 ? 1 : 0);
+  document.getElementById("flash").style.opacity = (0.25 * Math.exp(-Math.max(0, t - 0.45) * 9) * (t > 0.45 ? 1 : 0)).toFixed(3);
+  const z = W3.ss(d - 0.5, d - 0.1, t);
+  S.cam([0.25, 1.45 - 0.1 * z, 3.0 - 0.7 * z], [0.0, 1.25 - 0.15 * z, -0.4]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

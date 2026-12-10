@@ -1125,5 +1125,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-08T09:54+09:00",
     "qa_passed_at": "2026-12-08T09:54+09:00"
+  },
+  {
+    "id": "20261210-cedrics-secret",
+    "title": "Cedric's Secret",
+    "status": "제작중",
+    "created_at": "2026-12-10",
+    "caption": "Every night, Cedric slips into the woods where shadow cults once met. Adam follows… 🌙\n밤마다 숲으로 사라지는 Cedric, 몰래 따라간 Adam이 본 건 빛나는 달빛꽃이었다.\n누군가를 위해 몰래 애쓴 적 있어?",
+    "hashtags": "#세드릭 #달빛꽃",
+    "files": [
+      "episodes/20261210-cedrics-secret/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]
