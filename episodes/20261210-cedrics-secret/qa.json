@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.52s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.77s vs audio 26.77s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 752"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2(12-07 보강): 음성 전 selfcheck --script 에서 S01 953px·S06 893px·KO 17자 2줄 FAIL → 녹음 전에 고침, 다시 녹음 0회. 렌더 전 예비 점검: 영상 없음 3건 외 PASS·WARN 0. 미리보기 첫판은 episode.json 이 빠져 host 가 404 로 멈춤 → 만들어 해결",
+    "determinism": "PASS 같은 t(S06 1.3초) 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 화면 안. S05 Adam 이 왼쪽 가장자리(앞에서 나뭇가지 밟는 인물, 얼굴 반 이상 화면 안), S05 끝 줌(17.58초)에서 Adam 모자 챙만 왼쪽에 걸침(줌 대상 Cedric), S08 Adam 왼쪽 반쯤(25·26화와 같은 구도)",
+    "bands": "PASS 처음 2.6초 제목 띠는 성벽·깃발과만 겹침. 끝 1초 NEXT 띠 아래 벽 3,624 DAYS",
+    "sheet_match": "PASS Adam·Mochi·Cedric 3D 시트와 일치, 캐릭터 모듈 변경 없음. 동생(새 인물)은 화면에 나오지 않음",
+    "world3d_places": "PASS 배경 academy·room·forest 모두 world3d 장소(academy 는 장면에서 밤하늘색만 덮음), 새 소품 moonflower 는 world3d.js 에 추가",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음",
+    "overexposure": "PASS 미리보기에서 S06 꽃다발 빛이 얼굴을 하얗게 덮음 → 꽃 크기 1.7·빛 0.7·블룸 [0.3,0.4,0.97](지침 9 3D 보강). 최종본 얼굴 표정 읽힘(코끝 약한 하이라이트만)",
+    "occlusion": "PASS 미리보기에서 S02 Adam 뒷모습만·S03 Adam 이 화면을 채우고 Cedric 안 보임 → 창 쪽 카메라·앞에서 본 구도로 바꿈. S04 Cedric 뒷모습은 '주문을 외는 듯' 연출 의도",
+    "motion_readable": "PASS 몰래 나가는 Cedric(S01) → 굳은 Adam(S02) → 나무 뒤에서 엿보는 Adam(S03) → 빛나는 원 안 무릎 꿇은 Cedric(S04) → 뚝! 돌아봄(S05) → 달빛꽃 다발(S06) → 같이 꽃 따기(S07) → 벽 날짜(S08)",
+    "lipsync": "해당 없음(내레이터 3인칭, Cedric 의 말은 내레이터 인용)",
+    "twist_size": "PASS 반전 S06 빛나는 달빛꽃 다발 화면 높이 약 25% + 번쩍 0.25. S05 끝 0.5초 정지+Cedric 줌인, S06 끝 0.4초 줌인",
+    "screen_text": "PASS 'SNAP!' 흰색 + 남색 외곽선(지침 3), 벽 날짜",
+    "spelling": "PASS 자막 8개 맞춤법·띄어쓰기, 3,651−27=3,624 확인",
+    "dup_14days": "PASS 최근 14일 연재(달력·검은 Mochi·Lina 검기·Oren 방패)와 반전 겹침 없음. 밤 숲은 22화와 같은 장소지만 대상·소품이 다름",
+    "cover": "PASS cover_at 12.4 — 빛나는 원 안 Cedric 뒷모습, SEASON 1 줄·EP.27·제목 읽힘, 얼굴 없음·반전 안 보임(27.2 는 제목이 Adam 모자와 겹침)"
+  },
+  "manual_passed": true
+}
