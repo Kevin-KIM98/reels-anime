@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-window
+// S02 | Suspect — 밤 Adam 의 방(W3.place.room night). 창 쪽(창 바로 앞)에서 본 Adam 의 얼굴: 창밖(카메라 쪽)을 올려다보다 굳은 얼굴(determined)로. 뒤로 방 안 책장·랜턴.
+const S = W3.stage({ lift: 230, bg: 0x1A1430, fogNear: 14, fogFar: 40, amb: 0.3, hemi: 0.2, sun: 0.25, bloom: [0.4, 0.45, 0.92] });
+const P = W3.place.room(S.scene, { night: true, days: "3,625 DAYS", window: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-1.7, 0, 0.1);
+const dot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), new THREE.MeshBasicMaterial({ color: 0xFFB45A })); S.scene.add(dot);
+window.seek = function (t) {
+  P.update(t, { daysK: 1.0001, tally: 1 });
+  A.setPose({ turn: Math.PI + 0.15, armL: -0.25, armR: -0.6, armRout: 0.2, headTilt: -0.3, wand: false, bob: EP.breathe(t) });
+  A.setExpression(t > 1.2 ? "determined" : "surprised"); M.setExpression(t > 1.2 ? "neutral" : "surprised");
+  const k = W3.ss(0.2, 3.2, t); dot.position.set(-2.35 - 0.8 * k, 2.4 - 0.1 * k, -3.11); dot.scale.setScalar(1 - 0.5 * k);
+  S.cam([-2.1, 1.55, -2.85], [-1.7, 1.25, 0.3]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

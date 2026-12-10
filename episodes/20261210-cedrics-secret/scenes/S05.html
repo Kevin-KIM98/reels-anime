@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-snap
+// S05 | Snap — 반대편에서 본 빈터. 앞쪽(카메라 가까이)에서 Adam 이 발을 내딛다 0.3초 '뚝' — SNAP! 글자(흰색) + 화면 살짝 흔들림, 0.5~0.9초 Cedric 이 홱 돌아봄(surprised). 끝 0.5초 정지 + Cedric 얼굴 줌인(지침 1).
+const S = W3.stage({ lift: 280, fogNear: 6, fogFar: 22, sunColor: 0x8A9AD0, sunPos: [-4, 6, 2], sun: 0.25, amb: 0.24, hemi: 0.15, bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.forest(S.scene, { night: true });
+const MF = W3.prop.moonflower({ n: 14, ring: 0.85, s: 1.4, seed: 277 }); MF.group.position.set(0.3, 0, -1.1); S.scene.add(MF.group);
+const C = EP.cedric(); S.scene.add(C.group); C.group.position.set(0.3, 0, -1.1);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.7, 0, 0.6);
+const twig = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.4, 6), new THREE.MeshStandardMaterial({ color: 0x6E5236 })); twig.rotation.z = Math.PI / 2; twig.position.set(-0.6, 0.02, 0.75); S.scene.add(twig);
+window.seek = function (t) {
+  const d = EP.dur(), hold = d - 0.5, tt = Math.min(t, hold), turn = W3.ss(0.5, 0.9, tt), snap = tt > 0.3 ? 1 : 0;
+  MF.update(tt, { glow: 0.8 });
+  C.setPose({ turn: W3.lerp(Math.PI * 0.2, -0.75, turn), legL: -1.4, legR: -1.4, bob: -0.42, lean: 0.5 * (1 - turn) + 0.1, armL: -0.9 + 0.5 * turn, armR: -0.9 + 0.5 * turn, headTurn: -0.3 * turn });
+  C.setExpression(turn > 0.4 ? "surprised" : "neutral");
+  A.setPose({ turn: 0.6, legL: -0.4 * (1 - snap), legR: 0.15, armL: -0.4 - 0.6 * snap, armR: -0.4 - 0.6 * snap, armLout: 0.3, armRout: 0.3, wand: false });
+  A.setExpression(snap ? "surprised" : "determined"); M.setExpression(snap ? "surprised" : "neutral");
+  twig.rotation.y = snap * 0.5;
+  const sh = snap * Math.exp(-(tt - 0.3) * 8) * 0.03 * Math.sin(tt * 90), z = W3.ss(hold - 0.35, hold, t);
+  S.cam([-0.15 + sh, 1.3 + 0.1 * z, 4.0 - 1.5 * z], [0.1 + 0.15 * z, 0.95 + 0.25 * z, -0.6 - 0.3 * z]);
+  EP.text([{ x: 330, y: 760, text: "SNAP!", size: 96, op: W3.ss(0.28, 0.36, tt) * (1 - W3.ss(1.4, 1.8, tt)) }]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

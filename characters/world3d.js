@@ -443,3 +443,30 @@
       ring.scale.setScalar(r * (0.3 + 1.4 * h)); ring.material.opacity = h > 0 ? 0.9 * (1 - h) * k : 0;
       light.intensity = (0.9 + 1.6 * h * (1 - h) * 4) * k; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.27 'Cedric's Secret' (2026-12-10) 추가: 달빛꽃(푸르게 빛나는 약초 꽃) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 달빛꽃 무리: 가는 줄기 + 다섯 꽃잎(옅은 하늘색 발광) + 노란 꽃술 + 떠오르는 빛 알갱이. o.n 송이 수, o.ring 반지름(있으면 동그랗게 둘러 핌, 없으면 한 다발), o.s 크기, o.seed
+  // update(t, {glow 0~1 빛 세기, k 0~1 보임})
+  W3.prop.moonflower = (o = {}) => { const THREE = T(), g = new THREE.Group(), n = o.n || 7, s = o.s || 1, R = W3.rng(o.seed || 271);
+    const stemM = new THREE.MeshStandardMaterial({ color: 0x4E8A5A, roughness: 0.8 }), leafM = new THREE.MeshStandardMaterial({ color: 0x5E9A62, roughness: 0.8, side: THREE.DoubleSide });
+    const petalM = new THREE.MeshStandardMaterial({ color: 0xCFE9FF, emissive: 0x8FD0FF, emissiveIntensity: 0.6, roughness: 0.5 }), coreM = new THREE.MeshStandardMaterial({ color: 0xFFE9A0, emissive: 0xFFD166, emissiveIntensity: 0.5 });
+    const heads = [];
+    for (let i = 0; i < n; i++) { const f = new THREE.Group(), h = (0.22 + R() * 0.14) * s;
+      if (o.ring) { const a = i / n * Math.PI * 2; f.position.set(Math.cos(a) * o.ring, 0, Math.sin(a) * o.ring); } else f.position.set((R() - 0.5) * 0.18 * s, 0, (R() - 0.5) * 0.12 * s);
+      f.rotation.z = (R() - 0.5) * 0.5; f.rotation.x = (R() - 0.5) * 0.3;
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.008 * s, 0.01 * s, h, 6), stemM); st.position.y = h / 2; f.add(st);
+      const lf = new THREE.Mesh(new THREE.SphereGeometry(0.035 * s, 10, 6), leafM); lf.scale.set(1.6, 0.15, 0.7); lf.position.set(0.03 * s, h * 0.35, 0); lf.rotation.z = -0.5; f.add(lf);
+      const hd = new THREE.Group(); hd.position.y = h; hd.rotation.x = -0.5; f.add(hd);
+      for (let p = 0; p < 5; p++) { const pt = new THREE.Mesh(new THREE.SphereGeometry(0.03 * s, 10, 6), petalM); const a = p / 5 * Math.PI * 2; pt.scale.set(1.3, 0.25, 0.75); pt.position.set(Math.cos(a) * 0.032 * s, 0, Math.sin(a) * 0.032 * s); pt.rotation.y = -a; hd.add(pt); }
+      hd.add(new THREE.Mesh(new THREE.SphereGeometry(0.014 * s, 10, 8), coreM)); heads.push([hd, R() * 6.28]); g.add(f); }
+    const N = 40, pos = new Float32Array(N * 3), sd = []; for (let i = 0; i < N; i++) sd.push([(R() - 0.5) * (o.ring ? o.ring * 2.2 : 0.4 * s), (R() - 0.5) * (o.ring ? o.ring * 2.2 : 0.3 * s), R(), 0.3 + R() * 0.5]);
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pm = new THREE.PointsMaterial({ color: 0xBFE6FF, size: 0.03 * Math.max(1, s), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }); g.add(new THREE.Points(pg, pm));
+    const light = new THREE.PointLight(0x8FD0FF, 0, 3 * Math.max(1, s), 2); light.position.y = 0.3 * s; g.add(light);
+    return { group: g, update(t, u = {}) { const k = u.k === undefined ? 1 : u.k, gl = (u.glow === undefined ? 1 : u.glow) * k;
+      petalM.emissiveIntensity = 0.15 + 0.75 * gl; coreM.emissiveIntensity = 0.2 + 0.5 * gl; light.intensity = 1.2 * gl; pm.opacity = 0.8 * gl; g.visible = k > 0.01;
+      heads.forEach(([hd, ph]) => { hd.rotation.z = 0.08 * Math.sin(t * 1.3 + ph); });
+      sd.forEach((d, i) => { const f = (d[2] + t * 0.18 * d[3]) % 1; pos[i * 3] = d[0] + 0.03 * Math.sin(t + i); pos[i * 3 + 1] = 0.1 * s + f * 0.7 * s; pos[i * 3 + 2] = d[1]; }); pg.attributes.position.needsUpdate = true; } }; };
+})(typeof window !== "undefined" ? window : globalThis);
