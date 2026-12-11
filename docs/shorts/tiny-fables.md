@@ -33,3 +33,15 @@
 | 8 | 제작 20261122-counting-stars | Counting Stars | Nutmeg 가 오늘 밤 안에 별을 전부 세겠다고 한다 | 세다 잠든 Nutmeg 위로 Moss 가 담요를 덮어 준다 | You don't have to finish everything tonight. |
 | 9 | 제작 20261125-the-borrowed-carrot | The Borrowed Carrot | Clover 가 Moss 의 당근을 '잠깐' 빌려 다 먹는다 | 미안해서 하루 종일 땅을 파 Moss 에게 당근밭을 선물한다 | Return a little more than you borrow. |
 | 10 | 제작 20261201-the-race-again | The Race, Again | 다시 경주, 이번엔 Clover 가 확실히 앞선다 | 결승선 앞에서 Moss 를 기다렸다가 같이 들어간다 | Winning together beats winning alone. |
+| 11 | 예정 | The First Frost | 새벽 서리에 Nutmeg가 겨울이 왔다며 숲 구멍마다 도토리를 쑤셔 넣는다 | 정오가 되자 서리는 다 녹았다. 아직 가을이었다 | Don't panic before the sun is up. |
+| 12 | 예정 | The Giant Snowball | Clover가 숲에서 제일 큰 눈덩이를 굴리겠다고 한다 | 혼자 못 굴려 셋이 밀다 보니 눈덩이가 셋의 눈집이 된다 | Big ideas are better built together. |
+| 13 | 예정 | Kite Day | Nutmeg의 연이 아무리 뛰어도 날지 않는다 | Moss가 가만히 줄을 잡고 서 있자 연이 하늘 높이 뜬다 | Every team needs someone who stays put. |
+| 14 | 예정 | The Hibernation Plan | Moss가 겨울 내내 잔다고 하자 둘이 깨워 두려 애쓴다 | 등딱지 옆 햇볕에서 셋 다 같이 잠든다 | Rest is not a waste of time. |
+| 15 | 예정 | Fog Hide-and-Seek | 안개 낀 날 숨바꼭질, 다들 길을 잃는다 | 한 발짝도 안 움직인 Moss 덕에 모두 Moss 곁으로 돌아온다 | Be the friend others can find. |
+| 16 | 예정 | The Snow Angel Contest | 눈천사 대회, 팔다리가 짧은 Moss는 날개를 못 그린다 | Moss 등딱지 자국이 눈 위에 커다란 꽃무늬로 찍혀 우승 | Different shapes make beautiful marks. |
+| 17 | 예정 | Thin Ice | 얼음 연못을 건너지 말라는 Nutmeg의 걱정을 Clover가 무시한다 | 금이 가는 얼음 위에서 Moss가 덩굴을 천천히 당겨 Clover를 구한다 | Sometimes the worrier is right. |
+| 18 | 예정 | The Warmest Scarf | 추운 날, Clover가 자기 클로버 스카프를 떨고 있는 Moss에게 감아 준다 | 떨던 Clover를 Nutmeg가 큰 꼬리로 감싸 셋이 다 따뜻해진다 | Warmth grows when you give it away. |
+| 19 | 예정 | Who Stole the Sun? | 겨울 해가 일찍 지자 Clover가 해를 훔쳐 간 범인을 찾는다 | 범인은 없다. 내일 아침 해는 Moss 등딱지 꽃 위로 다시 뜬다 | What goes away can come back. |
+| 20 | 예정 | Spring Is Coming | 셋이 숲에서 올해 첫 꽃을 찾아 헤맨다 | 첫 꽃은 내내 곁에 있던 Moss 등딱지 위에서 피어 있었다 | Good things grow right where you are. |
+
+2026-12-11 영주 요청: 11~20번 새 아이디어 목록(겨울·날씨 사건 소재 위주 — 2026-46~49 주간 리포트에서 날씨·계절 단편이 4주 연속 그 주 1위, 생일 소재는 당분간 피함). 상태 '예정'으로 바로 제작 순서에 넣음.
