@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-bind
+// S02 | Bind — 옆에서 본 구도. 왼쪽 Cedric 이 지팡이를 앞으로 뻗고(smug→angry), 0.4~1.2초 그림자 발밑에 초록 마법진(magicCircle r 3.2, #6FE08A)이 커지며 돌고, 그림자가 움찔하며 눌림(scale y 감소).
+const S = W3.stage({ lift: 270, fogNear: 7, fogFar: 26, sunColor: 0x8A9AD0, sunPos: [-4, 6, 3], sun: 0.32, amb: 0.28, hemi: 0.18, bloom: [0.42, 0.45, 0.92] });
+const P = W3.place.forest(S.scene, { night: true });
+const SH = W3.prop.shadowMass({ s: 1.4, seed: 311 }); S.scene.add(SH.group); SH.group.position.set(1.0, 0, -0.8); SH.group.rotation.y = -Math.PI / 2;
+const MC = W3.prop.magicCircle({ r: 3.2, color: "#6FE08A", spin: 1.2 }); MC.mesh.position.set(1.0, 0.03, -0.8); S.scene.add(MC.mesh);
+const C = EP.cedric(); S.scene.add(C.group); C.group.position.set(-0.7, 0, 0.1);
+const gl = new THREE.PointLight(0x6FE08A, 0, 5, 2); gl.position.set(1.0, 0.4, -0.5); S.scene.add(gl);
+window.seek = function (t) {
+  const k = W3.ss(0.4, 1.2, t);
+  SH.update(t, { k: 1, reach: 0.3 * (1 - k) }); SH.group.scale.set(1, 1 - 0.18 * k + 0.03 * Math.sin(t * 9) * k, 1);
+  MC.update(t, k); gl.intensity = 1.6 * k;
+  C.setPose({ turn: Math.PI / 2 - 0.6, armR: -1.55, armRout: 0.05, armL: -0.3, lean: 0.08, bob: EP.breathe(t) }); C.setExpression(k > 0.5 ? "smug" : "angry");
+  S.cam([-0.2, 1.4, 4.6], [0.2, 0.95, -0.4]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

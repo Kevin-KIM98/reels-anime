@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-aim
+// S05 | Aim — 정면 미디엄. 가운데 Adam 이 지팡이를 높이 들고(determined), 지팡이 끝에 금빛 빛 구슬이 점점 커짐. 양옆 Lina·Cedric 이 Adam 을 보며 고개 끄덕임. (그림자는 카메라 뒤쪽 — 넷이 그림자를 마주 봄)
+const S = W3.stage({ lift: 280, fogNear: 7, fogFar: 26, sunColor: 0x8A9AD0, sunPos: [-4, 6, 3], sun: 0.32, amb: 0.28, hemi: 0.18, bloom: [0.42, 0.45, 0.92] });
+const P = W3.place.forest(S.scene, { night: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0, 0, 0);
+const L = EP.lina(); S.scene.add(L.group); L.group.position.set(-0.85, 0, -0.35);
+const C = EP.cedric(); S.scene.add(C.group); C.group.position.set(0.85, 0, -0.35);
+const orb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xFFE9A0, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })); S.scene.add(orb);
+const ol = new THREE.PointLight(0xFFD166, 0, 4, 2); S.scene.add(ol);
+window.seek = function (t) {
+  const g = W3.ss(0.3, 2.4, t);
+  A.setPose({ armR: -2.7, armRout: 0.1, armL: -0.3, wand: true, headTilt: -0.15, bob: EP.breathe(t) }); A.setExpression("determined"); M.setExpression("neutral");
+  const nod = 0.12 * Math.sin(Math.PI * W3.ss(1.0, 1.6, t));
+  L.setPose({ turn: 0.5, armR: -0.4, headTilt: nod, bob: EP.breathe(t + 1) }); L.setExpression("happy");
+  C.setPose({ turn: -0.5, armR: -0.4, headTilt: nod, bob: EP.breathe(t + 2) }); C.setExpression("smug");
+  A.group.updateMatrixWorld(true); const tip = A.joints.wandTip.getWorldPosition(new THREE.Vector3());
+  orb.position.copy(tip); orb.scale.setScalar(0.6 + 1.4 * g); ol.position.copy(tip); ol.intensity = 0.4 + 1.4 * g;
+  S.cam([0.15, 1.35, 3.6], [0, 1.4, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

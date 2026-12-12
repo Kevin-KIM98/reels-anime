@@ -1,0 +1,138 @@
+{
+  "total": 29.45,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.1,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.36
+    },
+    {
+      "id": "S02",
+      "start": 4.36,
+      "end": 7.59
+    },
+    {
+      "id": "S03",
+      "start": 7.59,
+      "end": 10.93
+    },
+    {
+      "id": "S04",
+      "start": 10.93,
+      "end": 13.84
+    },
+    {
+      "id": "S05",
+      "start": 13.84,
+      "end": 16.6
+    },
+    {
+      "id": "S06",
+      "start": 16.6,
+      "end": 20.07
+    },
+    {
+      "id": "S07",
+      "start": 20.07,
+      "end": 23.65
+    },
+    {
+      "id": "S08",
+      "start": 23.65,
+      "end": 29.45
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.01,
+      "en": "Day 28. The biggest shadow yet. Four kids. Win?",
+      "ko": [
+        "28일째. 가장 큰 그림자.",
+        "아이 넷. 이길 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.36,
+      "end": 7.24,
+      "en": "Cedric pins it down with a spinning green circle.",
+      "ko": [
+        "Cedric이 초록 마법진으로",
+        "그림자를 붙잡는다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.59,
+      "end": 10.58,
+      "en": "Mochi sniffs out the weak spot. A red core.",
+      "ko": [
+        "Mochi가 약점을 찾아낸다.",
+        "붉게 빛나는 심장."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.93,
+      "end": 13.49,
+      "en": "Lina cuts through the claws. Clear path!",
+      "ko": [
+        "Lina가 촉수를 베어 낸다.",
+        "길이 열렸다!"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.84,
+      "end": 16.25,
+      "en": "Adam aims one bright spell at the heart.",
+      "ko": [
+        "Adam이 심장을 향해",
+        "빛 마법을 겨눈다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 16.6,
+      "end": 19.42,
+      "en": "Boom! The shadow bursts. They won... right?",
+      "ko": [
+        "펑! 그림자가 터진다.",
+        "이겼다… 맞지?"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.07,
+      "end": 23.1,
+      "en": "The smoke whispers, \"Long time no see, Adam.\"",
+      "ko": [
+        "연기가 속삭인다.",
+        "\"오랜만이야, Adam.\""
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 23.65,
+      "end": 28.45,
+      "en": "3,623 days left. Someone else remembers him.",
+      "ko": [
+        "3,623일 남았다.",
+        "그를 기억하는 누군가가 있다."
+      ]
+    }
+  ]
+}
