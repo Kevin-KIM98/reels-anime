@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-standoff
+// S01 | Hook — 밤 숲 빈터, 넷의 뒤에서 본 와이드. 왼쪽부터 Lina·Adam(+Mochi)·Cedric 이 나란히 서고, 앞에 거대한 그림자 덩어리(shadowMass s 1.9)가 천천히 솟아오르며 꿈틀. 처음 2.6초 y 340 위 비움.
+const S = W3.stage({ lift: 290, fogNear: 7, fogFar: 26, sunColor: 0x8A9AD0, sunPos: [-4, 6, 3], sun: 0.32, amb: 0.28, hemi: 0.18, bloom: [0.42, 0.45, 0.92] });
+const P = W3.place.forest(S.scene, { night: true });
+const SH = W3.prop.shadowMass({ s: 2.1, seed: 311 }); S.scene.add(SH.group); SH.group.position.set(0, 0, -3.2);
+const L = EP.lina(); S.scene.add(L.group); L.group.position.set(-0.95, 0, 0.4);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.05, 0, 0.55);
+const C = EP.cedric(); S.scene.add(C.group); C.group.position.set(0.85, 0, 0.4);
+window.seek = function (t) {
+  const r = W3.ss(0, 1.6, t); SH.group.position.y = -1.2 * (1 - r); SH.update(t, { k: 1, reach: 0.15 * Math.sin(t * 1.5) + 0.15 });
+  L.setPose({ turn: Math.PI + 0.15, armR: -0.4, bob: EP.breathe(t) });
+  A.setPose({ turn: Math.PI, armR: -0.5, wand: true, bob: EP.breathe(t + 1) });
+  C.setPose({ turn: Math.PI - 0.15, armR: -0.5, bob: EP.breathe(t + 2) });
+  S.cam([0.1, 2.3, 6.4 - 0.5 * W3.ss(0, 3.5, t)], [0, 1.7, -2.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

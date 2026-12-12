@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: forest-sniff
+// S03 | Sniff — Adam 얼굴 높이 클로즈업, 모자 위 Mochi 가 킁킁(squash 반복) 하다가 1.4초 그림자 쪽을 봄. 뒤쪽 흐린 그림자 몸속에 붉은 심장(약점)이 1.5초부터 빛남.
+const S = W3.stage({ lift: 250, fogNear: 7, fogFar: 26, sunColor: 0x8A9AD0, sunPos: [-4, 6, 3], sun: 0.32, amb: 0.28, hemi: 0.18, bloom: [0.42, 0.45, 0.92] });
+const P = W3.place.forest(S.scene, { night: true });
+const SH = W3.prop.shadowMass({ s: 1.6, seed: 311 }); S.scene.add(SH.group); SH.group.position.set(0.9, 0, -2.4);
+const CR = EP.core(S.scene); CR.mesh.position.set(0.75, 1.55, -1.6); CR.mesh.scale.setScalar(1.6);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.75, 0, 0.3);
+window.seek = function (t) {
+  SH.update(t, { k: 1 }); CR.set(W3.ss(1.4, 1.9, t), t); CR.mesh.scale.multiplyScalar(1.6);
+  const sn = Math.sin(t * 14) * (1 - W3.ss(1.2, 1.5, t));
+  M.setSquash && M.setSquash(0.12 * sn); M.setExpression(t > 1.4 ? "surprised" : "neutral");
+  A.setPose({ turn: -0.35, headTilt: -0.1, armR: -0.3, wand: true, bob: EP.breathe(t) }); A.setExpression(t > 1.6 ? "determined" : "surprised");
+  S.cam([-1.1, 1.85, 3.4], [-0.25, 1.55, -1.0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
