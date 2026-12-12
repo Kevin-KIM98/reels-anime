@@ -470,3 +470,20 @@
       heads.forEach(([hd, ph]) => { hd.rotation.z = 0.08 * Math.sin(t * 1.3 + ph); });
       sd.forEach((d, i) => { const f = (d[2] + t * 0.18 * d[3]) % 1; pos[i * 3] = d[0] + 0.03 * Math.sin(t + i); pos[i * 3 + 1] = 0.1 * s + f * 0.7 * s; pos[i * 3 + 2] = d[1]; }); pg.attributes.position.needsUpdate = true; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.28 'Four Against a Shadow' (2026-12-11) 추가: 빛줄기 마법 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 빛줄기: 그룹 원점에서 +y 방향으로 뻗는 원기둥(가운데 흰빛 + 바깥 금빛 번짐, 가산 혼합) + 끝의 빛 구슬. 장면에서 group 을 돌려 방향을 맞춘다.
+  // o.len 길이, o.r 반지름, o.color. update(t, {k 0~1 뻗어 나감, fade 0~1 사라짐})
+  W3.prop.lightBeam = (o = {}) => { const THREE = T(), g = new THREE.Group(), L = o.len || 3, r = o.r || 0.12, col = new THREE.Color(o.color || 0xFFD166);
+    const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r * 0.45, 1, 16, 1, true), new THREE.MeshBasicMaterial(Object.assign({ color: 0xFFFFF0, opacity: 0 }, add)));
+    const glow = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.3, 1, 20, 1, true), new THREE.MeshBasicMaterial(Object.assign({ color: col, opacity: 0, side: THREE.DoubleSide }, add)));
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(r * 1.8, 20, 14), new THREE.MeshBasicMaterial(Object.assign({ color: col, opacity: 0 }, add)));
+    g.add(core, glow, tip); const light = new THREE.PointLight(col, 0, 5, 2); g.add(light);
+    return { group: g, update(t, u = {}) { const k = W3.cl(u.k || 0), f = W3.cl(u.fade || 0), len = Math.max(0.001, L * W3.ss(0, 1, k)), a = (k > 0 ? 1 : 0) * (1 - f);
+      [core, glow].forEach((m) => { m.scale.set(1 + 0.08 * Math.sin(t * 40), len, 1 + 0.08 * Math.sin(t * 40)); m.position.y = len / 2; });
+      core.material.opacity = 0.95 * a; glow.material.opacity = 0.45 * a; tip.position.y = len; tip.material.opacity = 0.8 * a; tip.scale.setScalar(1 + 0.15 * Math.sin(t * 30));
+      light.position.y = len; light.intensity = 2.2 * a; g.visible = a > 0.01; } }; };
+})(typeof window !== "undefined" ? window : globalThis);
