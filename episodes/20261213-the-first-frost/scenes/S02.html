@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// BG: bokeh-cold
+// S02 | Panic — 차가운 새벽 빛망울, 도토리 탑을 머리에 이고 허둥지둥 달리는 Nutmeg(1.6, run, worried), 집중선·낙엽 몇 장(아직 가을 떡밥).
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#B8C8F0", "#F2CADA", "bk2");
+  s += W.speedLines(t, 540, 860, "#FFFFFF", 30, 0.35);
+  s += W.fallingLeaves(t, 6);
+  const x = 260 + 420 * W.easeInOut(W.seg(t, 0, 3.6)), bob = Math.abs(Math.sin(t * 12)) * 14;
+  s += N({ pose: "run", p: (t * 2.2) % 1, expression: "worried", x, y: 1150 - bob, scale: 1.6 });
+  for (let i = 0; i < 5; i++) {
+    const wob = Math.sin(t * 9 + i * 0.7) * (4 + i * 3);
+    s += W.acorn(x + 40 + wob, 770 - bob - i * 62, 1.1, wob * 1.5);
+  }
+  s += W.acornPile(540, 1560, 1.1, 7);
+  if (t > 1.6) s += W.text(540, 430, "PANIC!", 96, "#FFD166", { sw: 12, opacity: W.seg(t, 1.6, 1.85) });
+  s += W.vignette(0.55);
+  W.stage(W.bloom(W.camera(s, 1.04, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
