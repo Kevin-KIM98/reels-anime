@@ -1,23 +1,16 @@
 [
   {
-    "title": "Four Against a Shadow",
-    "season_ep": 28,
-    "type": "A",
-    "source": "docs/season-1.md",
-    "added": "2026-12-10"
-  },
-  {
     "title": "He Remembers Too",
     "season_ep": 29,
     "type": "M",
     "source": "docs/season-1.md",
-    "added": "2026-12-10"
+    "added": "2026-12-12"
   },
   {
     "title": "3,621 Days Left",
     "season_ep": 30,
     "type": "E",
     "source": "docs/season-1.md",
-    "added": "2026-12-10"
+    "added": "2026-12-12"
   }
 ]

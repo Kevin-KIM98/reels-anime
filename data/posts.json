@@ -1149,7 +1149,7 @@
   {
     "id": "20261212-four-against-a-shadow",
     "title": "Four Against a Shadow",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-12-12",
     "caption": "Four kids. One giant shadow. They won… then the smoke said his name. 👁️\nAdam·Lina·Cedric·Mochi의 첫 팀 전투, 이겼다고 생각한 순간 연기가 Adam의 이름을 불렀다.\n너라면 이 넷 중 누구랑 한 팀 할래?",
     "hashtags": "#팀전투 #마왕",
@@ -1157,6 +1157,9 @@
       "episodes/20261212-four-against-a-shadow/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-12T09:55+09:00",
+    "qa_passed_at": "2026-12-12T09:55+09:00"
   }
 ]

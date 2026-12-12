@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.85s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.10s vs audio 25.10s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 478"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 음성 전 selfcheck --script 첫 대본 PASS, 다시 녹음 0회. 렌더 전 예비 점검에서 WARN '립싱크 없는 말하는 장면 S07'(놀란 입을 setMouth 로 연 것) → setMouth 제거 후 WARN 0",
+    "determinism": "PASS 같은 t(S04 1.9초) 두 번 렌더 픽셀 차이 0",
+    "cut_safe_area": "PASS 얼굴 모두 화면 안. S05 Lina·Cedric 이 좌우 가장자리에 반쯤(가운데 Adam 이 주인공), S06 끝 줌에서 Lina 가 왼쪽 가장자리, S08 Adam 왼쪽 반쯤(25~27화와 같은 구도)",
+    "bands": "PASS 처음 2.6초 제목 띠는 숲·그림자와만 겹침. 끝 1초 NEXT 띠 아래 벽 3,623 DAYS",
+    "sheet_match": "PASS Adam·Mochi·Lina·Cedric 3D 시트와 일치, 캐릭터 모듈 변경 없음",
+    "world3d_places": "PASS 배경 forest·room 모두 world3d 장소, 새 소품 lightBeam 은 world3d.js 에 추가",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음",
+    "overexposure": "PASS 미리보기에서 S05 빛 구슬이 Cedric 얼굴을 하얗게 덮어 크기를 줄임. 최종본 빛 구슬 옆 Cedric 얼굴 읽힘, 번쩍 0.2~0.3",
+    "occlusion": "PASS 미리보기에서 S03 붉은 심장이 Adam 모자에 가림·Mochi 화면 밖 → 위치·카메라 조정. S06 환호 팔이 얼굴을 가려 팔을 바깥으로. S05 카메라가 그림자 안에 있던 것 → 그림자 뺌",
+    "motion_readable": "PASS 그림자 앞 넷(S01) → Cedric 초록 마법진(S02) → Mochi 킁킁·붉은 심장(S03) → Lina 검기(S04) → Adam 빛 모으기(S05) → 빛줄기·그림자 터짐·환호(S06) → 연기 글자(S07) → 벽 날짜(S08)",
+    "lipsync": "해당 없음(내레이터 3인칭, 연기의 말은 화면 글자+내레이터 인용)",
+    "twist_size": "PASS 반전 S07 화면 글자 'LONG TIME NO SEE, ADAM.' 78·104px 두 줄(화면 폭 약 70%) + 연기 + Adam 클로즈업. S06 끝 0.5초 정지+줌인, S07 끝 0.4초 줌인",
+    "screen_text": "PASS 흰색 + 남색 외곽선(지침 3), 벽 날짜",
+    "spelling": "PASS 자막 8개 맞춤법·띄어쓰기, 3,651−28=3,623 확인",
+    "dup_14days": "PASS 최근 14일 연재(검은 Mochi·Lina 검기·Oren 방패·Cedric 달빛꽃)와 반전 겹침 없음. 그림자 덩어리·검기는 25화 소품 재사용(팀 전투 회수 의도)",
+    "cover": "PASS cover_at 2.6 — 그림자 앞에 선 셋의 뒷모습, SEASON 1 줄·EP.28·제목 읽힘, 얼굴 없음(12.4 는 Lina 얼굴, 18.0 은 Adam 얼굴에 제목이 걸림)"
+  },
+  "manual_passed": true
+}
