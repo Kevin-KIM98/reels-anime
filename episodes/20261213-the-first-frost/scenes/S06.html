@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// BG: seasonField-sunrise
+// S06 | Sun — 가을 들판(나무 없음) 언덕 너머 해가 천천히 높이 뜬다(hour 1 → 0, 서리 1 → 0.6). 올려다보는 Nutmeg(1.2, look). 끝 0.5초 정지 + 해에 줌인(지침 1). S07 과 같은 배경 함수: 나무 유무·하늘 시간·카메라(해 줌 1.35)로 구분.
+window.seek = (t) => {
+  const u = W.easeInOut(W.seg(t, 0, 3.0)), hz = 1150;
+  let s = W.defs2() + W.seasonField(t, { season: "autumn", hour: 1 - u, horizon: hz, sunX: 540, id: "sf6" });
+  s += W.frost(t, 0.7 - 0.4 * u, { horizon: hz, id: "fr6" });
+  s += W.lightColumn(540, 600, 1500, 60, 380, "#FFF1C2", 0.15 + 0.2 * u);
+  s += N({ pose: "look", p: 0.5, expression: "surprised", x: 300, y: 1150, scale: 1.2 });
+  s += W.vignette(0.45);
+  const sy = hz - 360 + (1 - u) * 220, z = 1 + 0.35 * W.easeOut(W.seg(t, 3.0, 3.4));
+  W.stage(W.bloom(W.camera(s, z, 540, sy), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

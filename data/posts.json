@@ -1165,5 +1165,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-12T09:55+09:00",
     "qa_passed_at": "2026-12-12T09:55+09:00"
+  },
+  {
+    "id": "20261213-the-first-frost",
+    "title": "The First Frost",
+    "status": "승인",
+    "created_at": "2026-12-13",
+    "caption": "One frosty morning, Nutmeg decides winter is here and hides every acorn in the forest. 🐿️❄️\n새벽 서리에 겨울이 온 줄 안 Nutmeg, 숲 구멍마다 도토리를 쑤셔 넣었는데…\n너도 아직 오지도 않은 일 때문에 허둥댄 적 있어?",
+    "hashtags": "#첫서리 #도토리",
+    "files": [
+      "episodes/20261213-the-first-frost/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-13T08:29+09:00",
+    "qa_passed_at": "2026-12-13T08:29+09:00"
   }
 ]

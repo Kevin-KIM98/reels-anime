@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// BG: meadow-sunset-oak
+// S08 | Lesson — 노을 참나무 아래(meadow hour 0.7), 도토리 얹은 Clover(1.6)·등딱지 둘레 도토리 Moss(1.6)가 웃고, 쑥스러운 Nutmeg(1.6). 끝 2.4초 교훈 카드 자리(y 420~700)에는 하늘·참나무 잎만.
+window.seek = (t) => {
+  let s = W.defs2() + W.meadow(t, { hour: 0.7, oak: 760, oakY: 1000, oakS: 0.5, id: "m8" });
+  s += W.fallingLeaves(t, 8);
+  s += C({ pose: "sit", p: 0.5, expression: "happy", x: 230, y: 1160, scale: 1.6 });
+  s += W.acorn(210, 790, 0.7, -20);
+  s += M({ pose: "stand", p: 0.5, expression: "happy", x: 500, y: 1160, scale: 1.6 });
+  [[420, 1080, -20], [585, 1075, 20]].forEach(([a, b, r]) => { s += W.acorn(a, b, 0.75, r); });
+  s += N({ pose: "stand", p: 0.5, expression: "embarrassed", x: 760, y: 1160, scale: 1.6, flip: true });
+  s += W.acornPile(540, 1520, 1.2, 9);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.03 * W.seg(t, 0, 3.4), 520, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

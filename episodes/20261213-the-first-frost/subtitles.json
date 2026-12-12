@@ -1,0 +1,138 @@
+{
+  "total": 28.2,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 23.85,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.76
+    },
+    {
+      "id": "S02",
+      "start": 3.76,
+      "end": 7.42
+    },
+    {
+      "id": "S03",
+      "start": 7.42,
+      "end": 11.01
+    },
+    {
+      "id": "S04",
+      "start": 11.01,
+      "end": 14.52
+    },
+    {
+      "id": "S05",
+      "start": 14.52,
+      "end": 17.92
+    },
+    {
+      "id": "S06",
+      "start": 17.92,
+      "end": 21.58
+    },
+    {
+      "id": "S07",
+      "start": 21.58,
+      "end": 24.73
+    },
+    {
+      "id": "S08",
+      "start": 24.73,
+      "end": 28.2
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.41,
+      "en": "Frost at dawn! Is winter here already, Nutmeg?",
+      "ko": [
+        "새벽에 서리가!",
+        "벌써 겨울이야, Nutmeg?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.76,
+      "end": 7.07,
+      "en": "Nutmeg panics! She grabs every acorn in sight.",
+      "ko": [
+        "Nutmeg는 허둥지둥",
+        "도토리를 몽땅 모은다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.42,
+      "end": 10.66,
+      "en": "She stuffs them into every single tree hole. Pop!",
+      "ko": [
+        "나무 구멍마다",
+        "꽉꽉 쑤셔 넣는다. 펑!"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.01,
+      "end": 14.17,
+      "en": "Into the hollow log... with Clover asleep inside!",
+      "ko": [
+        "통나무 속에도…",
+        "안에 Clover가 자는데!"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.52,
+      "end": 17.57,
+      "en": "Even Moss's shell gets stuffed. Winter ready!",
+      "ko": [
+        "Moss 등딱지까지 꽉!",
+        "이제 겨울 준비 끝!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.92,
+      "end": 20.93,
+      "en": "Then, slowly, the noon sun climbs over the hill...",
+      "ko": [
+        "그런데 한낮의 해가",
+        "천천히 언덕 위로 뜨자…"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.58,
+      "end": 24.18,
+      "en": "The frost melts away. It's still autumn!",
+      "ko": [
+        "서리가 다 녹았다.",
+        "아직 가을이었다!"
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.73,
+      "end": 27.2,
+      "en": "Lesson: don't panic before the sun is up.",
+      "ko": [
+        "교훈: 해가 뜨기도 전에",
+        "겁먹지 말자."
+      ]
+    }
+  ]
+}

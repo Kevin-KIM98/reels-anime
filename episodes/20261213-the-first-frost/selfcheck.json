@@ -1,0 +1,132 @@
+{
+  "episode": "20261213-the-first-frost",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#우화', '#교훈', '#fableanimation', '#첫서리', '#도토리']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"tiny-fables\", \"number\": 11, \"title\": \"The First Frost\", \"lesson\": \"Don't panic before the sun is up.\", \"cover_at\": 14.0}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#첫서리', '#도토리']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: \"Don't panic before the sun is up.\""
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 28.6,
+    "words": 64,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 77
+    },
+    "scales": [
+      1.2,
+      1.6,
+      2.4
+    ]
+  },
+  "grid": "episodes/20261213-the-first-frost/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.88
+    ],
+    [
+      "S02 mid",
+      5.59
+    ],
+    [
+      "S03 mid",
+      9.21
+    ],
+    [
+      "S04 mid",
+      12.77
+    ],
+    [
+      "S05 mid",
+      16.22
+    ],
+    [
+      "S06 mid",
+      19.75
+    ],
+    [
+      "S07 mid",
+      23.16
+    ],
+    [
+      "S08 mid",
+      26.46
+    ],
+    [
+      "before twist",
+      21.33
+    ],
+    [
+      "after twist",
+      21.93
+    ],
+    [
+      "last 0.5s",
+      28.1
+    ]
+  ]
+}

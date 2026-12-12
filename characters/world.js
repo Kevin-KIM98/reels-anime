@@ -2452,3 +2452,47 @@
     const pos = [[-60, -14], [60, -14], [0, -40]].slice(0, Math.max(0, Math.min(3, n)));
     return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="130" ry="28" fill="#FFFFFF" stroke="${L}" stroke-width="6"/><ellipse cx="0" cy="-4" rx="100" ry="18" fill="none" stroke="#8FC3E8" stroke-width="4"/>` + pos.map(([bx, by]) => bun(bx, by)).join("") + `</g>`; };
 })(typeof window !== "undefined" ? window : globalThis);
+// The First Frost(Tiny Fables No.11, 2026-12-13): 새벽 서리 덧칠 · 도토리 꽉 찬 나무 구멍 · 커다란 단풍잎
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 새벽 서리(배경 위·캐릭터 아래에 겹친다): 차가운 새벽빛 + 땅의 흰 서리 + 반짝이는 서리 결정. k 1 서리 가득 → 0 다 녹음. o: horizon
+  W.frost = (t, k = 1, o = {}) => {
+    if (k <= 0) return "";
+    const hz = o.horizon || 980, id = o.id || "fr";
+    let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8C8F0"/><stop offset="0.45" stop-color="#F6D8E4"/><stop offset="1" stop-color="#DDEBFA"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="${hz + 40}" fill="url(#${id})" opacity="${(0.42 * k).toFixed(3)}"/>`;
+    s += `<path d="M0 ${hz} Q540 ${hz - 30} 1080 ${hz} V1920 H0 Z" fill="#F4F8FF" opacity="${(0.4 * k).toFixed(3)}"/>`;
+    for (let i = 0; i < 70; i++) {
+      const x = (i * 173 + 31) % 1080, y = hz + 30 + ((i * 229) % (1920 - hz - 40)), r = 4 + (y - hz) / 90;
+      const tw = 0.55 + 0.45 * Math.sin(t * 3 + i * 1.7);
+      s += `<path transform="translate(${x} ${y})" d="M0 ${-r * 1.6} L${r * 0.3} ${-r * 0.3} L${r * 1.6} 0 L${r * 0.3} ${r * 0.3} L0 ${r * 1.6} L${-r * 0.3} ${r * 0.3} L${-r * 1.6} 0 L${-r * 0.3} ${-r * 0.3} Z" fill="#FFFFFF" opacity="${(k * tw).toFixed(2)}"/>`;
+    }
+    s += `<rect y="1660" width="1080" height="260" fill="#FFFFFF" opacity="${(0.2 * k).toFixed(3)}"/>`;
+    return s;
+  };
+  // 나무 줄기의 구멍: (x,y)=구멍 가운데. n 안에 보이는 도토리 수(0~5). burst 0~1 이면 도토리 n 개가 밖으로 튀어나옴(펑)
+  W.treeHole = (x, y, s = 1, n = 0, burst = 0) => {
+    let g = `<ellipse cx="0" cy="0" rx="62" ry="84" fill="#A87A48" stroke="#4A3020" stroke-width="7"/><ellipse cx="0" cy="4" rx="44" ry="64" fill="#1E140A"/>`;
+    const spots = [[0, 34, 6], [-18, 6, -18], [18, 2, 22], [0, -26, -6], [-8, -50, 14]];
+    spots.slice(0, Math.max(0, Math.min(5, n))).forEach(([a, b, r]) => { g += W.acorn(a, b, 0.62, r); });
+    if (burst > 0 && burst < 1.2) {
+      const u = Math.min(1, burst);
+      [[-1, 0.9], [-0.4, 1.3], [0.3, 1.2], [0.9, 0.8], [0.1, 1.5]].forEach(([dx, up], i) => {
+        const px = dx * 220 * u, py = -up * 260 * u + 420 * u * u;
+        g += W.acorn(px, py, 0.7, u * 360 * (i % 2 ? 1 : -1));
+      });
+      g += W.burst(0, -10, 90 + 60 * u, "#FFF3DC", Math.max(0, 0.8 - u));
+    }
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 커다란 단풍잎(반전 대상, 지침 1: 높이 약 320·s px). (x,y)=잎 가운데
+  W.mapleLeaf = (x, y, s = 1, rot = 0, color = "#E8702E") => {
+    const pts = [[0, -160], [36, -70], [110, -110], [90, -30], [160, -10], [80, 40], [100, 110], [24, 80], [8, 160], [-8, 160], [-24, 80], [-100, 110], [-80, 40], [-160, -10], [-90, -30], [-110, -110], [-36, -70]];
+    const d = "M" + pts.map((p) => p.join(" ")).join(" L") + " Z";
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${W.glow(0, 0, 200, "#FFB46A", 0.35)}` +
+      `<path d="${d}" fill="${color}" stroke="${L}" stroke-width="7" stroke-linejoin="round"/>` +
+      `<path d="M0 150 L0 -140 M0 -10 L130 -20 M0 -10 L-130 -20 M0 40 L80 90 M0 40 L-80 90 M0 -50 L90 -95 M0 -50 L-90 -95" stroke="#B4471E" stroke-width="6" fill="none" stroke-linecap="round"/>` +
+      `<path d="M0 160 q4 30 -10 56" stroke="#8A4A24" stroke-width="10" fill="none" stroke-linecap="round"/>` +
+      `<path d="M-60 -60 Q-30 -110 0 -130" stroke="#FFC890" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.6"/></g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
