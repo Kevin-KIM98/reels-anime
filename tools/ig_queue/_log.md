@@ -78,3 +78,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-12-07 13:22 · 20261205-masters-birthday · https://www.instagram.com/reel/Dgoj14fObfZ/
 - 2026-12-08 21:26 · 20261206-lina-wont-cry · https://www.instagram.com/reel/DgsABALBy7A/
 - 2026-12-10 21:25 · 20261208-orens-last-lesson · https://www.instagram.com/reel/DgxJcS2vVY-/
+- 2026-12-12 21:32 · 20261210-cedrics-secret · https://www.instagram.com/reel/Dg2T1ndqUmk/
