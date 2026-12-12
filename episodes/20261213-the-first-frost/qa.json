@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "28.60s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.6 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 23.85s vs audio 23.85s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "57 samples, min variance 602"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 대본 단계 --script 점검(S01·S04·S05·S02 영어 줄 길이 FAIL 을 음성 전에 고침) 후 음성, 최종 렌더 전 selfcheck 예비 점검 WARN 0",
+    "cut_safe_area": "PASS 얼굴 모두 x ≤ 918(selfcheck 위치 WARN 0). S07 STILL AUTUMN! 은 줌 밖에 그려 x 918 안. S05 Moss 머리 x 약 830(발 x 600)",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(FROST! 는 2.7초 뒤 y 520), 끝 교훈 카드 자리(y 420~700)에는 하늘·참나무 잎과 Clover·Nutmeg 귀 끝만, 얼굴·글자 없음",
+    "sheet_match": "PASS Clover·Moss·Nutmeg 시트 일치, 캐릭터 코드 변경 없음",
+    "artifacts": "PASS 깨진 그림 없음. 미리보기에서 S05 Moss hide p 가 0 이라 머리가 보이던 것(숨기 p 1, 빼꼼 대신 startle→stand), S01 입김이 머리에 겹친 것, S02 PANIC! 과 도토리 탑 겹침, S03 POP! 오른쪽 15%, S06 Nutmeg 가 자막 띠에 걸린 것, S07 단풍잎이 Nutmeg 팔을 가린 것 고침",
+    "motion_readable": "PASS 서리에 깸 → 도토리 탑 달리기 → 나무 구멍 펑·어지럼 → 통나무에서 도토리 뒤집어쓴 Clover → 등딱지 도토리 Moss → 해돋이 → 서리 녹고 단풍잎 → 셋",
+    "lipsync": "동물은 말하지 않고 내레이터가 읽음(시리즈 규칙) — 립싱크 해당 없음",
+    "twist_size": "PASS 반전 단풍잎 높이 약 330px(화면 17%), 직전 S06 끝 0.5초 해 줌 정지, 직후 0.5초 줌 1.2 정지(지침 1)",
+    "screen_text": "PASS FROST!·PANIC!·POP!·HEY!·READY!·STILL AUTUMN! 흰색/금색 + 남색 외곽선(지침 3)",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인(쑤셔·겁먹지 등), 영어 자막 880px 이하",
+    "duplicate_14d": "PASS 최근 14일 단편(Race Again·Birthday Cake Mission·Master's Birthday)과 소재·배경 다름. 서리·첫 추위 소재 처음",
+    "cover": "PASS cover_at 14.0(S04 통나무 HEY! 장면), 제목 칸 y 360~620 에 얼굴 없음(Clover 귀·도토리만), 3.3·23.6 은 화면 글자와 겹쳐 제외",
+    "overexposure": "PASS 서리 덧칠은 흐린 새벽빛, 얼굴 하얗게 날아간 곳 없음"
+  }
+}
