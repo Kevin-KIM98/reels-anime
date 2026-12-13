@@ -81,3 +81,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-12-12 21:32 · 20261210-cedrics-secret · https://www.instagram.com/reel/Dg2T1ndqUmk/
 {"id": "17841462769338394", "media_count": 57, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
+- 2026-12-13 13:21 · 20261213-the-first-frost · https://www.instagram.com/reel/Dg4AfFmNK3C/
