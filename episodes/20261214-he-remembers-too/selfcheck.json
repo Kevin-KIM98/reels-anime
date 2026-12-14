@@ -1,0 +1,123 @@
+{
+  "episode": "20261214-he-remembers-too",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#마왕', '#꿈']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 29, \"title\": \"He Remembers Too\", \"next\": \"3,621 Days Left\", \"cover_at\": 22.08}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#마왕', '#꿈']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 31.43,
+    "words": 67,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 68
+    },
+    "scales": []
+  },
+  "grid": "episodes/20261214-he-remembers-too/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      2.36
+    ],
+    [
+      "S02 mid",
+      6.47
+    ],
+    [
+      "S03 mid",
+      9.84
+    ],
+    [
+      "S04 mid",
+      13.29
+    ],
+    [
+      "S05 mid",
+      16.91
+    ],
+    [
+      "S06 mid",
+      19.88
+    ],
+    [
+      "S07 mid",
+      22.95
+    ],
+    [
+      "S08 mid",
+      27.91
+    ],
+    [
+      "before twist",
+      20.84
+    ],
+    [
+      "after twist",
+      21.44
+    ],
+    [
+      "last 0.5s",
+      30.93
+    ]
+  ]
+}
