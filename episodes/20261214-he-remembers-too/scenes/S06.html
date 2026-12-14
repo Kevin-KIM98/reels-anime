@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: voidRealm-laugh
+// S06 | Laugh — voidRealm, 마왕 상반신 로우 앵글(정면 아래). 어깨를 들썩이며 웃음(laugh), 붉은 눈. 화면 글자 HA HA HA(흰색·외곽선). 끝 0.5초 머리에 줌인 정지(지침 1, 반전 직전).
+const S = W3.stage({ lift: 60, bg: 0x0C0610, fogNear: 6, fogFar: 26, amb: 0.22, hemi: 0.1, sun: 0.2, sunPos: [-3, 8, 6], bloom: [0.45, 0.45, 0.9] });
+const P = W3.place.voidRealm(S.scene, {});
+const K = W3.prop.demonKing({ s: 1.4 }); K.group.position.set(0, 0, -4); S.scene.add(K.group);
+const rim = new THREE.PointLight(0xFF4A4A, 3, 12, 2); rim.position.set(0, 5, -7); S.scene.add(rim);
+window.seek = function (t) {
+  const d = EP.dur(); P.update(t, { k: 1 });
+  K.update(t, { k: 1, eyes: 1, laugh: 1 - W3.ss(d - 0.6, d - 0.3, t) });
+  EP.text([{ x: 300, y: 820, text: "HA", size: 72, op: W3.ss(0.2, 0.4, t) * (1 - W3.ss(d - 0.6, d - 0.4, t)) }, { x: 780, y: 700, text: "HA", size: 80, op: W3.ss(0.6, 0.8, t) * (1 - W3.ss(d - 0.6, d - 0.4, t)) }, { x: 360, y: 560, text: "HA!", size: 88, op: W3.ss(1.0, 1.2, t) * (1 - W3.ss(d - 0.6, d - 0.4, t)) }]);
+  const z = W3.ss(d - 0.6, d - 0.2, t);
+  S.cam([0.6 * (1 - z), 1.6 + 2.6 * z, 6.5 - 2.8 * z], [0, 5.4 + 0.4 * z, -4]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

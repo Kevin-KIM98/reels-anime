@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: memory-ready
+// S05 | Ready — 꿈(W3.place.memory 보라 원) 안 Adam 미디엄 클로즈업. 지팡이를 앞으로 들어 올리고(0.3~1.0초) 굳은 얼굴(determined). 앞쪽에서 붉은빛(마왕 쪽)이 얼굴 한쪽을 물들임. 립싱크(인용 대사).
+const S = W3.stage({ lift: 230, bg: 0x140E2A, fogNear: 6, fogFar: 26, amb: 0.25, hemi: 0.15, sun: 0.2, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.memory(S.scene, {});
+const red = new THREE.PointLight(0xFF4A4A, 1.4, 8, 2); red.position.set(1.6, 2.2, 3.2); S.scene.add(red);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.rotation.y = 0.35;
+window.seek = function (t) {
+  P.update(t, { k: 0.8 });
+  const up = W3.ss(0.3, 1.0, t);
+  A.setPose({ turn: 0.35, armR: -1.6 * up, armL: -0.2, wand: true, headTilt: -0.05, bob: EP.breathe(t) });
+  A.setExpression(up > 0.5 ? "determined" : "surprised"); M.setExpression("angry");
+  A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  S.cam([0.9, 1.65, 3.2 - 0.3 * W3.ss(0, 3.4, t)], [0.05, 1.45, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

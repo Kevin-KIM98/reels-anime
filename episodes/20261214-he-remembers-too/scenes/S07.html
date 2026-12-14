@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: voidRealm-circle
+// S07 | Too (반전) — voidRealm 와이드. 마왕이 오른손을 들자(0.2~0.8초) 뒤에 거대한 붉은 마법진(세로, 지름 약 11 = 화면 폭 이상)이 0.6~1.2초 타오르고 화면 번쩍임 0.15. 글자 I REMEMBER / TOO. (위쪽 y 380·480). 끝 0.4초 줌 정지.
+const S = W3.stage({ lift: 60, bg: 0x0C0610, fogNear: 10, fogFar: 34, amb: 0.22, hemi: 0.1, sun: 0.2, bloom: [0.5, 0.45, 0.88] });
+const P = W3.place.voidRealm(S.scene, {});
+const K = W3.prop.demonKing({ s: 1.3 }); K.group.position.set(0, 0, -6); S.scene.add(K.group);
+const MC = W3.prop.magicCircle({ r: 11, color: "#FF4A4A", spin: 0.25 }); MC.mesh.rotation.x = 0; MC.mesh.position.set(0, 5, -8.5); S.scene.add(MC.mesh);
+const MC2 = W3.prop.magicCircle({ r: 6, color: "#FF8A5A", spin: -0.4 }); MC2.mesh.rotation.x = 0; MC2.mesh.position.set(0, 5, -8.4); S.scene.add(MC2.mesh);
+const glow = new THREE.PointLight(0xFF4A4A, 0, 20, 2); glow.position.set(0, 5, -7); S.scene.add(glow);
+const fl = document.getElementById("flash");
+window.seek = function (t) {
+  const d = EP.dur(), c = W3.ss(0.6, 1.2, t); P.update(t, { k: 1 });
+  K.update(t, { k: 1, eyes: 1, arm: W3.ss(0.2, 0.8, t) });
+  MC.update(t, c); MC2.update(t, c * 0.8); MC.mesh.rotation.z = t * 0.25; MC2.mesh.rotation.z = -t * 0.4; glow.intensity = 4 * c;
+  fl.style.background = "#FFB0A0"; fl.style.opacity = (0.15 * Math.exp(-Math.max(0, t - 0.7) * 6) * (t > 0.7 ? 1 : 0)).toFixed(3);
+  EP.text([{ x: 540, y: 380, text: "I REMEMBER", size: 84, op: W3.ss(1.0, 1.3, t) }, { x: 540, y: 480, text: "TOO.", size: 104, color: "#FF6A5A", op: W3.ss(1.4, 1.7, t) }]);
+  const z = W3.ss(d - 0.5, d - 0.1, t);
+  S.cam([0, 1.4, 8.5 - 1.5 * z], [0, 4.4, -6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

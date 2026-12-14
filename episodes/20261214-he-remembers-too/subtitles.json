@@ -1,0 +1,137 @@
+{
+  "total": 31.03,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.68,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.72
+    },
+    {
+      "id": "S02",
+      "start": 4.72,
+      "end": 8.23
+    },
+    {
+      "id": "S03",
+      "start": 8.23,
+      "end": 11.44
+    },
+    {
+      "id": "S04",
+      "start": 11.44,
+      "end": 15.14
+    },
+    {
+      "id": "S05",
+      "start": 15.14,
+      "end": 18.67
+    },
+    {
+      "id": "S06",
+      "start": 18.67,
+      "end": 21.09
+    },
+    {
+      "id": "S07",
+      "start": 21.09,
+      "end": 24.8
+    },
+    {
+      "id": "S08",
+      "start": 24.8,
+      "end": 31.03
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.37,
+      "en": "Day 29. Adam falls asleep. Who waits in his dream?",
+      "ko": [
+        "29일째. Adam이 잠든다.",
+        "꿈속에서 누가 기다릴까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.72,
+      "end": 7.88,
+      "en": "In the dream, Adam stands alone in a purple void.",
+      "ko": [
+        "꿈속, Adam은 보랏빛",
+        "허공에 홀로 서 있다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.23,
+      "end": 11.09,
+      "en": "Then the purple turns red. Two eyes open.",
+      "ko": [
+        "그때 보라가 붉게 물든다.",
+        "눈 두 개가 뜬다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.44,
+      "end": 14.79,
+      "en": "Horns. A cloak. The Demon King, years too early.",
+      "ko": [
+        "뿔. 망토. 몇 년이나",
+        "너무 이른 마왕이다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.14,
+      "end": 18.32,
+      "en": "Adam raises his wand. \"This time, I'm ready.\"",
+      "ko": [
+        "Adam이 지팡이를 든다.",
+        "\"이번엔 준비됐어.\""
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.67,
+      "end": 20.44,
+      "en": "The Demon King only laughs...",
+      "ko": [
+        "마왕은 그저 웃는다…"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.09,
+      "end": 24.25,
+      "en": "\"I remember everything too. And I'm training too.\"",
+      "ko": [
+        "\"나도 다 기억해.",
+        "나도 단련 중이야.\""
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.8,
+      "end": 30.03,
+      "en": "3,622 days left. The race runs both ways now.",
+      "ko": [
+        "3,622일 남았다.",
+        "이제 시간 싸움은 양쪽이다."
+      ]
+    }
+  ]
+}
