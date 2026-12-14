@@ -1,0 +1,138 @@
+{
+  "total": 28.54,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.19,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "id": "S02",
+      "start": 3.5,
+      "end": 7.18
+    },
+    {
+      "id": "S03",
+      "start": 7.18,
+      "end": 10.84
+    },
+    {
+      "id": "S04",
+      "start": 10.84,
+      "end": 14.3
+    },
+    {
+      "id": "S05",
+      "start": 14.3,
+      "end": 17.36
+    },
+    {
+      "id": "S06",
+      "start": 17.36,
+      "end": 21.22
+    },
+    {
+      "id": "S07",
+      "start": 21.22,
+      "end": 24.34
+    },
+    {
+      "id": "S08",
+      "start": 24.34,
+      "end": 28.54
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.15,
+      "en": "Frost flowers on the window. Who drew them?",
+      "ko": [
+        "창에 성에 꽃이 핀다.",
+        "누가 그렸을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.5,
+      "end": 6.83,
+      "en": "A new swirl appears. Tofu's tail starts twitching.",
+      "ko": [
+        "새 무늬가 피어난다.",
+        "Tofu의 꼬리가 씰룩인다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.18,
+      "end": 10.49,
+      "en": "Plan one: pounce! Tofu's face squishes on glass.",
+      "ko": [
+        "작전 1: 덮치기!",
+        "유리에 얼굴만 눌린다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.84,
+      "end": 13.95,
+      "en": "Plan two: wipe it away. It grows right back!",
+      "ko": [
+        "작전 2: 지우기.",
+        "금세 또 피어난다!"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.3,
+      "end": 16.71,
+      "en": "Plan three: ambush behind the curtain...",
+      "ko": [
+        "작전 3: 매복.",
+        "커튼 뒤에서 기다린다…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.36,
+      "end": 20.67,
+      "en": "There! A nose outside. Bean, breathing on glass!",
+      "ko": [
+        "저기! 창밖의 코.",
+        "유리에 입김 부는 Bean!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.22,
+      "end": 23.99,
+      "en": "Tofu taps back. Two noses, one heart.",
+      "ko": [
+        "Tofu도 톡톡.",
+        "코 두 개, 하트 하나."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.34,
+      "end": 27.54,
+      "en": "Lesson: some magic is just a friend saying hi.",
+      "ko": [
+        "교훈: 어떤 마법은",
+        "친구의 인사일 뿐."
+      ]
+    }
+  ]
+}

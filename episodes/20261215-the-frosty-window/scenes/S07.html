@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: frostWindow-heart
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S07 | Heart — 성에 창(줌 0.95 와이드, 카메라 중심 아래). 안쪽 Tofu(1.6 왼쪽, 창턱 위)와 바깥 Bean(2.4 오른쪽, 유리 너머)이 코를 맞대고, 0.6초 Tofu 앞발 톡, 1.0~1.6초 입김 김서림에 하트가 그려짐.
+window.seek = (t) => {
+  const bean = B({ pose: "sit", p: 0, expression: "happy", x: 720, y: 1300, scale: 2.4, flip: true });
+  let s = W.defs2() + W.frostWindow(t, { frost: 0.6, outside: bean, fog: { x: 560, y: 1050, r: 170, k: W.seg(t, 0.4, 1.0) }, wipe: { x: 600, y: 1000, r: 320 }, heart: { x: 560, y: 640, k: W.seg(t, 1.0, 1.6) }, id: "fw7" });
+  s += T({ pose: t > 0.5 && t < 1.0 ? "wave" : "sit", p: (t * 2) % 1, expression: "happy", x: 380, y: 1150, scale: 1.6 });
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 0.98, 540, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
