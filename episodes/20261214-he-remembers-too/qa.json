@@ -52,5 +52,21 @@
       "detail": "63 samples, min variance 172"
     }
   ],
-  "manual": []
+  "manual": {
+    "render_attempts": "최종 렌더 2회(재렌더 1회 사용). 첫 최종 렌더 격자에서 S08 Adam 모자가 벽 눈금을 가림(지침 8) → S08 Adam 위치·자세(EP.28 과 같은 turn -0.65→0.05)·lift 200·z 0.3 으로 고친 뒤 재렌더, 두 번째 렌더 qa·selfcheck PASS. 지침 2: 음성 전 --script 첫 대본 PASS, 다시 녹음 0회. 렌더 전 예비 점검 WARN '립싱크 없는 말하는 장면 S05'(EP.mouth() 로 감싸 selfcheck 가 못 읽음) → window.CTX.mouth 직접 사용 후 WARN 0",
+    "cut_safe_area": "PASS 얼굴 오른쪽 15% 밖 없음. S08 Adam x 약 320",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(침대 Adam 얼굴 y 약 600), 끝 1초 NEXT 띠 아래 벽 날짜 y 약 400. 자막 띠 y 1180~1380 에 얼굴 없음(S03·S04 는 Adam 뒷모습 몸통만 걸침, lift 260~280 으로 머리는 띠 위)",
+    "sheet_match": "PASS Adam·Mochi 3D 시트 일치(모듈 변경 없음). 마왕은 시즌 문서대로 실루엣(뿔 둘·붉은 눈)만, 얼굴·옷 무늬 없음",
+    "world3d_place": "PASS room(S01·S08)·memory(S02·S05)·새 voidRealm(S03·S04·S06·S07), places.html?p=voidRealm 스틸 확인, places3d.png 에 추가",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음. 미리보기에서 Adam 방향(setPose 가 group.rotation.y 를 덮어써 turn 으로 고침), S03·S04 Adam 이 자막 띠·화면 가장자리에 걸린 것, 마왕이 배경에 묻힌 것(voidRealm 배경 0x24091A 로) 고침",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음. S01 랜턴이 Adam 얼굴을 밝게 날려 랜턴 0.8 로 낮춤. S07 마법진 번쩍임 0.15",
+    "occlusion": "PASS(지침 9, 12-14 보강) 반전 직후 21.44초·장면 중간 프레임 모두 Adam 눈·입이 보임. S05 지팡이는 몸 옆, 빛나는 소품 얼굴 근처 없음",
+    "motion_readable": "PASS 잠듦(감은 눈) → 꿈속 두리번 → 보라가 붉게·눈 뜸 → 마왕 솟음 → 지팡이 듦 → HA HA → 손 들자 마법진 → 벽 날짜·굳은 얼굴",
+    "lipsync": "PASS S05 Adam 인용 대사 window.CTX.mouth 립싱크. 마왕 대사(S07)는 실루엣이라 입 없음(내레이터가 읽음)",
+    "twist_size": "PASS 반전 마법진 지름이 화면 폭 이상(약 100%), 직전 S06 끝 0.5초 머리 줌 정지, 직후 S07 끝 0.4초 줌 (지침 1)",
+    "screen_text": "PASS HA·HA!·I REMEMBER / TOO. 흰색(TOO. 는 붉은색)+외곽선, y 380~860",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인, 영어 자막 880px 이하",
+    "duplicate_14d": "PASS 최근 14일 연재(EP.22~28)와 장소·사건 다름. 꿈·마왕 실루엣 처음 3D 등장",
+    "cover": "PASS cover_at 22.08(S07 마법진이 타오르는 순간, 글자 나오기 전). 시즌 줄·EP.29·제목 읽힘, 마왕 붉은 눈은 제목 칸 아래 y 약 700"
+  }
 }

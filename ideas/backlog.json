@@ -1,16 +1,33 @@
 [
   {
-    "title": "He Remembers Too",
-    "season_ep": 29,
-    "type": "M",
-    "source": "docs/season-1.md",
-    "added": "2026-12-12"
-  },
-  {
     "title": "3,621 Days Left",
     "season_ep": 30,
     "type": "E",
     "source": "docs/season-1.md",
     "added": "2026-12-12"
+  },
+  {
+    "title": "A Mark I Didn't Make",
+    "season_ep": 1,
+    "season": 2,
+    "type": "M",
+    "source": "docs/season-2.md",
+    "added": "2026-12-14"
+  },
+  {
+    "title": "Suspect List",
+    "season_ep": 2,
+    "season": 2,
+    "type": "C",
+    "source": "docs/season-2.md",
+    "added": "2026-12-14"
+  },
+  {
+    "title": "The Letter Without a Name",
+    "season_ep": 3,
+    "season": 2,
+    "type": "T",
+    "source": "docs/season-2.md",
+    "added": "2026-12-14"
   }
 ]
