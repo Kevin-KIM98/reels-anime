@@ -1,0 +1,69 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "28.94s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.7 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.19s vs audio 24.19s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 522"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 음성 전 --script 에서 영어 줄 길이 FAIL(S01 1176px·S03 1013px·S05 964px·S06 880px)을 녹음 전에 고침, 다시 녹음 0회. 렌더 전 예비 점검 WARN 0",
+    "cut_safe_area": "PASS 얼굴 x ≤ 918(selfcheck 위치 WARN 0). S06 Bean(3.2) 발 x 650, 얼굴 x 약 690",
+    "bands": "PASS 처음 2.6초 y 340 위 비움(FROST? 는 2.7초 뒤 y 560), 끝 교훈 카드 자리(y 420~700)는 빛망울만 — 하트 y 약 830, 얼굴 y 900 아래. SQUISH! 는 y 1480(자막 띠 아래·아래 20% 위)",
+    "sheet_match": "PASS Tofu·Bean 시트 일치, 캐릭터 코드 변경 없음",
+    "artifacts": "PASS 깨진 그림 없음. 미리보기에서 S01 성에가 창 밖에 그려진 것·Tofu 가 작던 것(줌 1.35), S03 PLAN 1 과 SQUISH! 겹침, S06 Bean 얼굴이 창살·성에에 가리던 것과 오른쪽 15% 걸침(x 760→650, 입김 2.5초 뒤 걷힘), S07 Tofu 가 창턱에 작게 묻힌 것·하트가 창살에 가린 것, S08 Bean 이 Tofu 뒤에 숨은 것 고침",
+    "motion_readable": "PASS 성에 핌 → 소용돌이 그려짐·꼬리 씰룩 → 덮쳐서 유리에 납작 → 지우자 다시 핌 → 커튼 매복 → 창밖 Bean 입김 → 코 맞대기·하트 → 함께",
+    "lipsync": "동물은 말하지 않고 내레이터가 읽음(시리즈 규칙) — 해당 없음",
+    "twist_size": "PASS 반전 Bean(3.2) 높이 약 600px(화면 31%), 직전 S05 끝 0.5초 커튼 줌 정지, 직후 S06 끝 0.4초 줌(지침 1)",
+    "screen_text": "PASS FROST?·PLAN 1·2·3·SQUISH!·AGAIN?!·HAAA 흰색/금색 + 남색 외곽선(지침 3)",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인, 영어 자막 880px 이하",
+    "duplicate_14d": "PASS 최근 14일 단편(First Frost 는 서리 소재지만 숲·도토리, 이번 편은 집 안 창문 성에·Tofu/Bean)과 장면·사건 다름",
+    "cover": "PASS cover_at 20.9(S06 창밖 Bean 웃는 얼굴), 시리즈 줄·No.11·제목 칸 아래 얼굴 y 약 900"
+  }
+}
