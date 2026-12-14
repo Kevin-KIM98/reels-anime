@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: frostWindow-wipe
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S04 | Wipe — 성에 창(카메라 왼쪽 칸으로, 줌 1.3). 작전 2: Tofu(2.4) 앞발 쓱쓱(0.3~1.5초 지운 원이 커짐) → 1.8~2.8초 지운 자리에 다시 고사리 무늬가 피어나 지운 원이 줄어듦, 놀란 Tofu.
+window.seek = (t) => {
+  const r = 220 * W.seg(t, 0.3, 1.5) * (1 - W.seg(t, 1.8, 2.8));
+  let s = W.defs2() + W.frostWindow(t, { frost: 1, wipe: r > 2 ? { x: 300, y: 560, r } : null, id: "fw4" });
+  s += W.stamp(560, 400, "PLAN 2", W.seg(t, 0.1, 0.4), -8, 70);
+  const wipe = t > 0.3 && t < 1.6;
+  s += T({ pose: wipe ? "wave" : "sit", p: (t * 2.5) % 1, expression: t > 2.0 ? "surprised" : "hunt", x: 360, y: 1140, scale: 2.4 });
+  if (t > 2.2) s += W.text(640, 1000, "AGAIN?!", 90, "#FFFFFF", { sw: 12, opacity: W.seg(t, 2.2, 2.4) });
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1.12, 420, 900), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

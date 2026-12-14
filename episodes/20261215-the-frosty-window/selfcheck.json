@@ -1,0 +1,132 @@
+{
+  "episode": "20261215-the-frosty-window",
+  "auto_pass": true,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": true,
+      "detail": "qa.py 통과"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#귀여운동물', '#힐링애니', '#cuteanimation', '#성에', '#겨울아침']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"series\": \"cozy-critters\", \"number\": 11, \"title\": \"The Frosty Window\", \"lesson\": \"Some magic is just a friend saying hi.\", \"cover_at\": 20.9}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": true,
+      "detail": "status=제작중 주제태그=['#성에', '#겨울아침']"
+    },
+    {
+      "check": "series_cover",
+      "pass": true,
+      "detail": "out/cover.jpg (1080, 1920)"
+    },
+    {
+      "check": "lesson_card",
+      "pass": true,
+      "detail": "2줄: 'Some magic is just a friend saying hi.'"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "seconds": 28.94,
+    "words": 63,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S06",
+      "pct": 61
+    },
+    "scales": [
+      1.6,
+      2.4,
+      3.2
+    ]
+  },
+  "grid": "episodes/20261215-the-frosty-window/frames/selfcheck-grid.png",
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.75
+    ],
+    [
+      "S02 mid",
+      5.34
+    ],
+    [
+      "S03 mid",
+      9.01
+    ],
+    [
+      "S04 mid",
+      12.57
+    ],
+    [
+      "S05 mid",
+      15.83
+    ],
+    [
+      "S06 mid",
+      19.29
+    ],
+    [
+      "S07 mid",
+      22.78
+    ],
+    [
+      "S08 mid",
+      26.44
+    ],
+    [
+      "before twist",
+      17.11
+    ],
+    [
+      "after twist",
+      17.71
+    ],
+    [
+      "last 0.5s",
+      28.44
+    ]
+  ]
+}

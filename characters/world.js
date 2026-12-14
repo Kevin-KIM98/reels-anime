@@ -2496,3 +2496,45 @@
       `<path d="M-60 -60 Q-30 -110 0 -130" stroke="#FFC890" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.6"/></g>`;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// The Frosty Window(Cozy Critters No.11, 2026-12-15): 성에 낀 창 유리 클로즈업(화면 가득)
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 성에 고사리 무늬 한 다발: (x,y)에서 ang 방향으로 len 만큼 자라는 줄기 + 양옆 잔가지(결정적). k 0~1 자람
+  W.frostFern = (x, y, ang, len, k = 1, seed = 1) => {
+    if (k <= 0) return "";
+    const L1 = len * W.clamp(k), ca = Math.cos(ang), sa = Math.sin(ang);
+    let d = `M${x} ${y} L${(x + ca * L1).toFixed(1)} ${(y + sa * L1).toFixed(1)}`;
+    const n = Math.floor(9 * W.clamp(k));
+    for (let i = 1; i <= n; i++) {
+      const u = i / 10 * len, bx = x + ca * u, by = y + sa * u, bl = (0.38 - 0.03 * i) * len * (0.8 + 0.4 * (((seed * 31 + i * 17) % 10) / 10));
+      [-1, 1].forEach((sd) => { const a2 = ang + sd * 0.75; d += ` M${bx.toFixed(1)} ${by.toFixed(1)} l${(Math.cos(a2) * bl).toFixed(1)} ${(Math.sin(a2) * bl).toFixed(1)}`;
+        for (let j = 1; j <= 2; j++) { const cx = bx + Math.cos(a2) * bl * j / 3, cy = by + Math.sin(a2) * bl * j / 3, a3 = a2 + sd * 0.7, b3 = bl * 0.3; d += ` M${cx.toFixed(1)} ${cy.toFixed(1)} l${(Math.cos(a3) * b3).toFixed(1)} ${(Math.sin(a3) * b3).toFixed(1)}`; } });
+    }
+    return `<path d="${d}" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9"/><path d="${d}" stroke="#DDF2FF" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.35" filter="url(#blur6)"/>`;
+  };
+  // 성에 낀 창 클로즈업: 바깥(눈 마당·흐린 하늘·내리는 눈) → o.outside(바깥에 있는 것, 예: 창밖 Bean) → 입김 김서림(o.fog {x,y,r,k}) → 성에(o.frost 0~1, o.wipe {x,y,r} 지운 자리) → 하트(o.heart {x,y,k}) → 나무 창틀(십자 창살)
+  // 창 안쪽 아래 창턱은 y 1500 부근(캐릭터는 호출 쪽에서 창틀 뒤에 겹쳐 그린다)
+  W.frostWindow = (t, o = {}) => {
+    const fk = o.frost === undefined ? 1 : o.frost, id = o.id || "fw";
+    let s = `<defs><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9DCF0"/><stop offset="0.55" stop-color="#EEF4FB"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>` +
+      `<mask id="${id}M"><rect width="1080" height="1920" fill="#fff"/>${o.wipe ? `<circle cx="${o.wipe.x}" cy="${o.wipe.y}" r="${o.wipe.r}" fill="#000" filter="url(#blur18)"/>` : ""}</mask></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#${id}S)"/>`;
+    s += `<path d="M0 1150 Q300 1100 620 1140 T1080 1120 V1920 H0 Z" fill="#FFFFFF"/><path d="M0 1180 Q400 1150 1080 1175" stroke="#DCE6F2" stroke-width="10" fill="none"/>`;
+    s += W.pineTree(880, 1160, 0.9, 0) + `<path d="M800 900 Q880 860 960 900 Q880 880 800 900 Z" fill="#FFFFFF"/>`;
+    s += W.snowfall(t, 36, 1);
+    s += o.outside || "";
+    if (o.fog && o.fog.k > 0) s += `<circle cx="${o.fog.x}" cy="${o.fog.y}" r="${o.fog.r}" fill="#F4FAFF" opacity="${(0.75 * o.fog.k).toFixed(2)}" filter="url(#blur18)"/>`;
+    let fr = `<rect width="1080" height="1920" fill="#EAF6FF" opacity="${(0.22 * fk).toFixed(3)}"/>`;
+    const ferns = [[60, 1490, -1.0, 420, 1], [70, 230, 0.7, 380, 2], [1020, 250, 2.4, 400, 3], [1010, 1480, -2.2, 430, 4], [540, 1500, -1.57, 300, 5], [80, 860, -0.1, 300, 6], [1000, 860, 3.2, 300, 7]];
+    ferns.forEach(([x, y, a, l, sd], i) => { fr += W.frostFern(x, y, a, l, W.clamp(fk * 1.4 - i * 0.06), sd); });
+    if (o.swirl) { const sk = W.clamp(o.swirl.k); fr += `<path d="M${o.swirl.x} ${o.swirl.y} m-90 0 a90 90 0 1 1 90 90 a60 60 0 1 1 -60 -60 a30 30 0 1 1 30 30" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="1400" stroke-dashoffset="${(1400 * (1 - sk)).toFixed(0)}" opacity="${sk > 0 ? 0.95 : 0}"/>`; }
+    s += `<g mask="url(#${id}M)">${fr}</g>`;
+    if (o.heart && o.heart.k > 0) s += W.heart(o.heart.x, o.heart.y, 2.2 * W.pop(o.heart.k), "#FFB3C6", o.heart.k);
+    const wood = "#B07A4A", dk = "#7A4F2E";
+    s += `<path d="M0 0 H1080 V1920 H0 Z M70 110 H1010 V1500 H70 Z" fill="${wood}" fill-rule="evenodd" stroke="${dk}" stroke-width="8"/>`;
+    s += `<rect x="520" y="110" width="40" height="1390" fill="${wood}" stroke="${dk}" stroke-width="6"/><rect x="70" y="790" width="940" height="36" fill="${wood}" stroke="${dk}" stroke-width="6"/>`;
+    s += `<rect x="20" y="1490" width="1040" height="70" rx="12" fill="#C9935F" stroke="${dk}" stroke-width="7"/><rect x="0" y="1560" width="1080" height="360" fill="#F2DDBB"/><path d="M0 1600 H1080" stroke="#E2C79E" stroke-width="10"/>`;
+    s += `<path d="M90 130 L300 130 L90 420 Z" fill="#FFFFFF" opacity="0.12"/>`;
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

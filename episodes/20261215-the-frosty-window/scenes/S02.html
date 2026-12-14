@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: frostWindow-swirl
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S02 | Swirl — 성에 창 클로즈업(새 W.frostWindow). 위 오른쪽 칸에 새 소용돌이 무늬가 그려지고(0.4~2.2초), 창턱 앞 Tofu(2.4 뒤에서 본 듯 옆모습, hunt)의 꼬리가 씰룩.
+window.seek = (t) => {
+  let s = W.defs2() + W.frostWindow(t, { frost: 1, swirl: { x: 760, y: 480, k: W.seg(t, 0.4, 2.2) }, id: "fw2" });
+  s += T({ pose: t < 1.8 ? "look" : "loaf", p: (t * 2) % 1, expression: "hunt", x: 380, y: 1130, scale: 2.4 });
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1 + 0.04 * W.seg(t, 0, DUR()), 600, 900), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

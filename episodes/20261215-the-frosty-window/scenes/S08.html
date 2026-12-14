@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: bokeh-warm
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S08 | Lesson — 따뜻한 빛망울(노을빛). 둥근 러그 위 함께 웅크린 Tofu(loaf 1.6)·Bean(sleep 1.6, 등에 눈송이 몇 개), 하트 하나 둥실. 끝 2.4초 교훈 카드 자리(y 420~700)는 빛망울만, 얼굴은 y 900 아래.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F6C48A", "#E89A8A", "bk8");
+  s += `<ellipse cx="540" cy="1170" rx="420" ry="90" fill="#C9935F" opacity="0.85"/><ellipse cx="540" cy="1160" rx="380" ry="70" fill="#E8B88E"/>`;
+  s += B({ pose: "sit", p: 0, expression: "happy", x: 680, y: 1150, scale: 1.6, flip: true });
+  s += T({ pose: "loaf", p: (t * 0.4) % 1, expression: "happy", x: 400, y: 1150, scale: 1.6 });
+  [[660, 930], [730, 960], [620, 980]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="9" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="2"/>`; });
+  s += W.heart(540, 830 - 30 * Math.sin(t * 1.5), 1.6, "#FF8FA8", W.seg(t, 0.4, 0.8));
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.04, 540, 1050), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

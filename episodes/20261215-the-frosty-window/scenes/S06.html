@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: frostWindow-bean
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S06 | Bean (반전) — 성에 창, 창밖에 커다란 Bean 얼굴(3.2, 바깥 눈 마당). 0.2~0.8초 창밖에서 쑥 올라와 유리에 코를 대고, 0.9~2.0초 하아 입김 김서림 → 그 자리에 새 고사리 무늬. Bean 높이 약 600px(화면 30%, 지침 1). 'HAAA' 글자. 끝 0.4초 줌.
+window.seek = (t) => {
+  const d = DUR(), up = W.easeOut(W.seg(t, 0.2, 0.8)), br = W.seg(t, 0.9, 2.0);
+  const bean = B({ pose: "sit", p: 0, expression: br > 0 ? "happy" : "excited", x: 650, y: 1700 - 360 * up, scale: 3.2 }) + `<rect x="0" y="1150" width="1080" height="770" fill="#FFFFFF" opacity="0"/>`;
+  let s = W.defs2() + W.frostWindow(t, { frost: 0.55, outside: bean, fog: { x: 690, y: 900, r: 170, k: br * (1 - W.seg(t, 2.5, 3.2)) }, wipe: { x: 690, y: 820, r: 300 }, id: "fw6" });
+  s += W.frostFern(470, 1080, -0.9, 200 * br, 1, 9) + W.frostFern(910, 1080, -2.2, 180 * br, 1, 10);
+  if (t > 1.0) s += W.text(330, 560, "HAAA", 80, "#FFFFFF", { sw: 10, opacity: W.seg(t, 1.0, 1.2) * (1 - W.seg(t, 2.4, 2.7)) });
+  s += W.vignette(0.4);
+  const z = 1 + 0.15 * W.easeOut(W.seg(t, d - 0.5, d - 0.1));
+  W.stage(W.bloom(W.camera(s, 1.02 * z, 640, 860), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
