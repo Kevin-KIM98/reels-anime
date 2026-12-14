@@ -487,3 +487,52 @@
       core.material.opacity = 0.95 * a; glow.material.opacity = 0.45 * a; tip.position.y = len; tip.material.opacity = 0.8 * a; tip.scale.setScalar(1 + 0.15 * Math.sin(t * 30));
       light.position.y = len; light.intensity = 2.2 * a; g.visible = a > 0.01; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.29 'He Remembers Too' (2026-12-14) 추가: 꿈속 마왕의 영역 · 마왕 실루엣(시즌 문서: 마왕은 실루엣만 — 뿔 둘·붉은 눈, 시트 불필요) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 마왕의 영역(꿈): 검붉은 허공 + 금 간 흑요석 바닥(붉은 금빛) + 먼 뾰족 바위 실루엣 + 떠오르는 붉은 불티. o.k 붉은 기운 세기
+  // update(t, {k 0~1 붉은 기운(바닥 금·불티·빛)})
+  W3.place.voidRealm = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g);
+    scene.background = new THREE.Color(0x24091A); scene.fog.color = new THREE.Color(0x24091A);
+    const crack = W3.tex("voidfloor", 512, 512, (c, w, h) => { const r = W3.rng(301); c.fillStyle = "#1A1018"; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(0,0,0,${(r() * 0.25).toFixed(2)})`; c.fillRect(r() * w, r() * h, 6, 6); }
+      c.strokeStyle = "#B8323A"; c.lineCap = "round"; for (let i = 0; i < 14; i++) { let x = r() * w, y = r() * h; c.lineWidth = 2 + r() * 3; c.globalAlpha = 0.5 + r() * 0.4; c.beginPath(); c.moveTo(x, y); for (let j = 0; j < 6; j++) { x += (r() - 0.5) * 90; y += (r() - 0.5) * 90; c.lineTo(x, y); } c.stroke(); } c.globalAlpha = 1; }, [8, 8]);
+    const fm = new THREE.MeshStandardMaterial({ map: crack, roughness: 0.95, emissive: 0xFF3A3A, emissiveMap: crack, emissiveIntensity: 0.25 });
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), fm); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; g.add(fl);
+    const rockM = new THREE.MeshStandardMaterial({ color: 0x140A12, roughness: 1 }), R = W3.rng(311);
+    for (let i = 0; i < 9; i++) { const h = 4 + R() * 7, sp = new THREE.Mesh(new THREE.ConeGeometry(0.8 + R() * 1.2, h, 7), rockM); sp.position.set(-16 + i * 4 + R() * 2, h / 2 - 0.3, -14 - R() * 6); sp.rotation.z = (R() - 0.5) * 0.25; g.add(sp); }
+    const N = 70, pos = new Float32Array(N * 3), sd = []; for (let i = 0; i < N; i++) sd.push([R() * 14 - 7, R() * 10 - 9, R(), 0.4 + R() * 0.6]);
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pm = new THREE.PointsMaterial({ color: 0xFF6A4A, size: 0.06, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }); g.add(new THREE.Points(pg, pm));
+    const light = new THREE.PointLight(0xFF4A4A, 1.2, 16, 2); light.position.set(0, 3, -4); g.add(light);
+    return { group: g, light, spots: { center: [0, 0], king: [0, -5] }, cam: { wide: [[0, 1.8, 7], [0, 2.6, -4]], low: [[0.6, 0.6, 3.5], [0, 3.2, -5]] },
+      update(t, u = {}) { const k = u.k === undefined ? 1 : u.k; fm.emissiveIntensity = 0.1 + 0.35 * k; pm.opacity = 0.8 * k; light.intensity = 1.4 * k;
+        sd.forEach((s, i) => { const f = (s[2] + t * 0.12 * s[3]) % 1; pos[i * 3] = s[0] + 0.3 * Math.sin(t * 0.7 + i); pos[i * 3 + 1] = f * 6; pos[i * 3 + 2] = s[1]; }); pg.attributes.position.needsUpdate = true; } }; };
+
+  // 마왕 실루엣: 검은 망토 몸 + 어깨 + 머리 + 뒤로 휜 뿔 둘 + 붉은 눈(발광) + 오른팔(들어 올림). 얼굴·옷 무늬 없음(실루엣). 키 약 5.2·s.
+  // update(t, {k 0~1 나타남(아래에서 솟음+진해짐), eyes 0~1 눈빛, arm 0~1 오른팔 들기, laugh 0~1 어깨 들썩})
+  W3.prop.demonKing = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1, body = new THREE.Group(); g.add(body); g.scale.setScalar(s);
+    const m = new THREE.MeshStandardMaterial({ color: 0x0A060C, roughness: 1, emissive: 0x2A0A1A, emissiveIntensity: 0.25 });
+    const add = (geo, x, y, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = true; body.add(me); return me; };
+    add(new THREE.ConeGeometry(1.5, 3.6, 28, 1, true), 0, 1.8, 0);                      // 망토
+    const sh = add(new THREE.SphereGeometry(0.95, 24, 16), 0, 3.4, 0); sh.scale.set(1.35, 0.55, 0.8);   // 어깨
+    const head = new THREE.Group(); head.position.set(0, 4.15, 0.05); body.add(head);
+    const hm = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 18), m); hm.scale.set(0.9, 1.05, 0.9); hm.castShadow = true; head.add(hm);
+    [-1, 1].forEach((sd) => { const pts = []; for (let i = 0; i <= 8; i++) { const u = i / 8; pts.push(new THREE.Vector3(sd * (0.3 + 0.35 * u + 0.15 * u * u), 0.25 + 0.75 * u, -0.1 - 0.45 * u * u)); }
+      const horn = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.09, 10, false), m); const tipG = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.3, 10), m);
+      const e = pts[8]; tipG.position.copy(e); tipG.lookAt(e.clone().add(e.clone().sub(pts[7]))); tipG.rotateX(Math.PI / 2); horn.castShadow = true; head.add(horn, tipG);
+      // 밑동을 굵게
+      const base = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.35, 12), m); base.position.set(sd * 0.32, 0.33, -0.08); base.rotation.z = -sd * 0.4; head.add(base); });
+    const eyeM = new THREE.MeshBasicMaterial({ color: 0xFF3B3B, transparent: true, opacity: 0 }), eyes = [];
+    [-1, 1].forEach((sd) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), eyeM); e.scale.set(1.6, 0.7, 0.5); e.position.set(sd * 0.18, 0.05, 0.43); e.rotation.z = sd * 0.25; head.add(e); eyes.push(e); });
+    const eyeL = new THREE.PointLight(0xFF3B3B, 0, 4, 2); eyeL.position.set(0, 0.05, 0.8); head.add(eyeL);
+    const arm = new THREE.Group(); arm.position.set(0.95, 3.35, 0.1); body.add(arm);
+    const am = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 1.7, 16), m); am.position.y = -0.85; am.castShadow = true; arm.add(am);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), m); hand.position.y = -1.75; arm.add(hand);
+    const palm = new THREE.Object3D(); palm.position.y = -1.95; arm.add(palm);
+    return { group: g, head, palm, update(t, u = {}) { const k = W3.cl(u.k === undefined ? 1 : u.k), ey = W3.cl(u.eyes === undefined ? 1 : u.eyes), ar = W3.cl(u.arm || 0), la = W3.cl(u.laugh || 0);
+      body.position.y = -1.2 * (1 - W3.ss(0, 1, k)) + 0.05 * Math.sin(t * 1.1) + la * 0.06 * Math.abs(Math.sin(t * 14));
+      m.opacity = 1; g.visible = k > 0.01; eyeM.opacity = ey; eyeL.intensity = 2.5 * ey; eyes.forEach((e) => e.scale.set(1.6, 0.7 * (0.3 + 0.7 * ey), 0.5));
+      arm.rotation.set(0, 0, 0.25 + ar * 2.3); head.rotation.x = -0.12 * la * Math.abs(Math.sin(t * 14)); } }; };
+})(typeof window !== "undefined" ? window : globalThis);
