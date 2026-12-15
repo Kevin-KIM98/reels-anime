@@ -83,3 +83,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-12-13 13:21 · 20261213-the-first-frost · https://www.instagram.com/reel/Dg4AfFmNK3C/
 - 2026-12-14 21:32 · 20261212-four-against-a-shadow · https://www.instagram.com/reel/Dg7dalMSHyA/
+- 2026-12-15 13:20 · 20261215-the-frosty-window · https://www.instagram.com/reel/Dg9KAEIBUfg/
