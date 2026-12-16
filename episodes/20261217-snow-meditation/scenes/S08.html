@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: courtyard-snow-evening
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const SHIVER = (t, k) => (Math.sin(t * 60) * 6 * k).toFixed(1);
+// S08 | Lesson — 눈 내린 도관 마당 저녁(courtyard hour 0.8 + W.wxSnow). 화로(W.brazier) 곁에 나란히 선 사부(1.2, sip)와 Yun(1.6, 찻잔 든 happy), 작은 눈송이. 끝 2.4초 교훈 카드 자리(y 420~700)는 하늘·지붕만, 얼굴 y 800 아래.
+window.seek = (t) => {
+  let s = W.defs2() + W.courtyard(t, { hour: 0.8, id: "cy8" }) + W.wxSnow(t, 0.8, { base: 1200 });
+  s += W.brazier(540, 1190, 1.1, t);
+  s += G({ pose: "sip", p: (t * 0.3) % 1, expression: "smile", x: 330, y: 1190, scale: 1.2 });
+  s += Y({ pose: "stand", p: 0, expression: "happy", x: 760, y: 1190, scale: 1.6, flip: true });
+  s += W.teaCup(680, 900, 0.9, t);
+  s += W.snowfall(t, 25, 1);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

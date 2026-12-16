@@ -1245,5 +1245,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-16T09:53+09:00",
     "qa_passed_at": "2026-12-16T09:53+09:00"
+  },
+  {
+    "id": "20261217-snow-meditation",
+    "title": "Snow Meditation",
+    "status": "제작중",
+    "created_at": "2026-12-17",
+    "caption": "Master Gu meditates in a blizzard without a single snowflake on him. Yun wants that secret. ❄️🍵\n눈보라 속에서도 눈 한 송이 안 쌓이는 사부님의 비밀, 따라 하던 Yun은 눈사람이 됐다.\n너도 남의 비법을 따라 하다 엉뚱하게 된 적 있어?",
+    "hashtags": "#눈보라 #명상",
+    "files": [
+      "episodes/20261217-snow-meditation/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

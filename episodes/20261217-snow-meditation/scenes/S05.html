@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: pineNook-snowman
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const SHIVER = (t, k) => (Math.sin(t * 60) * 6 * k).toFixed(1);
+// S05 | Minute thirty — 소나무 아래 와이드(hour 0.6 해 질 녘). Yun 자리에 커다란 눈사람(W.snowman, Yun 의 옥색 머리끈·목검 손잡이만 삐죽), 옆 사부는 여전히 맨몸. '30 MIN'. 끝 0.5초 사부 쪽 줌 정지(반전 직전).
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.pineNook(t, { hour: 0.6, matX: 360, id: "pn5" }) + W.wxSnow(t, 1, { base: 1200 });
+  s += G({ pose: "meditate", p: 0, expression: "doze", x: 360, y: 1160, scale: 1.2 });
+  s += W.snowman(700, 1200, 1.0, { nose: 0, scarf: "#4FA58E" });
+  s += `<path d="M640 760 q-40 -60 -10 -90" stroke="#4FA58E" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="820" y="900" width="16" height="120" rx="6" fill="#B07A4A" stroke="#22223B" stroke-width="4" transform="rotate(30 828 960)"/>`;
+  s += W.wxBlizzard(t, 1, 45);
+  s += W.text(540, 400, "30 MIN", 96, "#FFFFFF", { sw: 12, opacity: W.seg(t, 0.2, 0.5) });
+  s += W.vignette(0.5);
+  const z = 1 + 0.4 * W.easeOut(W.seg(t, d - 0.7, d - 0.3));
+  W.stage(W.bloom(W.camera(s, z, 380, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

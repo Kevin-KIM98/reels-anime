@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: bokeh-warm
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const SHIVER = (t, k) => (Math.sin(t * 60) * 6 * k).toFixed(1);
+// S07 | Tea — 따뜻한 주황 빛망울. 사부 Gu(1.6, sip→poke 내밀기)가 찻잔을 건네자, 눈사람 Yun(눈사람 s 0.85) 얼굴 쪽 눈이 김에 녹아 Yun 얼굴이 드러남(snowman 위에 Yun 얼굴 머리 겹침, 0.8~2.4초). 'AHH~'.
+window.seek = (t) => {
+    let s = W.defs2() + W.bokeh(t, "#F6C48A", "#D9845A", "bk7");
+  s += G({ pose: t < 0.8 ? "sip" : "poke", p: W.seg(t, 0, 1), expression: "smile", x: 300, y: 1150, scale: 1.6 });
+  s += W.teaCup(480, 880, 1.2, t);
+  const k1 = W.seg(t, 0.8, 1.5);
+  if (k1 < 1) s += `<g opacity="${(1 - k1).toFixed(2)}">` + W.snowman(760, 1180, 0.85, { nose: 0, scarf: "#4FA58E" }) + `</g>`;
+  if (k1 > 0) s += `<g opacity="${k1.toFixed(2)}">` + Y({ pose: "stand", p: 0, expression: "happy", x: 760, y: 1170, scale: 1.6, flip: true }) + W.snowPile(758, 570, 0.7, 0.35) + W.wetDrops(t, 760, 600, 1.2) + `<ellipse cx="760" cy="1185" rx="150" ry="24" fill="#9AD4F0" opacity="0.6"/>` + `</g>`;
+  if (t > 1.6) s += W.text(800, 520, "AHH~", 90, "#FFFFFF", { sw: 12, opacity: W.seg(t, 1.6, 1.8) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.03, 540, 1000), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

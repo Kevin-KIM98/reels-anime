@@ -1,0 +1,138 @@
+{
+  "total": 28.02,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 23.67,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.65
+    },
+    {
+      "id": "S02",
+      "start": 3.65,
+      "end": 6.94
+    },
+    {
+      "id": "S03",
+      "start": 6.94,
+      "end": 10.51
+    },
+    {
+      "id": "S04",
+      "start": 10.51,
+      "end": 13.97
+    },
+    {
+      "id": "S05",
+      "start": 13.97,
+      "end": 17.33
+    },
+    {
+      "id": "S06",
+      "start": 17.33,
+      "end": 20.78
+    },
+    {
+      "id": "S07",
+      "start": 20.78,
+      "end": 24.31
+    },
+    {
+      "id": "S08",
+      "start": 24.31,
+      "end": 28.02
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.3,
+      "en": "A blizzard. Why does no snow touch Master Gu?",
+      "ko": [
+        "눈보라. 왜 사부님한테는",
+        "눈이 하나도 안 쌓일까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.65,
+      "end": 6.59,
+      "en": "Yun sits down to copy his secret meditation.",
+      "ko": [
+        "Yun이 사부의 비밀 명상을",
+        "따라 하려고 앉는다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.94,
+      "end": 10.16,
+      "en": "Minute one. A tiny pile of snow lands on her head.",
+      "ko": [
+        "1분째. 머리 위에",
+        "눈이 소복이 쌓인다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.51,
+      "end": 13.62,
+      "en": "Minute ten. Teeth chattering. Stay calm, Yun!",
+      "ko": [
+        "10분째. 이가 딱딱.",
+        "침착해야 해!"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.97,
+      "end": 16.68,
+      "en": "Minute thirty. Yun is officially a snowman.",
+      "ko": [
+        "30분째. Yun은",
+        "공식 눈사람이 됐다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.33,
+      "end": 20.23,
+      "en": "The secret? Master was sitting on a hot teapot!",
+      "ko": [
+        "비밀은? 사부님은 뜨거운",
+        "찻주전자 위에 앉아 있었다!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.78,
+      "end": 23.96,
+      "en": "He pours her a cup. The steam melts her face free.",
+      "ko": [
+        "사부가 차를 따라 준다.",
+        "김에 얼굴 눈이 녹는다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.31,
+      "end": 27.02,
+      "en": "Lesson: wisdom is staying warm on purpose.",
+      "ko": [
+        "교훈: 지혜란 일부러",
+        "따뜻하게 있는 것."
+      ]
+    }
+  ]
+}

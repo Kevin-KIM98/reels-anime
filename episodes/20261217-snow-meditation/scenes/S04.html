@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: bokeh-shiver
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const SHIVER = (t, k) => (Math.sin(t * 60) * 6 * k).toFixed(1);
+// S04 | Minute ten — 빛망울(더 차가운 남색) 클로즈업. 덜덜 떠는 Yun(2.4, 좌우 흔들림·떨림 선), 머리 위 눈 더미 커짐(0.6→0.9), 얼굴이 파래짐, '10 MIN' + 'BRRR'.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#AFC2E6", "#5E6A9A", "bk4");
+  s += `<g transform="translate(${SHIVER(t, 1)} 0)">` + Y({ pose: "guard", p: 1, expression: "cry", x: 540, y: 1140, scale: 2.4 }) + W.snowPile(540, 240 + 0, 1.2, 0.6 + 0.3 * W.seg(t, 0, 3)) + `</g>`;
+  s += W.shiverLines(250, 800, 260, 1) + W.shiverLines(830, 800, 260, 1);
+  s += W.text(300, 1470, "BRRR", 90, "#FFFFFF", { sw: 12, opacity: W.seg(t, 1.0, 1.2) });
+  s += W.text(760, 1470, "10 MIN", 80, "#FFFFFF", { sw: 12, opacity: W.seg(t, 0.1, 0.4) });
+  s += W.wxBlizzard(t, 1, 40);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

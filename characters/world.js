@@ -2538,3 +2538,22 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// Snow Meditation(Wuxia No.11, 2026-12-17): 눈보라 덧칠 · 머리 위 눈 더미
+(function (root) {
+  const W = root.W;
+  // 눈보라 덧칠(배경 위·캐릭터 아래): 차가운 푸른빛 + 땅의 눈 덮개(base 아래) + 굵은 눈. k 0~1 세기, o.base 땅 높이(기본 1080), o.n 눈송이 수
+  W.wxSnow = (t, k = 1, o = {}) => {
+    if (k <= 0) return "";
+    const b = o.base || 1080;
+    let s = `<rect width="1080" height="1920" fill="#C8D8F0" opacity="${(0.22 * k).toFixed(3)}"/>`;
+    s += `<path d="M0 ${b + 10} Q270 ${b - 20} 540 ${b + 5} T1080 ${b - 5} V1920 H0 Z" fill="#F4F8FF" opacity="${(0.9 * k).toFixed(2)}"/>`;
+    [[180, b + 260, 260], [760, b + 420, 320], [420, b + 620, 300]].forEach(([x, y, r]) => { s += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.12}" fill="#C9D6EA" opacity="${(0.6 * k).toFixed(2)}"/>`; });
+    return s;
+  };
+  // 위에 덮는 눈보라(캐릭터 앞): 굵은 눈송이 + 바람 줄
+  W.wxBlizzard = (t, k = 1, n = 50) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}">${W.snowfall(t, n, 1)}` +
+    [0, 1, 2, 3].map((i) => { const ph = (t * 0.9 + i * 0.27) % 1, y = 300 + i * 330; return `<path d="M${(-200 + ph * 1500).toFixed(0)} ${y} q120 -20 240 0" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" opacity="${(0.5 * Math.sin(ph * Math.PI)).toFixed(2)}"/>`; }).join("") + `</g>`;
+  // 머리 위 눈 더미: (x,y)=더미 바닥 가운데, s 크기, k 0~1 쌓인 정도
+  W.snowPile = (x, y, s = 1, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) scale(${(s * (0.3 + 0.7 * k)).toFixed(3)})">` +
+    `<path d="M-90 0 Q-80 -50 -30 -60 Q0 -${(80 + 60 * k).toFixed(0)} 40 -60 Q85 -50 90 0 Z" fill="#FFFFFF" stroke="#B8C8E0" stroke-width="5"/><path d="M-50 -30 Q-20 -55 10 -50" stroke="#DCE6F2" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);
