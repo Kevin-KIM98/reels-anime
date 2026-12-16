@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: voidRealm-slab
+// S07 | Far away (반전) — 마왕의 영역(W3.place.voidRealm). 검은 돌벽(새 W3.prop.darkSlab, 높이 3.2) 위에 Adam 의 벽과 똑같은 '3,621 DAYS' + 눈금(W3.prop.wallDays). 옆에 선 마왕 실루엣(W3.prop.demonKing, 붉은 눈)이 오른팔로 마지막 눈금을 긋는다(tally 0.8→1, 0.4~1.4초). 벽 글자 높이 화면의 약 15%(지침 1). 끝 0.4초 벽 줌.
+const S = W3.stage({ lift: 160, bg: 0x24091A, fogNear: 8, fogFar: 30, amb: 0.3, hemi: 0.14, sun: 0.22, sunPos: [3, 7, 6], bloom: [0.42, 0.45, 0.9] });
+const P = W3.place.voidRealm(S.scene, {});
+const SL = W3.prop.darkSlab({ w: 4.2, h: 3.4 }); SL.group.position.set(-0.12, 0, -3); S.scene.add(SL.group);
+const WD = W3.prop.wallDays({ text: "3,621 DAYS", w: 3.6 }); WD.mesh.position.set(0, 0.1, 0); SL.face.add(WD.mesh);
+const red = new THREE.PointLight(0xFF6A5A, 1.6, 8, 2); red.position.set(0.6, 2.4, -1.2); S.scene.add(red);
+const K = W3.prop.demonKing({ s: 0.85 }); K.group.position.set(-1.9, 0, -1.9); K.group.rotation.y = 0.75; S.scene.add(K.group);
+window.seek = function (t) {
+  const d = EP.dur(), c = W3.ss(0.4, 1.4, t);
+  P.update(t, { k: 1 }); WD.update(1, 0.8 + 0.2 * c);
+  K.update(t, { k: 1, eyes: 1, arm: 0.55 + 0.12 * Math.sin(c * Math.PI * 3) * (c < 1 ? 1 : 0) });
+  const z = W3.ss(d - 0.5, d - 0.1, t);
+  S.cam([-0.15, 2.3, 7.6 - 0.5 * z], [-0.15, 2.3 + 0.05 * z, -2.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

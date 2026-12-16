@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-lina
+// S02 | Lina — 낮 마을 길(W3.place.village). 저 앞 길 위에서 Lina 가 팔을 크게 흔들며 부르고(happy), 앞쪽 Adam 은 뒷모습으로 걸어가다 손을 들어 답함. 카메라 Adam 뒤 낮은 곳에서 천천히 따라감.
+const S = W3.stage({ lift: 260, fogNear: 14, fogFar: 44, sun: 0.55, bloom: [0.3, 0.45, 0.95] });
+const P = W3.place.village(S.scene, { hour: 0.2 });
+const { A, M } = EP.adam(); S.scene.add(A.group);
+const L = EP.lina(); S.scene.add(L.group); L.group.position.set(0.4, 0, -3.2);
+window.seek = function (t) {
+  const w = EP.walk(t), z = 0.8 - 0.6 * W3.ss(0, 3.8, t);
+  A.group.position.set(-0.3, 0, z);
+  A.setPose(Object.assign({ turn: Math.PI, wand: true }, w, t > 2.2 ? { armR: -2.6 } : {})); A.setExpression("happy");
+  L.setPose({ turn: -0.15, armR: -2.7 + 0.35 * Math.sin(t * 9), armL: -0.2, bob: EP.breathe(t) }); L.setExpression("happy");
+  S.cam([0.6, 1.6, z + 4.0], [0.1, 1.4, -3]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

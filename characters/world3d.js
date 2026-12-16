@@ -536,3 +536,17 @@
       m.opacity = 1; g.visible = k > 0.01; eyeM.opacity = ey; eyeL.intensity = 2.5 * ey; eyes.forEach((e) => e.scale.set(1.6, 0.7 * (0.3 + 0.7 * ey), 0.5));
       arm.rotation.set(0, 0, 0.25 + ar * 2.3); head.rotation.x = -0.12 * la * Math.abs(Math.sin(t * 14)); } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S1 EP.30 '3,621 Days Left' (2026-12-16) 추가: 마왕의 검은 돌벽(눈금을 새기는 벽) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 검은 돌벽 판: 금 간 흑요석 질감(canvas) 상자. o.w 폭, o.h 높이. 앞면 가운데 기준점 face(벽 날짜·눈금 붙이는 자리, 판 앞 0.01).
+  W3.prop.darkSlab = (o = {}) => { const THREE = T(), g = new THREE.Group(), w = o.w || 4, h = o.h || 3.2;
+    const tex = W3.tex("darkslab", 512, 512, (c, cw, ch) => { const r = W3.rng(331); c.fillStyle = "#2A1E28"; c.fillRect(0, 0, cw, ch);
+      for (let i = 0; i < 500; i++) { c.fillStyle = `rgba(${r() < 0.5 ? "0,0,0" : "90,60,80"},${(r() * 0.18).toFixed(2)})`; c.fillRect(r() * cw, r() * ch, 5, 5); }
+      c.strokeStyle = "#140A12"; c.lineWidth = 3; for (let i = 0; i < 6; i++) { let x = r() * cw, y = r() * ch; c.beginPath(); c.moveTo(x, y); for (let j = 0; j < 4; j++) { x += (r() - 0.5) * 120; y += (r() - 0.5) * 120; c.lineTo(x, y); } c.stroke(); } });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.4), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, color: 0xCFC0CC }));
+    m.position.y = h / 2; m.castShadow = true; m.receiveShadow = true; g.add(m);
+    const face = new THREE.Object3D(); face.position.set(0, h / 2, 0.21); g.add(face);
+    return { group: g, face, update() {} }; };
+})(typeof window !== "undefined" ? window : globalThis);

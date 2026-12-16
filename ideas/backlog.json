@@ -1,12 +1,5 @@
 [
   {
-    "title": "3,621 Days Left",
-    "season_ep": 30,
-    "type": "E",
-    "source": "docs/season-1.md",
-    "added": "2026-12-12"
-  },
-  {
     "title": "A Mark I Didn't Make",
     "season_ep": 1,
     "season": 2,
@@ -29,5 +22,13 @@
     "type": "T",
     "source": "docs/season-2.md",
     "added": "2026-12-14"
+  },
+  {
+    "title": "Roommates",
+    "season_ep": 4,
+    "season": 2,
+    "type": "D",
+    "source": "docs/season-2.md",
+    "added": "2026-12-16"
   }
 ]

@@ -1,0 +1,72 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.73s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.9 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.98s vs audio 25.98s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "61 samples, min variance 501"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 음성 전 --script 에서 KO S08 19자 FAIL 고친 뒤 녹음, 첫 녹음 subtitles total 32.06(+0.4=32.46초, 30±2 초과)라 S05·S08 두 문장을 줄여 다시 녹음 → 30.73초. 예비 점검 WARN '립싱크 없는 말하는 장면 S02'(Lina setMouth(0) 남은 줄) 제거. 남은 WARN 'next 없음'은 시즌 1 마지막 편이라 의도",
+    "cut_safe_area": "PASS 얼굴 오른쪽 15% 밖 없음. S07 벽 글자는 돌벽을 왼쪽으로 옮겨 끝 줌 프레임에서도 x 918 안",
+    "bands": "PASS 처음 2.6초 y 340 위에 얼굴 없음(Adam 뒷모습, 벽 글자 y 약 450). 자막 띠에 얼굴 없음(S06 클로즈업은 턱 아래만 걸침). 시즌 마지막이라 NEXT 띠 없음",
+    "sheet_match": "PASS Adam·Mochi·Lina·Cedric·Oren 3D 시트 일치(모듈 변경 없음), 마왕은 시즌 문서대로 실루엣",
+    "world3d_place": "PASS room(S01·S05·S06·S08)·village(S02 낮·S04 새벽)·academy+bench(S03)·voidRealm(S07)+새 darkSlab. 3장면 연속 없음",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음. 미리보기에서 S01 벽 글자 잘림(카메라 뒤로), S03 Adam 오른쪽 가장자리, S05 Lina·Cedric 가장자리 잘림(간격·카메라), S07 마왕이 화면 밖·벽 글자 오른쪽 잘림 고침",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음",
+    "occlusion": "PASS(지침 9) 손 소품(지팡이·Oren 지팡이) 얼굴과 떨어짐. 반전 직후 21.18초·장면 중간 프레임 모두 Adam 눈·입 보임. S05 Oren 얼굴 일부가 Adam 모자 뒤지만 눈·웃는 입은 보임",
+    "motion_readable": "PASS 눈금 긋기 → 손 흔드는 Lina → 걸어오는 Adam·Cedric → 걷는 Oren → 넷이 모임 → 돌아보며 미소 → 마왕이 같은 눈금 → 벽 앞 굳은 얼굴",
+    "lipsync": "해당 없음(인용 대사 없음, 내레이터만)",
+    "twist_size": "PASS 반전 '3,621 DAYS' 돌벽 글자 높이 화면의 약 15%, 마왕 실루엣 화면 높이 약 60%. 직전 S06 끝 0.5초 얼굴 줌 정지, 직후 S07 끝 0.4초 줌(지침 1)",
+    "screen_text": "PASS 벽 날짜 1화 양식(지침 8), 화면 DOM 글자 없음",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인, 영어 자막 880px 이하",
+    "duplicate_14d": "PASS 최근 14일 연재와 사건 다름(회상 몽타주·시즌 마무리). 벽 장면(S08)은 지침 8 양식",
+    "cover": "PASS cover_at 24.55(S07 마왕의 벽 3,621 DAYS). 시즌 줄·EP.30·제목 읽힘, 마왕 눈은 제목 칸 왼쪽 밖(x 약 150)"
+  }
+}
