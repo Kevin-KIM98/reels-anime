@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: pineNook-blizzard
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const SHIVER = (t, k) => (Math.sin(t * 60) * 6 * k).toFixed(1);
+// S01 | Hook — 눈보라 치는 소나무 아래(pineNook hour 0.3, 새 W.wxSnow 땅 눈 덮개 + W.wxBlizzard). 방석 위 눈 감고 명상하는 사부 Gu(1.2) 몸에는 눈이 하나도 없고, 오른쪽 Yun(1.6, 눈 맞으며)이 놀라 봄. 처음 2.6초 y 340 위 비움. 2.8초 '?!'.
+window.seek = (t) => {
+  let s = W.defs2() + W.pineNook(t, { hour: 0.3, matX: 400, id: "pn1" }) + W.wxSnow(t, 1, { base: 1200 });
+  s += G({ pose: "meditate", p: 0, expression: "doze", x: 400, y: 1160, scale: 1.2 });
+  s += Y({ pose: "look", p: 0.5, expression: "surprised", x: 740, y: 1190, scale: 1.6, flip: true, sword: true });
+  s += W.snowPile(738, 575, 0.7, 0.4);
+  s += W.wxBlizzard(t, 1, 50);
+  if (t > 2.8) s += W.text(860, 560, "?!", 110, W.P.gold, { opacity: W.seg(t, 2.8, 3.0) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, DUR()), 540, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

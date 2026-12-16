@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: bokeh-snow
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const SHIVER = (t, k) => (Math.sin(t * 60) * 6 * k).toFixed(1);
+// S02 | Copy — 차가운 눈빛 빛망울 클로즈업. Yun(2.4)이 목검을 내려놓고 눈을 꼭 감은 듯(determined) 비장하게 자세를 잡음, 'COPY!' 도장.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#C8D8F0", "#8E9AC0", "bk2");
+  s += Y({ pose: t < 1.0 ? "salute" : "guard", p: W.seg(t, 0, 1), expression: "determined", x: 540, y: 1140, scale: 2.4 });
+  s += W.stamp(540, 1470, "COPY!", W.seg(t, 1.0, 1.3), -8, 80);
+  s += W.wxBlizzard(t, 0.7, 30);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.03, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

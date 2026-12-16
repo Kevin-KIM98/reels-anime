@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: pineNook-teapot
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+const SHIVER = (t, k) => (Math.sin(t * 60) * 6 * k).toFixed(1);
+// S06 | Teapot (반전) — 소나무 아래 사부 클로즈업(hour 0.6, 카메라 사부 중심 줌 1.4). 0.4~1.0초 사부가 방석째 살짝 들썩 떠오르며(y −160) 밑에 화로 + 뜨거운 찻주전자(W.brazier·W.teapot s 2.2, 높이 약 330px)가 드러나고 김이 폴폴. 사부 주위만 눈이 녹아 물방울. 'TEAPOT?!' 끝 0.4초 줌.
+window.seek = (t) => {
+  const d = DUR(), up = W.easeOut(W.seg(t, 0.4, 1.0));
+  let s = W.defs2() + W.pineNook(t, { hour: 0.6, matX: 2000, id: "pn6" }) + W.wxSnow(t, 1, { base: 1200 });
+  s += `<ellipse cx="420" cy="1200" rx="260" ry="50" fill="#9AA8BE" opacity="0.5"/>`;
+  s += W.brazier(420, 1200, 1.6, t) + W.teapot(420, 1060, 1.5, 0, 0);
+  for (let i = 0; i < 4; i++) { const ph = (t * 0.7 + i * 0.25) % 1; s += `<circle cx="${(420 + Math.sin(t * 2 + i) * 40).toFixed(1)}" cy="${(860 - ph * 260).toFixed(1)}" r="${(30 + ph * 40).toFixed(1)}" fill="#FFFFFF" opacity="${(0.5 * (1 - ph) * up).toFixed(2)}" filter="url(#blur6)"/>`; }
+  s += G({ pose: "meditate", p: 0, expression: up > 0.5 ? "smile" : "doze", x: 420, y: 1060 - 230 * up, scale: 1.2 });
+  s += W.wxBlizzard(t, 0.8, 35);
+  if (t > 1.1) s += W.text(560, 400, "TEAPOT?!", 100, W.P.gold, { sw: 12, opacity: W.seg(t, 1.1, 1.3) });
+  s += W.vignette(0.45);
+  const z = 1.25 + 0.15 * W.easeOut(W.seg(t, d - 0.5, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 440, 900), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
