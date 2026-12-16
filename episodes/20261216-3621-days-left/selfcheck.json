@@ -1,0 +1,130 @@
+{
+  "episode": "20261216-3621-days-left",
+  "auto_pass": false,
+  "auto": [
+    {
+      "check": "qa_py",
+      "pass": false,
+      "detail": "실패: qa.json 없음"
+    },
+    {
+      "check": "vo_12_words",
+      "pass": true,
+      "detail": "8문장 모두 12단어 이하"
+    },
+    {
+      "check": "ko_lines",
+      "pass": true,
+      "detail": "한 줄 16자·2줄 이하"
+    },
+    {
+      "check": "en_line_width",
+      "pass": true,
+      "detail": "영어 자막 줄 모두 880px 이하"
+    },
+    {
+      "check": "caption_lines",
+      "pass": true,
+      "detail": "본문 3줄(영어 훅 + 한국어)"
+    },
+    {
+      "check": "hashtags_max5",
+      "pass": true,
+      "detail": "5개 ['#판타지', '#회귀', '#fantasyanimation', '#시즌피날레', '#마왕']"
+    },
+    {
+      "check": "episode_json",
+      "pass": true,
+      "detail": "{\"season\": 1, \"number\": 30, \"title\": \"3,621 Days Left\"}"
+    },
+    {
+      "check": "ledger_entry",
+      "pass": false,
+      "detail": "posts.json 에 항목 없음"
+    },
+    {
+      "check": "series_cover",
+      "pass": false,
+      "detail": "out/cover.jpg 없음(render.py 가 만든다)"
+    },
+    {
+      "check": "no_video_committed",
+      "pass": true,
+      "detail": "mp4 미커밋"
+    },
+    {
+      "check": "final_mp4",
+      "pass": false,
+      "detail": "out/final.mp4 없음 — render.py 먼저"
+    }
+  ],
+  "warnings": [
+    "episode.json next 없음 (시즌 마지막 편이면 무시)"
+  ],
+  "metrics": {
+    "seconds": 30.73,
+    "words": 66,
+    "silence": 4.75,
+    "lead": 0.4,
+    "twist": {
+      "scene": "S07",
+      "pct": 69
+    },
+    "scales": []
+  },
+  "grid": null,
+  "grid_times": [
+    [
+      "first 0.2s",
+      0.2
+    ],
+    [
+      "first 1.0s",
+      1.0
+    ],
+    [
+      "S01 mid",
+      1.98
+    ],
+    [
+      "S02 mid",
+      5.93
+    ],
+    [
+      "S03 mid",
+      9.38
+    ],
+    [
+      "S04 mid",
+      12.43
+    ],
+    [
+      "S05 mid",
+      15.59
+    ],
+    [
+      "S06 mid",
+      19.0
+    ],
+    [
+      "S07 mid",
+      22.73
+    ],
+    [
+      "S08 mid",
+      27.48
+    ],
+    [
+      "before twist",
+      20.58
+    ],
+    [
+      "after twist",
+      21.18
+    ],
+    [
+      "last 0.5s",
+      30.23
+    ]
+  ]
+}

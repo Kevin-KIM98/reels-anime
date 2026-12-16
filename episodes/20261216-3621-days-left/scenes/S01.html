@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-carve
+// S01 | Hook — 밤 Adam 의 방(W3.place.room night 창, 벽 3,621 DAYS 는 아직, 3,622 DAYS 가 다 새겨진 상태). Adam 이 벽 앞에서 등을 보이고 오른팔을 들어 눈금을 긋는다(마지막 묶음 tally 0.8→1). 어깨 너머 카메라가 천천히 다가감. 처음 2.6초 y 340 위 얼굴 없음.
+const S = W3.stage({ lift: 200, bg: 0x1A1430, fogNear: 14, fogFar: 40, amb: 0.3, hemi: 0.2, sun: 0.25, bloom: [0.4, 0.45, 0.92] });
+const P = W3.place.room(S.scene, { night: true, days: "3,622 DAYS", window: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(1.3, 0, -1.9);
+window.seek = function (t) {
+  const c = W3.ss(0.6, 2.0, t);
+  P.update(t, { daysK: 1.0001, tally: 0.8 + 0.2 * c });
+  A.setPose({ turn: Math.PI - 0.25, armR: -2.2 + 0.5 * Math.sin(c * Math.PI * 3) * (c < 1 ? 1 : 0), armL: -0.2, wand: false, headTilt: -0.15, bob: EP.breathe(t) });
+  A.setExpression("neutral");
+  const u = W3.ss(0, 3.8, t);
+  S.cam([1.9 - 0.3 * u, 2.2, 4.6 - 0.7 * u], [0.5, 2.2, -3]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

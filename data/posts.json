@@ -1225,5 +1225,18 @@
     "posted_at": "2026-12-15T13:20:58+0900",
     "memo": "API 게시 2026-12-15 13:20 media_id 18139115860673701",
     "purged_at": "2026-12-15T13:20:59+0900"
+  },
+  {
+    "id": "20261216-3621-days-left",
+    "title": "3,621 Days Left",
+    "status": "제작중",
+    "created_at": "2026-12-16",
+    "caption": "30 days, 30 marks, three new friends. But someone else is counting too. 👁️\n30일, 눈금 30개, 새 동료 셋. 그런데 먼 곳에서 누군가도 같은 눈금을 긋고 있다.\n시즌 1 끝! 시즌 2에서 가장 보고 싶은 장면은?",
+    "hashtags": "#시즌피날레 #마왕",
+    "files": [
+      "episodes/20261216-3621-days-left/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

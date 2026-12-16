@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="../../../characters/oren3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-smile
+// S06 | Smile — 밤 Adam 의 방, Adam 얼굴 미디엄 클로즈업(뒤 벽 날짜는 흐림). 벽을 돌아보다(headTurn) 정면으로 미소(happy). 끝 0.5초 얼굴 줌인 정지(반전 직전, 지침 1).
+const S = W3.stage({ lift: 230, bg: 0x1A1430, fogNear: 8, fogFar: 30, amb: 0.32, hemi: 0.2, sun: 0.26, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.room(S.scene, { night: true, days: "3,622 DAYS", window: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0.2, 0, 0.6);
+window.seek = function (t) {
+  const d = EP.dur(), b = W3.ss(0.8, 1.6, t);
+  P.update(t, { daysK: 1.0001, tally: 1 });
+  A.setPose({ turn: 0.1, armL: -0.2, armR: -0.2, wand: false, headTurn: 0.9 * (1 - b), headTilt: -0.05, bob: EP.breathe(t) });
+  A.setExpression(b > 0.5 ? "happy" : "neutral"); M.setExpression(b > 0.5 ? "happy" : "neutral");
+  const z = W3.ss(d - 0.6, d - 0.2, t);
+  S.cam([0.5, 1.7, 3.4 - 0.9 * z], [0.2, 1.55, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
