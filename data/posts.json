@@ -1193,7 +1193,7 @@
   {
     "id": "20261214-he-remembers-too",
     "title": "He Remembers Too",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-12-14",
     "caption": "Adam dreams of the Demon King. Then the king says, \"I remember too.\" 👁️\n꿈에 나타난 마왕, \"나도 다 기억해. 나도 단련 중이야.\"\n시간 싸움이 양쪽에서 시작됐다면, 누가 이길까?",
     "hashtags": "#마왕 #꿈",
@@ -1201,10 +1201,14 @@
       "episodes/20261214-he-remembers-too/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhAmV-fS9iJ/",
     "approved_by": "auto-qa",
     "approved_at": "2026-12-14T10:01+09:00",
-    "qa_passed_at": "2026-12-14T10:01+09:00"
+    "qa_passed_at": "2026-12-14T10:01+09:00",
+    "media_id": "18001425255076232",
+    "posted_at": "2026-12-16T21:26:34+0900",
+    "memo": "API 게시 2026-12-16 21:26 media_id 18001425255076232",
+    "purged_at": "2026-12-16T21:26:35+0900"
   },
   {
     "id": "20261215-the-frosty-window",
