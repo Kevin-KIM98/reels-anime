@@ -1,4 +1,4 @@
-// Noct 3D (아이 몸으로 회귀한 마왕, 후드를 깊이 쓴 조용한 전학생) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 시트 확인 대기.
+// Noct 3D (아이 몸으로 회귀한 마왕, 후드를 깊이 쓴 조용한 전학생) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 영주 승인(시트 characters/sheets3d/noct3d-sheet.png).
 // SVG(characters/noct.js, 2026-10-30 승인)와 같은 색: 짙은 보라 후드·망토 #3B2340 + 테두리 #5A3762, 회색 튜닉 #8A8F9C, 붉은 눈 #FF4D6D,
 // 검은 머리(한쪽으로 넘긴 앞머리), 후드 위로 작은 뿔 끝, 목깃 붉은 보석. 조용한 성격 — 눈은 조금 내리깔림.
 // 순수 모듈: 시계·난수 없음. Noct3D.build() → Base3D.humanoid api (+ setHood(on): false 면 후드를 벗어 뿔과 머리가 드러남, S2 7화)
