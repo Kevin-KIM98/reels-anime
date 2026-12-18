@@ -562,3 +562,40 @@
     m.rotation.z = o.tilt === undefined ? -0.12 : o.tilt;
     return { mesh: m, update(k = 1, glow = 0) { m.material.opacity = W3.cl(k); m.material.emissiveIntensity = 0.6 * W3.cl(glow); m.visible = k > 0.01; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== 재의 합창단 Ash Choir (2026-12-18 추가, 시트 characters/sheets3d/choir3d-sheet.png 확인 대기) =====
+// 시즌 2 문서: 회색 로브 + 무표정 흰 가면 실루엣. 얼굴·손 없음, 가면엔 가는 눈 틈 둘만(입 없음). 어른 키 약 2.5·s.
+// W3.prop.ashMember({s, tone 0~1 로브 밝기}) → { group, update(t, {k 0~1 나타남(아래에서 솟음+진해짐), sway 0~1 노래하듯 흔들림, look -1~1 고개 돌림, glow 0~1 눈 틈 붉은빛}) }
+// W3.prop.ashChoir({n 단원 수(기본 5), r 반원 반지름, s}) → { group, members, update(t, u) } — 반원으로 서서 가운데를 본다. 단원마다 흔들림 위상만 다름(난수 없음)
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  W3.prop.ashMember = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1, body = new THREE.Group(); g.add(body); g.scale.setScalar(s);
+    const tone = o.tone === undefined ? 0.5 : o.tone, c = new THREE.Color(0x5E5C66).lerp(new THREE.Color(0x8E8B94), tone);
+    const robe = new THREE.MeshStandardMaterial({ color: c, roughness: 1, transparent: true, side: THREE.DoubleSide });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x1A1820, roughness: 1, transparent: true });
+    const maskM = new THREE.MeshStandardMaterial({ color: 0xF2EFE8, roughness: 0.35, emissive: 0xF2EFE8, emissiveIntensity: 0.04, transparent: true });
+    const slitM = new THREE.MeshBasicMaterial({ color: 0x14121A, transparent: true });
+    const add = (par, geo, mm, x, y, z) => { const me = new THREE.Mesh(geo, mm); me.position.set(x, y, z); me.castShadow = true; par.add(me); return me; };
+    add(body, new THREE.ConeGeometry(0.62, 2.0, 28, 1, true), robe, 0, 1.0, 0);                 // 로브(바닥까지)
+    const sh = add(body, new THREE.SphereGeometry(0.42, 24, 16), robe, 0, 1.78, 0); sh.scale.set(1.2, 0.6, 0.9); // 어깨
+    [-1, 1].forEach((sd) => { const sl = add(body, new THREE.CylinderGeometry(0.11, 0.19, 0.8, 14, 1, true), robe, sd * 0.33, 1.36, 0.24); sl.rotation.set(-0.6, 0, -sd * 0.38); });
+    add(body, new THREE.SphereGeometry(0.13, 14, 10), robe, 0, 1.08, 0.45); // 소매가 모이는 곳(손은 소매 속) // 앞으로 모은 소매(손은 안 보임)
+    const head = new THREE.Group(); head.position.set(0, 2.12, 0.02); body.add(head);
+    const hood = add(head, new THREE.SphereGeometry(0.34, 28, 20, Math.PI / 2 + 0.75, Math.PI * 2 - 1.5, 0, Math.PI * 0.82), robe, 0, 0.04, -0.03); hood.scale.set(1, 1.18, 1.05); // 앞이 열린 후드
+    const tip = add(head, new THREE.ConeGeometry(0.16, 0.3, 16), robe, 0, 0.42, -0.14); tip.rotation.x = -0.55; // 뾰족한 후드 끝
+    add(head, new THREE.SphereGeometry(0.25, 20, 14), dark, 0, 0.0, -0.03);                       // 후드 안 그림자
+    const mask = add(head, new THREE.SphereGeometry(0.23, 28, 20, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.12, Math.PI * 0.74), maskM, 0, -0.01, 0.14); mask.scale.set(0.95, 1.18, 0.85); // 무표정 흰 가면
+    const slits = [];
+    [-1, 1].forEach((sd) => { const e = add(head, new THREE.CylinderGeometry(0.02, 0.02, 0.1, 8), slitM, sd * 0.085, 0.04, 0.335); e.rotation.z = Math.PI / 2 + sd * 0.12; slits.push(e); });
+    const glowM = new THREE.MeshBasicMaterial({ color: 0xFF3B3B, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const glows = slits.map((e) => { const gl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), glowM); gl.position.copy(e.position); gl.position.z += 0.01; gl.scale.set(2, 0.7, 0.5); head.add(gl); return gl; });
+    const mats = [robe, dark, maskM, slitM];
+    return { group: g, head, update(t, u = {}) { const k = W3.cl(u.k === undefined ? 1 : u.k), sw = W3.cl(u.sway || 0), ph = u.phase || 0;
+      g.visible = k > 0.01; mats.forEach((mm) => (mm.opacity = W3.ss(0, 0.6, k))); body.position.y = -0.9 * (1 - W3.ss(0, 1, k));
+      body.rotation.z = sw * 0.05 * Math.sin(t * 2.2 + ph); head.rotation.set(sw * 0.06 * Math.sin(t * 2.2 + ph + 0.6), (u.look || 0) * 0.6, 0);
+      glowM.opacity = 0.9 * W3.cl(u.glow || 0); } }; };
+  W3.prop.ashChoir = (o = {}) => { const THREE = T(), g = new THREE.Group(), n = o.n || 5, r = o.r || 2.2, members = [];
+    for (let i = 0; i < n; i++) { const a = n === 1 ? 0 : -0.9 + 1.8 * i / (n - 1), m = W3.prop.ashMember({ s: o.s || 1, tone: 0.25 + 0.5 * ((i * 3) % n) / Math.max(1, n - 1) });
+      m.group.position.set(Math.sin(a) * r, 0, -Math.cos(a) * r + r); m.group.rotation.y = -a; g.add(m.group); members.push(m); }
+    return { group: g, members, update(t, u = {}) { members.forEach((m, i) => m.update(t, Object.assign({}, u, { phase: i * 1.3, k: u.k === undefined ? 1 : W3.cl(u.k * 1.6 - i * 0.12) }))); } }; };
+})(typeof window !== "undefined" ? window : globalThis);
