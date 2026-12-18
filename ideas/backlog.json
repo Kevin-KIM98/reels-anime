@@ -1,13 +1,5 @@
 [
   {
-    "title": "A Mark I Didn't Make",
-    "season_ep": 1,
-    "season": 2,
-    "type": "M",
-    "source": "docs/season-2.md",
-    "added": "2026-12-14"
-  },
-  {
     "title": "Suspect List",
     "season_ep": 2,
     "season": 2,
@@ -30,5 +22,13 @@
     "type": "D",
     "source": "docs/season-2.md",
     "added": "2026-12-16"
+  },
+  {
+    "title": "The Quiet Transfer Student",
+    "season_ep": 5,
+    "season": 2,
+    "type": "E",
+    "source": "docs/season-2.md",
+    "added": "2026-12-18"
   }
 ]

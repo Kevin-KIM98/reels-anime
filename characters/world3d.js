@@ -550,3 +550,15 @@
     const face = new THREE.Object3D(); face.position.set(0, h / 2, 0.21); g.add(face);
     return { group: g, face, update() {} }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S2 EP.1 'A Mark I Didn't Make' (2026-12-18) 추가: 벽의 낯선 눈금 하나 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 낯선 눈금: 벽 날짜(wallDays)의 눈금과 같은 갈색 긁힌 자국 한 줄(조금 비스듬). o.h 길이, o.tilt 기울기. update(k 0~1 보임, glow 0~1 붉은 기운)
+  // Adam 방(W3.place.room days)의 눈금 바로 오른쪽 자리: position (1.34, 2.38, -3.16)
+  W3.prop.scratchMark = (o = {}) => { const THREE = T(), h = o.h || 0.36, w = o.w || 0.05;
+    const tex = W3.tex("scratchmark", 64, 256, (g, cw, ch) => { const r = W3.rng(341); g.clearRect(0, 0, cw, ch); g.strokeStyle = "#5A3D2B"; g.lineCap = "round"; g.lineWidth = 22; g.beginPath(); g.moveTo(32, 14); for (let i = 1; i <= 8; i++) g.lineTo(32 + (r() - 0.5) * 8, 14 + i * 28.5); g.stroke(); });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.2, h), new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 0.9, emissive: 0xFF3B3B, emissiveIntensity: 0, opacity: 1 }));
+    m.rotation.z = o.tilt === undefined ? -0.12 : o.tilt;
+    return { mesh: m, update(k = 1, glow = 0) { m.material.opacity = W3.cl(k); m.material.emissiveIntensity = 0.6 * W3.cl(glow); m.visible = k > 0.01; } }; };
+})(typeof window !== "undefined" ? window : globalThis);

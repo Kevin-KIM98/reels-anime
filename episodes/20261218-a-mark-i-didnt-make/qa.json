@@ -1,0 +1,73 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.60s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.0 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.85s vs audio 25.85s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "61 samples, min variance 696"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 없음). 지침 2: 음성 전 --script 로 영어·한글 줄 길이 FAIL 고친 뒤 녹음, 30.20초(+0.4=30.60초). selfcheck WARN 없음",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음. 미리보기에서 S01 얼굴 잘림, S03 벽 판 글자 오른쪽 잘림, S04·S05 Adam 이 왼쪽 밖, S07 Adam 위치 오류를 고침. S08 중간 '3,620 DA' 는 날짜가 써지는 중(EP.29·30 과 같은 연출)",
+    "bands": "PASS 처음 2.6초 제목 띠는 모자 위쪽만 걸치고 얼굴은 아래. 자막 띠에 얼굴 없음(S05·S07 얼굴은 자막 아래, S07 Mochi 는 자막 위 창턱). 끝 1초 NEXT 띠 아래 벽 글자",
+    "sheet_match": "PASS Adam·Mochi 3D 시트 일치(모듈 변경 없음). Noct·Marla 는 3D 시트 미승인이라 등장 없음(발자국만)",
+    "world3d_place": "PASS room(S01·S02·S04·S05·S07·S08)·memory(S03)·village 밤 눈+snowCover+snow+footprints(S06)+새 소품 scratchMark. BG 이름 3장면 연속 없음",
+    "artifacts": "PASS 줄무늬 그림자·면 뚫림·계단 현상 없음",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음(S05 붉은 glow 는 눈금 주변만)",
+    "occlusion": "PASS(지침 9) 손 소품 없음. 미리보기에서 S07 모자가 Mochi 를 가리고 Mochi 가 자막 띠에 묻혀 Mochi 를 창턱(책장 위)으로 옮기고 Adam 을 오른쪽으로 옮김. 반전 직후 14.48초 Adam 눈·입 보임",
+    "motion_readable": "PASS 침대에서 눈뜸('!') → 벽으로 걸어감 → 기억 속 30번째 눈금 'EXACTLY 30.' → 손가락으로 세기 28·29·30·31? → 붉게 스미는 낯선 눈금·놀란 얼굴 → 멀어지는 작은 발자국 → 킁킁 하다 새까매지는 Mochi → 벽 앞 굳은 얼굴",
+    "lipsync": "해당 없음(인용 대사 없음, 내레이터만). Adam 장면은 window.CTX.mouth 연결",
+    "twist_size": "PASS 반전 낯선 눈금은 S05 끝 줌에서 화면 높이 약 1/4, 붉은 glow. 직전 S04 끝 0.5초 눈금 쪽 줌, 직후 S05 끝 1.1초 줌인(지침 1)",
+    "screen_text": "PASS 벽 날짜 1화 양식(지침 8): 아침 장면 3,621 DAYS, S08 3,620 DAYS. 화면 글자 !·EXACTLY 30.·28~31?·SNIFF 는 자막 띠·얼굴과 안 겹침",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인, 영어 자막 880px 이하",
+    "duplicate_14d": "PASS 최근 14일 연재(꿈·마왕·피날레)와 사건 다름: 낯선 눈금 미스터리 시작. 벽 장면(S08)은 지침 8 양식",
+    "cover": "PASS cover_at 28.6(S08 정면 Adam + 새까만 Mochi), 제목이 얼굴을 가리지 않음, 노랑 테두리 시리즈 커버",
+    "pronunciation": "확인 단어: Mochi, sill, thirty-one, 3,620"
+  }
+}

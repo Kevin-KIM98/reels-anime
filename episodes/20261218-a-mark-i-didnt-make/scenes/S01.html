@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-wake
+// S01 | Hook — 새벽 Adam 의 방(W3.place.room, 창 흐린 새벽). 침대에 누운 Adam 이 0.6초 번쩍 눈을 뜸(놀람), 1.2초 '!' 글자, 랜턴 꺼져 가는 푸른 새벽빛. 침대 머리 쪽 위 카메라(EP.29 S01 과 반대편). 처음 2.6초 y 340 위 비움.
+const S = W3.stage({ lift: 160, bg: 0x2A2A4A, fogNear: 10, fogFar: 30, amb: 0.34, hemi: 0.24, sun: 0.28, sunColor: 0xB8C4F0, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.room(S.scene, { night: true, days: "3,621 DAYS", window: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(3.2, 0.62, -0.35); A.group.rotation.x = -Math.PI / 2;
+window.seek = function (t) {
+  P.update(t, { daysK: 1.0001, tally: 1 });
+  if (P.lantern && P.lantern.light) P.lantern.light.intensity = 0.5;
+  const w = t > 0.6;
+  A.setPose({ armL: 0.05, armR: w ? -0.4 : 0.05, wand: false, headTilt: w ? 0.15 : 0, bob: 0.004 * Math.sin(t * 1.6) });
+  A.setExpression(w ? "surprised" : "happy"); A.setMouth((window.CTX && window.CTX.mouth) || 0); M.setExpression(w ? "surprised" : "happy");
+  EP.text([{ x: 700, y: 560, text: "!", size: 110, color: "#FFD166", op: W3.ss(1.2, 1.4, t) }]);
+  S.cam([3.6, 3.3, 1.4 - 0.3 * W3.ss(0, 4, t)], [3.2, 0.8, -0.9]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
