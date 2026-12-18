@@ -1,4 +1,4 @@
-// Bramble 3D (왕립 마법학교 교장, 다정한 할머니 정원사 — 시즌 3, 정체는 재의 합창단장 26화) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 시트 확인 대기.
+// Bramble 3D (왕립 마법학교 교장, 다정한 할머니 정원사 — 시즌 3, 정체는 재의 합창단장 26화) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 영주 승인(시트 characters/sheets3d/bramble3d-sheet.png).
 // SVG(characters/bramble.js, 2026-11-01 승인)와 같은 색: 은발 둥근 쪽머리 #D9D4CC + 초록 나뭇잎 핀, 이끼색 뜨개 숄 #6A8D4E(술 + 금 나뭇잎 브로치 = 시즌 3 '나뭇잎 도장' 단서),
 // 자두색 긴 원피스 #7A3E65, 초록 눈 #5E8C4A, 눈가 주름. 둥근 체형.
 // 손 소품(setProp): "can" 구리 물뿌리개 #B87333(오른손) · "tea" 찻잔+받침(오른손) · "bell" 검은 종(오른손) · "mask" 합창단 흰 가면(왼손, 26화) · null 빈손(기본)
