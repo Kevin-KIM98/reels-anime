@@ -1,4 +1,4 @@
-// Marla 3D (연금술 교수, 명랑한 실험광 — 시즌 2 처음엔 용의자, 뒤에 아군) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 시트 확인 대기.
+// Marla 3D (연금술 교수, 명랑한 실험광 — 시즌 2 처음엔 용의자, 뒤에 아군) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 영주 승인(시트 characters/sheets3d/marla3d-sheet.png).
 // SVG(characters/marla.js, 2026-10-30 승인)와 같은 색: 청록 블라우스 #2A9D8F + 흰 V깃, 주황 앞치마 #F4A261(가슴판·주머니·시험관 2개),
 // 짙은 자두색 단발 + 올림머리(노란 연필 꽂힘), 이마에 얹은 구리 고글 #C8733A, 청록 눈, 갈색 바지·부츠, 왼손 보라 물약 플라스크.
 // 순수 모듈: 시계·난수 없음. Marla3D.build() → Base3D.humanoid api (+ joints.flask, setFlask(on))
