@@ -10,8 +10,9 @@
 <script src="../lina3d.js"></script>
 <script src="../cedric3d.js"></script>
 <script src="../oren3d.js"></script>
+<script src="../noct3d.js"></script>
 <script>
-// 3D 캐릭터 턴어라운드 시트(Lina·Cedric·Oren): cast.html?c=lina|cedric|oren, seek(i) i = 0 정면 · 1 3/4 · 2 옆 · 3 뒤 · 4~7 대표 동작
+// 3D 캐릭터 턴어라운드 시트(Lina·Cedric·Oren·Noct): cast.html?c=lina|cedric|oren|noct, seek(i) i = 0 정면 · 1 3/4 · 2 옆 · 3 뒤 · 4~7 대표 동작
 (function(){
   var who=new URLSearchParams(location.search).get('c')||'lina';
   var renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
@@ -30,11 +31,12 @@
   var P={
     lina:{mk:function(){return Lina3D.build();},V:[{ex:'neutral'},{ex:'happy'},{},{},{ex:'happy',m:2,p:{armL:-.3,armLout:2.3}},{ex:'angry',m:0,p:{armR:-1.3,armL:-1.1,armLout:-.2}},{ex:'angry',m:2,p:{armR:-2.7,armRout:.3,armL:-.4,lean:.08}},{ex:'cry',m:2,p:{armR:-.2,armRout:.5,armL:-.2,armLout:.5,headTilt:-.12}}]},
     cedric:{mk:function(){return Cedric3D.build();},V:[{ex:'neutral'},{ex:'smug'},{},{},{ex:'smug',m:1,p:{armR:-1.55,armL:.1,armLout:.25}},{ex:'angry',m:2,p:{armR:-2.6,armRout:.4,lean:-.06}},{ex:'neutral',p:{armR:.45,armL:-.45,legR:-.45,legL:.45}},{ex:'embarrassed',m:1,p:{armR:-.3,armL:-1.9,armLout:-.5}}]},
-    oren:{mk:function(){return Oren3D.build();},V:[{ex:'neutral'},{ex:'happy'},{},{},{ex:'happy',m:1,p:{armL:-.3,armLout:2.2}},{ex:'stern',m:1,p:{armL:-1.5,armLout:.1}},{ex:'neutral',p:{armR:-.25,armL:-.35,legR:-.35,legL:.35}},{ex:'happy',p:{lean:.45,headTilt:.2}}]}
+    oren:{mk:function(){return Oren3D.build();},V:[{ex:'neutral'},{ex:'happy'},{},{},{ex:'happy',m:1,p:{armL:-.3,armLout:2.2}},{ex:'stern',m:1,p:{armL:-1.5,armLout:.1}},{ex:'neutral',p:{armR:-.25,armL:-.35,legR:-.35,legL:.35}},{ex:'happy',p:{lean:.45,headTilt:.2}}]},
+    noct:{mk:function(){return Noct3D.build();},V:[{ex:'neutral'},{ex:'smug'},{},{},{ex:'embarrassed',m:1,p:{armR:-1.9,armRout:.35,headTilt:.15}},{ex:'happy',m:0,p:{armL:-.15,armR:-.15,headTilt:.12}},{ex:'smug',m:1,hood:false,p:{armR:-1.2,armRout:.2}},{ex:'surprised',m:2,hood:false,p:{armR:-.3,armRout:.5,armL:-.3,armLout:.5}}]}
   };
   var cfg=P[who]||P.lina,C=cfg.mk();scene.add(C.group);var TURN=[0,-.7,-Math.PI/2,Math.PI,-.35,-.5,-.9,-.3];
   window.seek=function(i){
-    i=Math.round(i);var v=cfg.V[i]||{};C.setPose(Object.assign({turn:TURN[i]},v.p||{}));C.setExpression(v.ex||'neutral');C.setMouth(v.m||0);
+    i=Math.round(i);var v=cfg.V[i]||{};C.setPose(Object.assign({turn:TURN[i]},v.p||{}));C.setExpression(v.ex||'neutral');C.setMouth(v.m||0);if(C.setHood)C.setHood(v.hood!==false);
     var H=C.HEIGHT;camera.position.set(0,H*.62,H*3.45+.4);camera.lookAt(0,H*.52,0);composer.render();
   };
   window.ready=Promise.resolve().then(function(){window.seek(0);return true;});
