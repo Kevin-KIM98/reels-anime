@@ -34,7 +34,7 @@
 | 9 | 제작 20261125-the-borrowed-carrot | The Borrowed Carrot | Clover 가 Moss 의 당근을 '잠깐' 빌려 다 먹는다 | 미안해서 하루 종일 땅을 파 Moss 에게 당근밭을 선물한다 | Return a little more than you borrow. |
 | 10 | 제작 20261201-the-race-again | The Race, Again | 다시 경주, 이번엔 Clover 가 확실히 앞선다 | 결승선 앞에서 Moss 를 기다렸다가 같이 들어간다 | Winning together beats winning alone. |
 | 11 | 제작 20261213-the-first-frost | The First Frost | 새벽 서리에 Nutmeg가 겨울이 왔다며 숲 구멍마다 도토리를 쑤셔 넣는다 | 정오가 되자 서리는 다 녹았다. 아직 가을이었다 | Don't panic before the sun is up. |
-| 12 | 예정 | The Giant Snowball | Clover가 숲에서 제일 큰 눈덩이를 굴리겠다고 한다 | 혼자 못 굴려 셋이 밀다 보니 눈덩이가 셋의 눈집이 된다 | Big ideas are better built together. |
+| 12 | 제작 20261219-the-giant-snowball | The Giant Snowball | Clover가 숲에서 제일 큰 눈덩이를 굴리겠다고 한다 | 혼자 못 굴려 셋이 밀다 보니 눈덩이가 셋의 눈집이 된다 | Big ideas are better built together. |
 | 13 | 예정 | Kite Day | Nutmeg의 연이 아무리 뛰어도 날지 않는다 | Moss가 가만히 줄을 잡고 서 있자 연이 하늘 높이 뜬다 | Every team needs someone who stays put. |
 | 14 | 예정 | The Hibernation Plan | Moss가 겨울 내내 잔다고 하자 둘이 깨워 두려 애쓴다 | 등딱지 옆 햇볕에서 셋 다 같이 잠든다 | Rest is not a waste of time. |
 | 15 | 예정 | Fog Hide-and-Seek | 안개 낀 날 숨바꼭질, 다들 길을 잃는다 | 한 발짝도 안 움직인 Moss 덕에 모두 Moss 곁으로 돌아온다 | Be the friend others can find. |

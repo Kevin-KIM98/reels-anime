@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// 눈가루 튐(흰 점, 결정적): (x,y) 시작, k 0~1 진행, dir -1 왼쪽으로
+const spray = (x, y, t, dir = -1, n = 7) => { let s = ""; for (let i = 0; i < n; i++) { const ph = (t * 2.2 + i / n) % 1; s += `<circle cx="${(x + dir * ph * (90 + i * 14)).toFixed(1)}" cy="${(y - Math.sin(ph * Math.PI) * (50 + (i % 3) * 20)).toFixed(1)}" r="${(7 + (i % 3) * 4) * (1 - ph * 0.6)}" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="2" opacity="${(1 - ph).toFixed(2)}"/>`; } return s; };
+const drop = (x, y, k) => k <= 0 ? "" : `<path d="M${x} ${y} q-16 26 0 34 q16 -8 0 -34 Z" fill="#8FD3FF" stroke="#4A7FB0" stroke-width="3" opacity="${Math.min(1, k).toFixed(2)}"/>`;
+// BG: snow-field-together
+// S06 | Together — 셋이 나란히(Nutmeg·Clover·Moss 1.6) 밀자 1.0초부터 눈덩이가 오른쪽으로 굴러감, 셋도 따라 뜀. 끝 0.5초 정지 + 눈덩이 쪽 줌인(반전 직전).
+window.seek = (t) => {
+  const tt = Math.min(t, 3.24);
+  let s = W.defs2() + W.snowMeadow(tt, { hour: 0.35, pines: [[1000, 0.8]], fall: 22, id: "m6" });
+  const gy = 1150, roll = W.seg(tt, 1.0, 3.24), bx = 640 + 260 * roll * roll, r = 300;
+  s += W.snowTrail(0, bx, gy - 6, 130);
+  s += W.bigSnowball(bx, gy, r, 8 + (bx - 640) / r * 57.3, { id: "b6" });
+  const fx = bx - 640;
+  s += N({ pose: "run", p: (tt * 2.4) % 1, expression: "happy", x: 160 + fx, y: gy - 40, scale: 1.2 });
+  s += M({ pose: "hide", p: 0.5, expression: "happy", x: 300 + fx, y: gy + 30, scale: 1.2 });
+  s += C({ pose: "run", p: (tt * 2.4 + 0.3) % 1, expression: "happy", x: 160 + fx, y: gy + 90, scale: 1.6 });
+  if (t > 1.2) s += W.text(330, 420, "IT ROLLS!", 104, "#FFFFFF", { sw: 14, opacity: W.seg(t, 1.2, 1.4) });
+  s += W.snowBank(t);
+  s += W.vignette(0.45);
+  const z = W.seg(t, 3.24, 3.7);
+  W.stage(W.bloom(W.camera(s, 1 + 0.18 * z, 540 + 260 * z, 900 + 60 * z), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

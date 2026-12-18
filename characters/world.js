@@ -2557,3 +2557,66 @@
   W.snowPile = (x, y, s = 1, k = 1) => k <= 0 ? "" : `<g transform="translate(${x} ${y}) scale(${(s * (0.3 + 0.7 * k)).toFixed(3)})">` +
     `<path d="M-90 0 Q-80 -50 -30 -60 Q0 -${(80 + 60 * k).toFixed(0)} 40 -60 Q85 -50 90 0 Z" fill="#FFFFFF" stroke="#B8C8E0" stroke-width="5"/><path d="M-50 -30 Q-20 -55 10 -50" stroke="#DCE6F2" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Tiny Fables No.12 'The Giant Snowball' (2026-12-19) 추가: 눈 덮인 들판·큰 눈덩이·눈집 =====
+(function (root) {
+  const W = root.W;
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // 눈 쌓인 전나무(작은 우화 숲 느낌, 둥근 층 + 흰 눈 모자). (x,y)=밑동, s 크기
+  W.snowPine = (x, y, s = 1, tint = 0) => {
+    const g1 = mix("#4E7A5A", "#6E8AA6", tint), g2 = mix("#3E6448", "#5E7896", tint);
+    let g = `<rect x="-14" y="-40" width="28" height="44" rx="6" fill="#7A5A44"/>`;
+    [[0, 150, 120], [-110, 120, 95], [-200, 92, 70]].forEach(([yy, w, h], i) => {
+      g += `<path d="M${-w} ${yy - 30} Q0 ${yy - 30 - h * 1.6} ${w} ${yy - 30} Q0 ${yy - 6} ${-w} ${yy - 30} Z" fill="${i % 2 ? g2 : g1}" stroke="#2E4A3A" stroke-width="5"/>`;
+      g += `<path d="M${-w * 0.8} ${yy - 40} Q0 ${yy - 30 - h * 1.45} ${w * 0.8} ${yy - 40} Q${w * 0.4} ${yy - 52} 0 ${yy - 46} Q${-w * 0.4} ${yy - 52} ${-w * 0.8} ${yy - 40} Z" fill="#FFFFFF" opacity="0.95"/>`;
+    });
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+  // 눈 덮인 들판: 겨울 하늘(o.hour 0 낮 · 1 노을) + 흰 언덕 + 먼 눈 전나무 + 눈밭(푸른 그늘). o: hour, horizon, pines([[x,s]...] 앞 전나무), hill(x: 오른쪽 둔덕), fall(눈 개수), id
+  W.snowMeadow = (t, o = {}) => {
+    const h = o.hour || 0, hz = o.horizon || 960, id = o.id || "sm";
+    const s1 = mix("#A9CBEA", "#F3B08A", h), s2 = mix("#EAF2FA", "#FCE3C8", h);
+    let s = `<defs><linearGradient id="${id}Sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient>` +
+      `<linearGradient id="${id}Gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#F4F8FC", "#FFF1E4", h)}"/><stop offset="1" stop-color="${mix("#DCE7F3", "#EED8CC", h)}"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="1920" fill="url(#${id}Sk)"/>`;
+    const sx = o.sunX === undefined ? 800 : o.sunX;
+    s += W.glow(sx, hz - 360 + h * 200, 200, mix("#FFFBE8", "#FFB27A", h), 0.8) + `<circle cx="${sx}" cy="${hz - 360 + h * 200}" r="60" fill="${mix("#FFFDF2", "#FFC48A", h)}"/>`;
+    s += `<path d="M0 ${hz - 110} Q220 ${hz - 220} 460 ${hz - 120} T880 ${hz - 150} T1080 ${hz - 110} V${hz + 40} H0 Z" fill="${mix("#D6E3F0", "#E9CFC8", h)}"/>`;
+    for (let i = 0; i < 9; i++) s += W.snowPine(i * 130 - 10 + (i % 2) * 30, hz - 50 - (i * 29) % 30, 0.34 + (i % 3) * 0.05, 0.6);
+    s += `<path d="M0 ${hz - 30} Q300 ${hz - 90} 620 ${hz - 30} T1080 ${hz - 40} V${hz + 40} H0 Z" fill="${mix("#EDF3F9", "#F6E2D6", h)}"/>`;
+    s += `<path d="M0 ${hz} Q540 ${hz - 30} 1080 ${hz} V1920 H0 Z" fill="url(#${id}Gr)"/>`;
+    if (o.hill !== undefined) s += `<path d="M${o.hill - 380} ${hz + 260} Q${o.hill} ${hz - 40} ${o.hill + 520} ${hz + 220} V${hz + 400} H${o.hill - 380} Z" fill="${mix("#F8FBFE", "#FFF3EA", h)}" stroke="#C8D6EA" stroke-width="6"/>`;
+    // 눈밭 그늘 물결
+    [[200, 1260], [760, 1340], [420, 1560], [900, 1700]].forEach(([x, y]) => { s += `<path d="M${x - 150} ${y} Q${x} ${y - 26} ${x + 150} ${y}" stroke="${mix("#C8D8EA", "#E6C8BE", h)}" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8"/>`; });
+    (o.pines || []).forEach(([x, sc]) => { s += W.snowPine(x, hz + 120 + sc * 60, sc); });
+    if (o.fall !== 0) s += W.snowfall(t, o.fall || 26, 0.85);
+    return s;
+  };
+  // 굴린 자국(눈덩이가 지나간 길): x0→x1 를 y 에, 굵기 w
+  W.snowTrail = (x0, x1, y, w = 60) => `<path d="M${x0} ${y} L${x1} ${y}" stroke="#C3D3E6" stroke-width="${w}" stroke-linecap="round" opacity="0.75"/><path d="M${x0} ${y - w * 0.32} L${x1} ${y - w * 0.32}" stroke="#E8F0F8" stroke-width="${w * 0.25}" stroke-linecap="round"/>`;
+  // 큰 눈덩이: (x,y)=눈밭에 닿는 바닥 가운데, r 반지름, rot 굴러간 각도(도) — 소용돌이 결·박힌 잎·풀이 함께 돈다
+  W.bigSnowball = (x, y, r, rot = 0, o = {}) => {
+    const id = o.id || "bs";
+    let g = `<ellipse cx="0" cy="${r * 0.02}" rx="${r * 1.05}" ry="${r * 0.16}" fill="#9FB4D2" opacity="0.5"/>`;
+    g += `<defs><radialGradient id="${id}" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#EEF3FA"/><stop offset="1" stop-color="#C9D8EA"/></radialGradient></defs>`;
+    g += `<circle cx="0" cy="${-r}" r="${r}" fill="url(#${id})" stroke="#9FB4D2" stroke-width="${Math.max(4, r * 0.03)}"/>`;
+    let d = "";
+    for (let i = 0; i < 4; i++) { const rr = r * (0.25 + i * 0.18); d += `<path d="M${-rr} 0 A${rr} ${rr * 0.8} 0 0 1 ${rr * 0.7} ${-rr * 0.5}" stroke="#D2DEEC" stroke-width="${r * 0.04}" fill="none" stroke-linecap="round"/>`; }
+    [[0.55, -0.3, "#C98B4A"], [-0.4, 0.5, "#6FA650"], [0.1, 0.72, "#E0703A"]].forEach(([a, b, c]) => { d += `<ellipse cx="${a * r}" cy="${b * r}" rx="${r * 0.07}" ry="${r * 0.035}" fill="${c}" transform="rotate(${a * 90} ${a * r} ${b * r})"/>`; });
+    g += `<g transform="translate(0 ${-r}) rotate(${rot.toFixed(1)})">${d}</g>`;
+    return `<g transform="translate(${x} ${y})">${g}</g>`;
+  };
+  // 눈집: 언덕에 박힌 큰 눈덩이 = 둥근 지붕 + 아치 문 + 창 하나. (x,y)=바닥 가운데, s 크기(1 ≈ 폭 620), k 0~1 문 파임 정도, glow 0~1 안쪽 따뜻한 불빛
+  W.snowHouse = (x, y, s = 1, k = 1, glow = 0) => {
+    let g = `<ellipse cx="0" cy="8" rx="340" ry="40" fill="#9FB4D2" opacity="0.45"/>`;
+    g += `<path d="M-310 0 A310 290 0 0 1 310 0 Z" fill="#F7FAFD" stroke="#9FB4D2" stroke-width="8"/>`;
+    [[-200, -120], [-40, -230], [140, -170], [230, -60]].forEach(([a, b]) => { g += `<path d="M${a - 50} ${b} Q${a} ${b - 18} ${a + 50} ${b}" stroke="#D2DEEC" stroke-width="10" fill="none" stroke-linecap="round"/>`; });
+    if (k > 0) {
+      const dw = 92 * k, dh = 150 * k;
+      g += `<path d="M${-dw} 0 V${-dh * 0.55} A${dw} ${dh * 0.45} 0 0 1 ${dw} ${-dh * 0.55} V0 Z" fill="${mix("#2E3A5C", "#F2B25A", glow)}" stroke="#9FB4D2" stroke-width="7"/>`;
+      g += `<circle cx="180" cy="-150" r="${30 * k}" fill="${mix("#3A4A6E", "#FFD27A", glow)}" stroke="#9FB4D2" stroke-width="6"/>`;
+      if (glow > 0) g += W.glow(0, -60, 170, "#FFC86A", 0.5 * glow);
+    }
+    return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
