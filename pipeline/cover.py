@@ -90,7 +90,7 @@ def compose(frame, meta, out):
     border = sr.get("cover_color", "#FFD166").lstrip("#")
     d.rounded_rectangle([20, TOP + 20, 1060, BOT - 20], radius=36, outline=tuple(int(border[i:i + 2], 16) for i in (0, 2, 4)), width=14)
     out.parent.mkdir(parents=True, exist_ok=True)
-    im.convert("RGB").save(out, quality=92)
+    im.convert("RGB").save(out, quality=84, optimize=True, progressive=True)
 
 
 def make(ep, frames, out=None):
@@ -100,7 +100,7 @@ def make(ep, frames, out=None):
     mpath = ep / "episode.json"
     best_t, best = max(frames, key=lambda tf: score(tf[1])) if len(frames) > 1 else frames[0]
     if not mpath.exists():
-        Image.open(best).convert("RGB").save(out, quality=92)
+        Image.open(best).convert("RGB").save(out, quality=84, optimize=True, progressive=True)
         return best_t
     compose(best, json.loads(mpath.read_text(encoding="utf-8")), out)
     return best_t
