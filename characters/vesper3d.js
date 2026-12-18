@@ -1,4 +1,4 @@
-// Vesper 3D (재의 합창단 지휘자, 북쪽 천문대지기 — 시즌 4, 정체는 Noct 의 엄마) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 시트 확인 대기.
+// Vesper 3D (재의 합창단 지휘자, 북쪽 천문대지기 — 시즌 4, 정체는 Noct 의 엄마) — three.js 코드 조립판(characters/base3d.js 사용). 2026-12-18 영주 승인(시트 characters/sheets3d/vesper3d-sheet.png).
 // SVG(characters/vesper.js, 2026-11-01 승인)와 같은 색: 금별을 수놓은 한밤색 긴 코트 #1F2A4D + 높은 깃·은 테두리, 안쪽 회색 #9AA1B3 띠,
 // 흰 줄 섞인 검은 머리의 긴 땋은 머리(화면 오른쪽 어깨 앞으로), 끝에 금별이 달린 유리 지휘봉(오른손), 보라 눈 #6B4A7A.
 // 가면(기본 켜짐): 얼굴 전체를 덮는 은색 가면 #C9CED8, 눈 구멍 둘, 화면 왼쪽 눈 위 초승달 + 이마의 별자리(금), 입 없음. setMask(false) = 맨얼굴(25화 이후).
