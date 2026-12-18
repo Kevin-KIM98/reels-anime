@@ -86,3 +86,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-12-15 13:20 · 20261215-the-frosty-window · https://www.instagram.com/reel/Dg9KAEIBUfg/
 - 2026-12-16 21:26 · 20261214-he-remembers-too · https://www.instagram.com/reel/DhAmV-fS9iJ/
 - 2026-12-17 13:20 · 20261217-snow-meditation · https://www.instagram.com/reel/DhCTfzWTrp6/
+- 2026-12-18 21:24 · 20261216-3621-days-left · https://www.instagram.com/reel/DhFvvo9h1BP/
