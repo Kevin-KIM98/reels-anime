@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-sill
+// S07 | Mochi — 방 창가(밤 창). 창턱(책장 위)의 Mochi 가 킁킁(squash 들썩), 1.6초 새까맣게 변함(setDark, 붉은 눈). 옆에서 지켜보는 Adam 얼굴(자막 아래)·Mochi(자막 위)를 비스듬히 봄.
+const S = W3.stage({ lift: 160, bg: 0x1A1430, fogNear: 6, fogFar: 26, amb: 0.32, hemi: 0.2, sun: 0.26, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.room(S.scene, { night: true, days: "3,621 DAYS", window: true });
+const A = Adam3D.build(), M = Mochi3D.build(); S.scene.add(A.group); S.scene.add(M.group); M.group.position.set(-2.55, 2.02, -2.98); M.group.rotation.y = 0.5; A.group.position.set(-1.5, 0, -2.2); // Mochi 는 창턱 위(자막 띠 위로 보이게)
+window.seek = function (t) {
+  P.update(t, { daysK: 1.0001, tally: 1 });
+  const dk = t > 1.6;
+  A.setPose({ turn: 0.55, armL: -0.4, armR: -0.4, wand: false, headTurn: -0.25, headTilt: 0.1, bob: EP.breathe(t) }); A.setExpression(dk ? "surprised" : "neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  M.setSquash(dk ? 0 : 0.12 * Math.abs(Math.sin(t * 9))); M.setDark(dk); M.setExpression(dk ? "surprised" : "neutral");
+  EP.text([{ x: 760, y: 560, text: "SNIFF", size: 70, op: W3.ss(0.3, 0.5, t) * (1 - W3.ss(1.4, 1.6, t)) }]);
+  S.cam([0.1, 2.55, 1.0], [-2.0, 2.3, -2.8]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

@@ -1,0 +1,138 @@
+{
+  "total": 30.2,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.85,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.25
+    },
+    {
+      "id": "S02",
+      "start": 4.25,
+      "end": 7.01
+    },
+    {
+      "id": "S03",
+      "start": 7.01,
+      "end": 10.92
+    },
+    {
+      "id": "S04",
+      "start": 10.92,
+      "end": 14.13
+    },
+    {
+      "id": "S05",
+      "start": 14.13,
+      "end": 17.3
+    },
+    {
+      "id": "S06",
+      "start": 17.3,
+      "end": 20.94
+    },
+    {
+      "id": "S07",
+      "start": 20.94,
+      "end": 24.72
+    },
+    {
+      "id": "S08",
+      "start": 24.72,
+      "end": 30.2
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.9,
+      "en": "Day 31. Adam wakes up. Was it just a dream?",
+      "ko": [
+        "31일째. 깨어난 Adam.",
+        "그냥 꿈이었을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.25,
+      "end": 6.66,
+      "en": "He grabs his chalk to carve today's mark.",
+      "ko": [
+        "분필을 들고",
+        "오늘의 눈금을 새기러 간다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.01,
+      "end": 10.57,
+      "en": "Last night, he carved exactly thirty. He's sure of it.",
+      "ko": [
+        "어젯밤 그는 딱 30개를",
+        "새겼다. 확실하다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.92,
+      "end": 13.48,
+      "en": "But this morning, he counts... thirty-one.",
+      "ko": [
+        "그런데 오늘 아침",
+        "세어 보니… 31개."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.13,
+      "end": 16.75,
+      "en": "One extra mark. A mark he never made.",
+      "ko": [
+        "하나가 더 있다.",
+        "그가 새기지 않은 눈금."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.3,
+      "end": 20.59,
+      "en": "Outside, tiny footprints lead away from his window.",
+      "ko": [
+        "창밖엔 그의 창문에서",
+        "멀어지는 작은 발자국."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.94,
+      "end": 24.37,
+      "en": "Mochi sniffs the window sill... and turns pitch black.",
+      "ko": [
+        "Mochi가 창턱 냄새를",
+        "맡더니… 새까매진다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.72,
+      "end": 29.2,
+      "en": "3,620 days left. Someone was in his room.",
+      "ko": [
+        "3,620일 남았다.",
+        "누군가 그의 방에 있었다."
+      ]
+    }
+  ]
+}
