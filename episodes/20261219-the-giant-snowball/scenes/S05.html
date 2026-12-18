@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// 눈가루 튐(흰 점, 결정적): (x,y) 시작, k 0~1 진행, dir -1 왼쪽으로
+const spray = (x, y, t, dir = -1, n = 7) => { let s = ""; for (let i = 0; i < n; i++) { const ph = (t * 2.2 + i / n) % 1; s += `<circle cx="${(x + dir * ph * (90 + i * 14)).toFixed(1)}" cy="${(y - Math.sin(ph * Math.PI) * (50 + (i % 3) * 20)).toFixed(1)}" r="${(7 + (i % 3) * 4) * (1 - ph * 0.6)}" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="2" opacity="${(1 - ph).toFixed(2)}"/>`; } return s; };
+const drop = (x, y, k) => k <= 0 ? "" : `<path d="M${x} ${y} q-16 26 0 34 q16 -8 0 -34 Z" fill="#8FD3FF" stroke="#4A7FB0" stroke-width="3" opacity="${Math.min(1, k).toFixed(2)}"/>`;
+// BG: snow-field-moss
+// S05 | Moss — 눈밭 와이드(전나무 왼쪽). 느릿느릿 걸어 들어온 Moss(1.6)가 2.3초 Clover·Nutmeg 사이에 서서 등딱지로 밀기(hide 자세) + HEAVE!
+window.seek = (t) => {
+  let s = W.defs2() + W.snowMeadow(t, { hour: 0.25, pines: [[80, 0.9]], fall: 22, id: "m5" });
+  const gy = 1150, mk = W.seg(t, 0, 2.3), mx = -120 + 420 * mk;
+  s += W.bigSnowball(770, gy, 290, 8 + Math.sin(t * 28) * 0.6, { id: "b5" });
+  s += N({ pose: "run", p: (t * 3) % 1, expression: "worried", x: 410, y: gy - 30, scale: 1.2 });
+  s += C({ pose: "run", p: 0.12, expression: "surprised", x: 430, y: gy + 70, scale: 1.2 });
+  s += M({ pose: t < 2.3 ? "walk" : "hide", p: t < 2.3 ? (t * 0.7) % 1 : 0.5, expression: "proud", x: mx, y: gy + 40, scale: 1.6 });
+  if (t > 2.4) s += W.text(330, 420, "HEAVE!", 110, "#FFFFFF", { sw: 14, opacity: W.seg(t, 2.4, 2.6) });
+  s += W.snowBank(t);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

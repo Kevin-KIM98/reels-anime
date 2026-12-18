@@ -1,0 +1,138 @@
+{
+  "total": 28.46,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 23.51,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.78
+    },
+    {
+      "id": "S02",
+      "start": 3.78,
+      "end": 7.31
+    },
+    {
+      "id": "S03",
+      "start": 7.31,
+      "end": 11.34
+    },
+    {
+      "id": "S04",
+      "start": 11.34,
+      "end": 14.17
+    },
+    {
+      "id": "S05",
+      "start": 14.17,
+      "end": 17.9
+    },
+    {
+      "id": "S06",
+      "start": 17.9,
+      "end": 21.64
+    },
+    {
+      "id": "S07",
+      "start": 21.64,
+      "end": 24.6
+    },
+    {
+      "id": "S08",
+      "start": 24.6,
+      "end": 28.46
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.43,
+      "en": "First snow! Can Clover make the biggest snowball?",
+      "ko": [
+        "첫눈이다! 세상에서",
+        "제일 큰 눈덩이, 될까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.78,
+      "end": 6.96,
+      "en": "She rolls and rolls. It grows bigger and bigger.",
+      "ko": [
+        "굴리고 또 굴리니",
+        "점점 커진다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.31,
+      "end": 10.79,
+      "en": "Soon it's too big. Clover pushes... nothing moves!",
+      "ko": [
+        "너무 커져 버렸다.",
+        "밀어도 꿈쩍 안 해!"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.34,
+      "end": 13.62,
+      "en": "Nutmeg helps, but her paws just spin!",
+      "ko": [
+        "Nutmeg도 밀지만",
+        "발만 헛돈다!"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.17,
+      "end": 17.35,
+      "en": "Slow Moss joins last, pushing with his whole shell.",
+      "ko": [
+        "느린 Moss까지",
+        "등딱지로 영차!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.9,
+      "end": 20.99,
+      "en": "Three friends push together... and it finally rolls!",
+      "ko": [
+        "셋이 함께 밀자…",
+        "드디어 굴러간다!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.64,
+      "end": 24.05,
+      "en": "Thump! It becomes a snow house for three!",
+      "ko": [
+        "쿵! 그대로",
+        "셋의 눈집이 됐다!"
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.6,
+      "end": 27.46,
+      "en": "Lesson: big ideas are better built together.",
+      "ko": [
+        "교훈: 큰 꿈은",
+        "함께 지을수록 좋다."
+      ]
+    }
+  ]
+}

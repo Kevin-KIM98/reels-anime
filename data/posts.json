@@ -1285,5 +1285,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-18T09:57+09:00",
     "qa_passed_at": "2026-12-18T09:57+09:00"
+  },
+  {
+    "id": "20261219-the-giant-snowball",
+    "title": "The Giant Snowball",
+    "status": "제작중",
+    "created_at": "2026-12-19",
+    "caption": "Clover wants the biggest snowball ever. Too bad she can't push it alone. ☃️🐰\n첫눈에 제일 큰 눈덩이를 굴리겠다던 Clover, 혼자서는 꿈쩍도 안 하는데…\n너는 혼자서 끙끙대다 친구 도움으로 해낸 일 있어?",
+    "hashtags": "#첫눈 #눈덩이",
+    "files": [
+      "episodes/20261219-the-giant-snowball/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

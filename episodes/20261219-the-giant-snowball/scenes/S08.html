@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+// 눈가루 튐(흰 점, 결정적): (x,y) 시작, k 0~1 진행, dir -1 왼쪽으로
+const spray = (x, y, t, dir = -1, n = 7) => { let s = ""; for (let i = 0; i < n; i++) { const ph = (t * 2.2 + i / n) % 1; s += `<circle cx="${(x + dir * ph * (90 + i * 14)).toFixed(1)}" cy="${(y - Math.sin(ph * Math.PI) * (50 + (i % 3) * 20)).toFixed(1)}" r="${(7 + (i % 3) * 4) * (1 - ph * 0.6)}" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="2" opacity="${(1 - ph).toFixed(2)}"/>`; } return s; };
+const drop = (x, y, k) => k <= 0 ? "" : `<path d="M${x} ${y} q-16 26 0 34 q16 -8 0 -34 Z" fill="#8FD3FF" stroke="#4A7FB0" stroke-width="3" opacity="${Math.min(1, k).toFixed(2)}"/>`;
+// BG: snow-house-dusk
+// S08 | Lesson — 노을 눈밭(hour 0.85), 불빛 새는 눈집(glow 1) 앞에 셋이 나란히: Clover(앉음)·Moss·Nutmeg(앉음) 1.6, 웃음. 끝 2.4초 교훈 카드 자리(y 420~700)는 하늘만.
+window.seek = (t) => {
+  let s = W.defs2() + W.snowMeadow(t, { hour: 0.85, pines: [[80, 0.8], [1000, 0.75]], fall: 14, id: "m8" });
+  s += W.snowHouse(540, 1090, 1.0, 1, 1);
+  s += C({ pose: "sit", p: 0.5, expression: "happy", x: 260, y: 1250, scale: 1.6 });
+  s += M({ pose: "stand", p: 0.5, expression: "happy", x: 540, y: 1250, scale: 1.6 });
+  s += N({ pose: "sit", p: 0.5, expression: "happy", x: 820, y: 1250, scale: 1.6, flip: true });
+  s += W.snowBank(t);
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1 + 0.03 * W.seg(t, 0, 4.2), 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>
