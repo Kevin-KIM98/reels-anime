@@ -563,7 +563,7 @@
     return { mesh: m, update(k = 1, glow = 0) { m.material.opacity = W3.cl(k); m.material.emissiveIntensity = 0.6 * W3.cl(glow); m.visible = k > 0.01; } }; };
 })(typeof window !== "undefined" ? window : globalThis);
 
-// ===== 재의 합창단 Ash Choir (2026-12-18 추가, 시트 characters/sheets3d/choir3d-sheet.png 확인 대기) =====
+// ===== 재의 합창단 Ash Choir (2026-12-18 추가, 시트 characters/sheets3d/choir3d-sheet.png, 2026-12-18 영주 승인) =====
 // 시즌 2 문서: 회색 로브 + 무표정 흰 가면 실루엣. 얼굴·손 없음, 가면엔 가는 눈 틈 둘만(입 없음). 어른 키 약 2.5·s.
 // W3.prop.ashMember({s, tone 0~1 로브 밝기}) → { group, update(t, {k 0~1 나타남(아래에서 솟음+진해짐), sway 0~1 노래하듯 흔들림, look -1~1 고개 돌림, glow 0~1 눈 틈 붉은빛}) }
 // W3.prop.ashChoir({n 단원 수(기본 5), r 반원 반지름, s}) → { group, members, update(t, u) } — 반원으로 서서 가운데를 본다. 단원마다 흔들림 위상만 다름(난수 없음)
