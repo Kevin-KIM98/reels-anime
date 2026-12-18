@@ -6,6 +6,8 @@
 """
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -61,7 +63,27 @@ def durations(manifest):
     return {Path(i["file"]).stem: float(i["seconds"]) for i in items}
 
 
+def slim_audio(ep, kbps=64):
+    """저장소 용량(2026-12-18 영주 승인): 문장 음성 mp3 를 모노 24kHz 64kbps 로 다시 저장한다(kokoro 원본 24kHz,
+    160kbps 의 약 40% 크기, 말소리 품질 차이 거의 없음). 이미 낮은 파일은 건너뛰어 여러 번 돌려도 같다. manifest 길이는 그대로."""
+    ff, fp = shutil.which("ffmpeg"), shutil.which("ffprobe")
+    if not (ff and fp):
+        return
+    for f in sorted((ep / "audio").glob("*.mp3")):
+        r = subprocess.run([fp, "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=bit_rate", "-of", "csv=p=0", str(f)], capture_output=True, text=True)
+        try:
+            br = int(r.stdout.strip() or 0)
+        except ValueError:
+            br = 0
+        if br and br <= kbps * 1000 * 1.25:
+            continue
+        tmp = f.with_suffix(".slim.mp3")
+        subprocess.run([ff, "-loglevel", "error", "-y", "-i", str(f), "-ac", "1", "-ar", "24000", "-b:a", f"{kbps}k", str(tmp)], check=True)
+        tmp.replace(f)
+
+
 def build(ep):
+    slim_audio(ep)
     sentences = parse(ep / "script.md")
     lead = options(ep / "script.md")["lead"]
     lengths = durations(ep / "audio" / "manifest.json")
