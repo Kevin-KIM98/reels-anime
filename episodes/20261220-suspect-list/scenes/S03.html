@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: academy-yard
+// S03 | Lina — 학교 안뜰 목검 연습. 오른쪽 Lina(목검)가 Adam 이 휘두를 때마다(0.7초마다) 반대쪽으로 쏙 피하며 웃음, 왼쪽 Adam 은 늘 같은 왼쪽 휘두르기. 0.3초 SUSPECT #2, 2.4초 LEFT AGAIN!
+const S = W3.stage({ lift: 180, bg: 0xC8D8F0, fogNear: 14, fogFar: 40, amb: 0.4, hemi: 0.3, sun: 0.55, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.academy(S.scene, { hour: 0.15 });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.75, 0, -0.3);
+const Li = Lina3D.build(); S.scene.add(Li.group);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  const ph = (t % 0.7) / 0.7, sw = Math.sin(Math.min(1, ph * 1.6) * Math.PI);
+  A.setPose({ turn: 0.9, armR: -1.2 - 1.2 * sw, armRout: 0.4 + 0.6 * sw, armL: -0.3, lean: 0.08 * sw, bob: EP.breathe(t) }); A.setExpression(t < 2.4 ? "determined" : "surprised"); A.setMouth(EP.mouth());
+  const dodge = W3.ss(0.15, 0.45, ph) * (1 - W3.ss(0.7, 1, ph));
+  Li.group.position.set(0.6 + 0.28 * dodge, 0, -0.35 - 0.1 * dodge);
+  Li.setPose({ turn: -0.9, lean: -0.12 * dodge, headTilt: 0.05, armR: -0.4, armL: -0.2, bob: 0.03 * dodge }); Li.setExpression("happy"); Li.setMouth(0);
+  EP.text([{ x: 540, y: 420, text: "SUSPECT #2", size: 84, color: "#FFD166", op: W3.ss(0.3, 0.5, t) * (1 - W3.ss(2.2, 2.4, t)) }, { x: 540, y: 420, text: "LEFT AGAIN!", size: 84, op: W3.ss(2.4, 2.6, t) }]);
+  S.cam([0.05, 1.5, 3.6], [0.0, 1.15, -0.4]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

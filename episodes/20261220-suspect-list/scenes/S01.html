@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: room-desk
+// S01 | Hook — 아침 Adam 의 방. 벽 '3,620 DAYS'(어제 날짜)·낯선 눈금 옆에 붙인 큰 'SUSPECT LIST'(이름 셋)를 Adam 이 1.2초부터 가리키며 굳은 얼굴. 처음 2.6초 y 340 위 비움.
+const S = W3.stage({ lift: 200, bg: 0x2A2A4A, fogNear: 12, fogFar: 36, amb: 0.36, hemi: 0.24, sun: 0.3, sunColor: 0xC8D0F0, bloom: [0.35, 0.45, 0.93] });
+const P = W3.place.room(S.scene, { night: true, days: "3,620 DAYS", window: true });
+const X = EP.extraMark(S.scene);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0.4, 0, -1.4);
+const L = EP.list(S.scene, -0.85, 1.75, -3.1, 1.7); // 벽에 붙인 큰 용의자 목록(자막 띠 위)
+window.seek = function (t) {
+  P.update(t, { daysK: 1.0001, tally: 1 }); X.update(1, 0.2);
+  L.set(0, false);
+  A.setPose({ turn: -0.35, armR: -1.5 * W3.ss(1.2, 1.7, t), armRout: 0.3, armL: -0.2, wand: false, headTurn: -0.3 * W3.ss(1.0, 1.6, t), bob: EP.breathe(t) }); A.setExpression(t < 1.6 ? "neutral" : "determined"); A.setMouth(EP.mouth());
+  S.cam([-0.1, 2.25, 2.9 - 0.25 * W3.ss(0, 4, t)], [-0.15, 1.5, -2.0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: porch-confront
+// S06 | Confront — 눈 내리는 집 앞. Adam 이 할머니 쪽으로 성큼 다가가(0~1.2초) 손가락질, 굳은 얼굴. 낮은 카메라. 끝 0.5초 정지 + Adam 얼굴 줌인(반전 직전).
+const S = W3.stage({ lift: 200, bg: 0xC8D4E4, fogNear: 14, fogFar: 44, amb: 0.42, hemi: 0.3, sun: 0.4, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.village(S.scene, { hour: 0.35 });
+const R = W3.prop.newspaperReader({}); R.group.position.set(0.75, 0, -1.4); R.group.rotation.y = -0.9; S.scene.add(R.group);
+const SN = W3.prop.snow({ n: 500, w: 10, h: 6, d: 8, at: [0, 0, -1] }); S.scene.add(SN.points || SN.group || SN);
+const { A, M } = EP.adam(); S.scene.add(A.group);
+window.seek = function (t) {
+  const d = EP.dur(), tt = Math.min(t, d - 0.5), k = W3.ss(0, 1.2, tt);
+  if (P.update) P.update(tt, {}); R.update(tt, { rustle: 0.6 }); if (SN.update) SN.update(tt, 1);
+  A.group.position.set(-1.5 + 0.75 * k, 0, 0.3 - 0.45 * k);
+  const w = k < 1 ? EP.walk(tt, 8) : { bob: EP.breathe(tt) };
+  A.setPose(Object.assign({ turn: 0.95, wand: false }, w, { armR: -1.55 * W3.ss(1.0, 1.4, tt), armRout: 0.1, armL: -0.3 })); A.setExpression("determined"); A.setMouth(EP.mouth());
+  EP.text([{ x: 540, y: 420, text: "?!", size: 120, color: "#FFD166", op: W3.ss(1.4, 1.6, t) }]);
+  const z = W3.ss(d - 0.5, d - 0.1, t);
+  S.cam([0.1 + 0.1 * z, 1.25 + 0.2 * z, 3.5 - 1.2 * z], [-0.2 + 0.05 * z, 1.25 + 0.2 * z, -0.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
