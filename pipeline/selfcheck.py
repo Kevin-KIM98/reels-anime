@@ -148,12 +148,15 @@ def main(ep):
         if not (("UnrealBloomPass" in src or "W3.stage(" in src) if is3d else "W.bloom(" in src):   # 3D: W3.stage 가 블룸을 넣는다
             nobloom.append(sc["id"])
         speaks = any(c["scene"] == sc["id"] for c in subs["cues"])
-        if is3d and ".setMouth(" in src and "CTX.mouth" not in src and speaks:   # 3D 립싱크: window.CTX.mouth 로 입 메시를 고른다
+        common = (ep / "scenes" / "common.js").read_text(encoding="utf-8") if (ep / "scenes" / "common.js").exists() else ""
+        via_common = "EP.mouth(" in src and "CTX.mouth" in common   # 2026-51 주간 리포트: common.js 도우미가 CTX.mouth 를 읽으면 립싱크로 본다(20261220-suspect-list 오탐 WARN 으로 재렌더)
+        if is3d and ".setMouth(" in src and "CTX.mouth" not in src and not via_common and speaks:   # 3D 립싱크: window.CTX.mouth 로 입 메시를 고른다
             mute.append(sc["id"])
         elif not is3d and SVG_RE.search(src) and not LIP_RE.search(src) and speaks:
             mute.append(sc["id"])
     if words > 75: warn.append(f"단어 {words} > 75 (지침 2)")
     if silence < 3.95: warn.append(f"무음 {silence:.1f}s < 4s (지침 2)")
+    if total < 29.0: warn.append(f"길이 {total:.2f}s < 29.0s (지침 2: qa 하한 28초에 여유, HOLD 를 늘리거나 문장을 보탠다)")
     if lead <= 0: warn.append("LEAD 없음 (지침 5)")
     if holds.get(ids[-1], 0) < 1.0: warn.append("마지막 HOLD < 1.0 (지침 5)")
     if not anth and not meta.get("next"): warn.append("episode.json next 없음 (시즌 마지막 편이면 무시)")
