@@ -1325,5 +1325,20 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-20T10:02+09:00",
     "qa_passed_at": "2026-12-20T10:02+09:00"
+  },
+  {
+    "id": "20261221-rainy-day-walk",
+    "title": "Rainy Day Walk",
+    "status": "승인",
+    "created_at": "2026-12-21",
+    "caption": "Rain canceled the walk. Bean did not get the memo. ☔🐾\n비 때문에 산책이 취소됐는데, Bean은 자꾸 목줄을 물어 온다.\n너는 비 오는 날 뭐 하고 놀아?",
+    "hashtags": "#비오는날 #산책",
+    "files": [
+      "episodes/20261221-rainy-day-walk/out/final.mp4"
+    ],
+    "kind": "reel",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-21T08:36+09:00",
+    "qa_passed_at": "2026-12-21T08:36+09:00"
   }
 ]

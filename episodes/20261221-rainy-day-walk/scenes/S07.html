@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyRoom-window
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 입에 문 목줄: Bean 서기·걷기 자세의 입 위치(몸 좌표 62,-74)에 손잡이, 끝은 (ex,ey)
+const mouthAt = (o) => { const q = Bean.pose(o.pose, o.p || 0), f = o.flip ? -1 : 1; return [o.x + (q.dx + 64 * f) * o.scale, o.y + (q.dy - 74) * o.scale]; };
+const BL = (o, ex, ey) => { const [mx, my] = mouthAt(o); return B(Object.assign({ mouth: 0 }, o)) + W.leash(mx, my, ex, ey, o.scale * 0.8); };
+// 우비 입은 Bean(서기·걷기·점프 자세)
+const BR = (o) => { const q = Bean.pose(o.pose, o.p || 0); return Bean.shadow(o) + `<g transform="rotate(${q.rot} ${o.x - 50 * o.scale} ${o.y})">` + Bean.svg(o) + W.raincoat(o.x + q.dx * o.scale, o.y, o.scale, o.flip, q.dy) + `</g>`; };
+// S07 | Envy — 거실 안쪽에서 본 비 오는 창(cozyRoom windowX 380 + rainWindow, 창밖에 우비 Bean 이 웅덩이에서 첨벙첨벙). 창 아래 소파 등받이 위 Tofu(1.6)가 앞발로 유리를 톡톡(wave), 부러운 얼굴. 카메라 줌 1.3 창 쪽. 1.8초 '...' 글자.
+window.seek = (t) => {
+  const hop = (t * 1.25) % 1;
+  const out = W.rainYard(t, { rain: 1 }).replace(/id="ry/g, 'id="ro').replace(/url\(#ry/g, 'url(#ro');
+  const outside = `<g transform="translate(380 300) scale(0.36)">${out}${W.puddle(250, 1170, 380, hop, t)}${BR({ pose: "jump", p: hop, expression: "happy", x: 240, y: 1160, scale: 1.6 })}</g>`;
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0, windowX: 380, rugY: 1500, sofa: true, sofaX: 540 }) + W.rainWindow(t, 380, { outside, id: "rw7" });
+  s += T({ pose: t > 0.4 ? "wave" : "sit", p: (t * 1.5) % 1, expression: "sad", x: 660, y: 930, scale: 1.6, flip: true });
+  if (t > 1.8) s += W.text(820, 520, "...", 90, "#FFFFFF", { sw: 12, opacity: W.seg(t, 1.8, 2.0) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.3 + 0.04 * W.seg(t, 0, DUR()), 560, 760), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

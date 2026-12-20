@@ -1,0 +1,67 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.52s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.5 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.37s vs audio 24.37s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 753"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck PASS. 미리보기 단계: 우비 모자가 눈을 가려 위로 올리고 턱끈 제거·앞섶을 목까지 줄임, S07 Tofu 가 창밖 Bean 을 가려 자리 바꿈, 배경 연속(cozyRoom S01~S05, rainYard S06~S08)을 피하려고 S03 빛망울·S07 거실 창으로 바꿈, scale 6종 → 1.2/1.6/2.4 로 정리. 대본 --script 에서 S01·S07 영어 줄 폭 FAIL 고친 뒤 녹음, 첫 녹음 28.72초라 S01·S04 HOLD 0.2→0.4 로 29.12초",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음(S01 처음 0.2초 Bean 이 왼쪽에서 들어오는 중이라 몸 반쯤 화면 밖, 의도)",
+    "bands": "PASS 처음 2.6초 y 340 위에 캐릭터·글자 없음(빈 고리만). 끝 2.4초 교훈 카드 자리(y 420~700)는 하늘·집 창·무지개만, 얼굴은 y 약 870~1000. 얼굴이 자막 띠(y 1180~1380)에 걸리지 않음",
+    "sheet_match": "PASS Tofu·Bean SVG 시트 그대로(모듈 변경 없음, 우비는 world.js 덧그림 소품). 할머니는 손·다리만",
+    "artifacts": "PASS 그림 깨짐 없음. 새 world.js 소품(rainWindow·leash·leashHook·closet·raincoat·puddle·rainYard) 정상",
+    "motion_readable": "PASS 목줄 문 Bean(WALK?) → 할머니 손이 고리에 걸면 점프해 다시 물어 옴(AGAIN!) → 슬리퍼 앞에 목줄 두 번(AGAIN AGAIN) + 뒷발 조르기 → 소파 Tofu 낮잠 자랑(NAP TIME) → 옷장 문틈 노란 빛(?) → 노란 우비 Bean(TA-DA!) 웅덩이 첨벙(SPLASH!) → 창가에서 부러운 Tofu, 창밖 첨벙 Bean → 비 갠 마당 무지개 셋",
+    "lipsync": "해당 없음 — 동물은 말하지 않고 내레이터만(시리즈 규칙)",
+    "twist_size": "PASS 반전(S06 노란 우비)이 흰 번쩍 + TA-DA! + 화면 가운데 Bean, 직전 S05 끝 0.5초 정지·줌으로 예고(우비는 S06 전까지 안 보임)",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인(종일 비, 산책 취소. / 그런데 Bean이 목줄을! 등)",
+    "dup_14days": "PASS 최근 14일 단편과 소재 겹침 없음(성에·첫눈·눈덩이·명상과 다른 비 오는 날 산책)"
+  }
+}
