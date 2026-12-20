@@ -25,7 +25,7 @@ const dx = Math.sin(-0.9), dz = Math.cos(-0.9); A.group.position.set(0.75 + dx *
 window.seek = function (t) {
   const d = EP.dur();
   if (P.update) P.update(t, {}); R.update(t, { rustle: W3.ss(0.3, 0.6, t) * (1 - W3.ss(0.6, 0.9, t)) }); if (SN.update) SN.update(t, 1);
-  A.setPose({ turn: Math.PI - 0.9 + 0.3, armL: 0.05, armR: 0.05, wand: false, headTilt: 0.18 * W3.ss(0.6, 1.4, t), lean: 0.05, bob: EP.breathe(t) }); A.setExpression(t < 0.8 ? "surprised" : "neutral"); A.setMouth(EP.mouth());
+  A.setPose({ turn: Math.PI - 0.9 + 0.3, armL: 0.05, armR: 0.05, wand: false, headTilt: 0.18 * W3.ss(0.6, 1.4, t), lean: 0.05, bob: EP.breathe(t) }); A.setExpression(t < 0.8 ? "surprised" : "neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
   const z = W3.ss(d - 0.4, d - 0.05, t), px = 0.75 - dx * 1.05, pz = -1.4 - dz * 1.05;
   const qx = dz, qz = -dx, cx = 0.75 + dx * 0.42, cz = -1.4 + dz * 0.42; // 신문 가운데, q = 할머니 오른쪽 옆
   S.cam([cx - dx * (1.75 - 0.3 * z) + 0.3 * qx, 1.85, cz - dz * (1.75 - 0.3 * z) + 0.3 * qz], [cx + dx * 0.6, 1.25, cz + dz * 0.6]);

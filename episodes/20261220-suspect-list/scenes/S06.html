@@ -26,7 +26,7 @@ window.seek = function (t) {
   if (P.update) P.update(tt, {}); R.update(tt, { rustle: 0.6 }); if (SN.update) SN.update(tt, 1);
   A.group.position.set(-1.5 + 0.75 * k, 0, 0.3 - 0.45 * k);
   const w = k < 1 ? EP.walk(tt, 8) : { bob: EP.breathe(tt) };
-  A.setPose(Object.assign({ turn: 0.95, wand: false }, w, { armR: -1.55 * W3.ss(1.0, 1.4, tt), armRout: 0.1, armL: -0.3 })); A.setExpression("determined"); A.setMouth(EP.mouth());
+  A.setPose(Object.assign({ turn: 0.95, wand: false }, w, { armR: -1.55 * W3.ss(1.0, 1.4, tt), armRout: 0.1, armL: -0.3 })); A.setExpression("determined"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
   EP.text([{ x: 540, y: 420, text: "?!", size: 120, color: "#FFD166", op: W3.ss(1.4, 1.6, t) }]);
   const z = W3.ss(d - 0.5, d - 0.1, t);
   S.cam([0.1 + 0.1 * z, 1.25 + 0.2 * z, 3.5 - 1.2 * z], [-0.2 + 0.05 * z, 1.25 + 0.2 * z, -0.6]);

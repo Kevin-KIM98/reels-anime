@@ -24,7 +24,7 @@ const Li = Lina3D.build(); S.scene.add(Li.group);
 window.seek = function (t) {
   if (P.update) P.update(t, {});
   const ph = (t % 0.7) / 0.7, sw = Math.sin(Math.min(1, ph * 1.6) * Math.PI);
-  A.setPose({ turn: 0.9, armR: -1.2 - 1.2 * sw, armRout: 0.4 + 0.6 * sw, armL: -0.3, lean: 0.08 * sw, bob: EP.breathe(t) }); A.setExpression(t < 2.4 ? "determined" : "surprised"); A.setMouth(EP.mouth());
+  A.setPose({ turn: 0.9, armR: -1.2 - 1.2 * sw, armRout: 0.4 + 0.6 * sw, armL: -0.3, lean: 0.08 * sw, bob: EP.breathe(t) }); A.setExpression(t < 2.4 ? "determined" : "surprised"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
   const dodge = W3.ss(0.15, 0.45, ph) * (1 - W3.ss(0.7, 1, ph));
   Li.group.position.set(0.6 + 0.28 * dodge, 0, -0.35 - 0.1 * dodge);
   Li.setPose({ turn: -0.9, lean: -0.12 * dodge, headTilt: 0.05, armR: -0.4, armL: -0.2, bob: 0.03 * dodge }); Li.setExpression("happy"); Li.setMouth(0);

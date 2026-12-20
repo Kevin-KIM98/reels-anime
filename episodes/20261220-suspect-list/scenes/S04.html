@@ -22,7 +22,7 @@ const R = W3.prop.newspaperReader({}); R.group.position.set(0.75, 0, -1.4); R.gr
 const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.55, 0, 0.1);
 window.seek = function (t) {
   if (P.update) P.update(t, {}); R.update(t, { rustle: 1 });
-  A.setPose({ turn: 0.85, lean: 0.12, armL: -0.9, armLout: -0.2, armR: -0.25, wand: false, headTilt: 0.1, bob: EP.breathe(t) }); A.setExpression("determined"); A.setMouth(EP.mouth());
+  A.setPose({ turn: 0.85, lean: 0.12, armL: -0.9, armLout: -0.2, armR: -0.25, wand: false, headTilt: 0.1, bob: EP.breathe(t) }); A.setExpression("determined"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
   EP.text([{ x: 540, y: 420, text: "SUSPECT #3", size: 84, color: "#FFD166", op: W3.ss(0.3, 0.5, t) }]);
   S.cam([-0.1, 1.5, 3.4], [0.1, 1.15, -0.8]);
   S.render();
