@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-bakery
+// S02 | Baker — 아침 마을 길가 빵 가판대(W3.prop.breadStall: 빈 바구니 + 간판 SOLD OUT · 3 LOAVES A DAY). 왼쪽에서 목록을 든 Adam 이 수상하다는 듯 봄, 0.3초 SUSPECT #1.
+const S = W3.stage({ lift: 160, bg: 0xBFD8F0, fogNear: 14, fogFar: 40, amb: 0.4, hemi: 0.3, sun: 0.55, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.village(S.scene, { hour: 0.1 });
+const B = W3.prop.breadStall({}); B.group.position.set(0.55, 0, -1.6); B.group.rotation.y = -0.25; S.scene.add(B.group);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.7, 0, 0.0);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  A.setPose({ turn: 0.75, armL: -0.9, armLout: -0.2, armR: -0.2, wand: false, headTilt: 0.08, headTurn: 0.15, bob: EP.breathe(t) }); A.setExpression("determined"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  EP.text([{ x: 540, y: 420, text: "SUSPECT #1", size: 84, color: "#FFD166", op: W3.ss(0.3, 0.5, t) }]);
+  S.cam([-0.35, 1.45, 3.3 - 0.3 * W3.ss(0, 2.8, t)], [-0.05, 1.05, -1.2]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: porch-horoscope
+// S07 | Horoscope (반전) — 할머니 어깨 너머(뒤에서). 신문 뒷면 HOROSCOPE 운세 면(별 그림)이 화면 가득(가로 약 45%), 신문 너머 Adam 이 김빠진 얼굴로 팔을 떨굼. 0.3~0.6초 신문 바스락, 끝 0.4초 줌.
+const S = W3.stage({ lift: 160, bg: 0xC8D4E4, fogNear: 10, fogFar: 36, amb: 0.42, hemi: 0.3, sun: 0.4, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.village(S.scene, { hour: 0.35 });
+const R = W3.prop.newspaperReader({}); R.group.position.set(0.75, 0, -1.4); R.group.rotation.y = -0.9; S.scene.add(R.group);
+const SN = W3.prop.snow({ n: 400, w: 10, h: 6, d: 8, at: [0, 0, -1] }); S.scene.add(SN.points || SN.group || SN);
+const { A, M } = EP.adam(); S.scene.add(A.group);
+const dx = Math.sin(-0.9), dz = Math.cos(-0.9); A.group.position.set(0.75 + dx * 1.7 + 0.35, 0, -1.4 + dz * 1.7 + 0.25);
+window.seek = function (t) {
+  const d = EP.dur();
+  if (P.update) P.update(t, {}); R.update(t, { rustle: W3.ss(0.3, 0.6, t) * (1 - W3.ss(0.6, 0.9, t)) }); if (SN.update) SN.update(t, 1);
+  A.setPose({ turn: Math.PI - 0.9 + 0.3, armL: 0.05, armR: 0.05, wand: false, headTilt: 0.18 * W3.ss(0.6, 1.4, t), lean: 0.05, bob: EP.breathe(t) }); A.setExpression(t < 0.8 ? "surprised" : "neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  const z = W3.ss(d - 0.4, d - 0.05, t), px = 0.75 - dx * 1.05, pz = -1.4 - dz * 1.05;
+  const qx = dz, qz = -dx, cx = 0.75 + dx * 0.42, cz = -1.4 + dz * 0.42; // 신문 가운데, q = 할머니 오른쪽 옆
+  S.cam([cx - dx * (1.75 - 0.3 * z) + 0.3 * qx, 1.85, cz - dz * (1.75 - 0.3 * z) + 0.3 * qz], [cx + dx * 0.6, 1.25, cz + dz * 0.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

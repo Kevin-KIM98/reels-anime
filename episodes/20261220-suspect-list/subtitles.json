@@ -1,0 +1,138 @@
+{
+  "total": 30.55,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.0,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.1
+    },
+    {
+      "id": "S02",
+      "start": 4.1,
+      "end": 6.86
+    },
+    {
+      "id": "S03",
+      "start": 6.86,
+      "end": 11.04
+    },
+    {
+      "id": "S04",
+      "start": 11.04,
+      "end": 14.4
+    },
+    {
+      "id": "S05",
+      "start": 14.4,
+      "end": 17.1
+    },
+    {
+      "id": "S06",
+      "start": 17.1,
+      "end": 20.65
+    },
+    {
+      "id": "S07",
+      "start": 20.65,
+      "end": 24.02
+    },
+    {
+      "id": "S08",
+      "start": 24.02,
+      "end": 30.55
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.75,
+      "en": "Day 32. Someone else came back in time. But who?",
+      "ko": [
+        "32일째. 누군가 또",
+        "시간을 거슬러 왔다. 누구?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.1,
+      "end": 6.51,
+      "en": "The baker knew his bread would sell out.",
+      "ko": [
+        "빵집 아저씨는",
+        "빵이 동날 걸 알았다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 6.86,
+      "end": 10.49,
+      "en": "Lina dodges every swing. Adam always swings left.",
+      "ko": [
+        "Lina는 다 피한다.",
+        "Adam이 늘 왼쪽만 쳐서."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.04,
+      "end": 14.05,
+      "en": "Suspect three: Granny next door knows it all.",
+      "ko": [
+        "용의자 3: 옆집 할머니.",
+        "모르는 게 없다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.4,
+      "end": 16.75,
+      "en": "She says snow at noon. It snows.",
+      "ko": [
+        "정오에 눈 온댔는데",
+        "진짜 눈이 온다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.1,
+      "end": 20.0,
+      "en": "Adam bursts in. \"You came back too, didn't you?\"",
+      "ko": [
+        "Adam이 들이닥친다.",
+        "\"당신도 돌아왔죠?\""
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 20.65,
+      "end": 23.47,
+      "en": "She just reads the horoscope. Every morning.",
+      "ko": [
+        "그냥 매일 아침",
+        "별자리 운세를 읽을 뿐."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.02,
+      "end": 29.55,
+      "en": "3,619 days left. The list is empty. So who was it?",
+      "ko": [
+        "3,619일 남았다.",
+        "목록은 텅 비었다. 누구지?"
+      ]
+    }
+  ]
+}

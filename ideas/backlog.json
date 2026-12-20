@@ -1,19 +1,11 @@
 [
   {
-    "title": "Suspect List",
-    "season_ep": 2,
-    "season": 2,
-    "type": "C",
-    "source": "docs/season-2.md",
-    "added": "2026-12-14"
-  },
-  {
     "title": "The Letter Without a Name",
     "season_ep": 3,
     "season": 2,
     "type": "T",
     "source": "docs/season-2.md",
-    "added": "2026-12-14"
+    "added": "2026-12-20"
   },
   {
     "title": "Roommates",
@@ -21,7 +13,7 @@
     "season": 2,
     "type": "D",
     "source": "docs/season-2.md",
-    "added": "2026-12-16"
+    "added": "2026-12-20"
   },
   {
     "title": "The Quiet Transfer Student",
@@ -29,6 +21,14 @@
     "season": 2,
     "type": "E",
     "source": "docs/season-2.md",
-    "added": "2026-12-18"
+    "added": "2026-12-20"
+  },
+  {
+    "title": "Mochi Won't Go Near Him",
+    "season_ep": 6,
+    "season": 2,
+    "type": "M",
+    "source": "docs/season-2.md",
+    "added": "2026-12-20"
   }
 ]

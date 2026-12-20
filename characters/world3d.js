@@ -599,3 +599,60 @@
       m.group.position.set(Math.sin(a) * r, 0, -Math.cos(a) * r + r); m.group.rotation.y = -a; g.add(m.group); members.push(m); }
     return { group: g, members, update(t, u = {}) { members.forEach((m, i) => m.update(t, Object.assign({}, u, { phase: i * 1.3, k: u.k === undefined ? 1 : W3.cl(u.k * 1.6 - i * 0.12) }))); } }; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S2 EP.2 'Suspect List' (2026-12-20) 추가: 용의자 목록 종이 · 빵 가판대 · 신문 읽는 이웃(뒷모습·손만) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  const paper = (key, w, h, draw) => W3.tex(key, w, h, (g, W, H) => { const r = W3.rng(97); g.fillStyle = "#F4E8CC"; g.fillRect(0, 0, W, H); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,80,40,${(r() * 0.05).toFixed(3)})`; g.fillRect(r() * W, r() * H, 3, 3); } draw(g, W, H); });
+  // 용의자 목록(얇은 종이 판, 로컬 +z 앞면): 제목 SUSPECT LIST + 1~3번 이름, cross(0~3) 앞에서부터 빨간 줄로 지움, q(true) 맨 아래 큰 "?"
+  W3.prop.suspectList = (o = {}) => { const THREE = T(), w = o.w || 0.4, h = o.h || 0.55;
+    const names = o.names || ["1. THE BAKER", "2. LINA", "3. GRANNY NEXT DOOR"];
+    const tex = (n, q) => paper(`suspects-${n}-${q ? 1 : 0}`, 512, 704, (g, W, H) => {
+      g.strokeStyle = "#B8945A"; g.lineWidth = 6; g.strokeRect(22, 22, W - 44, H - 44);
+      g.fillStyle = "#6A4AA8"; g.font = "800 50px Georgia, serif"; g.textAlign = "center"; g.fillText("SUSPECT LIST", W / 2, 104);
+      g.textAlign = "left"; g.font = "700 40px Georgia, serif";
+      names.forEach((s, i) => { const y = 210 + i * 110; g.fillStyle = "#3A2A4A"; g.fillText(s, 60, y);
+        if (i < n) { g.strokeStyle = "#C8423B"; g.lineWidth = 10; g.lineCap = "round"; g.beginPath(); g.moveTo(50, y - 14); g.lineTo(60 + g.measureText(s).width + 10, y - 10); g.stroke(); } });
+      if (q) { g.fillStyle = "#C8423B"; g.font = "800 150px Georgia, serif"; g.textAlign = "center"; g.fillText("?", W / 2, H - 70); }
+    });
+    const m = new THREE.MeshStandardMaterial({ map: tex(0, false), roughness: 0.9 }); const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.castShadow = true;
+    let last = "";
+    return { mesh, set(n = 0, q = false) { const k = n + ":" + q; if (k === last) return; last = k; m.map = tex(n, q); m.needsUpdate = true; } };
+  };
+  // 빵 가판대(마을 길가): 나무 탁자 + 줄무늬 차양 + 빈 바구니 + 간판(canvas) — sign "SOLD OUT", sub "3 LOAVES A DAY". 앞 = +z
+  W3.prop.breadStall = (o = {}) => { const THREE = T(), g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ map: W3.texWood("#B07A4A", "#7A5A40", 23, [2, 1]), roughness: 0.85 });
+    const add = (geo, m, x, y, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = true; me.receiveShadow = true; g.add(me); return me; };
+    add(new THREE.BoxGeometry(2.0, 0.1, 0.9), wood, 0, 0.9, 0); [[-0.9, -0.38], [0.9, -0.38], [-0.9, 0.38], [0.9, 0.38]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.08, 0.9, 0.08), wood, x, 0.45, z));
+    [[-0.95, -0.4], [0.95, -0.4]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.07, 2.2, 0.07), wood, x, 1.1, z));
+    const cv = document.createElement("canvas"); cv.width = 512; cv.height = 128; const cg = cv.getContext("2d"); for (let i = 0; i < 8; i++) { cg.fillStyle = i % 2 ? "#FFF3DC" : "#E8706A"; cg.fillRect(i * 64, 0, 64, 128); }
+    const aw = add(new THREE.PlaneGeometry(2.2, 0.8), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cv), side: THREE.DoubleSide, roughness: 0.9 }), 0, 2.05, 0.05); aw.rotation.x = -1.05;
+    const bm = new THREE.MeshStandardMaterial({ color: 0xC9A06A, roughness: 0.95, side: THREE.DoubleSide });
+    [-0.5, 0.1, 0.65].forEach((x) => add(new THREE.CylinderGeometry(0.24, 0.18, 0.16, 20, 1, true), bm, x, 1.03, 0.05));
+    const st = W3.tex(`stall-${o.sign || "SOLD OUT"}`, 512, 256, (c, W, H) => { c.fillStyle = "#5A3D2B"; c.fillRect(0, 0, W, H); c.strokeStyle = "#E3C9A8"; c.lineWidth = 10; c.strokeRect(10, 10, W - 20, H - 20);
+      c.fillStyle = "#FFD166"; c.font = "800 92px Georgia, serif"; c.textAlign = "center"; c.fillText(o.sign || "SOLD OUT", W / 2, 118); c.fillStyle = "#FFF3DC"; c.font = "700 46px Georgia, serif"; c.fillText(o.sub || "3 LOAVES A DAY", W / 2, 200); });
+    const sign = add(new THREE.PlaneGeometry(1.2, 0.6), new THREE.MeshStandardMaterial({ map: st, roughness: 0.8 }), 0, 0.55, 0.47); sign.castShadow = false;
+    return { group: g, spots: { front: [0, 1.4] }, update() {} };
+  };
+  // 신문 읽는 이웃(뒷모습·손만, 얼굴 없음): 의자에 앉아 큰 신문을 펴 든 모습. 회색 쪽머리 + 숄 등 + 치마 + 두 손. 신문 앞면(+z) "VILLAGE NEWS", 뒷면(-z, 읽는 사람 쪽) "HOROSCOPE"(별자리 별 그림).
+  // 사람은 -z 쪽(카메라가 +z 에서 보면 신문 앞면만, -z 에서 보면 뒷모습 + 운세 면). update(t, {rustle 0~1 신문 바스락, page 0 앞면만/1 운세 면을 앞으로 돌려 보여줌})
+  W3.prop.newspaperReader = (o = {}) => { const THREE = T(), g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+    const add = (par, geo, m, x, y, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = true; par.add(me); return me; };
+    const shawl = new THREE.MeshStandardMaterial({ color: o.shawl || 0x8A6A8E, roughness: 0.95 }), skirt = new THREE.MeshStandardMaterial({ color: o.skirt || 0x5A4A6A, roughness: 0.9 }), hair = new THREE.MeshStandardMaterial({ color: 0xCFC9C2, roughness: 0.8 }), skin = new THREE.MeshStandardMaterial({ color: 0xF1D2BE, roughness: 0.9 });
+    const ch = W3.prop.chair({ color: 0x8C6A50 }); body.add(ch); // 등받이는 -z(사람 뒤)
+    add(body, new THREE.CylinderGeometry(0.2, 0.32, 0.5, 20), skirt, 0, 0.55, 0.05);
+    add(body, new THREE.CylinderGeometry(0.14, 0.26, 0.45, 20), shawl, 0, 0.98, 0.0);
+    const head = add(body, new THREE.SphereGeometry(0.17, 20, 16), hair, 0, 1.33, -0.02);
+    add(body, new THREE.SphereGeometry(0.09, 16, 12), hair, 0, 1.5, -0.06); // 쪽머리
+    [-1, 1].forEach((s) => { const a = add(body, new THREE.CylinderGeometry(0.05, 0.06, 0.4, 10), shawl, s * 0.2, 1.08, 0.18); a.rotation.set(-1.1, 0, s * 0.35); });
+    const paperG = new THREE.Group(); paperG.position.set(0, 1.3, 0.42); body.add(paperG);
+    const pf = W3.tex("news-front", 512, 384, (c, W, H) => { c.fillStyle = "#EFE9DC"; c.fillRect(0, 0, W, H); c.fillStyle = "#2B2735"; c.font = "800 54px Georgia, serif"; c.textAlign = "center"; c.fillText("VILLAGE NEWS", W / 2, 70); c.fillRect(30, 90, W - 60, 6);
+      c.fillStyle = "#8C8478"; for (let i = 0; i < 9; i++) { c.fillRect(30 + (i % 2) * 240, 120 + Math.floor(i / 2) * 50, 210, 14); c.fillRect(30 + (i % 2) * 240, 140 + Math.floor(i / 2) * 50, 160, 10); } });
+    const pb = W3.tex("news-horo", 512, 384, (c, W, H) => { c.fillStyle = "#EFE9DC"; c.fillRect(0, 0, W, H); c.fillStyle = "#6A4AA8"; c.font = "800 58px Georgia, serif"; c.textAlign = "center"; c.fillText("HOROSCOPE", W / 2, 72);
+      const star = (x, y, r) => { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); };
+      for (let i = 0; i < 6; i++) { const x = 90 + (i % 3) * 165, y = 150 + Math.floor(i / 3) * 130; c.fillStyle = "#E0B354"; star(x, y, 30); c.fillStyle = "#8C8478"; c.fillRect(x - 60, y + 42, 120, 10); c.fillRect(x - 45, y + 60, 90, 8); } });
+    const fr = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.68), new THREE.MeshStandardMaterial({ map: pf, roughness: 0.95 })); fr.castShadow = true; paperG.add(fr);
+    const bk = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.68), new THREE.MeshStandardMaterial({ map: pb, roughness: 0.95 })); bk.rotation.y = Math.PI; bk.position.z = -0.005; paperG.add(bk);
+    [-1, 1].forEach((s) => add(paperG, new THREE.SphereGeometry(0.055, 12, 10), skin, s * 0.43, -0.05, 0.03));
+    return { group: g, head, paper: paperG, update(t, u = {}) { const r = u.rustle || 0; paperG.rotation.set(0.04 * r * Math.sin(t * 9), Math.PI * W3.ss(0, 1, u.page || 0), 0.03 * r * Math.sin(t * 7)); } };
+  };
+})(typeof window !== "undefined" ? window : globalThis);
