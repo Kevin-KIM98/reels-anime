@@ -1309,7 +1309,7 @@
   {
     "id": "20261220-suspect-list",
     "title": "Suspect List",
-    "status": "제작중",
+    "status": "승인",
     "created_at": "2026-12-20",
     "caption": "Someone else came back in time. Adam made a list. The list was wrong. 🔎\n누군가 또 시간을 거슬러 왔다. Adam은 용의자 목록을 만들었지만… 전부 헛다리.\n너라면 누구부터 의심했을 것 같아?",
     "hashtags": "#시즌2 #추리",
@@ -1317,6 +1317,9 @@
       "episodes/20261220-suspect-list/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-20T10:02+09:00",
+    "qa_passed_at": "2026-12-20T10:02+09:00"
   }
 ]

@@ -28,7 +28,7 @@
 | # | 상태 | 제목 | 유형 | 로그라인 | 반전·떡밥 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 제작 20261218-a-mark-i-didnt-make | A Mark I Didn't Make | M | 마왕의 꿈에서 깬 Adam, 벽 눈금이 하나 더 그어져 있다 | Adam이 긋지 않은 눈금. 밤사이 누군가 방에 들어왔다 |
-| 2 | 예정 | Suspect List | C | 마을 사람들을 하나씩 '회귀자'로 의심한다 | 미래를 줄줄 말하던 이웃 할머니는 신문 별자리 운세 애독자 |
+| 2 | 제작 20261220-suspect-list | Suspect List | C | 마을 사람들을 하나씩 '회귀자'로 의심한다 | 미래를 줄줄 말하던 이웃 할머니는 신문 별자리 운세 애독자 |
 | 3 | 예정 | The Letter Without a Name | T | 1년 뒤 일어날 사건을 정확히 적은 편지가 온다 | 필체가 Adam 자신의 것. 하지만 Adam은 쓴 적이 없다 |
 | 4 | 예정 | Roommates | D | 마법학교 기숙사 첫날 | 룸메이트는 Cedric. 둘 다 질색, Mochi만 신났다 |
 | 5 | 예정 | The Quiet Transfer Student | E | 후드를 깊이 쓴 전학생 Noct, 아무도 말을 걸지 않는다 | 혼자 밥 먹는 Noct에게 Lina가 사탕을 건넨다 |
