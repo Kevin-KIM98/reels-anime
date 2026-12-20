@@ -90,3 +90,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-12-19 13:19 · 20261219-the-giant-snowball · https://www.instagram.com/reel/DhHdAsKM2qn/
 {"id": "17841462769338394", "media_count": 64, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
+- 2026-12-20 21:23 · 20261218-a-mark-i-didnt-make · https://www.instagram.com/reel/DhK5Mb6hQPm/
