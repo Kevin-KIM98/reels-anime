@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyRoom-hook
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 입에 문 목줄: Bean 서기·걷기 자세의 입 위치(몸 좌표 62,-74)에 손잡이, 끝은 (ex,ey)
+const mouthAt = (o) => { const q = Bean.pose(o.pose, o.p || 0), f = o.flip ? -1 : 1; return [o.x + (q.dx + 64 * f) * o.scale, o.y + (q.dy - 74) * o.scale]; };
+const BL = (o, ex, ey) => { const [mx, my] = mouthAt(o); return B(Object.assign({ mouth: 0 }, o)) + W.leash(mx, my, ex, ey, o.scale * 0.8); };
+// 우비 입은 Bean(서기·걷기·점프 자세)
+const BR = (o) => { const q = Bean.pose(o.pose, o.p || 0); return Bean.shadow(o) + `<g transform="rotate(${q.rot} ${o.x - 50 * o.scale} ${o.y})">` + Bean.svg(o) + W.raincoat(o.x + q.dx * o.scale, o.y, o.scale, o.flip, q.dy) + `</g>`; };
+// S02 | Hook again — 같은 거실. 0.2~0.9초 할머니 손(오른쪽에서)이 목줄을 잡아, 1.0~1.6초 벽 고리(880,640)로 옮겨 검. Bean 은 시무룩. 2.0~2.8초 Bean 이 점프해 늘어진 목줄을 다시 낚아채고, 그 뒤 신나게 꼬리.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0, windowX: 90, rugY: 1500 }) + W.rainWindow(t, 90);
+  const ox = 560, oy = 1150, sc = 1.6;
+  const grab = W.seg(t, 0.2, 0.9), move = W.easeInOut ? W.easeInOut(W.seg(t, 1.0, 1.6)) : W.seg(t, 1.0, 1.6), hung = t >= 1.6 && t < 2.45;
+  const jp = W.seg(t, 2.0, 2.8);
+  const o = jp > 0 && jp < 1 ? { pose: "jump", p: jp, expression: "excited", x: ox + 180 * jp, y: oy, scale: sc } : t >= 2.8 ? { pose: "stand", p: (t * 1.6) % 1, expression: "excited", x: ox + 180, y: oy, scale: sc } : { pose: "stand", p: 0, expression: t > 1.0 ? "sad" : "excited", x: ox, y: oy, scale: sc };
+  s += W.leashHook(880, 640, 1, hung ? 1 : 0);
+  const [mx, my] = mouthAt({ pose: "stand", p: 0, x: ox, y: oy, scale: sc });
+  if (t < 1.0) { s += BL(o, ox - 190, oy); if (grab > 0) s += W.grandmaHand(mx + 30 + 400 * (1 - W.easeOut(grab)), my, 0.9, 180); }
+  else if (t < 1.6) { const hx = mx + (884 - mx) * move, hy = my + (690 - my) * move - 120 * Math.sin(Math.PI * move); s += B(o) + W.leash(hx, hy, hx - 60, hy + 180, 1) + W.grandmaHand(hx + 30, hy, 0.9, 180); }
+  else if (t < 2.45) { s += B(o); if (t < 1.9) s += W.grandmaHand(914 + 500 * W.seg(t, 1.6, 1.9), 690, 0.9, 180); }
+  else { const q = Bean.pose(o.pose, o.p); s += BL(o, o.x + (q.dx - 120) * sc, oy); }
+  if (t > 2.4 && t < 3.4) s += W.text(560, 600, "AGAIN!", 92, "#FFE38A", { sw: 12, opacity: W.seg(t, 2.4, 2.6) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.08, 600, 900), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

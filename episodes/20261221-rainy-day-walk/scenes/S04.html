@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyRoom-sofa
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 입에 문 목줄: Bean 서기·걷기 자세의 입 위치(몸 좌표 62,-74)에 손잡이, 끝은 (ex,ey)
+const mouthAt = (o) => { const q = Bean.pose(o.pose, o.p || 0), f = o.flip ? -1 : 1; return [o.x + (q.dx + 64 * f) * o.scale, o.y + (q.dy - 74) * o.scale]; };
+const BL = (o, ex, ey) => { const [mx, my] = mouthAt(o); return B(Object.assign({ mouth: 0 }, o)) + W.leash(mx, my, ex, ey, o.scale * 0.8); };
+// 우비 입은 Bean(서기·걷기·점프 자세)
+const BR = (o) => { const q = Bean.pose(o.pose, o.p || 0); return Bean.shadow(o) + `<g transform="rotate(${q.rot} ${o.x - 50 * o.scale} ${o.y})">` + Bean.svg(o) + W.raincoat(o.x + q.dx * o.scale, o.y, o.scale, o.flip, q.dy) + `</g>`; };
+// S04 | Smug Tofu — 거실 소파(sofaX 780) 위 식빵 자세 Tofu(1.6, 눈 감은 씩 웃음), 비 오는 창. 바닥 왼쪽에 목줄 옆으로 엎드려 시무룩한 Bean(1.3). 1.8초 'NAP TIME' 글자.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 0, windowX: 90, rugY: 1500, sofa: true, sofaX: 780 }) + W.rainWindow(t, 90);
+  s += W.leash(200, 1170, 330, 1180, 1.0);
+  s += B({ pose: "sleep", p: (t * 0.4) % 1, expression: "sad", x: 330, y: 1190, scale: 1.2 });
+  s += T({ pose: "loaf", p: (t * 0.5) % 1, expression: "happy", x: 790, y: 1010, scale: 1.6, flip: true });
+  if (t > 1.8) s += W.text(760, 600, "NAP TIME", 84, "#FFFFFF", { sw: 12, opacity: W.seg(t, 1.8, 2.0) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.05 + 0.05 * W.seg(t, 0, DUR()), 640, 950), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

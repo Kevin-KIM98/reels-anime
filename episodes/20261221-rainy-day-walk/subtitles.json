@@ -1,0 +1,138 @@
+{
+  "total": 29.12,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.37,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.21
+    },
+    {
+      "id": "S02",
+      "start": 4.21,
+      "end": 7.57
+    },
+    {
+      "id": "S03",
+      "start": 7.57,
+      "end": 10.46
+    },
+    {
+      "id": "S04",
+      "start": 10.46,
+      "end": 14.66
+    },
+    {
+      "id": "S05",
+      "start": 14.66,
+      "end": 17.49
+    },
+    {
+      "id": "S06",
+      "start": 17.49,
+      "end": 21.62
+    },
+    {
+      "id": "S07",
+      "start": 21.62,
+      "end": 25.28
+    },
+    {
+      "id": "S08",
+      "start": 25.28,
+      "end": 29.12
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.66,
+      "en": "Rainy day, walk canceled. Bean brings the leash.",
+      "ko": [
+        "종일 비, 산책 취소.",
+        "그런데 Bean이 목줄을!"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.21,
+      "end": 7.22,
+      "en": "Grandma hangs it up. Bean brings it right back.",
+      "ko": [
+        "할머니가 걸어 두면",
+        "Bean이 또 물어 온다."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.57,
+      "end": 10.11,
+      "en": "Again and again. Now with puppy eyes.",
+      "ko": [
+        "또, 또, 또.",
+        "이번엔 애교까지."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.46,
+      "end": 14.11,
+      "en": "Tofu smirks from the sofa. Rainy days are for naps.",
+      "ko": [
+        "소파의 Tofu는 씩.",
+        "비 오면 낮잠이지."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.66,
+      "end": 16.84,
+      "en": "Then Grandma opens the closet...",
+      "ko": [
+        "그때 할머니가",
+        "옷장을 연다…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.49,
+      "end": 21.07,
+      "en": "A tiny yellow raincoat! Bean splashes into the rain!",
+      "ko": [
+        "작은 노란 우비!",
+        "Bean이 빗속으로 첨벙!"
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.62,
+      "end": 24.93,
+      "en": "Tofu presses on the glass. Naps look boring now.",
+      "ko": [
+        "창에 붙은 Tofu.",
+        "갑자기 낮잠이 심심하다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.28,
+      "end": 28.12,
+      "en": "Lesson: rain changes the plan, not the fun.",
+      "ko": [
+        "교훈: 비는 계획을",
+        "바꿔도 재미는 못 바꿔."
+      ]
+    }
+  ]
+}
