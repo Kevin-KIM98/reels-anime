@@ -88,3 +88,5 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-12-17 13:20 · 20261217-snow-meditation · https://www.instagram.com/reel/DhCTfzWTrp6/
 - 2026-12-18 21:24 · 20261216-3621-days-left · https://www.instagram.com/reel/DhFvvo9h1BP/
 - 2026-12-19 13:19 · 20261219-the-giant-snowball · https://www.instagram.com/reel/DhHdAsKM2qn/
+{"id": "17841462769338394", "media_count": 64, "username": "pocket.fantasy"}
+24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
