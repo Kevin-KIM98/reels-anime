@@ -1329,7 +1329,7 @@
   {
     "id": "20261221-rainy-day-walk",
     "title": "Rainy Day Walk",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-12-21",
     "caption": "Rain canceled the walk. Bean did not get the memo. ☔🐾\n비 때문에 산책이 취소됐는데, Bean은 자꾸 목줄을 물어 온다.\n너는 비 오는 날 뭐 하고 놀아?",
     "hashtags": "#비오는날 #산책",
@@ -1339,6 +1339,11 @@
     "kind": "reel",
     "approved_by": "auto-qa",
     "approved_at": "2026-12-21T08:36+09:00",
-    "qa_passed_at": "2026-12-21T08:36+09:00"
+    "qa_passed_at": "2026-12-21T08:36+09:00",
+    "url": "https://www.instagram.com/reel/DhMm1C8yhE3/",
+    "media_id": "17981008551137982",
+    "posted_at": "2026-12-21T13:21:28+0900",
+    "memo": "API 게시 2026-12-21 13:21 media_id 17981008551137982",
+    "purged_at": "2026-12-21T13:21:29+0900"
   }
 ]
