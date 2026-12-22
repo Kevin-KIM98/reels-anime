@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: pineNook-hidden
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S05 | Hidden — 소나무 아래 자리(pineNook hour 0.6). 방석의 사부 Gu(1.6)가 0.4초 눈을 뜨고(open), 등 뒤에 숨긴 연 끝(주홍·옥색)이 삐죽. 왼쪽 Yun(1.6)이 '?' 하고 봄. 끝 0.5초 정지 + 사부 쪽 줌인.
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.pineNook(t, { hour: 0.6, matX: 600, id: "pn5" });
+  s += W.kite(720, 900, 0.9, 25, t);
+  s += G({ pose: "meditate", p: 0, expression: t > 0.4 ? "open" : "doze", x: 600, y: 1160, scale: 1.6 });
+  s += Y({ pose: "look", p: 0.5, expression: "surprised", x: 230, y: 1150, scale: 1.6, sword: true });
+  if (t > 1.0) s += W.text(330, 520, "?", 120, W.P.gold, { opacity: W.seg(t, 1.0, 1.2) });
+  s += W.vignette(0.5);
+  const z = 1.0 + 0.28 * W.easeOut(W.seg(t, d - 0.6, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 640, 900), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

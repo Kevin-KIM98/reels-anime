@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: templeGate-leaves
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S03 | Leaves — 도관 문 앞 산길(templeGate). 0.3~1.3초 Yun(1.6)이 날리는 낙엽 쪽으로 점프 베기, 낙엽(wxGust)은 옆으로 쏙쏙 피해 감. 1.4초 'MISS!' + 착지해 갸웃.
+window.seek = (t) => {
+  let s = W.defs2() + W.templeGate(t, { hour: 0.15 });
+  const j = W.seg(t, 0.3, 1.3);
+  s += Y({ pose: j > 0 && j < 1 ? "jump" : t >= 1.3 ? "look" : "guard", p: j > 0 && j < 1 ? j : 0.5, expression: t >= 1.3 ? "surprised" : "determined", x: 420 + 200 * j, y: 1150, scale: 1.6, sword: true });
+  // 몸 옆으로 비켜 가는 큰 낙엽 셋
+  [[0, 700], [1, 860], [2, 560]].forEach(([i, y0]) => { const u = (t * 0.55 + i * 0.3) % 1, x = -80 + u * 1240, y = y0 + Math.sin(t * 4 + i) * 60 - (Math.abs(x - (420 + 200 * j)) < 160 ? 140 : 0);
+    s += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((t * 300 + i * 90) % 360).toFixed(0)}) scale(1.6)" d="M-26 0 Q0 -14 26 0 Q0 14 -26 0 Z" fill="${["#E8A04A", "#D9784E", "#C9B04A"][i]}" stroke="#2B2B2B" stroke-width="3"/>`; });
+  s += W.wxGust(t, 0.8, 1, 12);
+  if (t > 1.4) s += W.text(540, 460, "MISS!", 104, W.P.gold, { opacity: W.seg(t, 1.4, 1.6) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.05, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
