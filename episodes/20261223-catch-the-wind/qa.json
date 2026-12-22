@@ -1,0 +1,69 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.13s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.8 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 23.98s vs audio 23.98s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 1008"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck PASS(WARN 없음). 미리보기 단계: S02 바람 궤적이 Yun 위에 덮여 얼굴이 초록빛 → 궤적을 Yun 뒤로, 커버 23.0초는 CAUGHT! 글자가 배지 뒤에 겹쳐 22.2초로. 대본 --script 에서 S01·S03·S05 영어 줄 폭 FAIL·S01 KO 17자를 고친 뒤 녹음, 28.73초 + LEAD 0.4 = 29.13초",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음",
+    "bands": "PASS 처음 2.6초 y 340 위에 캐릭터·글자 없음(날리는 잎·바람 줄만). 끝 2.4초 교훈 카드(y 약 435~645)는 하늘 자리, 두 얼굴은 y 약 720~850 으로 카드 아래 — 카드 아래 끝이 사부 정수리·Yun 머리 묶음 끝에 살짝 닿지만 얼굴·글자는 안 가림(selfcheck lesson_card PASS). 얼굴이 자막 띠에 걸리지 않음",
+    "sheet_match": "PASS Yun·Gu SVG 시트 그대로(모듈 변경 없음)",
+    "artifacts": "PASS 그림 깨짐 없음. 새 world.js 소품(kite·kiteLine·wxGust) 정상",
+    "motion_readable": "PASS 졸던 사부의 손가락 콕(CATCH THE WIND?) → 대나무 숲 허공 베기 WHOOSH! → 0 CAUGHT → 낙엽 점프 베기, 낙엽이 쏙 피함 MISS! → 해 질 녘 지쳐 ACHOO!(감기) → 사부가 눈을 뜨고 등 뒤 연 끝이 삐죽 ? → 연이 바람 타고 솟음 A KITE! → 연줄 잡고 활짝 CAUGHT! → 노을 언덕 둘과 연",
+    "lipsync": "해당 없음 — 사부는 손짓만, 대사는 내레이터(시리즈 이전 편과 같음)",
+    "twist_size": "PASS 반전(S06) 흰 번쩍 + 연이 화면 오른쪽 위로 솟음 + A KITE!, 직전 S05 0.5초 정지 줌(연 끝만 살짝 보임), 직후 0.4초 줌",
+    "screen_text": "PASS CATCH THE WIND? · WHOOSH! · 0 CAUGHT · MISS! · ACHOO! · ? · A KITE! · CAUGHT! 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "dup_14days": "PASS 최근 14일 단편(눈 명상·눈덩이·비 산책 등)과 소재 겹침 없음",
+    "cover": "PASS cover_at 22.2 연줄 잡은 Yun(시리즈 줄·No.12·제목이 읽히고 얼굴을 가리지 않음)"
+  }
+}
