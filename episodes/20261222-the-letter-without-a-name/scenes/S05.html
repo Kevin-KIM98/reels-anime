@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: library-desk
+// S05 | Compare — 학교 도서관(W3.place.library, 노을빛) 긴 책상. 왼쪽에 편지, 오른쪽에 Adam 공책(같은 크기 쪽지)을 나란히 놓고 들여다보는 Adam. 끝 0.6초 두 종이 쪽으로 줌인 정지(반전 직전 HOLD 0.5).
+const S = W3.stage({ lift: 200, bg: 0x2A1E2E, fogNear: 10, fogFar: 32, amb: 0.36, hemi: 0.24, sun: 0.4, sunColor: 0xFFC890, bloom: [0.22, 0.4, 0.96] });
+const P = W3.place.library(S.scene, { dusk: true });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0.1, 0, -2.25);
+const N1 = EP.letter(S.scene, 0.75); N1.mesh.position.set(-0.28, 0.84, -1.05); N1.mesh.rotation.set(-Math.PI / 2, 0, 0.06);
+const N2 = EP.notebook(S.scene, 0.75); N2.mesh.position.set(0.28, 0.84, -1.05); N2.mesh.rotation.set(-Math.PI / 2, 0, -0.05);
+window.seek = function (t) {
+  const d = EP.dur(), z = W3.ss(d - 0.8, d - 0.2, t);
+  if (P.update) P.update(t, {});
+  A.setPose({ turn: 0, lean: 0.3, armL: -0.8, armLout: 0.2, armR: -0.8, armRout: 0.2, headTilt: 0.2, wand: false, bob: EP.breathe(t) }); A.setExpression(z > 0.3 ? "surprised" : "determined"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  S.cam([W3.lerp(1.2, 0.05, z), W3.lerp(2.1, 2.3, z), W3.lerp(2.4, -0.6, z)], [0, W3.lerp(1.1, 0.84, z), W3.lerp(-1.5, -1.05, z)]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

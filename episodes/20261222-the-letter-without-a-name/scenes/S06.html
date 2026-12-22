@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: desk-twist
+// S06 | Twist (반전) — 도서관 책상 위 두 종이 내려다보는 클로즈업. 0초 흰 번쩍, 0.2~0.8초 편지의 'A'(CRACKS)와 공책의 'A'(CAME)에 빨간 동그라미가 그려짐 — 똑같이 삐뚤어진 A. 1.0초 'SAME HAND'. 끝 0.4초 살짝 줌.
+const S = W3.stage({ lift: 260, bg: 0x2A1E2E, fogNear: 6, fogFar: 20, amb: 0.45, hemi: 0.3, sun: 0.45, sunColor: 0xFFD2A0, bloom: [0.2, 0.4, 0.96] });
+const P = W3.place.library(S.scene, { dusk: true });
+const N1 = EP.letter(S.scene, 0.75); N1.mesh.position.set(-0.22, 0.84, -1.05); N1.mesh.rotation.set(-Math.PI / 2, 0, 0.04);
+const N2 = EP.notebook(S.scene, 0.75); N2.mesh.position.set(0.22, 0.84, -1.05); N2.mesh.rotation.set(-Math.PI / 2, 0, -0.03);
+window.seek = function (t) {
+  const d = EP.dur(), z = W3.ss(d - 0.5, d - 0.1, t);
+  if (P.update) P.update(t, {});
+  N1.set(W3.ss(0.2, 0.8, t)); N2.set(W3.ss(0.35, 0.95, t));
+  EP.flash(0.75 * (1 - W3.ss(0, 0.35, t)));
+  EP.text([{ x: 540, y: 400, text: "SAME HAND", size: 96, color: "#FF8A80", op: W3.ss(1.0, 1.2, t) }]);
+  S.cam([0, 2.62 - 0.15 * z, -0.8], [0, 0.84, -1.07]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
