@@ -1,0 +1,73 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.11s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.8 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.16s vs audio 26.16s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 506"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck PASS(WARN 없음). 미리보기 단계: 첫 카메라들이 너무 가까워 모자가 화면을 채움(3D 단위 Adam 키 2.1 기준으로 거리 재조정), 도서관 책상 윗면(0.835)보다 종이가 낮아 묻힘 → 0.84, 종이가 노을빛+블룸에 하얗게 날아가 handNote tint·장면 블룸 문턱 0.96, 손글씨가 종이 밖으로 넘쳐 글자 크기 44·공책 줄 'WHO CAME?', S01 벽 날짜가 제목 띠 뒤에 겹쳐 카메라를 뒤로 빼고 낮춤. 대본 --script 에서 첫 예상 길이 31.7~37.6초라 75→69단어 + S05 영어 줄 폭 FAIL 고친 뒤 녹음(30.71초)",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음. S03 Adam 뒷모습이 오른쪽 아래에 걸치지만 얼굴 없는 뒷모습(의도), S06 종이 두 장 다 화면 안",
+    "bands": "PASS 처음 2.6초 y 340 위에 캐릭터 없음(벽 날짜 3,619 DAYS 는 제목 띠 아래 y 약 470). 끝 1초 NEXT · EP.4 띠와 벽 날짜(y 약 1400)가 겹치지 않음. 얼굴이 자막 띠(y 1180~1380)에 걸리지 않음",
+    "sheet_match": "PASS Adam·Mochi 3D 시트 그대로(모듈 변경 없음). 새 인물 없음",
+    "world3d_place": "PASS room·memory·library·village 기존 장소 그대로(모양·색 변경 없음), 새 소품 handNote·clockTower 만 추가",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음. 종이 과다 노출은 미리보기에서 고침(최종 격자 종이 글씨가 읽힘)",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음(S03 CRACK 번쩍·S06 반전 번쩍은 0.35~0.5초 짧은 의도 연출)",
+    "occlusion": "PASS S04 Adam 얼굴이 모자 챙에 일부 가리지만 눈·표정은 보임, Mochi·편지 보임. 다른 장면 가림 없음",
+    "motion_readable": "PASS 편지를 줍는 Adam(NO NAME?) → 손글씨 클로즈업 → 기억 속 시계탑 바늘 12시·종 흔들림·갈라짐 파편(CRACK!) → Mochi 킁킁(SNIFF SNIFF → ...?) → 도서관에 편지·공책 나란히, 줌인 정지 → 반전: 똑같이 삐뚤어진 A 두 개에 빨간 동그라미(SAME HAND) → 노을 길에서 자기 손을 보는 Adam → 밤 벽 3,618 DAYS 와 낯선 눈금 옆 편지",
+    "lipsync": "PASS 모든 Adam 장면 A.setMouth(window.CTX.mouth) (내레이터 음성에 맞춘 기존 방식, EP.2 와 같음). S02·S06 은 종이 클로즈업이라 캐릭터 없음",
+    "twist_size": "PASS 반전(S06) 두 종이가 화면 가로 약 70%, 흰 번쩍 + 동그라미 + SAME HAND, 직전 S05 0.5초 정지 줌, 직후 0.4초 줌",
+    "screen_text": "PASS NO NAME? · CRACK! · SNIFF SNIFF · ...? · SAME HAND 모두 800 굵기 흰/색 글자 + 외곽선, 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인(33일째. 이름 없는 편지. / 누가 보냈지? 등)",
+    "wall_days": "PASS 시즌 2 규칙 3,621-3 = 3,618 DAYS(S08), S01 아침 3,619(EP.2 마지막과 이어짐)",
+    "dup_14days": "PASS 최근 14일 연재(낯선 눈금·용의자 목록)와 겹치지 않음 — 떡밥(누군가 Adam 의 손으로 쓴다)을 이어 감",
+    "cover": "PASS cover_at 8.7 시계탑(시즌 줄·EP.3·제목이 읽히고 얼굴 없는 뒷모습이라 가림 없음)"
+  }
+}

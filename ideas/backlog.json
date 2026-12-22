@@ -1,13 +1,5 @@
 [
   {
-    "title": "The Letter Without a Name",
-    "season_ep": 3,
-    "season": 2,
-    "type": "T",
-    "source": "docs/season-2.md",
-    "added": "2026-12-20"
-  },
-  {
     "title": "Roommates",
     "season_ep": 4,
     "season": 2,
@@ -30,5 +22,13 @@
     "type": "M",
     "source": "docs/season-2.md",
     "added": "2026-12-20"
+  },
+  {
+    "title": "Red Eyes Under the Hood",
+    "season_ep": 7,
+    "season": 2,
+    "type": "A",
+    "source": "docs/season-2.md",
+    "added": "2026-12-22"
   }
 ]

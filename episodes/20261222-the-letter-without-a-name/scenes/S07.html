@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="common.js"></script>
+<script>
+// BG: village-dusk
+// S07 | Hand — 노을 마을 길(W3.place.village hour 1). 멈춰 선 Adam 이 오른손을 들어 손바닥을 내려다봄, 손이 살짝 떨림. 낮은 옆 카메라가 천천히 돎. Mochi 는 모자 위에서 걱정스럽게 봄.
+const S = W3.stage({ lift: 200, bg: 0xF2A86A, fogNear: 12, fogFar: 40, amb: 0.36, hemi: 0.26, sun: 0.55, sunColor: 0xFFB070, bloom: [0.35, 0.45, 0.92] });
+const P = W3.place.village(S.scene, { hour: 1 });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0, 0, 0);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  const up = W3.ss(0.2, 0.9, t), tr = 0.03 * Math.sin(t * 23) * up;
+  A.setPose({ turn: 0.35, armR: -1.35 * up + tr, armRout: -0.25 * up, armL: -0.1, headTilt: 0.4 * up, headTurn: -0.15 * up, wand: false, bob: EP.breathe(t) }); A.setExpression(up > 0.5 ? "surprised" : "neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  M.setExpression("surprised");
+  const a = 0.5 + 0.25 * W3.ss(0, 3.5, t);
+  S.cam([Math.sin(a) * 4.0, 1.5, Math.cos(a) * 4.0], [0, 1.2, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

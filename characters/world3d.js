@@ -656,3 +656,54 @@
     return { group: g, head, paper: paperG, update(t, u = {}) { const r = u.rustle || 0; paperG.rotation.set(0.04 * r * Math.sin(t * 9), Math.PI * W3.ss(0, 1, u.page || 0), 0.03 * r * Math.sin(t * 7)); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S2 EP.3 'The Letter Without a Name' (2026-12-22) 추가: 손글씨 쪽지(같은 손 = 같은 글자 모양) · 시계탑(종 갈라짐) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE, mat = W3.mat, mesh = W3.mesh;
+  // 손글씨 한 글자: 글자마다 같은 시드(문자 코드)로 기울기·높이를 정해, 같은 사람이 쓴 종이는 같은 글자가 똑같이 생긴다. 'A' 는 크게 삐뚤어짐.
+  const handChar = (g, ch, x, y, size, seed) => { const r = W3.rng(ch.charCodeAt(0) * 131 + seed), rot = ch === "A" ? -0.34 : (r() - 0.5) * 0.18, dy = (r() - 0.5) * size * 0.12;
+    g.save(); g.translate(x, y + dy); g.rotate(rot); g.fillText(ch, 0, 0); if (ch === "A") { g.lineWidth = size * 0.06; g.beginPath(); g.moveTo(-size * 0.28, -size * 0.18); g.lineTo(size * 0.42, -size * 0.32); g.stroke(); } g.restore();
+    return g.measureText(ch).width * (ch === " " ? 1 : 0.98); };
+  // 손글씨 쪽지(얇은 종이 판, 로컬 +z 앞면). o.lines(대문자 줄들), o.hand(시드: 같은 손이면 같은 값), o.title(맨 위 작은 글씨, 선택), o.mark {line, idx}: 빨간 동그라미 칠 글자(set(k)), o.w·h·ink
+  W3.prop.handNote = (o = {}) => { const THREE = T(), w = o.w || 0.4, h = o.h || 0.55, lines = o.lines || ["NO NAME"], hand = o.hand || 7, ink = o.ink || "#2E2440", key = "hand-" + lines.join("|") + "-" + hand;
+    let markXY = null;
+    const tex = (k) => W3.tex(key + "-" + Math.round(k * 8), 512, 704, (g, W, H) => { const r = W3.rng(97); g.fillStyle = "#F4E8CC"; g.fillRect(0, 0, W, H); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,80,40,${(r() * 0.05).toFixed(3)})`; g.fillRect(r() * W, r() * H, 3, 3); }
+      g.strokeStyle = "#D9C49A"; g.lineWidth = 2; for (let i = 0; i < 9; i++) { const y = 150 + i * 66; g.beginPath(); g.moveTo(40, y); g.lineTo(W - 40, y); g.stroke(); }
+      if (o.title) { g.fillStyle = "#8A7A9A"; g.font = "700 30px Georgia, serif"; g.textAlign = "left"; g.fillText(o.title, 48, 84); }
+      const size = o.size || 44; g.fillStyle = ink; g.strokeStyle = ink; g.font = `italic 700 ${size}px Georgia, serif`; g.textAlign = "left"; g.textBaseline = "alphabetic";
+      lines.forEach((ln, li) => { let x = 52; const y = 140 + li * 66; for (let i = 0; i < ln.length; i++) { const cx = x; x += handChar(g, ln[i], x, y, size, hand); if (o.mark && o.mark.line === li && o.mark.idx === i) markXY = [cx + size * 0.32, y - size * 0.34]; } });
+      if (k > 0 && markXY) { g.strokeStyle = "#D2382F"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.ellipse(markXY[0], markXY[1], 52, 46, -0.2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2.1 * k); g.stroke(); }
+    });
+    const m = new THREE.MeshStandardMaterial({ map: tex(0), roughness: 0.95, color: o.tint || 0xC9C0AE }); const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); plane.castShadow = true; plane.receiveShadow = true; // tint: 종이가 블룸에 하얗게 날지 않게
+    let last = 0;
+    return { mesh: plane, set(k = 0) { const q = Math.round(W3.cl(k) * 8) / 8; if (q === last) return; last = q; m.map = tex(q); m.needsUpdate = true; } };
+  };
+  // 시계탑(돌 탑 + 시계판 + 꼭대기 아치 속 종 + 뾰족 지붕). 발 y=0, 앞 = +z, 높이 약 6.2. update(t, {crack 0~1 종 갈라짐, swing 0~1 종 흔들림, noon 0~1 시곗바늘 12시로})
+  W3.prop.clockTower = (o = {}) => { const THREE = T(), g = new THREE.Group(), stone = mat(o.stone || 0x8C8496, { roughness: 0.95 }), dark = mat(0x4A4458), roof = mat(o.roof || 0x5A3A6A);
+    const stoneTex = W3.tex("towerStone", 256, 256, (gg, w, h) => { const r = W3.rng(77); gg.fillStyle = "#8C8496"; gg.fillRect(0, 0, w, h); gg.strokeStyle = "#6E6878"; gg.lineWidth = 3; for (let y = 0; y < h; y += 32) { gg.beginPath(); gg.moveTo(0, y); gg.lineTo(w, y); gg.stroke(); for (let x = (y / 32) % 2 ? 0 : 32; x < w; x += 64) { gg.beginPath(); gg.moveTo(x, y); gg.lineTo(x, y + 32); gg.stroke(); } } for (let i = 0; i < 300; i++) { gg.fillStyle = `rgba(40,30,60,${(r() * 0.12).toFixed(2)})`; gg.fillRect(r() * w, r() * h, 4, 4); } }, [2, 6]);
+    const body = mesh(new THREE.BoxGeometry(1.6, 4.4, 1.6), mat(0xFFFFFF, { map: stoneTex, roughness: 0.95 }), 0, 2.2, 0); g.add(body);
+    g.add(mesh(new THREE.BoxGeometry(1.8, 0.16, 1.8), dark, 0, 4.45, 0));
+    // 시계판
+    const face = W3.tex("clockFace", 256, 256, (gg, w, h) => { gg.fillStyle = "#F2E6C8"; gg.beginPath(); gg.arc(w / 2, h / 2, w / 2 - 6, 0, Math.PI * 2); gg.fill(); gg.strokeStyle = "#3A2A4A"; gg.lineWidth = 10; gg.stroke(); gg.fillStyle = "#3A2A4A"; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; gg.save(); gg.translate(w / 2 + Math.sin(a) * 100, h / 2 - Math.cos(a) * 100); gg.rotate(a); gg.fillRect(-4, -12, 8, 24); gg.restore(); } });
+    const dial = new THREE.Mesh(new THREE.CircleGeometry(0.6, 40), new THREE.MeshStandardMaterial({ map: face, roughness: 0.8, emissive: 0x332a1a, emissiveIntensity: 0.4 })); dial.position.set(0, 3.5, 0.81); g.add(dial);
+    const handM = mat(0x2A1E36), hour = mesh(new THREE.BoxGeometry(0.06, 0.34, 0.02), handM, 0, 0, 0), minute = mesh(new THREE.BoxGeometry(0.04, 0.5, 0.02), handM, 0, 0, 0);
+    const hP = new THREE.Group(), mP = new THREE.Group(); hP.position.set(0, 3.5, 0.83); mP.position.set(0, 3.5, 0.845); hour.position.y = 0.15; minute.position.y = 0.23; hP.add(hour); mP.add(minute); g.add(hP, mP);
+    // 종루(네 기둥 + 아치 지붕) + 종
+    [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]].forEach(([x, z]) => g.add(mesh(new THREE.BoxGeometry(0.22, 1.3, 0.22), stone, x, 5.15, z)));
+    g.add(mesh(new THREE.BoxGeometry(1.8, 0.18, 1.8), dark, 0, 5.85, 0));
+    const cone = mesh(new THREE.ConeGeometry(1.35, 1.6, 4), roof, 0, 6.75, 0); cone.rotation.y = Math.PI / 4; g.add(cone);
+    const pts = [[0.02, 0.62], [0.16, 0.6], [0.26, 0.5], [0.3, 0.3], [0.34, 0.1], [0.44, -0.02], [0.46, -0.06], [0.0, -0.06]].map(([x, y]) => new THREE.Vector2(x, y));
+    const bellM = mat(0xC9A24A, { metalness: 0.6, roughness: 0.35, emissive: 0x3A2A08, emissiveIntensity: 0.3 });
+    const bellP = new THREE.Group(); bellP.position.set(0, 5.68, 0); g.add(bellP);
+    const bell = mesh(new THREE.LatheGeometry(pts, 32), bellM, 0, -0.66, 0); bellM.side = THREE.DoubleSide; bellP.add(bell);
+    // 갈라진 금(종 앞면 지그재그)
+    const crack = new THREE.Group(); bellP.add(crack); const cm = new THREE.MeshBasicMaterial({ color: 0x1A1020 }); let prev = [0.02, -0.1];
+    [[-0.05, -0.22], [0.04, -0.32], [-0.03, -0.44], [0.06, -0.56], [0.0, -0.68]].forEach(([x, y], i) => { const dx = x - prev[0], dy = y - prev[1], L = Math.hypot(dx, dy); const s = new THREE.Mesh(new THREE.BoxGeometry(0.028, L, 0.01), cm); s.position.set((x + prev[0]) / 2, (y + prev[1]) / 2, 0.36 - (i * 0.012) + (y < -0.5 ? 0.08 : 0)); s.rotation.z = Math.atan2(-dx, dy); s.userData.i = i; crack.add(s); prev = [x, y]; });
+    const shards = []; const R = W3.rng(19); for (let i = 0; i < 8; i++) { const s = mesh(new THREE.TetrahedronGeometry(0.05 + R() * 0.04), bellM, 0, 0, 0); s.userData.v = [R() * 2 - 1, R() * 1.2, 0.6 + R()]; s.visible = false; g.add(s); shards.push(s); }
+    return { group: g, bell: bellP, dial,
+      update(t, u = {}) { const c = u.crack || 0, sw = u.swing || 0, n = u.noon === undefined ? 1 : u.noon;
+        bellP.rotation.z = sw * 0.32 * Math.sin(t * 5.5); hP.rotation.z = -(1 - n) * 1.2; mP.rotation.z = -(1 - n) * 5.5;
+        crack.children.forEach((s) => { s.visible = c > s.userData.i / 5; });
+        shards.forEach((s) => { const tau = (u.shardT || 0); s.visible = c >= 1 && tau > 0 && tau < 1.4; const p = W3.fall({ x: 0, y: 5.1, z: 0.4, vx: s.userData.v[0] * 0.8, vy: s.userData.v[1], vz: s.userData.v[2] * 0.6 }, tau, 9.8, 0); s.position.set(p[0], p[1], p[2]); s.rotation.set(tau * 6, tau * 4, 0); }); } };
+  };
+})(typeof window !== "undefined" ? window : globalThis);
