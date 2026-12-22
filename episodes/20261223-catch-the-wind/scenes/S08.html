@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: wxSky-lesson
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S08 | Lesson — 노을 산 하늘(wxSky hour 0.45) 언덕 위, 왼쪽 사부 Gu(1.6, 차 홀짝 sip)·오른쪽 Yun(1.6, 연줄)과 높이 뜬 연(오른쪽, y 약 860). 끝 2.4초 교훈 카드 자리(y 420~700)는 하늘만.
+window.seek = (t) => {
+  let s = W.defs2() + W.wxSky(t, { hour: 0.45, id: "ws8", base: 1000 });
+  s += `<path d="M-20 1170 Q300 1100 640 1140 T1100 1130 V1920 H-20 Z" fill="#4E5A4E"/><path d="M-20 1170 Q300 1100 640 1140 T1100 1130" fill="none" stroke="#2B2B2B" stroke-width="8"/>`;
+  const kx = 900 + 20 * Math.sin(t * 1.2), ky = 860 + 20 * Math.sin(t * 1.6);
+  s += W.kiteLine(700, 930, kx, ky + 10, 40);
+  s += W.kite(kx, ky, 0.55, -8 + 6 * Math.sin(t * 1.4), t);
+  s += G({ pose: "sip", p: (t * 0.4) % 1, expression: "smile", x: 330, y: 1170, scale: 1.6 });
+  s += Y({ pose: "wave", p: 0.25, expression: "happy", x: 640, y: 1170, scale: 1.6, flip: false, sword: false });
+  s += W.wxGust(t, 0.3, 1, 5);
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

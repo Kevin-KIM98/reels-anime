@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: wxSky-kite
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S06 | Kite (반전) — 먹빛 산 하늘(wxSky hour 0.15, 바위 언덕). 0초 흰 번쩍, 사부 Gu(1.6, 왼쪽 아래)가 손을 놓자 0.3~1.8초 연(W.kite)이 바람을 타고 오른쪽 위로 솟음(연줄 W.kiteLine), 오른쪽 Yun(1.6)이 입을 벌림. 'A KITE!'. 끝 0.4초 줌.
+window.seek = (t) => {
+  const d = DUR(), up = W.easeOut(W.seg(t, 0.3, 1.8));
+  let s = W.defs2() + W.wxSky(t, { hour: 0.15, id: "ws6", base: 1000 });
+  s += `<path d="M-20 1160 Q300 1080 640 1130 T1100 1120 V1920 H-20 Z" fill="#5E6A5A"/><path d="M-20 1160 Q300 1080 640 1130 T1100 1120" fill="none" stroke="#2B2B2B" stroke-width="8"/>`;
+  const kx = 360 + 420 * up, ky = 900 - 480 * up;
+  s += W.kiteLine(330, 930, kx, ky + 10, 80 * (1 - up) + 30);
+  s += W.kite(kx, ky, 0.9 + 0.1 * up, 15 - 25 * up, t);
+  s += G({ pose: "wave", p: 0.5, expression: "smile", x: 300, y: 1160, scale: 1.6 });
+  s += Y({ pose: "look", p: 0.5, expression: "surprised", x: 820, y: 1160, scale: 1.6, flip: true, sword: true });
+  s += W.wxGust(t, 0.6, 1, 8);
+  if (t < 0.35) s += `<rect width="1080" height="1920" fill="#FFFFFF" opacity="${(0.7 * (1 - W.seg(t, 0, 0.35))).toFixed(2)}"/>`;
+  if (t > 0.4) s += W.text(540, 420, "A KITE!", 104, W.P.gold, { opacity: W.seg(t, 0.4, 0.6) * (1 - W.seg(t, 2.2, 2.4)) });
+  s += W.vignette(0.4);
+  const z = 1 + 0.12 * W.easeOut(W.seg(t, d - 0.5, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 560, 900), 0.28));
+};
+window.seek(0);
+</script>
+</body>
+</html>

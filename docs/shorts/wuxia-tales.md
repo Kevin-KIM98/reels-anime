@@ -33,7 +33,7 @@
 | 9 | 제작 20261127-the-challenger | The Challenger | 무림 고수가 사부에게 도전하러 산에 오른다 | 사부 대신 나간 Yun에게 지고, 고수는 제자로 들어오고 싶어 한다 | Respect wins more than victory. |
 | 10 | 제작 20261205-masters-birthday | Master's Birthday | Yun이 사부 생일 선물로 첫 검무를 준비한다 | 엉망인 검무를 끝까지 본 사부가 처음으로 눈을 뜬다 | Effort is the best gift. |
 | 11 | 제작 20261217-snow-meditation | Snow Meditation | 눈보라 속에서도 눈이 쌓이지 않는 사부의 명상을 Yun이 따라 한다 | Yun은 눈사람이 되고, 사부는 뜨거운 찻주전자 위에 앉아 있었다 | Wisdom is staying warm on purpose. |
-| 12 | 예정 | Catch the Wind | "바람을 잡아라"는 사부의 말에 Yun이 하루 종일 허공을 벤다 | 사부가 건넨 건 연. 바람을 타는 연을 보며 깨닫는다 | Don't fight the wind. Ride it. |
+| 12 | 제작 20261223-catch-the-wind | Catch the Wind | "바람을 잡아라"는 사부의 말에 Yun이 하루 종일 허공을 벤다 | 사부가 건넨 건 연. 바람을 타는 연을 보며 깨닫는다 | Don't fight the wind. Ride it. |
 | 13 | 예정 | The Frozen Pond | 얼어붙은 연못 위에서 검술 수련, Yun은 계속 미끄러진다 | 사부는 찻잔 하나 흘리지 않고 춤추듯 미끄러진다. 비결은 무릎을 낮추는 것 | Balance first. Then the sword. |
 | 14 | 예정 | The Fog Duel | 짙은 산안개 속, 보이지 않는 상대가 칼 부딪치는 소리를 낸다 | 소리의 정체는 사부가 처마에 달아 둔 대나무 풍경 | Fear is louder in the fog. |
 | 15 | 예정 | Snow Master | 사부가 잠든 밤, Yun이 사부 모양 눈사람을 세워 도관을 지킨다 | 산적들이 눈사람 사부를 보고 줄행랑, 진짜 사부는 코를 곤다 | Sometimes your name does the fighting. |

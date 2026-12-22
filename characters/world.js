@@ -2722,3 +2722,31 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ── Wuxia Tales No.12 Catch the Wind (2026-12-23): 연·연줄·바람 낙엽 ──
+(function (root) {
+  const W = root.W, C = root.Adam.COLORS, L = C.line;
+  // 연(마름모 + 옥색·주홍 면 + 대나무 살 + 꼬리 리본). (x,y)=연 가운데(줄 매는 곳), s 크기(폭 약 220·s), rot(도), t 로 꼬리가 펄럭
+  W.kite = (x, y, s = 1, rot = 0, t = 0) => {
+    let tail = "", px = 0, py = 150;
+    for (let i = 0; i < 5; i++) { const nx = Math.sin(t * 5 + i * 0.9) * 26, ny = 150 + (i + 1) * 46; tail += `<path d="M${px.toFixed(1)} ${py.toFixed(1)} Q${((px + nx) / 2 + 14).toFixed(1)} ${((py + ny) / 2).toFixed(1)} ${nx.toFixed(1)} ${ny}" fill="none" stroke="${L}" stroke-width="5"/>` +
+      `<path d="M${(nx - 20).toFixed(1)} ${ny - 12} L${(nx + 20).toFixed(1)} ${ny + 12} M${(nx + 20).toFixed(1)} ${ny - 12} L${(nx - 20).toFixed(1)} ${ny + 12}" stroke="${i % 2 ? "#4FA58E" : "#E0603A"}" stroke-width="12" stroke-linecap="round"/>`; px = nx; py = ny; }
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${tail}` +
+      `<path d="M0 -150 L110 0 L0 150 L-110 0 Z" fill="#4FA58E" stroke="${L}" stroke-width="8" stroke-linejoin="round"/>` +
+      `<path d="M0 -150 L110 0 L0 0 Z M0 150 L-110 0 L0 0 Z" fill="#E0603A"/>` +
+      `<path d="M0 -150 L110 0 L0 150 L-110 0 Z" fill="none" stroke="${L}" stroke-width="8" stroke-linejoin="round"/>` +
+      `<path d="M0 -150 V150 M-110 0 H110" stroke="#C9A27E" stroke-width="7"/><circle cx="0" cy="0" r="22" fill="#FFD166" stroke="${L}" stroke-width="5"/>` +
+      `<path d="M-60 -60 Q0 -100 40 -90" fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.4" stroke-linecap="round"/></g>`;
+  };
+  // 연줄: 손(x1,y1) → 연(x2,y2), sag 처짐(px)
+  W.kiteLine = (x1, y1, x2, y2, sag = 60) => `<path d="M${x1} ${y1} Q${((x1 + x2) / 2 - sag * 0.3).toFixed(1)} ${((y1 + y2) / 2 + sag).toFixed(1)} ${x2} ${y2}" fill="none" stroke="#F4E8CC" stroke-width="4" opacity="0.95"/>`;
+  // 바람 낙엽(캐릭터 앞에 덮음): 흰 바람 줄 + 날리는 잎(옥색·주황). k 세기 0~1, dir 1 = 오른쪽으로 붐
+  W.wxGust = (t, k = 1, dir = 1, n = 16) => {
+    if (k <= 0) return "";
+    let s = "";
+    for (let i = 0; i < 7; i++) { const ph = (t * 0.9 + i * 0.27) % 1, y = 300 + ((i * 263) % 1200), x0 = dir > 0 ? -300 + ph * 1600 : 1380 - ph * 1600;
+      s += `<path d="M${x0.toFixed(0)} ${y} q${120 * dir} -30 ${240 * dir} 0 t${240 * dir} 0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="${(0.35 * k * Math.sin(Math.PI * ph)).toFixed(2)}"/>`; }
+    for (let i = 0; i < n; i++) { const ph = (t * (0.45 + (i % 4) * 0.08) + i * 0.137) % 1, y = 250 + ((i * 197) % 1250) + Math.sin(t * 3 + i) * 60, x = dir > 0 ? -60 + ph * 1200 : 1140 - ph * 1200, r = (t * 400 + i * 50) % 360;
+      s += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)}) scale(${(0.7 + (i % 3) * 0.25).toFixed(2)})" d="M-26 0 Q0 -14 26 0 Q0 14 -26 0 Z" fill="${["#E8A04A", "#7DB37A", "#D9784E", "#C9B04A"][i % 4]}" stroke="${L}" stroke-width="3" opacity="${k.toFixed(2)}"/>`; }
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
