@@ -1,0 +1,138 @@
+{
+  "total": 30.4,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.05,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.04
+    },
+    {
+      "id": "S02",
+      "start": 4.04,
+      "end": 8.02
+    },
+    {
+      "id": "S03",
+      "start": 8.02,
+      "end": 12.02
+    },
+    {
+      "id": "S04",
+      "start": 12.02,
+      "end": 15.89
+    },
+    {
+      "id": "S05",
+      "start": 15.89,
+      "end": 19.46
+    },
+    {
+      "id": "S06",
+      "start": 19.46,
+      "end": 22.91
+    },
+    {
+      "id": "S07",
+      "start": 22.91,
+      "end": 26.93
+    },
+    {
+      "id": "S08",
+      "start": 26.93,
+      "end": 30.4
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.69,
+      "en": "\"Night night till spring!\" yawns Moss. Stop him?",
+      "ko": [
+        "Moss: \"봄까지 잘래!\"",
+        "친구들이 막을 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.04,
+      "end": 7.67,
+      "en": "Plan one: Clover tells her funniest jokes. Snore.",
+      "ko": [
+        "작전 1: Clover의",
+        "제일 웃긴 농담. 쿨쿨."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.02,
+      "end": 11.67,
+      "en": "Plan two: Nutmeg drums on acorns. Still snoring.",
+      "ko": [
+        "작전 2: Nutmeg의",
+        "도토리 북. 여전히 쿨쿨."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 12.02,
+      "end": 15.54,
+      "en": "Plan three: snowball surprise! Moss hides inside.",
+      "ko": [
+        "작전 3: 눈뭉치 기습!",
+        "Moss는 등딱지 속으로 쏙."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.89,
+      "end": 18.81,
+      "en": "Tired out, they sit beside him in the warm sun...",
+      "ko": [
+        "지친 둘이",
+        "따뜻한 햇볕에 앉는다…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.46,
+      "end": 22.36,
+      "en": "Five minutes later, all three are fast asleep.",
+      "ko": [
+        "5분 뒤, 셋 다",
+        "쿨쿨 잠들었다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.91,
+      "end": 26.58,
+      "en": "Moss peeks out and smiles. Mission: nap together.",
+      "ko": [
+        "Moss가 빼꼼 웃는다.",
+        "임무: 함께 낮잠."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.93,
+      "end": 29.4,
+      "en": "Lesson: rest is not a waste of time.",
+      "ko": [
+        "교훈: 쉬는 건",
+        "시간 낭비가 아니야."
+      ]
+    }
+  ]
+}

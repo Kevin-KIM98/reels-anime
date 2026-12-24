@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: bokeh-jokes
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 햇살 자리(눈밭 위 따뜻한 빛 웅덩이 + 비스듬한 빛줄기). k 밝기
+const SUN = (x, y, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x - 360} 0 L${x - 60} 0 L${x + 330} ${y} L${x - 330} ${y} Z" fill="#FFE9A8" opacity="0.22" filter="url(#blur18)"/><ellipse cx="${x}" cy="${y}" rx="380" ry="70" fill="#FFE2A0" opacity="0.45" filter="url(#blur18)"/></g>`;
+// S02 | Jokes — 따뜻한 빛망울 클로즈업. 왼쪽 Clover(2.4)가 뽐내며(brag) 농담, 'HA HA!' 0.3초; 오른쪽 Moss(1.6)는 1.2초부터 꾸벅 잠듦(sleep) + Zzz. 발 y 1150.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2C08A", "#8A7AB8", "bk2");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#EEF2F8" opacity="0.9"/>`;
+  s += C({ pose: "brag", p: (t * 1.2) % 1, expression: "proud", x: 330, y: 1150, scale: 2.4 });
+  s += M({ pose: t > 1.2 ? "sleep" : "stand", p: (t * 0.5) % 1, expression: "sleepy", x: 790, y: 1150, scale: 1.6 });
+  if (t > 0.3) s += W.text(330, 470, "HA HA!", 90, W.P.gold, { opacity: W.seg(t, 0.3, 0.5) * (1 - W.seg(t, 1.6, 1.9)) });
+  if (t > 1.4) s += W.zzz(t, 820, 760, 70);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.28));
+};
+window.seek(0);
+</script>
+</body>
+</html>
