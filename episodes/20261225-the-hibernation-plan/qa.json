@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "30.80s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.3 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.05s vs audio 26.05s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 854"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck PASS(WARN 없음). 미리보기 단계: Moss 2.4 가 등딱지가 넓어 다른 둘과 겹쳐 1.6 으로, Clover 에 sleep 자세가 없어 S06 이후 렌더가 멈춤 → loaf, S01·S04·S06 카메라 줌 1.15~1.22, S06 햇살·블룸이 하얗게 날아 줄임. 대본 --script 에서 S01·S04 영어 줄 폭·S01 KO 17자 고친 뒤 녹음(30.40초 + 0.4 = 30.80초)",
+    "idea_order": "아이디어 목록 '예정' 가장 앞 13번 Kite Day 는 연(소품·반전)이 12-23 게시 Wuxia No.12 Catch the Wind 와 겹쳐 14일 중복이라 14번 The Hibernation Plan 을 먼저 만듦. 13번은 '예정'으로 남김",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음(S06 줌에서 Clover·Nutmeg 몸 끝이 가장자리에 살짝 걸림, 얼굴은 안)",
+    "bands": "PASS 처음 2.6초 y 340 위에 캐릭터 없음(Clover 귀 끝 y 약 670). 끝 2.4초 교훈 카드(y 약 435~645)는 하늘·나뭇가지 자리, 셋은 y 약 900~1170. 얼굴이 자막 띠에 걸리지 않음",
+    "sheet_match": "PASS Clover·Moss·Nutmeg SVG 시트 그대로(모듈 변경 없음)",
+    "artifacts": "PASS 그림 깨짐 없음",
+    "motion_readable": "PASS 하품하는 Moss(TILL SPRING?!) → Clover 농담 HA HA! 에 Moss 꾸벅 Zzz → Nutmeg 도토리 북 BONK BONK! 그래도 Zzz → 눈뭉치 기습, Moss 등딱지 속으로 쏙 POOF! → 햇살 자리에서 둘이 털썩 *YAWN* → 셋이 나란히 쿨쿨 → Moss 빙그레 MISSION: NAP → 노을 나무 밑 셋",
+    "lipsync": "해당 없음 — 동물은 말하지 않고 내레이터만(시리즈 규칙)",
+    "twist_size": "PASS 반전(S06) 셋이 화면 가득 나란히 잠들고 Zzz 셋 + 살짝 번쩍, 직전 S05 0.6초 정지 줌, 직후 0.4초 줌",
+    "screen_text": "PASS TILL SPRING?! · HA HA! · BONK BONK! · POOF! · *YAWN* · MISSION: NAP 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "dup_14days": "PASS 최근 14일 단편(성에·눈덩이·비 산책·연 날리기 등)과 소재 겹침 없음(겨울잠·낮잠)",
+    "cover": "PASS cover_at 20.0 셋이 나란히 잠든 장면(시리즈 줄·No.13·제목이 읽히고 얼굴을 가리지 않음)"
+  }
+}
