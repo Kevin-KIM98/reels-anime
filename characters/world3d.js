@@ -720,7 +720,7 @@
     g.add(plane(10, 6, st, 0, 3, -3.2), plane(8, 6, st, -4.2, 3, 0.8, Math.PI / 2), plane(8, 6, st, 4.2, 3, 0.8, -Math.PI / 2));
     g.add(mesh(new THREE.BoxGeometry(10, 0.18, 0.1), mat(0x8A7AA8), 0, 0.09, -3.15));
     // 가운데 아치 창(밤 남색 / 낮 하늘) + 창살 + 창턱
-    const winM = new THREE.MeshStandardMaterial({ color: o.night ? 0x1E2A5A : 0xBFE3FF, emissive: o.night ? 0x24306A : 0x8FD3FF, emissiveIntensity: o.night ? 0.5 : 0.35 });
+    const winM = new THREE.MeshStandardMaterial({ color: o.night ? 0x1E2A5A : 0x9CCBEA, emissive: o.night ? 0x24306A : 0x6FA8D8, emissiveIntensity: o.night ? 0.5 : 0.12 });
     const shape = new THREE.Shape(); shape.moveTo(-0.7, 0); shape.lineTo(0.7, 0); shape.lineTo(0.7, 1.2); shape.absarc(0, 1.2, 0.7, 0, Math.PI, false); shape.lineTo(-0.7, 0);
     const win = new THREE.Mesh(new THREE.ShapeGeometry(shape, 24), winM); win.position.set(0, 1.6, -3.17); g.add(win);
     const fr = mat(0x5A3D2B); g.add(mesh(new THREE.BoxGeometry(0.06, 1.9, 0.04), fr, 0, 2.5, -3.15), mesh(new THREE.BoxGeometry(1.4, 0.06, 0.04), fr, 0, 2.3, -3.15), mesh(new THREE.BoxGeometry(1.7, 0.1, 0.3), fr, 0, 1.55, -3.05));
@@ -740,6 +740,11 @@
     return { group: g, days, lantern: lan, door: hinge, spots: { bedL: [-2.4, -1.9], bedR: [2.4, -1.9], center: [0, 0.4], door: [-3.6, 2.2] }, cam: { wide: [[0, 2.4, 7.5], [0, 1.4, -1]] },
       update(t, u = {}) { hinge.rotation.y = -1.4 * (u.door || 0); if (days) days.update(u.daysK === undefined ? 1 : u.daysK, u.tally === undefined ? 1 : u.tally); } };
   };
+  // 이불 한 장(얇고 폭신한 판 + 접힌 끝단). color, w(폭), d(길이). 앞 = +z, 바닥에 놓으면 y=0 이 아래면
+  W3.prop.blanket = (o = {}) => { const THREE = T(), g = new THREE.Group(), w = o.w || 0.9, d = o.d || 0.7, m = mat(o.color || 0x6A4AA8, { roughness: 1 });
+    const b = mesh(new THREE.BoxGeometry(w, 0.06, d), m, 0, 0.03, 0); g.add(b);
+    g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, w, 12), mat(o.trim || 0xF3EAD8, { roughness: 1 }), 0, 0.05, d / 2)); g.children[1].rotation.z = Math.PI / 2;
+    return g; };
   // 바닥 분필 선(방 가운데를 앞뒤로 가르는 흰 선, 살짝 삐뚤). len 길이, update(k 0~1 뒤에서 앞으로 그어짐). 바닥 y 0.012
   W3.prop.chalkLine = (o = {}) => { const THREE = T(), len = o.len || 5, g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0xF4F1E8, transparent: true, opacity: 0.9 }), segs = [], R = W3.rng(o.seed || 5), n = 10;
     for (let i = 0; i < n; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.06, len / n + 0.02), m); s.rotation.x = -Math.PI / 2; s.rotation.z = (R() - 0.5) * 0.08; s.position.set((R() - 0.5) * 0.05, 0.012, -len / 2 + (i + 0.5) * len / n); g.add(s); segs.push(s); }
