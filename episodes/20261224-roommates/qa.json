@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.88s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.8 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 27.53s vs audio 27.53s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "64 samples, min variance 467"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck PASS(WARN 없음). 미리보기 단계: 세로 화면 가로 시야(거리×0.47)를 잊어 S02 에서 Adam 이 화면 밖·S05/S06 인물이 가장자리에 잘림 → 카메라 거리·인물 위치 재조정, S03 칠판 글씨가 boardK 0.5 로 반만 보여 0.8, S04 Cedric 이 카메라 앞으로 너무 다가와 크게 → 선 길이·경로 줄임, 낮 창 발광이 블룸에 하얗게 날아 dorm 낮 창 발광 0.12. 첫 녹음 32.40초(+0.4)라 S04·S08 문장 줄이고 HOLD 조정, 31.48초 + 0.4 = 31.88초",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음. S06 앉은 Adam·Cedric 이 좌우 가장자리에 걸치지만 얼굴은 화면 안",
+    "bands": "PASS 처음 2.6초 y 340 위에 캐릭터 없음(모자 끝 y 약 510). 끝 1초 NEXT · EP.5 띠와 벽 날짜(y 약 1360)가 겹치지 않음. 얼굴이 자막 띠에 걸리지 않음",
+    "sheet_match": "PASS Adam·Mochi·Cedric 3D 시트 그대로(모듈 변경 없음)",
+    "world3d_place": "PASS academy·classroom·memory 기존 장소 그대로, 새 장소 dorm 과 소품 chalkLine·blanket 만 추가(places.html·places3d.png 갱신)",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음(S06 시작 0.3초 약한 번쩍은 의도)",
+    "occlusion": "PASS 가림 없음(S02 UGH/YAY 글자는 머리 위)",
+    "motion_readable": "PASS 정문을 걸어오는 Adam(ROOMMATE?) → 문이 열리고 Cedric, UGH. UGH. + 모자 위 Mochi 통통 YAY! → 칠판 앞 두 손 모아 빌다 NO. + DENIED → 분필 선 쭉(ADAM'S / CEDRIC'S) → 전생의 둘이 등 돌림 → 자정 선 위 Mochi 에게 양쪽 이불 + 시치미 → 밤 학교 Goodnight / ...Night → 벽 3,617 DAYS",
+    "lipsync": "PASS 모든 Adam 장면 A.setMouth(window.CTX.mouth)(내레이터 방식, 이전 편과 같음). S07 은 인물 없는 바깥 풍경",
+    "twist_size": "PASS 반전(S06) 이불 둘이 화면 가운데, 직전 S05 0.6초 정지 줌, 직후 0.4초 줌",
+    "screen_text": "PASS ROOMMATE? · UGH. · YAY! · DENIED · ADAM'S · CEDRIC'S · Zzz · \"Goodnight.\" · \"...Night.\" 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "wall_days": "PASS 시즌 2 규칙 3,621-4 = 3,617 DAYS(S08, 기숙사 Adam 침대 위 벽, 3,618→3,617)",
+    "dup_14days": "PASS 최근 14일 연재(낯선 눈금·용의자 목록·이름 없는 편지)와 겹치지 않는 일상 편",
+    "cover": "PASS cover_at 4.5 문간의 Adam 과 Cedric(시즌 줄·EP.4·제목이 읽히고 얼굴을 가리지 않음)",
+    "night_sky": "참고: S07 academy 는 hour 최대 1(노을)이라 하늘이 주황빛 — 조명을 어둡게 해 늦저녁으로 보이게 함"
+  }
+}

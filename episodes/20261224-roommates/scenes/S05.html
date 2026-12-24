@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: memory-backs
+// S05 | Memory — 기억 공간(memory, 보랏빛). 전생의 Adam·Cedric 이 서로 등을 돌리고 멀어지며 섬(둘 다 무표정). 끝 0.6초 정지 + 둘 사이로 줌인(반전 직전 HOLD 0.5).
+const S = W3.stage({ lift: 170, bg: 0x140E2A, fogNear: 10, fogFar: 30, amb: 0.3, hemi: 0.2, sun: 0.35, sunColor: 0xD8CCFF, bloom: [0.45, 0.5, 0.9] });
+const P = W3.place.memory(S.scene, {});
+const { A, M } = EP.adam(); S.scene.add(A.group); M.group.visible = false;
+const C = EP.cedric(); S.scene.add(C.group);
+window.seek = function (t) {
+  const d = EP.dur(), apart = W3.ss(0, 1.6, t), z = W3.ss(d - 0.8, d - 0.2, t);
+  P.update(t, { k: 1 });
+  A.group.position.set(-0.35 - 0.45 * apart, 0, 0.2); C.group.position.set(0.35 + 0.45 * apart, 0, 0.2);
+  A.setPose({ turn: -0.9, armL: -0.1, armR: -0.1, headTilt: 0.12, wand: false, bob: EP.breathe(t) }); A.setExpression("neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  C.setPose({ turn: 0.9, armL: -0.1, armR: -0.1, headTilt: 0.12 }); C.setExpression("neutral");
+  S.cam([0, W3.lerp(1.7, 1.6, z), W3.lerp(6.4, 4.6, z)], [0, 1.3, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
