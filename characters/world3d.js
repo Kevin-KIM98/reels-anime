@@ -707,3 +707,42 @@
         shards.forEach((s) => { const tau = (u.shardT || 0); s.visible = c >= 1 && tau > 0 && tau < 1.4; const p = W3.fall({ x: 0, y: 5.1, z: 0.4, vx: s.userData.v[0] * 0.8, vy: s.userData.v[1], vz: s.userData.v[2] * 0.6 }, tau, 9.8, 0); s.position.set(p[0], p[1], p[2]); s.rotation.set(tau * 6, tau * 4, 0); }); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S2 EP.4 'Roommates' (2026-12-24) 추가: 마법학교 기숙사 방(침대 둘·가운데 아치 창·옆문·벽 날짜) · 바닥 분필 선 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE, mat = W3.mat, mesh = W3.mesh, P = W3.prop;
+  const plane = (w, h, m, x, y, z, ry = 0) => { const o = new (T().Mesh)(new (T().PlaneGeometry)(w, h), m); o.position.set(x, y, z); o.rotation.y = ry; o.receiveShadow = true; return o; };
+  // 기숙사 방(학교 라벤더 돌벽 + 나무 바닥, 왼쪽 침대 보라 이불 = Adam, 오른쪽 침대 초록 이불 = Cedric, 가운데 아치 창 + 창턱, 침대마다 작은 책상, 왼쪽 벽 나무 문).
+  // o.night(밤: 창 남색·랜턴 켬), o.days("3,617 DAYS" 왼쪽 침대 위 벽 날짜, 1화 양식 W3.prop.wallDays). update(t, {door 0~1 문 열림, daysK, tally})
+  W3.place.dorm = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g);
+    const fl = plane(16, 16, new THREE.MeshStandardMaterial({ map: W3.texPlanks("#B08D6A", "#7A5A40", 23, [7, 7]), roughness: 0.9 }), 0, 0, 0); fl.rotation.x = -Math.PI / 2; g.add(fl);
+    const st = new THREE.MeshStandardMaterial({ map: W3.texStone("#C9C2D6", "#9A94B0", 29, [4, 2]), roughness: 0.95 });
+    g.add(plane(10, 6, st, 0, 3, -3.2), plane(8, 6, st, -4.2, 3, 0.8, Math.PI / 2), plane(8, 6, st, 4.2, 3, 0.8, -Math.PI / 2));
+    g.add(mesh(new THREE.BoxGeometry(10, 0.18, 0.1), mat(0x8A7AA8), 0, 0.09, -3.15));
+    // 가운데 아치 창(밤 남색 / 낮 하늘) + 창살 + 창턱
+    const winM = new THREE.MeshStandardMaterial({ color: o.night ? 0x1E2A5A : 0xBFE3FF, emissive: o.night ? 0x24306A : 0x8FD3FF, emissiveIntensity: o.night ? 0.5 : 0.35 });
+    const shape = new THREE.Shape(); shape.moveTo(-0.7, 0); shape.lineTo(0.7, 0); shape.lineTo(0.7, 1.2); shape.absarc(0, 1.2, 0.7, 0, Math.PI, false); shape.lineTo(-0.7, 0);
+    const win = new THREE.Mesh(new THREE.ShapeGeometry(shape, 24), winM); win.position.set(0, 1.6, -3.17); g.add(win);
+    const fr = mat(0x5A3D2B); g.add(mesh(new THREE.BoxGeometry(0.06, 1.9, 0.04), fr, 0, 2.5, -3.15), mesh(new THREE.BoxGeometry(1.4, 0.06, 0.04), fr, 0, 2.3, -3.15), mesh(new THREE.BoxGeometry(1.7, 0.1, 0.3), fr, 0, 1.55, -3.05));
+    if (o.night) { const moon = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), new THREE.MeshBasicMaterial({ color: 0xFFF3C4 })); moon.position.set(0.32, 2.75, -3.16); g.add(moon); }
+    // 침대 둘(머리 = 뒤 벽 쪽)
+    const bed = (x, blanket) => { const b = new THREE.Group(); b.add(mesh(new THREE.BoxGeometry(1.3, 0.42, 2.3), mat(0x8C6A50), 0, 0.21, 0), mesh(new THREE.BoxGeometry(1.2, 0.16, 2.1), mat(0xF3EAD8), 0, 0.5, 0.05), mesh(new THREE.BoxGeometry(1.24, 0.12, 1.3), mat(blanket), 0, 0.6, 0.45), mesh(new THREE.BoxGeometry(0.7, 0.14, 0.4), mat(0xFFFFFF), 0, 0.64, -0.8), mesh(new THREE.BoxGeometry(1.3, 0.9, 0.12), mat(0x7A5A40), 0, 0.45, -1.15)); b.position.set(x, 0, -1.9); g.add(b); return b; };
+    bed(-2.4, 0x6A4AA8); bed(2.4, 0x3E8A65);
+    // 책상(침대 발치 옆) + 촛불
+    [[-3.5, 0.6], [3.5, 0.6]].forEach(([x, z]) => { const d = P.desk({ w: 0.9, d: 0.6, h: 0.75 }); d.position.set(x, 0, z); d.rotation.y = Math.PI / 2; g.add(d); });
+    const lan = P.lantern({ light: o.night ? 1.4 : 0.5, cord: 0.8 }); lan.group.position.set(0, 3.4, -1.2); g.add(lan.group);
+    // 왼쪽 벽 문(경첩 = 뒤쪽 모서리)
+    const hinge = new THREE.Group(); hinge.position.set(-4.15, 0, 1.6); g.add(hinge);
+    const door = mesh(new THREE.BoxGeometry(0.08, 2.3, 1.1), new THREE.MeshStandardMaterial({ map: W3.texPlanks("#8C5A3C", "#6E4630", 31, [1, 2]), roughness: 0.85 }), 0, 1.15, 0.55); hinge.add(door);
+    hinge.add(mesh(new THREE.SphereGeometry(0.05, 12, 8), mat(0xFFD166, { metalness: 0.5, roughness: 0.4 }), 0.08, 1.1, 0.98));
+    g.add(mesh(new THREE.BoxGeometry(0.06, 2.45, 0.1), fr, -4.17, 1.22, 1.58), mesh(new THREE.BoxGeometry(0.06, 2.45, 0.1), fr, -4.17, 1.22, 2.76), mesh(new THREE.BoxGeometry(0.06, 0.1, 1.28), fr, -4.17, 2.42, 2.17));
+    let days = null; if (o.days) { days = P.wallDays({ text: o.days, w: 2.6 }); days.mesh.position.set(-2.1, 2.75, -3.18); g.add(days.mesh); }
+    return { group: g, days, lantern: lan, door: hinge, spots: { bedL: [-2.4, -1.9], bedR: [2.4, -1.9], center: [0, 0.4], door: [-3.6, 2.2] }, cam: { wide: [[0, 2.4, 7.5], [0, 1.4, -1]] },
+      update(t, u = {}) { hinge.rotation.y = -1.4 * (u.door || 0); if (days) days.update(u.daysK === undefined ? 1 : u.daysK, u.tally === undefined ? 1 : u.tally); } };
+  };
+  // 바닥 분필 선(방 가운데를 앞뒤로 가르는 흰 선, 살짝 삐뚤). len 길이, update(k 0~1 뒤에서 앞으로 그어짐). 바닥 y 0.012
+  W3.prop.chalkLine = (o = {}) => { const THREE = T(), len = o.len || 5, g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0xF4F1E8, transparent: true, opacity: 0.9 }), segs = [], R = W3.rng(o.seed || 5), n = 10;
+    for (let i = 0; i < n; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.06, len / n + 0.02), m); s.rotation.x = -Math.PI / 2; s.rotation.z = (R() - 0.5) * 0.08; s.position.set((R() - 0.5) * 0.05, 0.012, -len / 2 + (i + 0.5) * len / n); g.add(s); segs.push(s); }
+    return { group: g, update(k = 1) { segs.forEach((s, i) => { s.visible = k * n > i; }); } };
+  };
+})(typeof window !== "undefined" ? window : globalThis);
