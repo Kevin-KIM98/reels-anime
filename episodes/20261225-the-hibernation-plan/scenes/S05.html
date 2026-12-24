@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: seasonField-sunbeam
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 햇살 자리(눈밭 위 따뜻한 빛 웅덩이 + 비스듬한 빛줄기). k 밝기
+const SUN = (x, y, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x - 360} 0 L${x - 60} 0 L${x + 330} ${y} L${x - 330} ${y} Z" fill="#FFE9A8" opacity="0.22" filter="url(#blur18)"/><ellipse cx="${x}" cy="${y}" rx="380" ry="70" fill="#FFE2A0" opacity="0.45" filter="url(#blur18)"/></g>`;
+// S05 | Sunbeam — 겨울 들판 오후(seasonField winter hour 0.55, 나무 왼쪽) 햇살 자리(SUN). 가운데 잠든 Moss(1.6) 옆에 Clover·Nutmeg(1.6)가 0.3~1.0초 털썩 앉아(sit) 하품(sleepy). 끝 0.6초 정지 + 셋 쪽 줌인(반전 직전 HOLD 0.5).
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0.55, tree: 160, id: "sf5" });
+  s += SUN(540, 1150, 1);
+  const sit = W.seg(t, 0.3, 1.0);
+  s += C({ pose: sit > 0.5 ? "sit" : "walk", p: (t * 1.5) % 1, expression: sit > 0.5 ? "sleepy" : "sad", x: 330 + 0 * sit, y: 1150, scale: 1.6 });
+  s += M({ pose: "sleep", p: (t * 0.5) % 1, expression: "sleepy", x: 560, y: 1160, scale: 1.6 });
+  s += N({ pose: sit > 0.5 ? "sit" : "walk", p: (t * 1.5) % 1, expression: sit > 0.5 ? "sleepy" : "sad", x: 790, y: 1150, scale: 1.6, flip: true });
+  if (t > 1.4) s += W.text(540, 560, "*YAWN*", 80, "#FFFFFF", { sw: 12, opacity: W.seg(t, 1.4, 1.6) });
+  s += W.vignette(0.45);
+  const z = 1.0 + 0.22 * W.easeOut(W.seg(t, d - 0.6, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 560, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: seasonField-dusk
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 햇살 자리(눈밭 위 따뜻한 빛 웅덩이 + 비스듬한 빛줄기). k 밝기
+const SUN = (x, y, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x - 360} 0 L${x - 60} 0 L${x + 330} ${y} L${x - 330} ${y} Z" fill="#FFE9A8" opacity="0.22" filter="url(#blur18)"/><ellipse cx="${x}" cy="${y}" rx="380" ry="70" fill="#FFE2A0" opacity="0.45" filter="url(#blur18)"/></g>`;
+// S08 | Lesson — 노을 겨울 들판(seasonField winter hour 0.9, 나무 가운데 오른쪽). 나무 밑동에 기대 나란히 잠든 셋(1.6, 발 y 1160) + 느린 Zzz. 끝 2.4초 교훈 카드 자리(y 420~700)는 하늘·나뭇가지만.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0.9, tree: 620, id: "sf8" });
+  s += C({ pose: "loaf", p: (t * 0.4) % 1, expression: "sleepy", x: 330, y: 1160, scale: 1.6 });
+  s += M({ pose: "sleep", p: (t * 0.4 + 0.3) % 1, expression: "sleepy", x: 560, y: 1170, scale: 1.6 });
+  s += N({ pose: "sleep", p: (t * 0.4 + 0.6) % 1, expression: "sleepy", x: 790, y: 1160, scale: 1.6, flip: true });
+  s += W.zzz(t, 560, 960, 50);
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

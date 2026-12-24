@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: bokeh-peek
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 햇살 자리(눈밭 위 따뜻한 빛 웅덩이 + 비스듬한 빛줄기). k 밝기
+const SUN = (x, y, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x - 360} 0 L${x - 60} 0 L${x + 330} ${y} L${x - 330} ${y} Z" fill="#FFE9A8" opacity="0.22" filter="url(#blur18)"/><ellipse cx="${x}" cy="${y}" rx="380" ry="70" fill="#FFE2A0" opacity="0.45" filter="url(#blur18)"/></g>`;
+// S07 | Peek — 따뜻한 노을 빛망울 클로즈업. Moss(3.2, 발 y 1150)가 0.5초 한쪽 눈을 뜨듯 peek 하다 1.2초 빙그레(happy), 양옆으로 잠든 Clover·Nutmeg 귀 끝. 1.6초 'MISSION: NAP'.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2A86A", "#7A5AA8", "bk7");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#F4E6D8" opacity="0.9"/>`;
+  s += M({ pose: t < 1.2 ? "peek" : "stand", p: W.seg(t, 0.3, 1.0), expression: t < 1.2 ? "sleepy" : "happy", x: 540, y: 1150, scale: 3.2 });
+  if (t > 1.6) s += W.stamp(540, 470, "MISSION: NAP", W.seg(t, 1.6, 1.9), -6, 76);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.28));
+};
+window.seek(0);
+</script>
+</body>
+</html>

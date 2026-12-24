@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: snowMeadow-yawn
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 햇살 자리(눈밭 위 따뜻한 빛 웅덩이 + 비스듬한 빛줄기). k 밝기
+const SUN = (x, y, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x - 360} 0 L${x - 60} 0 L${x + 330} ${y} L${x - 330} ${y} Z" fill="#FFE9A8" opacity="0.22" filter="url(#blur18)"/><ellipse cx="${x}" cy="${y}" rx="380" ry="70" fill="#FFE2A0" opacity="0.45" filter="url(#blur18)"/></g>`;
+// S01 | Hook — 눈 덮인 들판(snowMeadow hour 0.2). 가운데 Moss(1.6, 발 y 1150)가 0.4~1.4초 크게 하품(sleepy), 양옆 Clover(1.6)·Nutmeg(1.6)가 깜짝. 처음 2.6초 y 340 위 비움. 2.7초 'TILL SPRING?!'.
+window.seek = (t) => {
+  let s = W.defs2() + W.snowMeadow(t, { hour: 0.2, pines: [[90, 0.95], [990, 0.85]], fall: 18, id: "m1" });
+  s += C({ pose: "startle", p: W.seg(t, 1.2, 1.6), expression: "surprised", x: 170, y: 1150, scale: 1.6 });
+  s += N({ pose: "startle", p: W.seg(t, 1.3, 1.7), expression: "surprised", x: 910, y: 1150, scale: 1.6, flip: true });
+  s += M({ pose: "stand", p: (t * 0.5) % 1, expression: t > 0.4 ? "sleepy" : "neutral", x: 540, y: 1150, scale: 1.6 });
+  if (t > 2.7) s += W.text(540, 520, "TILL SPRING?!", 96, "#FFFFFF", { sw: 14, opacity: W.seg(t, 2.7, 2.95) });
+  s += W.snowBank(t);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.18 + 0.05 * W.seg(t, 0, DUR()), 540, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

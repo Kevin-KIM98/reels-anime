@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: snowMeadow-snowball
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 햇살 자리(눈밭 위 따뜻한 빛 웅덩이 + 비스듬한 빛줄기). k 밝기
+const SUN = (x, y, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x - 360} 0 L${x - 60} 0 L${x + 330} ${y} L${x - 330} ${y} Z" fill="#FFE9A8" opacity="0.22" filter="url(#blur18)"/><ellipse cx="${x}" cy="${y}" rx="380" ry="70" fill="#FFE2A0" opacity="0.45" filter="url(#blur18)"/></g>`;
+// S04 | Snowball — 눈 들판(snowMeadow hour 0.35). 0.3~1.0초 Clover(1.6)가 눈뭉치를 던지고, 1.0초 Moss(1.6)가 등딱지 속으로 쏙(hide) — 눈뭉치가 등딱지에 퍽 부서짐 + 'POOF!'. 오른쪽 Nutmeg(1.6) 깜짝.
+window.seek = (t) => {
+  let s = W.defs2() + W.snowMeadow(t, { hour: 0.35, pines: [[1000, 0.9]], fall: 14, id: "m4" });
+  const th = W.seg(t, 0.3, 1.0), hit = t >= 1.0;
+  s += C({ pose: th > 0 && th < 1 ? "jump" : "stand", p: th, expression: "proud", x: 170, y: 1150, scale: 1.6 });
+  s += M({ pose: t > 0.9 ? "hide" : "sleep", p: W.seg(t, 0.9, 1.1), expression: "sleepy", x: 560, y: 1150, scale: 1.6 });
+  if (!hit && th > 0) s += `<circle cx="${(230 + 330 * th).toFixed(1)}" cy="${(880 - Math.sin(th * Math.PI) * 160 + 60 * th).toFixed(1)}" r="30" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="4"/>`;
+  if (hit) { const k = W.seg(t, 1.0, 1.6); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; s += `<circle cx="${(560 + Math.cos(a) * 120 * k).toFixed(1)}" cy="${(940 + Math.sin(a) * 80 * k).toFixed(1)}" r="${(14 * (1 - k * 0.7)).toFixed(1)}" fill="#FFFFFF" stroke="#C8D6EA" stroke-width="3" opacity="${(1 - k).toFixed(2)}"/>`; } }
+  s += N({ pose: hit ? "startle" : "stand", p: W.seg(t, 1.0, 1.4), expression: "surprised", x: 920, y: 1150, scale: 1.6, flip: true });
+  if (t > 1.05) s += W.text(560, 500, "POOF!", 104, "#FFFFFF", { sw: 14, opacity: W.seg(t, 1.05, 1.25) });
+  s += W.snowBank(t);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.15, 540, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

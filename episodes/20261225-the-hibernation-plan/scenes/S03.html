@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: seasonField-drum
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 햇살 자리(눈밭 위 따뜻한 빛 웅덩이 + 비스듬한 빛줄기). k 밝기
+const SUN = (x, y, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x - 360} 0 L${x - 60} 0 L${x + 330} ${y} L${x - 330} ${y} Z" fill="#FFE9A8" opacity="0.22" filter="url(#blur18)"/><ellipse cx="${x}" cy="${y}" rx="380" ry="70" fill="#FFE2A0" opacity="0.45" filter="url(#blur18)"/></g>`;
+// S03 | Drum — 겨울 들판(seasonField winter hour 0.2, 나무 오른쪽). Nutmeg(1.6)가 도토리 더미 앞에서 도토리를 통통(dig 자세 빠르게) + 'BONK BONK!', 왼쪽 Moss(1.6)는 그대로 잠(sleep) + Zzz.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0.2, tree: 900, id: "sf3" });
+  s += W.acornPile(600, 1160, 1.2, 9);
+  const b = Math.abs(Math.sin(t * 9));
+  s += W.acorn(560, 1040 - 70 * b, 1.5, t * 200);
+  s += N({ pose: "dig", p: (t * 2.5) % 1, expression: "angry", x: 640, y: 1150, scale: 1.6, flip: true });
+  s += M({ pose: "sleep", p: (t * 0.5) % 1, expression: "sleepy", x: 220, y: 1160, scale: 1.6 });
+  s += W.zzz(t, 240, 900, 64);
+  if (t > 0.4) s += W.text(640, 520, "BONK BONK!", 88, W.P.gold, { opacity: W.seg(t, 0.4, 0.6) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.02, 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
