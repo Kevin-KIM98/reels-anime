@@ -1,0 +1,138 @@
+{
+  "total": 31.48,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 27.53,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.11
+    },
+    {
+      "id": "S02",
+      "start": 4.11,
+      "end": 7.96
+    },
+    {
+      "id": "S03",
+      "start": 7.96,
+      "end": 11.24
+    },
+    {
+      "id": "S04",
+      "start": 11.24,
+      "end": 14.77
+    },
+    {
+      "id": "S05",
+      "start": 14.77,
+      "end": 18.2
+    },
+    {
+      "id": "S06",
+      "start": 18.2,
+      "end": 22.35
+    },
+    {
+      "id": "S07",
+      "start": 22.35,
+      "end": 25.52
+    },
+    {
+      "id": "S08",
+      "start": 25.52,
+      "end": 31.48
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.76,
+      "en": "Day 34. Dorm move-in day. Who's the roommate?",
+      "ko": [
+        "34일째. 기숙사 입주 날.",
+        "룸메이트는 누굴까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.11,
+      "end": 7.61,
+      "en": "Cedric. They both groan. Only Mochi is thrilled.",
+      "ko": [
+        "Cedric이다. 질색!",
+        "신난 건 Mochi뿐."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.96,
+      "end": 10.89,
+      "en": "They beg for a room change. Request denied.",
+      "ko": [
+        "방을 바꿔 달라고 빈다.",
+        "거절."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.24,
+      "end": 14.62,
+      "en": "Cedric draws a line. His side. Adam's side.",
+      "ko": [
+        "Cedric이 선을 쭉.",
+        "내 쪽, 네 쪽."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.77,
+      "end": 17.55,
+      "en": "In his first life, they never shared anything...",
+      "ko": [
+        "전생의 둘은",
+        "뭐 하나 나눈 적 없었다…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.2,
+      "end": 21.8,
+      "en": "Midnight. Mochi naps on the line. Blankets appear.",
+      "ko": [
+        "자정, 선 위의 Mochi.",
+        "이불 두 장이 슬쩍."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.35,
+      "end": 25.37,
+      "en": "Then, very quietly: \"Goodnight.\" \"...Night.\"",
+      "ko": [
+        "그리고 아주 작게.",
+        "\"잘 자.\" \"…응.\""
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.52,
+      "end": 30.48,
+      "en": "3,617 days. Tomorrow comes a hooded stranger.",
+      "ko": [
+        "3,617일 남았다.",
+        "내일, 후드 쓴 낯선 아이가."
+      ]
+    }
+  ]
+}

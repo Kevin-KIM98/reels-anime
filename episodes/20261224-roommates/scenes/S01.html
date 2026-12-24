@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: academy-gate
+// S01 | Hook — 오후 마법학교 정문(academy hour 0.35). Adam 이 안뜰을 지나 카메라 쪽으로 걸어옴(걷기), Mochi 는 모자 위에서 두리번. 2.8초 'ROOMMATE?'. 처음 2.6초 y 340 위 비움.
+const S = W3.stage({ lift: 160, bg: 0xBFD8F0, fogNear: 14, fogFar: 44, amb: 0.4, hemi: 0.3, sun: 0.55, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.academy(S.scene, { hour: 0.35 });
+const { A, M } = EP.adam(); S.scene.add(A.group);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  const w = EP.walk(t, 6), z = -2.6 + 0.55 * Math.min(t, 3.2);
+  A.group.position.set(0.1, 0, z);
+  A.setPose({ turn: 0, legL: w.legL, legR: w.legR, armL: w.armL, armR: w.armR, bob: w.bob, headTurn: 0.3 * Math.sin(t * 1.5), wand: false }); A.setExpression("neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  M.setExpression(t > 1.5 ? "surprised" : "neutral");
+  EP.text([{ x: 540, y: 470, text: "ROOMMATE?", size: 92, color: "#FFD166", op: W3.ss(2.8, 3.0, t) }]);
+  S.cam([0.5, 1.7, z + 6.0], [0.05, 1.55, z - 0.5]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

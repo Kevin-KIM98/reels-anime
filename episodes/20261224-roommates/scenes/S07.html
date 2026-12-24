@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: academy-night
+// S07 | Goodnight — 밤 마법학교(academy hour 1, 어두운 조명), 높은 탑 창에 불빛 하나가 0.8초 꺼짐. 1.0초 '"Goodnight."', 1.9초 '"...Night."' 속삭임 글자. 캐릭터 없음(바깥 풍경).
+const S = W3.stage({ lift: 150, bg: 0x101830, fogNear: 12, fogFar: 46, amb: 0.18, hemi: 0.12, sun: 0.12, sunColor: 0x9FB0FF, bloom: [0.5, 0.5, 0.88] });
+const P = W3.place.academy(S.scene, { hour: 1 });
+const lamp = new THREE.PointLight(0xFFD27A, 2.2, 6, 2); lamp.position.set(-2.4, 4.2, -4.2); S.scene.add(lamp);
+const win = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.7), new THREE.MeshBasicMaterial({ color: 0xFFD27A })); win.position.set(-2.4, 4.2, -3.9); S.scene.add(win);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  const off = W3.ss(0.7, 0.9, t); lamp.intensity = 2.2 * (1 - off); win.material.color.setHex(off > 0.5 ? 0x1A2040 : 0xFFD27A);
+  EP.text([{ x: 540, y: 440, text: "\u201CGoodnight.\u201D", size: 76, color: "#FFFFFF", op: W3.ss(1.0, 1.2, t) }, { x: 540, y: 560, text: "\u201C...Night.\u201D", size: 76, color: "#9FE2BF", op: W3.ss(1.9, 2.1, t) }]);
+  S.cam([0, 1.8, 10.5 - 0.6 * W3.ss(0, 3, t)], [0, 3.6, -5]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

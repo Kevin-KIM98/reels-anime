@@ -1385,5 +1385,18 @@
     "posted_at": "2026-12-23T13:21:10+0900",
     "memo": "API 게시 2026-12-23 13:21 media_id 18125849941983107",
     "purged_at": "2026-12-23T13:21:11+0900"
+  },
+  {
+    "id": "20261224-roommates",
+    "title": "Roommates",
+    "status": "제작중",
+    "created_at": "2026-12-24",
+    "caption": "First night in the dorm. The roommate is his rival. Only Mochi is happy. 🛏️\n기숙사 첫날, 룸메이트는 하필 Cedric. 신난 건 Mochi뿐.\n너는 처음엔 싫었는데 친해진 사람 있어?",
+    "hashtags": "#시즌2 #룸메이트",
+    "files": [
+      "episodes/20261224-roommates/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

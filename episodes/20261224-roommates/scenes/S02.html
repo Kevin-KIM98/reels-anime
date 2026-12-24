@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: dorm-door
+// S02 | Door — 낮 기숙사 방(새 W3.place.dorm). 0~0.6초 왼쪽 벽 문이 열리고 문간의 Adam, 방 가운데서 짐 풀던 Cedric 이 돌아봄. 1.0초 둘 다 질색(UGH! 두 개), Mochi 만 모자 위에서 통통 + 'YAY!'.
+const S = W3.stage({ lift: 180, bg: 0x2A2A4A, fogNear: 12, fogFar: 36, amb: 0.42, hemi: 0.28, sun: 0.4, sunColor: 0xFFE8C8, bloom: [0.32, 0.45, 0.93] });
+const P = W3.place.dorm(S.scene, {});
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-2.9, 0, 2.0);
+const C = EP.cedric(); S.scene.add(C.group); C.group.position.set(-1.2, 0, 0.6);
+window.seek = function (t) {
+  P.update(t, { door: W3.ss(0, 0.6, t) });
+  const ugh = W3.ss(0.9, 1.2, t);
+  A.setPose({ turn: Math.PI / 2 + 0.2, armL: -0.2 - 0.4 * ugh, armR: -0.2, lean: -0.1 * ugh, wand: false, bob: EP.breathe(t) }); A.setExpression(ugh > 0.5 ? "determined" : "surprised"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  C.setPose({ turn: -Math.PI / 2 - 0.9 + 0.7 * W3.ss(0.3, 0.8, t), armL: -0.3, armR: -0.6, lean: -0.1 * ugh, headTilt: 0.05 }); C.setExpression(ugh > 0.5 ? "angry" : "surprised");
+  EP.hop(M, t, W3.ss(1.0, 1.3, t)); M.setExpression(t > 1.0 ? "happy" : "neutral");
+  EP.text([{ x: 300, y: 450, text: "UGH.", size: 80, color: "#FFFFFF", op: ugh }, { x: 780, y: 450, text: "UGH.", size: 80, color: "#FFFFFF", op: W3.ss(1.0, 1.3, t) }, { x: 330, y: 600, text: "YAY!", size: 70, color: "#BFF5E0", op: W3.ss(1.6, 1.8, t) }]);
+  S.cam([1.8, 1.9, 6.5 - 0.3 * W3.ss(0, 3, t)], [-2.0, 1.15, 1.3]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

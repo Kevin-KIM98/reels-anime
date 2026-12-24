@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: dorm-night
+// S06 | Blankets (반전) — 자정 기숙사 방(dorm night). 분필 선 위에서 잠든 Mochi(바닥, 졸린 눈, 숨쉬기). 0초 살짝 번쩍, 0.5~1.4초 왼쪽에서 보라 이불, 0.8~1.7초 오른쪽에서 초록 이불이 슬쩍 밀려와 Mochi 를 덮음. 침대 끝에 앉은 Adam·Cedric 이 시치미(고개 돌림). 'Zzz'. 끝 0.4초 줌.
+const S = W3.stage({ lift: 170, bg: 0x141028, fogNear: 10, fogFar: 32, amb: 0.3, hemi: 0.2, sun: 0.25, sunColor: 0xB8C4FF, bloom: [0.4, 0.45, 0.92] });
+const P = W3.place.dorm(S.scene, { night: true });
+const L = W3.prop.chalkLine({ len: 5.2 }); L.group.position.set(0, 0, -0.4); S.scene.add(L.group);
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-1.05, 0.1, -0.3);
+S.scene.add(M.group); M.group.position.set(0, 0.02, 0.5); M.group.scale.setScalar(1.3);
+const C = EP.cedric(); S.scene.add(C.group); C.group.position.set(1.05, 0.1, -0.3);
+const B1 = W3.prop.blanket({ color: 0x6A4AA8, w: 0.6, d: 0.7 }), B2 = W3.prop.blanket({ color: 0x3E8A65, w: 0.6, d: 0.7 }); S.scene.add(B1, B2);
+window.seek = function (t) {
+  const d = EP.dur(), b1 = W3.ss(0.5, 1.4, t), b2 = W3.ss(0.8, 1.7, t), z = W3.ss(d - 0.5, d - 0.1, t);
+  P.update(t, {}); L.update(1);
+  M.setExpression("sleepy"); M.setSquash(0.06 + 0.04 * Math.sin(t * 2.4));
+  B1.position.set(W3.lerp(-1.3, -0.2, b1), 0.18 * b1, 0.5); B1.rotation.z = -0.25 * b1;
+  B2.position.set(W3.lerp(1.3, 0.2, b2), 0.2 * b2, 0.5); B2.rotation.z = 0.25 * b2;
+  const look = W3.ss(1.7, 2.1, t);
+  A.setPose({ turn: 0.9 - 1.6 * look, legL: -1.45, legR: -1.45, armL: -0.4 - 0.5 * (b1 * (1 - look)), armR: -0.3, headTilt: 0.25 * (1 - look), wand: false, bob: -0.02 }); A.setExpression(look > 0.5 ? "smug" : "neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  C.setPose({ turn: -0.9 + 1.6 * look, legL: -1.45, legR: -1.45, armR: -0.4 - 0.5 * (b2 * (1 - look)), armL: -0.3, headTilt: 0.25 * (1 - look), bob: -0.02 }); C.setExpression(look > 0.5 ? "embarrassed" : "neutral");
+  EP.flash(0.35 * (1 - W3.ss(0, 0.3, t)));
+  EP.text([{ x: 560, y: 470, text: "Zzz", size: 80, color: "#BFF5E0", op: W3.ss(0.2, 0.4, t) }]);
+  S.cam([0, 2.4 - 0.15 * z, 5.6 - 0.6 * z], [0, 0.7, -0.1]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
