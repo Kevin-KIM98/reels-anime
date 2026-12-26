@@ -1,0 +1,138 @@
+{
+  "total": 29.2,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.85,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.93
+    },
+    {
+      "id": "S02",
+      "start": 3.93,
+      "end": 7.52
+    },
+    {
+      "id": "S03",
+      "start": 7.52,
+      "end": 11.56
+    },
+    {
+      "id": "S04",
+      "start": 11.56,
+      "end": 14.9
+    },
+    {
+      "id": "S05",
+      "start": 14.9,
+      "end": 18.82
+    },
+    {
+      "id": "S06",
+      "start": 18.82,
+      "end": 22.37
+    },
+    {
+      "id": "S07",
+      "start": 22.37,
+      "end": 25.6
+    },
+    {
+      "id": "S08",
+      "start": 25.6,
+      "end": 29.2
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.58,
+      "en": "Grandma rakes a huge leaf pile. Can they guard it?",
+      "ko": [
+        "할머니가 낙엽을 쌓았다.",
+        "둘이 지킬 수 있을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 3.93,
+      "end": 7.17,
+      "en": "Tofu and Bean swear to guard it. Very seriously.",
+      "ko": [
+        "둘이 지키기로 맹세.",
+        "아주 진지하게."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.52,
+      "end": 11.21,
+      "en": "Threat one: wind! Bean snatches every flying leaf.",
+      "ko": [
+        "위협 1: 바람!",
+        "Bean이 낙엽을 다 잡는다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.56,
+      "end": 14.25,
+      "en": "Threat two: the pile looks so... crunchy.",
+      "ko": [
+        "위협 2: 더미가 너무…",
+        "바삭해 보인다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.9,
+      "end": 18.27,
+      "en": "Then Tofu dives in first! Crunch, crunch, crunch!",
+      "ko": [
+        "그런데 Tofu가 먼저 풍덩!",
+        "바삭바삭!"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.82,
+      "end": 22.02,
+      "en": "Bean jumps in after him. Leaves fly everywhere.",
+      "ko": [
+        "Bean도 따라 풍덩.",
+        "낙엽이 사방으로 펄펄."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.37,
+      "end": 25.25,
+      "en": "Grandma drops her rake and tosses leaves too.",
+      "ko": [
+        "할머니도 갈퀴를 놓고",
+        "낙엽을 휙 던진다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.6,
+      "end": 28.2,
+      "en": "Lesson: some piles are made for jumping.",
+      "ko": [
+        "교훈: 어떤 더미는",
+        "뛰어들라고 있는 거야."
+      ]
+    }
+  ]
+}

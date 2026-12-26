@@ -2750,3 +2750,25 @@
     return s;
   };
 })(typeof window !== "undefined" ? window : globalThis);
+// ── Cozy Critters No.13 The Leaf Pile (2026-12-27): 낙엽 더미·갈퀴·흩어진 낙엽 ──
+(function (root) {
+  const W = root.W, C = root.Adam.COLORS, L = C.line;
+  const COLS = ["#E8A04A", "#D9784E", "#C9B04A", "#B85A3A", "#E8C66A"];
+  const leaf = (x, y, s, r, c, op = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)}) scale(${s.toFixed(2)})" opacity="${op.toFixed(2)}"><path d="M-26 0 Q0 -16 26 0 Q0 16 -26 0 Z" fill="${c}" stroke="${L}" stroke-width="2.5"/><path d="M-18 0 L18 0" stroke="#FFF3C4" stroke-width="2" opacity="0.6"/></g>`;
+  // 낙엽 더미: (x,y)=바닥 가운데, s 크기(폭 약 520·s). burst 0~1 이면 낙엽이 위·옆으로 터져 날림(더미는 낮아짐). t 로 날리는 잎이 돔
+  W.leafPile = (x, y, s = 1, burst = 0, t = 0) => {
+    const h = 1 - 0.6 * Math.min(1, burst * 1.5);
+    let g = `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="270" ry="34" fill="#000" opacity="0.15"/>`;
+    g += `<path d="M-260 0 Q-230 ${-150 * h} -60 ${-200 * h} Q60 ${-230 * h} 180 ${-150 * h} Q260 ${-80 * h} 260 0 Z" fill="#E0944E" stroke="${L}" stroke-width="6" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 34; i++) { const a = (i * 137.5) % 360, rr = (i % 7) / 7, px = Math.cos(a * Math.PI / 180) * 210 * rr, py = -Math.abs(Math.sin(a * Math.PI / 180)) * 160 * h * (1 - rr * 0.6) - 18; g += leaf(px, py, 2.2, (i * 53) % 360, COLS[i % 5]); }
+    if (burst > 0 && burst < 1.2) { for (let i = 0; i < 30; i++) { const a = -Math.PI * (0.08 + 0.84 * (i / 29)), sp = 300 + (i % 5) * 90, k = Math.min(1, burst); const px = Math.cos(a) * sp * k, py = Math.sin(a) * sp * k + 380 * k * k - 120; g += leaf(px, py, 2.4, t * 300 + i * 40, COLS[i % 5], Math.max(0, 1 - Math.max(0, burst - 0.8) * 3)); } }
+    return g + `</g>`;
+  };
+  // 갈퀴(나무 자루 + 부채꼴 살): (x,y)=자루 위 끝(손 자리), s, rot(도, 0 = 아래로 곧게)
+  W.rake = (x, y, s = 1, rot = 0) => {
+    let tines = ""; for (let i = -4; i <= 4; i++) tines += `<path d="M0 520 L${i * 22} 600" stroke="#8A8F9C" stroke-width="6" stroke-linecap="round"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 0 V520" stroke="${L}" stroke-width="20" stroke-linecap="round"/><path d="M0 0 V520" stroke="#B8875A" stroke-width="12" stroke-linecap="round"/>${tines}<path d="M-92 600 Q0 540 92 600" fill="none" stroke="#6E7280" stroke-width="8"/></g>`;
+  };
+  // 땅에 흩어진 낙엽(마당·들판 위 덧그림). y0~y1 범위, n 개, 결정적
+  W.leafScatter = (n = 30, y0 = 1020, y1 = 1880) => { let s = ""; for (let i = 0; i < n; i++) s += leaf((i * 197) % 1080, y0 + (i * 131) % (y1 - y0), 0.9 + (i % 3) * 0.2, (i * 71) % 360, COLS[i % 5], 0.95); return s; };
+})(typeof window !== "undefined" ? window : globalThis);

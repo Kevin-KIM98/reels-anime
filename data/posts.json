@@ -1445,5 +1445,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-26T10:05+09:00",
     "qa_passed_at": "2026-12-26T10:05+09:00"
+  },
+  {
+    "id": "20261227-the-leaf-pile",
+    "title": "The Leaf Pile",
+    "status": "승인",
+    "created_at": "2026-12-27",
+    "caption": "They swore to guard Grandma's leaf pile. It lasted about ten seconds. 🍂🐾\n할머니의 낙엽 더미를 지키기로 맹세한 둘, 그 맹세는 10초 갔다.\n너도 참다 참다 결국 뛰어든 적 있어?",
+    "hashtags": "#낙엽 #가을",
+    "files": [
+      "episodes/20261227-the-leaf-pile/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-27T08:30+09:00",
+    "qa_passed_at": "2026-12-27T08:30+09:00"
   }
 ]

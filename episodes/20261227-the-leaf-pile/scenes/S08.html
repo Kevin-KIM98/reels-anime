@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: seasonField-dusk
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S08 | Lesson — 노을 가을 들판(seasonField autumn hour 0.9). 낙엽 더미 속에서 고개만 내민 Tofu·Bean(1.6), 천천히 떨어지는 잎. 끝 2.4초 교훈 카드 자리(y 420~700)는 하늘·나무만.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "autumn", hour: 0.9, tree: 880, id: "sf8" });
+  s += T({ pose: "sit", p: 0, expression: "happy", x: 440, y: 1110, scale: 1.6 });
+  s += B({ pose: "sit", p: 0, expression: "happy", x: 650, y: 1120, scale: 1.6, flip: true });
+  s += W.leafPile(540, 1180, 1.05, 0, t);
+  s += W.wxGust(t, 0.25, 1, 6);
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
