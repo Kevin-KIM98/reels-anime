@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: hall-alone
+// S04 | Alone — 점심 학교 식당(새 W3.place.hall). 긴 식탁 1 의 앞쪽 끝 긴 의자에 혼자 앉은 Noct(옆모습), 앞에 식판. 식탁은 깊이 끝까지 텅 빔. 카메라가 천천히 뒤로 물러나며 빈 식탁이 길어 보이게.
+const S = W3.stage({ lift: 170, bg: 0xD8D0E0, fogNear: 12, fogFar: 34, amb: 0.42, hemi: 0.3, sun: 0.45, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.hall(S.scene, {});
+const N = EP.noct(); S.scene.add(N.group); N.group.position.set(-0.35, 0.12, 0.7);
+const TR = W3.prop.tray({}); TR.position.set(-0.95, 0.84, 0.7); TR.rotation.y = Math.PI / 2; S.scene.add(TR);
+window.seek = function (t) {
+  P.update(t, {});
+  N.setPose({ turn: -Math.PI / 2, legL: -1.45, legR: -1.45, armL: -1.0 - 0.15 * Math.max(0, Math.sin(t * 2.5)), armR: -1.0, headTilt: 0.35, bob: -0.02 }); N.setExpression("sad");
+  S.cam([-3.0, 1.9, 4.2 + 0.8 * W3.ss(0, 3.2, t)], [-0.4, 0.95, 0.3]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

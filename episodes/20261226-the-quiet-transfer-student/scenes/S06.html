@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: hall-candy
+// S06 | Candy (반전) — 식당 식탁 끝 가까이. Lina 가 Noct 옆에 서서 0.4~1.0초 손을 뻗어 코랄 사탕(W3.prop.candy)을 식판 옆에 톡 놓고 1.0초 방긋, Noct 가 1.2초 고개를 들어 Lina 를 봄(놀람). 0초 살짝 번쩍. '?' 글자. 끝 0.4초 줌.
+const S = W3.stage({ lift: 190, bg: 0xD8D0E0, fogNear: 10, fogFar: 30, amb: 0.44, hemi: 0.3, sun: 0.45, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.hall(S.scene, {});
+const N = EP.noct(); S.scene.add(N.group); N.group.position.set(-0.35, 0.12, 0.7);
+const TR = W3.prop.tray({}); TR.position.set(-0.95, 0.84, 0.7); TR.rotation.y = Math.PI / 2; S.scene.add(TR);
+const L = EP.lina(); S.scene.add(L.group); L.group.position.set(0.15, 0, 1.45);
+const CD = W3.prop.candy({ s: 1.4 }); S.scene.add(CD);
+window.seek = function (t) {
+  const d = EP.dur(), reach = W3.ss(0.4, 0.9, t), back = W3.ss(1.1, 1.5, t), look = W3.ss(1.2, 1.6, t), z = W3.ss(d - 0.5, d - 0.1, t);
+  P.update(t, {});
+  L.setPose({ turn: -1.3, armR: -1.3 * reach * (1 - back) - 0.1, armRout: 0.2, armL: -0.15, lean: 0.25 * reach * (1 - back), headTilt: 0.15, bob: EP.breathe(t) }); L.setExpression(t > 1.0 ? "happy" : "neutral");
+  CD.position.set(W3.lerp(-0.15, -0.7, reach), W3.lerp(1.15, 0.88, reach), W3.lerp(1.15, 0.45, reach)); CD.rotation.y = 0.6;
+  N.setPose({ turn: -Math.PI / 2 + 1.3 * look, legL: -1.45, legR: -1.45, armL: -1.0, armR: -1.0, headTilt: 0.35 - 0.5 * look, bob: -0.02 }); N.setExpression(look > 0.5 ? "surprised" : "sad");
+  EP.flash(0.3 * (1 - W3.ss(0, 0.3, t)));
+  EP.text([{ x: 380, y: 520, text: "?", size: 110, color: "#FFD166", op: W3.ss(1.5, 1.7, t) }]);
+  S.cam([-2.9, 1.7 - 0.05 * z, 3.4 - 0.4 * z], [-0.2, 1.0, 0.9]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

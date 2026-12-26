@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: hall-aisle
+// S05 | Tray — 식당 통로(hall). 식판을 든 Adam 이 통로에서 멈춰 Noct 쪽을 보며 망설임(고개만 왔다 갔다), 2.2초부터 Lina 가 오른쪽 뒤에서 Adam 옆을 지나 걸어감. 끝 0.6초 정지 + Noct 쪽 줌인(반전 직전 HOLD 0.5).
+const S = W3.stage({ lift: 180, bg: 0xD8D0E0, fogNear: 12, fogFar: 34, amb: 0.42, hemi: 0.3, sun: 0.45, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.hall(S.scene, {});
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0.55, 0, 2.2);
+const TR = W3.prop.tray({}); S.scene.add(TR);
+const N = EP.noct(); S.scene.add(N.group); N.group.position.set(-0.35, 0.12, 0.7);
+const L = EP.lina(); S.scene.add(L.group);
+window.seek = function (t) {
+  const d = EP.dur(), z = W3.ss(d - 0.8, d - 0.2, t), walk = W3.ss(2.0, d - 0.4, t), w = EP.walk(t, 6);
+  P.update(t, {});
+  A.setPose({ turn: -0.9, armL: -1.15, armR: -1.15, headTurn: 0.25 * Math.sin(t * 1.8), headTilt: 0.12, wand: false, bob: EP.breathe(t) }); A.setExpression("neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  TR.position.set(0.55 - 0.32, 0.92, 2.2 - 0.22); TR.rotation.y = -0.9;
+  N.setPose({ turn: -Math.PI / 2, legL: -1.45, legR: -1.45, armL: -1.0, armR: -1.0, headTilt: 0.35, bob: -0.02 }); N.setExpression("sad");
+  L.group.position.set(W3.lerp(1.6, 0.4, walk), 0, W3.lerp(2.6, 1.2, walk)); L.group.visible = t > 2.0;
+  L.setPose({ turn: -2.4, legL: w.legL * (1 - z), legR: w.legR * (1 - z), armL: w.armL, armR: w.armR, bob: w.bob }); L.setExpression("happy");
+  S.cam([W3.lerp(1.6, -2.6, z), W3.lerp(1.9, 1.7, z), W3.lerp(7.6, 3.8, z)], [W3.lerp(0.0, -0.4, z), 1.1, W3.lerp(1.2, 0.7, z)]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

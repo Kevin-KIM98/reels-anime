@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.16s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.4 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.41s vs audio 26.41s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "62 samples, min variance 922"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 2회(재렌더 1회 사용). 1차 qa·selfcheck PASS 였으나 격자의 'before twist' 18.82초 프레임에서 S05 끝 줌이 Adam 바로 앞으로 들어가 모자·얼굴이 잘림 → 줌 끝 카메라를 Noct 앞쪽(왼쪽)으로 옮겨 홀로 앉은 Noct 와 다가오는 Lina 가 보이게 하고 재렌더, 2차 qa·selfcheck PASS. 미리보기 단계: S02~S06 카메라가 Noct·Lina 뒷모습만 잡거나 너무 가까워 반대편·더 멀리로 옮김, S03 Noct 를 더 먼 곳으로",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음(재렌더 후 before twist 프레임 잘림 없음)",
+    "bands": "PASS 처음 2.6초 y 340 위에 인물 없음(칠판 글씨는 배경). 끝 1초 NEXT · EP.6 띠와 벽 날짜(y 약 1330)가 겹치지 않음. 얼굴이 자막 띠에 걸리지 않음",
+    "sheet_match": "PASS Adam·Mochi·Noct(setHood true)·Lina 3D 시트 그대로(모듈 변경 없음)",
+    "world3d_place": "PASS classroom·academy·dorm 기존 장소 그대로, 새 장소 hall 과 소품 tray·candy 만 추가(places.html·places3d.png 갱신)",
+    "bg_run": "참고: hall 이 S04~S07 4장면 연속 — 점심 한 장면 이야기라 장소를 바꾸지 않고 장면마다 BG 이름·카메라 방향·거리를 바꿈(옆 와이드 → 통로 원경 → 반대편 미디엄 → 얼굴 클로즈업). selfcheck WARN 없음(BG 이름 기준)",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음",
+    "occlusion": "PASS 가림 없음(S06 '?' 는 Noct 후드 위)",
+    "motion_readable": "PASS 칠판 앞 Noct(WHO?) → 빈 의자 사이 홀로, psst / who is he? / creepy → 안뜰에서 지켜보는 Adam, 멀리 혼자 걷는 Noct, Mochi 덜덜 → 긴 식탁 끝 혼자 → 식판 든 Adam 망설임, 줌 끝에 홀로 앉은 Noct 와 다가오는 Lina → Lina 가 사탕을 톡, Noct 고개 듦 ? → 사탕 쥐고 웃는 Noct → 밤 벽 3,616 DAYS 와 떠는 Mochi",
+    "lipsync": "PASS Adam 장면 A.setMouth(window.CTX.mouth)(내레이터 방식). Adam 없는 장면은 해당 없음",
+    "twist_size": "PASS 반전(S06) Lina·Noct·사탕이 화면 가운데, 직전 S05 0.6초 정지 줌, 직후 0.4초 줌",
+    "screen_text": "PASS WHO? · psst... · who is he? · creepy... · ? 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "wall_days": "PASS 시즌 2 규칙 3,621-5 = 3,616 DAYS(S08 기숙사 Adam 침대 위 벽, 3,617→3,616)",
+    "dup_14days": "PASS 최근 14일 연재와 겹치지 않음(새 인물 Noct 첫 등장)",
+    "cover": "PASS cover_at 24.5 사탕을 쥐고 웃는 Noct 클로즈업(시즌 줄·EP.5·제목이 읽히고 제목은 후드 위·눈 위라 얼굴을 가리지 않음)"
+  }
+}

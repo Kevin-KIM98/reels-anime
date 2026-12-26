@@ -751,3 +751,39 @@
     return { group: g, update(k = 1) { segs.forEach((s, i) => { s.visible = k * n > i; }); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S2 EP.5 'The Quiet Transfer Student' (2026-12-26) 추가: 학교 식당 · 식판 · 사탕 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE, mat = W3.mat, mesh = W3.mesh, P = W3.prop;
+  const plane = (w, h, m, x, y, z, ry = 0) => { const o = new (T().Mesh)(new (T().PlaneGeometry)(w, h), m); o.position.set(x, y, z); o.rotation.y = ry; o.receiveShadow = true; return o; };
+  // 학교 식당(라벤더 돌벽 + 높은 아치 창 셋 + 보라 깃발 + 매달린 등 + 나무 바닥). 긴 식탁 둘이 화면 깊이(z) 방향으로 놓이고 양옆에 긴 의자.
+  // 식탁 1: x = -1.2, 식탁 2: x = 1.6, z -6 ~ 1.5. 식탁 윗면 y 0.8. o.hour(0 한낮 ~ 1 노을). spots.end1 = 식탁 1 앞쪽 끝 자리
+  W3.place.hall = (scene, o = {}) => { const THREE = T(), g = new THREE.Group(); scene.add(g); const h = o.hour || 0;
+    const fl = plane(30, 30, new THREE.MeshStandardMaterial({ map: W3.texPlanks("#9C7A58", "#6E5038", 37, [10, 10]), roughness: 0.9 }), 0, 0, -2); fl.rotation.x = -Math.PI / 2; g.add(fl);
+    const st = new THREE.MeshStandardMaterial({ map: W3.texStone("#C9C2D6", "#9A94B0", 41, [6, 3]), roughness: 0.95 });
+    g.add(plane(14, 8, st, 0, 4, -8), plane(12, 8, st, -5, 4, -2, Math.PI / 2), plane(12, 8, st, 5, 4, -2, -Math.PI / 2));
+    const sky = new THREE.Color(0xBFE3FF).lerp(new THREE.Color(0xFFB878), h);
+    const winM = new THREE.MeshStandardMaterial({ color: sky, emissive: sky, emissiveIntensity: 0.18 });
+    [-3, 0, 3].forEach((x) => { const sh = new THREE.Shape(); sh.moveTo(-0.6, 0); sh.lineTo(0.6, 0); sh.lineTo(0.6, 1.8); sh.absarc(0, 1.8, 0.6, 0, Math.PI, false); sh.lineTo(-0.6, 0);
+      const w = new THREE.Mesh(new THREE.ShapeGeometry(sh, 20), winM); w.position.set(x, 2.0, -7.98); g.add(w); g.add(mesh(new THREE.BoxGeometry(0.06, 2.4, 0.04), mat(0x5A3D2B), x, 3.2, -7.96)); });
+    [-4.2, 4.2].forEach((x) => { const b = P.banner({ color: 0x6A4AA8 }); b.position.set(x, 4.6, -7.9); g.add(b); });
+    const wood = new THREE.MeshStandardMaterial({ map: W3.texWood("#B8875A", "#7A5432", 43, [1, 4]), roughness: 0.8 });
+    [[-1.2], [1.6]].forEach(([x]) => {
+      g.add(mesh(new THREE.BoxGeometry(1.1, 0.08, 7.5), wood, x, 0.8, -2.25));
+      [[-0.45, -5.8], [0.45, -5.8], [-0.45, 1.3], [0.45, 1.3]].forEach(([dx, z]) => g.add(mesh(new THREE.BoxGeometry(0.08, 0.8, 0.08), mat(0x6E4A30), x + dx, 0.4, z)));
+      [-1, 1].forEach((k) => { g.add(mesh(new THREE.BoxGeometry(0.36, 0.06, 7.3), wood, x + k * 0.85, 0.46, -2.25)); [-5.6, 1.1].forEach((z) => g.add(mesh(new THREE.BoxGeometry(0.06, 0.46, 0.06), mat(0x6E4A30), x + k * 0.85, 0.23, z))); });
+    });
+    const lamps = []; [-4.5, -1.5].forEach((z) => { const l = P.lantern({ light: 0.9, cord: 1.4 }); l.group.position.set(0.2, 5.0, z); g.add(l.group); lamps.push(l); });
+    return { group: g, spots: { end1: [-1.2, 0.9], far1: [-1.2, -4.5], aisle: [0.2, 1.2], door: [0.2, 2.6] }, cam: { wide: [[0.2, 2.6, 7.5], [0.2, 1.2, -3]] }, update() {} };
+  };
+  // 식판(나무 쟁반 + 그릇 + 빵). 앞 = +z, 바닥 y=0(들고 있을 때는 손 높이로 옮김)
+  W3.prop.tray = (o = {}) => { const THREE = T(), g = new THREE.Group();
+    g.add(mesh(new THREE.BoxGeometry(0.5, 0.03, 0.34), mat(0xB8875A), 0, 0.015, 0));
+    g.add(mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.07, 18), mat(0xF3EAD8), -0.1, 0.06, 0), mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.01, 18), mat(0xE8A04A), -0.1, 0.095, 0));
+    const bread = mesh(new THREE.SphereGeometry(0.07, 14, 10), mat(0xC98B4A), 0.12, 0.06, 0.02); bread.scale.set(1.3, 0.7, 1); g.add(bread); return g; };
+  // 사탕(동그란 알 + 양쪽 꼬인 포장). color(기본 코랄), s 크기. 옆으로 누운 모양(x 축 방향)
+  W3.prop.candy = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1, c = o.color || 0xFF8A7A;
+    g.add(mesh(new THREE.SphereGeometry(0.05 * s, 16, 12), mat(c, { roughness: 0.3, metalness: 0.1, emissive: c, emissiveIntensity: 0.15 }), 0, 0, 0));
+    [-1, 1].forEach((k) => { const w = mesh(new THREE.ConeGeometry(0.035 * s, 0.06 * s, 10), mat(0xFFF3C4, { roughness: 0.5 }), k * 0.075 * s, 0, 0); w.rotation.z = k * Math.PI / 2; g.add(w); });
+    return g; };
+})(typeof window !== "undefined" ? window : globalThis);

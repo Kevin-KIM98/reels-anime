@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: classroom-front
+// S01 | Hook — 교실(classroom, 칠판 'NEW STUDENT' 'NOCT'). 칠판 앞에 후드 깊이 쓴 Noct 가 고개 숙이고 섬, 0.5~1.6초 칠판 글씨가 써짐. 2.8초 'WHO?'. 처음 2.6초 y 340 위에 인물 없음.
+const S = W3.stage({ lift: 170, bg: 0xDCD6C8, fogNear: 14, fogFar: 40, amb: 0.42, hemi: 0.3, sun: 0.5, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.classroom(S.scene, { board: ["NEW STUDENT", "NOCT"] });
+const N = EP.noct(); S.scene.add(N.group); N.group.position.set(-0.6, 0, -1.6);
+window.seek = function (t) {
+  P.update(t, { boardK: W3.ss(0.5, 1.6, t) });
+  N.setPose({ turn: 0, headTilt: 0.18, armL: -0.05, armR: -0.05, bob: EP.breathe(t) }); N.setExpression("neutral");
+  EP.text([{ x: 760, y: 560, text: "WHO?", size: 96, color: "#FFD166", op: W3.ss(2.8, 3.0, t) }]);
+  S.cam([-0.6, 1.8, 6.6 - 0.3 * W3.ss(0, 4, t)], [-0.6, 1.75, -1.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

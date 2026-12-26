@@ -31,7 +31,7 @@
 | 2 | 제작 20261220-suspect-list | Suspect List | C | 마을 사람들을 하나씩 '회귀자'로 의심한다 | 미래를 줄줄 말하던 이웃 할머니는 신문 별자리 운세 애독자 |
 | 3 | 제작 20261222-the-letter-without-a-name | The Letter Without a Name | T | 1년 뒤 일어날 사건을 정확히 적은 편지가 온다 | 필체가 Adam 자신의 것. 하지만 Adam은 쓴 적이 없다 |
 | 4 | 제작 20261224-roommates | Roommates | D | 마법학교 기숙사 첫날 | 룸메이트는 Cedric. 둘 다 질색, Mochi만 신났다 |
-| 5 | 예정 | The Quiet Transfer Student | E | 후드를 깊이 쓴 전학생 Noct, 아무도 말을 걸지 않는다 | 혼자 밥 먹는 Noct에게 Lina가 사탕을 건넨다 |
+| 5 | 제작 20261226-the-quiet-transfer-student | The Quiet Transfer Student | E | 후드를 깊이 쓴 전학생 Noct, 아무도 말을 걸지 않는다 | 혼자 밥 먹는 Noct에게 Lina가 사탕을 건넨다 |
 | 6 | 예정 | Mochi Won't Go Near Him | M | Noct 근처에서 Mochi가 검게 변하려다 멈춘다 | Noct가 쓰다듬자 Mochi가 다시 민트색이 된다 |
 | 7 | 예정 | Red Eyes Under the Hood | A | 실습 사고로 Noct의 후드가 벗겨진다 | 붉은 눈과 작은 뿔. "Long time no see, Adam." 마왕은 반 친구였다 |
 

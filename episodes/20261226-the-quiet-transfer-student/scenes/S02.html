@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: classroom-back
+// S02 | Whispers — 교실 뒤쪽, 창가 책상에 혼자 앉은 Noct(옆모습 3/4), 주위 빈 의자들. 'psst...' 'who is he?' 속삭임 글자가 화면 가장자리에서 번갈아 떠오름. 카메라가 천천히 옆으로 흐름.
+const S = W3.stage({ lift: 180, bg: 0xDCD6C8, fogNear: 12, fogFar: 36, amb: 0.4, hemi: 0.3, sun: 0.55, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.classroom(S.scene, { board: ["NEW STUDENT", "NOCT"] });
+const N = EP.noct(); S.scene.add(N.group); N.group.position.set(0.4, 0.12, 1.45);
+const D = W3.prop.desk({ w: 1.0, d: 0.6, h: 0.75 }); D.position.set(0.4, 0, 2.0); S.scene.add(D);
+[[-0.9, 1.5], [1.7, 1.5], [0.4, 0.2], [-0.9, 0.2], [1.7, 0.2]].forEach(([x, z]) => { const c = W3.prop.chair({ color: 0xA9805C }); c.position.set(x, 0, z); c.rotation.y = Math.PI; S.scene.add(c); });
+window.seek = function (t) {
+  P.update(t, { boardK: 1 });
+  N.setPose({ turn: 0, legL: -1.45, legR: -1.45, armL: -1.1, armR: -1.1, headTilt: 0.3, bob: -0.02 }); N.setExpression("neutral");
+  EP.text([{ x: 240, y: 470, text: "psst...", size: 62, color: "#FFFFFF", op: W3.ss(0.3, 0.5, t) * (1 - W3.ss(1.6, 1.9, t)) }, { x: 800, y: 560, text: "who is he?", size: 62, color: "#FFFFFF", op: W3.ss(1.0, 1.2, t) * (1 - W3.ss(2.4, 2.7, t)) }, { x: 300, y: 640, text: "creepy...", size: 58, color: "#FFFFFF", op: W3.ss(1.9, 2.1, t) }]);
+  const a = 0.25 * W3.ss(0, 3.2, t);
+  S.cam([0.4 + 5.2 * Math.sin(-0.3 + a), 2.1, 1.6 + 5.2 * Math.cos(-0.3 + a)], [0.4, 1.05, 1.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
