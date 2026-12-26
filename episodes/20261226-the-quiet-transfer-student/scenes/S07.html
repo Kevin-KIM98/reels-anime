@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: hall-hood
+// S07 | Glint — 후드 아래 클로즈업(식당, 배경 흐림). Noct 가 두 손으로 사탕을 감싸 들고(가슴 앞), 1.0초 입꼬리가 살짝(happy), 붉은 눈이 아주 잠깐 반짝(후드 안 작은 붉은 점광). 카메라가 아주 천천히 다가감.
+const S = W3.stage({ lift: 230, bg: 0xD8D0E0, fogNear: 5, fogFar: 18, amb: 0.4, hemi: 0.28, sun: 0.35, bloom: [0.35, 0.45, 0.92] });
+const P = W3.place.hall(S.scene, {});
+const N = EP.noct(); S.scene.add(N.group); N.group.position.set(0, 0.12, 0); N.group.rotation.y = 0;
+const CD = W3.prop.candy({ s: 1.4 }); S.scene.add(CD);
+const glint = new THREE.PointLight(0xFF4D6D, 0, 1.2, 2); S.scene.add(glint);
+window.seek = function (t) {
+  P.update(t, {});
+  N.setPose({ turn: 0.35, legL: -1.45, legR: -1.45, armL: -1.25, armLout: -0.35, armR: -1.25, armRout: -0.35, headTilt: 0.12, bob: -0.02 }); N.setExpression(t > 1.0 ? "happy" : "neutral");
+  CD.position.set(0.12, 0.95, 0.42); CD.rotation.y = 0.35;
+  glint.position.set(0.1, 1.55, 0.6); glint.intensity = 1.5 * W3.ss(1.4, 1.6, t) * (1 - W3.ss(1.8, 2.2, t));
+  S.cam([0.9, 1.45, 2.4 - 0.3 * W3.ss(0, 3, t)], [0.05, 1.25, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

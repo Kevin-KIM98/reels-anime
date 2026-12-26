@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/lina3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: academy-yard
+// S03 | Watch — 오후 마법학교 안뜰(academy hour 0.4). 왼쪽 앞 Adam(어깨 너머 3/4)이 실눈으로 지켜보고, 저 멀리 안뜰을 홀로 걸어가는 Noct. Adam 모자 위 Mochi 가 덜덜(떨림) + 놀란 눈.
+const S = W3.stage({ lift: 170, bg: 0xBFD8F0, fogNear: 14, fogFar: 46, amb: 0.4, hemi: 0.3, sun: 0.55, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.academy(S.scene, { hour: 0.4 });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-0.9, 0, 0.6);
+const N = EP.noct(); S.scene.add(N.group);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  const w = EP.walk(t, 5);
+  N.group.position.set(2.6 - 0.4 * t, 0, -5.0); N.setPose({ turn: -Math.PI / 2, legL: w.legL, legR: w.legR, armL: w.armL * 0.4, armR: w.armR * 0.4, bob: w.bob, headTilt: 0.15 }); N.setExpression("neutral");
+  A.setPose({ turn: 0.55, headTurn: 0.25, armL: -0.2, armR: -0.2, wand: false, bob: EP.breathe(t) }); A.setExpression("determined"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  EP.shiver(M, t, W3.ss(0.3, 0.6, t)); M.setExpression("surprised");
+  S.cam([-2.0, 1.8, 6.2], [0.2, 1.2, -1.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

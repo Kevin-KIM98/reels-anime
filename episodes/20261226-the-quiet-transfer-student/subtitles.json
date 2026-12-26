@@ -1,0 +1,138 @@
+{
+  "total": 30.76,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.41,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.73
+    },
+    {
+      "id": "S02",
+      "start": 4.73,
+      "end": 8.1
+    },
+    {
+      "id": "S03",
+      "start": 8.1,
+      "end": 12.1
+    },
+    {
+      "id": "S04",
+      "start": 12.1,
+      "end": 15.23
+    },
+    {
+      "id": "S05",
+      "start": 15.23,
+      "end": 19.07
+    },
+    {
+      "id": "S06",
+      "start": 19.07,
+      "end": 22.28
+    },
+    {
+      "id": "S07",
+      "start": 22.28,
+      "end": 24.98
+    },
+    {
+      "id": "S08",
+      "start": 24.98,
+      "end": 30.76
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.38,
+      "en": "Day 35. A new student, hood up, silent. Who is he?",
+      "ko": [
+        "35일째. 후드 쓴 전학생,",
+        "말이 없다. 누구지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.73,
+      "end": 7.75,
+      "en": "Nobody sits near him. Whispers fill the room.",
+      "ko": [
+        "아무도 옆에 안 앉는다.",
+        "수군수군."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.1,
+      "end": 11.75,
+      "en": "Adam watches closely. Mochi shivers on his hat.",
+      "ko": [
+        "Adam이 지켜본다.",
+        "모자 위 Mochi가 덜덜."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 12.1,
+      "end": 14.88,
+      "en": "At lunch, he eats alone at the longest table.",
+      "ko": [
+        "점심시간, 제일 긴 식탁에서",
+        "혼자 밥을 먹는다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.23,
+      "end": 18.42,
+      "en": "Tray in hand, Adam hesitates. Someone passes...",
+      "ko": [
+        "식판 든 Adam이 망설인다.",
+        "그때 누가 지나간다…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 19.07,
+      "end": 21.73,
+      "en": "Lina. She sets down a candy and smiles.",
+      "ko": [
+        "Lina다. 사탕 하나를",
+        "톡 놓고 방긋."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.28,
+      "end": 24.63,
+      "en": "Under the hood, something like a smile.",
+      "ko": [
+        "후드 아래,",
+        "웃음 비슷한 것."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 24.98,
+      "end": 29.76,
+      "en": "3,616 days. And Mochi won't stop shaking.",
+      "ko": [
+        "3,616일. 그리고",
+        "Mochi는 계속 떤다."
+      ]
+    }
+  ]
+}
