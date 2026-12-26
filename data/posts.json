@@ -1393,7 +1393,7 @@
   {
     "id": "20261224-roommates",
     "title": "Roommates",
-    "status": "승인",
+    "status": "발행완료",
     "created_at": "2026-12-24",
     "caption": "First night in the dorm. The roommate is his rival. Only Mochi is happy. 🛏️\n기숙사 첫날, 룸메이트는 하필 Cedric. 신난 건 Mochi뿐.\n너는 처음엔 싫었는데 친해진 사람 있어?",
     "hashtags": "#시즌2 #룸메이트",
@@ -1401,10 +1401,14 @@
       "episodes/20261224-roommates/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhaV97lN7Fl/",
     "approved_by": "auto-qa",
     "approved_at": "2026-12-24T10:01+09:00",
-    "qa_passed_at": "2026-12-24T10:01+09:00"
+    "qa_passed_at": "2026-12-24T10:01+09:00",
+    "media_id": "18032829743864369",
+    "posted_at": "2026-12-26T21:23:44+0900",
+    "memo": "API 게시 2026-12-26 21:23 media_id 18032829743864369",
+    "purged_at": "2026-12-26T21:23:45+0900"
   },
   {
     "id": "20261225-the-hibernation-plan",
