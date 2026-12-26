@@ -1,13 +1,5 @@
 [
   {
-    "title": "The Quiet Transfer Student",
-    "season_ep": 5,
-    "season": 2,
-    "type": "E",
-    "source": "docs/season-2.md",
-    "added": "2026-12-20"
-  },
-  {
     "title": "Mochi Won't Go Near Him",
     "season_ep": 6,
     "season": 2,
@@ -30,5 +22,13 @@
     "type": "C",
     "source": "docs/season-2.md",
     "added": "2026-12-24"
+  },
+  {
+    "title": "Why Did You Come Back?",
+    "season_ep": 9,
+    "season": 2,
+    "type": "E",
+    "source": "docs/season-2.md",
+    "added": "2026-12-26"
   }
 ]
