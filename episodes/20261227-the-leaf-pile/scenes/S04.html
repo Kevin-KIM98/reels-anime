@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: bokeh-crunchy
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S04 | Crunch — 따뜻한 빛망울 클로즈업. Tofu(2.4)가 오른쪽 낙엽 더미를 뚫어지게(hunt), 엉덩이를 씰룩이며 낮게 엎드림(pounce 준비), 1.2초 'crunchy...'. 끝 0.6초 정지 + Tofu 얼굴 쪽 줌인(반전 직전 HOLD 0.5).
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.bokeh(t, "#F2C08A", "#A8603A", "bk4");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#C98A5A" opacity="0.75"/>`;
+  s += W.leafPile(900, 1170, 0.7, 0, t);
+  s += T({ pose: "pounce", p: 0.12 + 0.03 * Math.sin(t * 14), expression: "hunt", x: 330, y: 1150, scale: 2.4 });
+  if (t > 1.2) s += W.text(330, 560, "crunchy...", 80, "#FFE38A", { sw: 10, opacity: W.seg(t, 1.2, 1.4) });
+  s += W.vignette(0.45);
+  const z = 1.0 + 0.25 * W.easeOut(W.seg(t, d - 0.6, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 420, 900), 0.28));
+};
+window.seek(0);
+</script>
+</body>
+</html>

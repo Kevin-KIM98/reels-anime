@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: rainYard-grandma
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S07 | Grandma — 마당(rainYard rain 0, 해 질 무렵 빛). 바닥에 놓인 갈퀴, 할머니 두 손(W.grandmaHands)이 오른쪽에서 들어와 0.8~1.6초 낙엽을 하늘로 휙(위로 터지는 잎), 낙엽 속 Tofu·Bean(1.6) 활짝. 'HA HA!'.
+window.seek = (t) => {
+  const toss = W.seg(t, 0.8, 2.4);
+  let s = W.defs2() + W.rainYard(t, { rain: 0 }) + W.leafScatter(34);
+  s += W.rake(260, 1110, 0.7, -78);
+  s += W.leafPile(560, 1170, 1.0, toss * 0.9, t);
+  s += T({ pose: "sit", p: 0, expression: "happy", x: 470, y: 1090, scale: 1.6 });
+  s += B({ pose: "sit", p: 0, expression: "happy", x: 680, y: 1100, scale: 1.6, flip: true });
+  s += W.grandmaHands(820, 820 - 120 * W.easeOut(W.seg(t, 0.8, 1.3)), W.seg(t, 0.1, 0.7), 1);
+  if (t > 1.2) s += W.text(540, 500, "HA HA!", 96, W.P.gold, { opacity: W.seg(t, 1.2, 1.4) });
+  s += `<rect width="1080" height="1920" fill="#FF9A5A" opacity="0.08"/>`;
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1.05, 560, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

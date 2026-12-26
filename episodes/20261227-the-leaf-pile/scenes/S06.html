@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: seasonField-whee
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S06 | Bean — 가을 들판(seasonField autumn hour 0.35). 0.2~0.9초 Bean(1.6)이 더미로 점프, 0.9초부터 낙엽이 다시 펑, 더미에서 고개 내민 Tofu(1.6), 'WHEE!'.
+window.seek = (t) => {
+  const jp = W.seg(t, 0.2, 0.9), burst = W.seg(t, 0.85, 2.2);
+  let s = W.defs2() + W.seasonField(t, { season: "autumn", hour: 0.35, tree: 150, id: "sf6" });
+  s += T({ pose: "sit", p: 0, expression: "happy", x: 680, y: 1080, scale: 1.6 });
+  if (jp < 1) s += B({ pose: "jump", p: jp, expression: "excited", x: 300 + 260 * jp, y: 1160, scale: 1.6 });
+  s += W.leafPile(560, 1170, 1.05, burst, t);
+  if (jp >= 1) s += B({ pose: "sit", p: 0, expression: "happy", x: 450, y: 1090, scale: 1.6 });
+  if (t > 0.95) s += W.text(540, 520, "WHEE!", 104, "#FFFFFF", { sw: 14, opacity: W.seg(t, 0.95, 1.15) });
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1.05, 560, 990), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

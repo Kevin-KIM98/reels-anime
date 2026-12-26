@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: rainYard-dive
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S05 | Dive (반전) — 마당(rainYard rain 0). 0.1~0.6초 Tofu(1.6)가 낙엽 더미로 풍덩(pounce), 0.6초부터 낙엽이 사방으로 폭발(leafPile burst), 'CRUNCH!' + 살짝 번쩍. 끝 0.4초 줌.
+window.seek = (t) => {
+  const d = DUR(), dv = W.seg(t, 0.1, 0.6), burst = W.seg(t, 0.55, 2.0);
+  let s = W.defs2() + W.rainYard(t, { rain: 0 }) + W.leafScatter(26);
+  if (dv < 1) s += T({ pose: "pounce", p: dv, expression: "hunt", x: 260 + 280 * dv, y: 1160 - 260 * Math.sin(dv * Math.PI), scale: 1.6 });
+  s += W.leafPile(620, 1160, 1.05, burst, t);
+  if (dv >= 1) s += T({ pose: "sit", p: 0, expression: "happy", x: 600, y: 1060, scale: 1.6 });
+  s += B({ pose: "stand", p: 0, expression: "surprised", x: 180, y: 1170, scale: 1.6 });
+  if (t > 0.6 && t < 0.9) s += `<rect width="1080" height="1920" fill="#FFF6DC" opacity="${(0.5 * (1 - W.seg(t, 0.6, 0.9))).toFixed(2)}"/>`;
+  if (t > 0.65) s += W.text(560, 520, "CRUNCH!", 110, W.P.gold, { opacity: W.seg(t, 0.65, 0.85) });
+  s += W.vignette(0.4);
+  const z = 1.05 + 0.12 * W.easeOut(W.seg(t, d - 0.5, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 580, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
