@@ -24,6 +24,7 @@
   renderer.setPixelRatio(1);renderer.setSize(W,H,false);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   var BGC=0x0B1026,scene=new THREE.Scene();scene.background=new THREE.Color(BGC);scene.fog=new THREE.Fog(BGC,16,42);
+  // 세로 9:16 화면: 거리 d 에서 보이는 가로 폭 = 2·tan(fov/2)·(9/16)·d — fov 45(W3.stage 기본) ≈ 0.47·d, 50 ≈ 0.52·d (지침 4, 2026-12-28)
   var camera=new THREE.PerspectiveCamera(50,W/H,.1,120);
   var rt=new THREE.WebGLMultisampleRenderTarget(W,H,{format:THREE.RGBAFormat});rt.samples=4;
   var composer=new THREE.EffectComposer(renderer,rt);composer.setSize(W,H);
