@@ -91,11 +91,40 @@ def ep_line(it):
     return (f"S{s} " if s > 1 else "") + f"EP.{e['number']} · {e['title']}"
 
 
+def prev_line(it):
+    """이어 보기 줄(2026-12-27 영주 요청 시험): 연재 편 캡션 본문 끝에 '⏮ 지난 화 S2 EP.4 · Roommates — 프로필에서 이어 보기'.
+    지난 화 = 같은 시즌 number-1, 1화면 앞 시즌의 마지막 화. 단편·지난 화 없음·ig_config caption_prev_line 꺼짐이면 ""."""
+    if not CFG.get("caption_prev_line"):
+        return ""
+    e, sr = series_info(it)
+    if not e or sr.get("kind") == "anthology":
+        return ""
+    s, n = int(e.get("season", 1)), int(e["number"])
+    eps = []
+    for m in (ROOT / "episodes").glob("*/episode.json"):
+        try:
+            x = json.loads(m.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if x.get("series") or "number" not in x:
+            continue
+        eps.append((int(x.get("season", 1)), int(x["number"]), x.get("title", "")))
+    cand = [x for x in eps if x[0] == s and x[1] == n - 1] or \
+           sorted([x for x in eps if x[0] == s - 1 and n == 1], key=lambda x: x[1])[-1:]
+    if not cand:
+        return ""
+    ps, pn, pt = cand[0]
+    return "⏮ 지난 화 " + (f"S{ps} " if ps > 1 else "") + f"EP.{pn} · {pt} — 프로필에서 이어 보기"
+
+
 def caption(it):
     cap = (it.get("caption") or "").strip()
     head = ep_line(it)
     if head and not cap.startswith(head):
         cap = head + "\n" + cap
+    prev = prev_line(it)
+    if prev and prev not in cap:
+        cap += "\n" + prev
     tags, seen = [], set()
     fixed = series_info(it)[1].get("fixed_tags") or CFG.get("fixed_tags", [])   # 시리즈별 고정 태그(없으면 ig_config)
     for t in fixed + (it.get("hashtags") or "").split():
