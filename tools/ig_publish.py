@@ -92,13 +92,16 @@ def ep_line(it):
 
 
 def prev_line(it):
-    """이어 보기 줄(2026-12-27 영주 요청 시험): 연재 편 캡션 본문 끝에 '⏮ 지난 화 S2 EP.4 · Roommates — 프로필에서 이어 보기'.
-    지난 화 = 같은 시즌 number-1, 1화면 앞 시즌의 마지막 화. 단편·지난 화 없음·ig_config caption_prev_line 꺼짐이면 ""."""
+    """이어 보기 줄(2026-12-27 영주 요청 시험): 캡션 본문 끝에
+    연재 '⏮ 지난 화 S2 EP.4 · Roommates — 프로필에서 이어 보기'(같은 시즌 number-1, 1화면 앞 시즌의 마지막 화),
+    단편 '⏮ 지난 편 Cozy Critters No.12 · Rainy Day Walk — 프로필에서 이어 보기'(같은 시리즈 number-1, 2026-12-27 영주 요청).
+    지난 화 없음·ig_config caption_prev_line 꺼짐이면 ""."""
     if not CFG.get("caption_prev_line"):
         return ""
     e, sr = series_info(it)
-    if not e or sr.get("kind") == "anthology":
+    if not e or "number" not in e:
         return ""
+    anth = sr.get("kind") == "anthology"
     s, n = int(e.get("season", 1)), int(e["number"])
     eps = []
     for m in (ROOT / "episodes").glob("*/episode.json"):
@@ -106,14 +109,18 @@ def prev_line(it):
             x = json.loads(m.read_text(encoding="utf-8"))
         except Exception:
             continue
-        if x.get("series") or "number" not in x:
+        if "number" not in x:
             continue
-        eps.append((int(x.get("season", 1)), int(x["number"]), x.get("title", "")))
-    cand = [x for x in eps if x[0] == s and x[1] == n - 1] or \
-           sorted([x for x in eps if x[0] == s - 1 and n == 1], key=lambda x: x[1])[-1:]
+        eps.append((x.get("series"), int(x.get("season", 1)), int(x["number"]), x.get("title", "")))
+    if anth:
+        cand = [x for x in eps if x[0] == e.get("series") and x[2] == n - 1]
+        return f"⏮ 지난 편 {sr.get('name', '')} No.{n - 1} · {cand[0][3]} — 프로필에서 이어 보기" if cand else ""
+    ser = [x for x in eps if not x[0]]
+    cand = [x for x in ser if x[1] == s and x[2] == n - 1] or \
+           sorted([x for x in ser if x[1] == s - 1 and n == 1], key=lambda x: x[2])[-1:]
     if not cand:
         return ""
-    ps, pn, pt = cand[0]
+    _, ps, pn, pt = cand[0]
     return "⏮ 지난 화 " + (f"S{ps} " if ps > 1 else "") + f"EP.{pn} · {pt} — 프로필에서 이어 보기"
 
 
