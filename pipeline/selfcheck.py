@@ -164,6 +164,7 @@ def main(ep):
     if len(scales) > 3: warn.append(f"scale {len(scales)}종 {sorted(scales)} (지침 4: 1.2/1.6/2.4)")
     if mute: warn.append(f"립싱크 없는 말하는 장면 {mute}")
     if body and not any("?" in ln for ln in body): warn.append("캡션에 질문 없음 (CLAUDE.md 6번 캡션 형식)")
+    if eid[:8] >= "20261228" and body and not any("📌" in ln and "저장" in ln for ln in body): warn.append("캡션에 저장 유도 줄(📌 … 저장 …) 없음 (CLAUDE.md 6번, 2026-12-27 영주 결정 시험)")
     run, runs = 1, []
     for i in range(1, len(bgs)):
         run = run + 1 if bgs[i] == bgs[i - 1] and bgs[i] != "?" else 1
