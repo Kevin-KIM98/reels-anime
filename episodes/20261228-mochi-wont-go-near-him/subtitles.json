@@ -1,0 +1,138 @@
+{
+  "total": 31.42,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 27.07,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.35
+    },
+    {
+      "id": "S02",
+      "start": 4.35,
+      "end": 8.2
+    },
+    {
+      "id": "S03",
+      "start": 8.2,
+      "end": 11.17
+    },
+    {
+      "id": "S04",
+      "start": 11.17,
+      "end": 15.05
+    },
+    {
+      "id": "S05",
+      "start": 15.05,
+      "end": 18.89
+    },
+    {
+      "id": "S06",
+      "start": 18.89,
+      "end": 22.78
+    },
+    {
+      "id": "S07",
+      "start": 22.78,
+      "end": 26.68
+    },
+    {
+      "id": "S08",
+      "start": 26.68,
+      "end": 31.42
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.0,
+      "en": "Day 36. Why does Mochi freeze near one boy?",
+      "ko": [
+        "36일째. Mochi가 왜",
+        "한 아이 앞에서만 얼지?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.35,
+      "end": 7.85,
+      "en": "Noct sits one desk away. Mochi flickers dark.",
+      "ko": [
+        "Noct가 옆자리에 앉자",
+        "Mochi가 검게 깜빡."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.2,
+      "end": 10.82,
+      "en": "Mochi darkens only near dark mana.",
+      "ko": [
+        "Mochi는 어둠의 마나",
+        "곁에서만 까매진다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.17,
+      "end": 14.7,
+      "en": "At lunch, Adam brings Mochi closer. It darkens.",
+      "ko": [
+        "점심, Adam이 Mochi를",
+        "들이밀자 까매진다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 15.05,
+      "end": 18.24,
+      "en": "Then Mochi slips off the hat, right beside Noct.",
+      "ko": [
+        "그때 Mochi가 모자에서",
+        "미끄러져 Noct 옆으로 툭."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.89,
+      "end": 22.23,
+      "en": "Noct pets it gently. Mochi turns mint again.",
+      "ko": [
+        "Noct가 살살 쓰다듬자",
+        "Mochi가 다시 민트색."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.78,
+      "end": 26.33,
+      "en": "Darkness that Mochi trusts? Adam can't explain it.",
+      "ko": [
+        "Mochi가 믿는 어둠?",
+        "Adam은 설명할 수 없다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.68,
+      "end": 30.42,
+      "en": "3,615 days. So who is Noct?",
+      "ko": [
+        "3,615일.",
+        "Noct는 대체 누구지?"
+      ]
+    }
+  ]
+}

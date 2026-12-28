@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: academy-morning
+// S01 | Hook — 아침 마법학교 안뜰(academy hour 0.15). 앞쪽 Adam 이 걸어오고 모자 위 Mochi 가 통통 튐. 1.0초부터 뒤쪽에서 후드 쓴 Noct 가 지나가고 1.8초 Mochi 가 뚝 멈춰 얼어붙음(놀란 눈). 2.8초 '?' (처음 2.6초 y 340 위 비움).
+const S = W3.stage({ lift: 200, bg: 0xBFD8F0, fogNear: 14, fogFar: 46, amb: 0.42, hemi: 0.3, sun: 0.55, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.academy(S.scene, { hour: 0.15 });
+const { A, M } = EP.adam(); S.scene.add(A.group);
+const N = EP.noct(); S.scene.add(N.group);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  const stop = W3.ss(1.6, 2.0, t), w = EP.walk(t, 6);
+  A.group.position.set(-0.05, 0, 0.9 + 0.5 * W3.ss(0, 1.8, t));
+  A.setPose({ turn: 0.15, headTurn: -0.45 * stop, legL: w.legL * (1 - stop), legR: w.legR * (1 - stop), armL: w.armL * (1 - stop) - 0.1, armR: w.armR * (1 - stop) - 0.1, wand: false, bob: w.bob * (1 - stop) + EP.breathe(t) });
+  A.setExpression(t > 2.2 ? "surprised" : "happy"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  const nw = EP.walk(t, 5); N.group.position.set(2.1 - 0.4 * t, 0, -2.6);
+  N.setPose({ turn: -Math.PI / 2 + 0.5, legL: nw.legL, legR: nw.legR, armL: nw.armL * 0.4, armR: nw.armR * 0.4, bob: nw.bob, headTilt: 0.18 }); N.setExpression("neutral");
+  M.group.position.set(0, 0, 0); EP.hop(M, t, 1 - stop); if (stop > 0.9) EP.shiver(M, t, 0.5);
+  M.setExpression(stop > 0.5 ? "surprised" : "happy");
+  EP.text([{ x: 700, y: 560, text: "?", size: 110, color: "#FFD166", op: W3.ss(2.8, 3.0, t) }]);
+  S.cam([0.6, 1.8, 7.2 - 0.4 * W3.ss(0, 4, t)], [0.55, 1.45, -0.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
