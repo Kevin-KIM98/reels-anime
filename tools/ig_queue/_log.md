@@ -100,3 +100,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 {"id": "17841462769338394", "media_count": 71, "username": "pocket.fantasy"}
 24h 쿼터: [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]
 - 2026-12-27 13:23 · 20261227-the-leaf-pile · https://www.instagram.com/reel/DhcD2JtBqAm/
+- 2026-12-28 21:22 · 20261226-the-quiet-transfer-student · https://www.instagram.com/reel/DhffbzBIxZR/
