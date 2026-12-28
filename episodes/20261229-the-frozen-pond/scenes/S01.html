@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: wxPond-hook
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 회전(a도, 중심 cx,cy)·무릎 낮추기(발 y 기준 세로 k배) 감싸기 — 캐릭터 모듈은 그대로
+const ROT = (svg, a, cx, cy, dy = 0) => `<g transform="translate(0 ${dy.toFixed(1)}) rotate(${a.toFixed(1)} ${cx} ${cy})">${svg}</g>`;
+const BEND = (svg, k, x, y) => `<g transform="translate(${x} ${y}) scale(1 ${k.toFixed(3)}) translate(${-x} ${-y})">${svg}</g>`;
+// S01 | Hook — 얼어붙은 산 연못(새 W.wxPond hour 0.1). 얼음 위 Yun(1.6, 목검 guard)이 자신만만하게 서 있지만 살짝 휘청, 왼쪽 둑 위 사부 Gu(1.2)가 차를 홀짝(sip). 처음 2.6초 y 340 위 비움. 2.8초 'EASY?'.
+window.seek = (t) => {
+  let s = W.defs2() + W.wxPond(t, { hour: 0.1, id: "fp1" });
+  s += G({ pose: "sip", p: (t * 0.4) % 1, expression: "smile", x: 190, y: 985, scale: 1.2 });
+  const wob = 4 * Math.sin(t * 3.1) * W.seg(t, 1.0, 2.0);
+  s += ROT(Y({ pose: "guard", p: 0.5, expression: t > 2.2 ? "surprised" : "determined", x: 600, y: 1150, scale: 1.6, flip: true, sword: true }), wob, 600, 1150);
+  if (t > 2.8) s += W.text(780, 470, "EASY?", 92, W.P.gold, { opacity: W.seg(t, 2.8, 3.0) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.05 * W.seg(t, 0, DUR()), 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

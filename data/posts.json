@@ -1485,5 +1485,21 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-28T10:07+09:00",
     "qa_passed_at": "2026-12-28T10:07+09:00"
+  },
+  {
+    "id": "20261229-the-frozen-pond",
+    "title": "The Frozen Pond",
+    "created_at": "2026-12-29T08:26+09:00",
+    "status": "승인",
+    "caption": "Sword training on a frozen pond. Yun can't stay up. Master won't spill his tea. 🍵⛸️\n얼어붙은 연못 위 검술 수련, Yun은 계속 넘어지는데 사부는 차 한 방울 안 흘린다.\n너는 기초를 건너뛰었다가 넘어진 적 있어?\n📌 오늘의 교훈, 저장해 두고 다시 꺼내 봐",
+    "hashtags": "#빙판 #균형",
+    "files": [
+      "episodes/20261229-the-frozen-pond/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2026-12-29T08:34+09:00",
+    "qa_passed_at": "2026-12-29T08:34+09:00"
   }
 ]

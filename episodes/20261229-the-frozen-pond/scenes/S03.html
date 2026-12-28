@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: wxPond-spin
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 회전(a도, 중심 cx,cy)·무릎 낮추기(발 y 기준 세로 k배) 감싸기 — 캐릭터 모듈은 그대로
+const ROT = (svg, a, cx, cy, dy = 0) => `<g transform="translate(0 ${dy.toFixed(1)}) rotate(${a.toFixed(1)} ${cx} ${cy})">${svg}</g>`;
+const BEND = (svg, k, x, y) => `<g transform="translate(${x} ${y}) scale(1 ${k.toFixed(3)}) translate(${-x} ${-y})">${svg}</g>`;
+// S03 | Spin — 클로즈업(wxPond hour 0.2). 단단한 자세(guard, 2.4)를 잡자마자 팽이처럼 빙글빙글: 0.15초마다 좌우가 바뀌고 몸이 기울며, 소용돌이 궤적. 1.0초 'SPIN! SPIN!'.
+window.seek = (t) => {
+  let s = W.defs2() + W.wxPond(t, { hour: 0.2, id: "fp3", pine: false, pavX: null });
+  const sp = W.seg(t, 0.4, 0.8), fl = Math.floor(t / 0.15) % 2 === 1 && t > 0.4;
+  for (let i = 0; i < 3; i++) { const r = 200 + i * 70, ph = t * 6 + i; s += `<path d="M${540 + r * Math.cos(ph)} ${1130 + r * 0.22 * Math.sin(ph)} A${r} ${r * 0.22} 0 0 1 ${540 + r * Math.cos(ph + 2.2)} ${1130 + r * 0.22 * Math.sin(ph + 2.2)}" stroke="#FFFFFF" stroke-width="8" fill="none" opacity="${(0.7 * sp).toFixed(2)}" stroke-linecap="round"/>`; }
+  s += ROT(Y({ pose: "guard", p: 0.5, expression: t > 0.6 ? "embarrassed" : "determined", x: 540, y: 1150, scale: 2.4, flip: fl, sword: true }), 8 * Math.sin(t * 9) * sp, 540, 1150);
+  if (t > 1.0) s += W.text(185, 650, "SPIN!", 80, W.P.gold, { opacity: W.seg(t, 1.0, 1.2) }) + W.text(185, 770, "SPIN!", 80, W.P.gold, { opacity: W.seg(t, 1.3, 1.5) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>
