@@ -1,13 +1,5 @@
 [
   {
-    "title": "Mochi Won't Go Near Him",
-    "season_ep": 6,
-    "season": 2,
-    "type": "M",
-    "source": "docs/season-2.md",
-    "added": "2026-12-20"
-  },
-  {
     "title": "Red Eyes Under the Hood",
     "season_ep": 7,
     "season": 2,
@@ -30,5 +22,13 @@
     "type": "E",
     "source": "docs/season-2.md",
     "added": "2026-12-26"
+  },
+  {
+    "title": "Group Project",
+    "season_ep": 10,
+    "season": 2,
+    "type": "C",
+    "source": "docs/season-2.md",
+    "added": "2026-12-28"
   }
 ]
