@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/yun.js"></script>
+<script src="../../../characters/gu.js"></script>
+<script>
+// BG: wxPond-hug
+const Y = (o) => Yun.shadow({ x: o.x, y: o.y, scale: o.scale }) + Yun.svg(o);
+const G = (o) => Gu.shadow({ x: o.x, y: o.y, scale: o.scale }) + Gu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// 회전(a도, 중심 cx,cy)·무릎 낮추기(발 y 기준 세로 k배) 감싸기 — 캐릭터 모듈은 그대로
+const ROT = (svg, a, cx, cy, dy = 0) => `<g transform="translate(0 ${dy.toFixed(1)}) rotate(${a.toFixed(1)} ${cx} ${cy})">${svg}</g>`;
+const BEND = (svg, k, x, y) => `<g transform="translate(${x} ${y}) scale(1 ${k.toFixed(3)}) translate(${-x} ${-y})">${svg}</g>`;
+// S04 | Hug — 연못(wxPond hour 0.25, 오른쪽 정자). 얼음에 납작 엎드려 얼음을 끌어안은 Yun(1.6, 옆으로 누운 자세), 목검은 옆에. 뒤쪽 둑의 사부 Gu(1.2)가 고개를 젓듯 갸웃. 1.6초 'SAFE...'.
+window.seek = (t) => {
+  let s = W.defs2() + W.wxPond(t, { hour: 0.25, id: "fp4" });
+  s += G({ pose: "sip", p: 0.2, expression: "neutral", x: 230, y: 985, scale: 1.2 });
+  s += `<g transform="translate(760 1210) rotate(-12)"><rect x="-150" y="-8" width="300" height="16" rx="8" fill="#B8865A" stroke="#22223B" stroke-width="5"/></g>`;
+  s += ROT(Yun.svg({ pose: "stand", p: 0, expression: "embarrassed", x: 420, y: 1150, scale: 1.6, flip: true, sword: false }), 90 + 2 * Math.sin(t * 2), 420, 850, 250);
+  if (t > 1.6) s += W.text(560, 560, "SAFE...", 92, "#FFFFFF", { opacity: W.seg(t, 1.6, 1.8) });
+  if (t > 2.4) s += W.text(560, 680, "(NOT A SWORD MOVE)", 52, W.P.gold, { opacity: W.seg(t, 2.4, 2.6) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.05, 540, 980), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

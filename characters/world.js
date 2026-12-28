@@ -2772,3 +2772,34 @@
   // 땅에 흩어진 낙엽(마당·들판 위 덧그림). y0~y1 범위, n 개, 결정적
   W.leafScatter = (n = 30, y0 = 1020, y1 = 1880) => { let s = ""; for (let i = 0; i < n; i++) s += leaf((i * 197) % 1080, y0 + (i * 131) % (y1 - y0), 0.9 + (i % 3) * 0.2, (i * 71) % 360, COLS[i % 5], 0.95); return s; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Wuxia Tales No.13 'The Frozen Pond' (2026-12-29) 추가: 얼어붙은 연못·얼음 긁힘 자국 =====
+(function (root) {
+  const W = root.W, C = { line: "#22223B" };
+  const mix = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const [x, y] = [h(a), h(b)], kk = Math.min(1, Math.max(0, k)); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * kk).toString(16).padStart(2, "0")).join(""); };
+  // 산 위 얼어붙은 연못: wxSky(먹색 산·노을↔밤) + 눈 덮인 둑 + 넓은 얼음판(옥빛 얼음, 금·반짝임) + 양옆 눈 맞은 소나무 + 둑 위 작은 정자 기둥. o: hour, id, base(얼음 윗선 y, 기본 1000), crack(0~1 금 개수), pine(false 면 소나무 뺌)
+  W.wxPond = (t, o = {}) => {
+    const h = o.hour || 0, b = o.base || 1000, id = o.id || "fp";
+    let s = W.wxSky(t, { hour: h, id: id + "s", base: b - 40, moonX: o.moonX === undefined ? 820 : o.moonX });
+    s += `<path d="M0 ${b - 30} Q540 ${b - 80} 1080 ${b - 30} V1920 H0 Z" fill="${mix("#F2F5FA", "#9AA6C0", h)}"/>`;
+    s += `<defs><linearGradient id="${id}I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix("#CFE9EF", "#6E86A8", h)}"/><stop offset="0.55" stop-color="${mix("#A9D6DE", "#4E6488", h)}"/><stop offset="1" stop-color="${mix("#8CC2CE", "#3A4C70", h)}"/></linearGradient></defs>`;
+    s += `<path d="M-40 ${b + 20} Q540 ${b - 50} 1120 ${b + 20} L1120 1760 Q540 1840 -40 1760 Z" fill="url(#${id}I)" stroke="${mix("#FFFFFF", "#C8D2E6", h)}" stroke-width="14"/>`;
+    // 얼음 결(가로 반짝 줄) + 금
+    for (let i = 0; i < 7; i++) { const y = b + 70 + i * 95, ph = Math.sin(t * 0.8 + i) * 20; s += `<path d="M${100 + i * 37 + ph} ${y} q90 -10 180 0 M${600 - ph + (i % 3) * 40} ${y + 40} q70 -8 140 0" stroke="#FFFFFF" stroke-width="5" opacity="${(0.45 - h * 0.2).toFixed(2)}" fill="none" stroke-linecap="round"/>`; }
+    const cr = o.crack === undefined ? 0.6 : o.crack;
+    [[300, b + 260, 1], [780, b + 420, 0.8], [520, b + 560, 0.6]].forEach(([x, y, k], i) => { if (cr >= k * 0.8) s += `<path d="M${x} ${y} l40 -18 l30 24 l46 -10 M${x + 40} ${y - 18} l10 -36 M${x + 70} ${y + 6} l-14 34" stroke="${mix("#F4FBFF", "#AAB8D0", h)}" stroke-width="4" fill="none" opacity="0.8"/>`; });
+    // 반짝임(별 모양, 시간에 따라 깜빡)
+    for (let i = 0; i < 6; i++) { const x = 140 + (i * 173) % 820, y = b + 120 + (i * 131) % 560, k = 0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.7); if (k > 0.55) s += `<path d="M${x} ${y - 16 * k} L${x + 4} ${y - 4} L${x + 16 * k} ${y} L${x + 4} ${y + 4} L${x} ${y + 16 * k} L${x - 4} ${y + 4} L${x - 16 * k} ${y} L${x - 4} ${y - 4} Z" fill="#FFFFFF" opacity="${(0.9 * k).toFixed(2)}"/>`; }
+    // 앞쪽 눈 둑
+    s += `<path d="M-20 1780 Q260 1700 540 1760 Q820 1820 1100 1740 V1940 H-20 Z" fill="${mix("#FFFFFF", "#B6C0D6", h)}" stroke="${mix("#D6E0EE", "#8A96B0", h)}" stroke-width="6"/>`;
+    if (o.pine !== false) s += W.snowPine(90, b - 10, 0.9, h * 0.8) + W.snowPine(1000, b - 30, 1.05, h * 0.8);
+    // 둑 위 작은 정자(붉은 기둥 둘 + 기와지붕), 먼 뒤
+    const px = o.pavX === undefined ? 760 : o.pavX;
+    if (px !== null) s += `<g opacity="0.95"><rect x="${px - 70}" y="${b - 210}" width="18" height="170" fill="${mix("#C9583A", "#5A2A28", h)}" stroke="${C.line}" stroke-width="4"/><rect x="${px + 52}" y="${b - 210}" width="18" height="170" fill="${mix("#C9583A", "#5A2A28", h)}" stroke="${C.line}" stroke-width="4"/>` + W.wxRoof(px, b - 200, 220, 0.75, h) + `</g>`;
+    s += `<rect x="-60" y="${b - 60}" width="1200" height="60" fill="${mix("#F4EDE0", "#9AA8C4", h)}" opacity="0.35" filter="url(#blur18)"/>`;
+    return s;
+  };
+  // 얼음 위 미끄러진 자국(흰 긁힘 줄 + 얼음 가루). (x,y)=시작, len 길이(+오른쪽), k 0~1 보이는 정도
+  W.iceSkid = (x, y, len, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x} ${y} q${len / 2} -10 ${len} 0 M${x + 10} ${y + 14} q${len / 2} -8 ${len - 20} 0" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>` +
+    [0, 1, 2, 3].map((i) => `<circle cx="${x + len + 10 + i * 14 * Math.sign(len || 1)}" cy="${y - 10 - (i % 2) * 14}" r="${6 - i}" fill="#FFFFFF"/>`).join("") + `</g>`;
+})(typeof window !== "undefined" ? window : globalThis);
