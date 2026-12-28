@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.39s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.0 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 23.84s vs audio 23.84s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 913"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck 자동 항목 PASS. 미리보기 단계: 회전한 Yun 의 그림자가 세로 막대로 보여 회전 장면은 그림자를 따로 두거나 뺌, S02 넘어진 Yun 머리가 왼쪽 밖으로 나가 중심을 x 700 으로, S03 'SPIN!' 글자가 머리에 겹쳐 왼쪽 두 줄로, S04·S05 누운 Yun 얼굴이 오른쪽 15% 에 걸려 왼쪽으로, S05 사부를 둑(y 985)에서 출발하게, S06 반전 장면에서 누운 Yun 을 빼 사부에 집중, S07 Yun 위치 조정. 대본 --script 에서 74단어(예상 31.4~37.1초)를 67단어로 줄이고 S01·S07 영어 줄 폭 고친 뒤 녹음, 첫 길이 28.79초라 S01·S03·S04 HOLD 0.2→0.4 로 29.39초(지침 2)",
+    "selfcheck_warn": "WARN '립싱크 없는 말하는 장면 S02·S04·S05' 는 의도 — Wuxia Tales 는 내레이터만 말하고 Yun·Gu 는 말하지 않음. 이 세 장면은 눕기·회전을 위해 Yun.svg({...}) 를 직접 불러 selfcheck 의 SVG 캐릭터 감지에 걸린 것(다른 장면은 Y() 도우미라 감지 안 됨)",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음(S05 끝 줌 프레임 17.48초도 확인)",
+    "bands": "PASS 처음 2.6초 y 340 위에 캐릭터 없음(Yun 상투 끝 y 약 530). 끝 2.4초 교훈 카드(y 약 435~595)는 하늘·산 자리, 두 얼굴은 y 약 750~800. 얼굴이 자막 띠(y 1180~1380)에 걸리지 않음(누운 Yun 얼굴 y 약 1070~1140)",
+    "sheet_match": "PASS Yun·Gu SVG 시트 그대로(모듈 변경 없음). 넘어짐·눕기·무릎 낮추기는 장면에서 그림 전체를 회전·세로 0.9~0.93 으로 감싼 것",
+    "artifacts": "PASS 그림 깨짐 없음. 새 world.js wxPond·iceSkid 정상",
+    "motion_readable": "PASS 자신만만 'EASY?' → 베다가 발이 붕 엉덩방아 'THUD!' → 팽이처럼 빙글 'SPIN! SPIN!' → 얼음 끌어안기 'SAFE...' → 찻잔 든 사부가 얼음 위로 → 무릎 낮춰 춤추듯 미끄러지며 한 바퀴 'NOT ONE DROP!' → 'KNEES LOW' 따라 하자 'STEADY!' → 나란히 미끄러지며 교훈 카드",
+    "lipsync": "해당 없음 — 캐릭터는 말하지 않고 내레이터만(시리즈 규칙)",
+    "twist_size": "PASS 반전(S06) 사부(1.6)가 화면 가운데를 가로지름(화면 높이의 약 28%), 직전 S05 끝 0.6초 정지 줌, 직후 0.4초 줌",
+    "screen_text": "PASS EASY? · THUD! · x_x · SPIN! · SAFE... · (NOT A SWORD MOVE) · ? · NOT ONE DROP! · KNEES LOW · STEADY! 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "dup_14days": "PASS 최근 14일 단편(비 산책·연 날리기·겨울잠·낙엽 더미)과 소재 겹침 없음(얼음 연못·균형). 12-17 Snow Meditation 은 눈보라 명상으로 다른 소재",
+    "cover": "PASS cover_at 19.5 미끄러지는 사부(화면 글자 없음), 시리즈 줄·No.13·제목이 읽히고 얼굴을 가리지 않음"
+  }
+}
