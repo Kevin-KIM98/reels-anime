@@ -787,3 +787,37 @@
     [-1, 1].forEach((k) => { const w = mesh(new THREE.ConeGeometry(0.035 * s, 0.06 * s, 10), mat(0xFFF3C4, { roughness: 0.5 }), k * 0.075 * s, 0, 0); w.rotation.z = k * Math.PI / 2; g.add(w); });
     return g; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S2 EP.7 "Red Eyes Under the Hood" (2026-12-30) 추가: 불덩이 · 충격파 고리 · 날아가는 후드 =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 불덩이(실습용 화염구): 발광 코어 + 바깥 불꽃 껍질 + 흩날리는 불티(닫힌 식). update(t, k=보이는 정도, wild=0~1 흔들림). light 는 그림자 없는 점광(o.light false 면 없음)
+  W3.prop.fireball = (o = {}) => { const THREE = T(), g = new THREE.Group(), r = o.r || 0.22, R = W3.rng(o.seed || 707), n = o.n || 90;
+    const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+    const core = new THREE.Mesh(new THREE.SphereGeometry(r * 0.6, 20, 14), new THREE.MeshBasicMaterial({ color: 0xFFF1C4 })); g.add(core);
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshBasicMaterial(Object.assign({ color: 0xFF8A3D, opacity: 0.75 }, add))); g.add(shell);
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(r * 6, r * 6), new THREE.MeshBasicMaterial(Object.assign({ map: W3.tex("fireglow", 128, 128, (c, w) => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 62); gr.addColorStop(0, "rgba(255,200,120,0.9)"); gr.addColorStop(0.4, "rgba(255,120,50,0.45)"); gr.addColorStop(1, "rgba(255,80,30,0)"); c.clearRect(0, 0, w, w); c.fillStyle = gr; c.fillRect(0, 0, w, w); }), opacity: 0.8 }, add))); g.add(glow);
+    const sd = []; for (let i = 0; i < n; i++) sd.push([R() * 6.28, R() * 3.14, R(), 0.6 + R() * 0.8]);
+    const pos = new Float32Array(n * 3), geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pm = new THREE.PointsMaterial(Object.assign({ color: 0xFFC060, size: r * 0.35, opacity: 0.9 }, add)), pts = new THREE.Points(geo, pm); pts.frustumCulled = false; g.add(pts);
+    const light = o.light === false ? null : new THREE.PointLight(0xFF9A4A, 0, 6, 2); if (light) g.add(light);
+    return { group: g, update(t, k = 1, wild = 0) { g.visible = k > 0.01; const f = 1 + 0.08 * Math.sin(t * 17) + 0.05 * Math.sin(t * 29) + wild * 0.15 * Math.sin(t * 41);
+      core.scale.setScalar(k * f); shell.scale.setScalar(k * (2 - f) * (1 + 0.1 * wild)); glow.scale.setScalar(k * f); shell.material.opacity = 0.75 * k; glow.material.opacity = 0.8 * k; pm.opacity = 0.9 * k;
+      if (light) light.intensity = 0.9 * k * f; glow.quaternion.copy(o.camera ? o.camera.quaternion : glow.quaternion);
+      sd.forEach((s, i) => { const ph = (s[2] + t * 0.9 * s[3]) % 1, rr = r * (1 + 1.6 * ph * (1 + wild)); pos[i * 3] = rr * Math.sin(s[1]) * Math.cos(s[0] + t * wild * 3); pos[i * 3 + 1] = rr * Math.cos(s[1]) + ph * r * 1.5; pos[i * 3 + 2] = rr * Math.sin(s[1]) * Math.sin(s[0] + t * wild * 3); });
+      geo.attributes.position.needsUpdate = true; } }; };
+  // 충격파 고리(바닥과 나란한 납작한 고리가 퍼짐 + 바람 줄무늬). update(k: 0~1 퍼진 정도) — k 0 또는 1 이면 안 보임
+  W3.prop.shockRing = (o = {}) => { const THREE = T(), g = new THREE.Group(), R = o.r || 3, col = new THREE.Color(o.color || 0xFFD9A0);
+    const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 64), new THREE.MeshBasicMaterial(Object.assign({ color: col, opacity: 0 }, add))); ring.rotation.x = -Math.PI / 2; g.add(ring);
+    const streaks = []; for (let i = 0; i < 10; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.05), new THREE.MeshBasicMaterial(Object.assign({ color: 0xFFFFFF, opacity: 0 }, add))); s.userData.a = i * 0.628; g.add(s); streaks.push(s); }
+    return { group: g, update(k) { const on = k > 0 && k < 1, e = 1 - Math.pow(1 - k, 2); ring.visible = on; ring.scale.setScalar(0.2 + R * e); ring.material.opacity = 0.8 * (1 - k);
+      streaks.forEach((s, i) => { s.visible = on; const a = s.userData.a, d = 0.3 + R * 0.9 * e; s.position.set(Math.cos(a) * d, 0.4 + 0.25 * (i % 3), Math.sin(a) * d); s.rotation.set(0, -a, 0); s.material.opacity = 0.7 * (1 - k); }); } }; };
+  // 날아가는 후드(Noct 후드 색의 천 껍질). (색은 noct3d 와 같음 #3B2340 + 테두리 #5A3762)
+  W3.prop.flyingHood = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1;
+    const cloth = new THREE.Mesh(new THREE.SphereGeometry(0.36 * s, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), new THREE.MeshStandardMaterial({ color: 0x3B2340, roughness: 0.85, side: THREE.DoubleSide })); g.add(cloth);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.31 * s, 0.035 * s, 8, 28), new THREE.MeshStandardMaterial({ color: 0x5A3762, roughness: 0.8 })); rim.rotation.x = Math.PI / 2; rim.position.y = -0.12 * s; g.add(rim);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.16 * s, 0.4 * s, 12), new THREE.MeshStandardMaterial({ color: 0x3B2340, roughness: 0.85 })); tail.position.set(0, 0.05 * s, -0.34 * s); tail.rotation.x = -1.2; g.add(tail);
+    g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+    return g; };
+})(typeof window !== "undefined" ? window : globalThis);

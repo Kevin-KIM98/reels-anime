@@ -1,0 +1,73 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "31.46s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.3 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 26.71s vs audio 26.71s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "63 samples, min variance 1218"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 2회(재렌더 1회 사용). 1차 qa·selfcheck PASS(WARN 없음)였으나 격자 S02 6.22초에서 불덩이 점광이 바닥을 하얗게 날림(화면 아래 약 1/3), S03 'TOO SLOW!' 글자가 Adam 모자·Mochi 를 가림 → 장면의 불덩이 점광을 끄고(light:false, 발광 코어·빛무리만), 글자를 모자 위(y 200)로 옮겨 재렌더, 2차 qa·selfcheck PASS(WARN 없음). 미리보기 단계: 불덩이 빛무리가 마법진 무늬로 보여 둥근 그라데이션으로, S01 칠판 글씨가 처음 2.6초 제목 띠에 겹쳐 카메라·lift 조정, S04 카메라가 성 반대쪽 빈 하늘을 봐서 방향을 뒤집음, S07·S08 이전 편 본문 복사 때 생긴 중복 끝줄 제거. 대본 --script 에서 S02·S07 KO 길이 고친 뒤 녹음(31.06초 + 0.4 = 31.46초)",
+    "bg_run": "academy 3장면 연속(S02 academy-fire · S03 academy-adam · S04 academy-hood)은 실습장 한 사건이라 장소를 유지하고 카메라 방향·거리를 장면마다 바꿈(정면 미디엄 → 3/4 근접 → 뒤에서 성 쪽), BG 이름이 달라 selfcheck WARN 없음",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음(S04 날아가는 후드가 오른쪽 위 가장자리로 나가는 것은 의도, 반전 직전 끝 줌 프레임 14.03초 확인)",
+    "bands": "PASS 처음 2.6초 y 340 위에 인물·칠판 글씨 없음(칠판 글씨 y 약 500). 끝 1초 NEXT · EP.8 띠와 벽 날짜(y 약 1340)가 겹치지 않음. 얼굴이 자막 띠(y 1180~1380)에 걸리지 않음",
+    "sheet_match": "PASS Adam·Mochi·Noct·Cedric 3D 시트 그대로(모듈 변경 없음). Noct 후드 벗음은 승인된 setHood(false)",
+    "background_world3d": "PASS classroom·academy·memory·dorm 모두 world3d.js 장소 그대로. 새로 추가한 것은 소품만(fireball·shockRing·flyingHood)",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음",
+    "overexposure": "PASS 재렌더 뒤 하얗게 날아간 프레임 없음(S04 0.4~0.65초 폭발 번쩍과 S05 시작 0.35초 번쩍은 짧은 의도 연출)",
+    "occlusion": "PASS 재렌더 뒤 가림 없음(S03 글자 이동). 반전 직후 14.63초·S05 중간 16.34초 모두 Noct 눈·입 보임. S04 Noct 는 뒷모습(반전 전 얼굴 숨김, 의도)",
+    "motion_readable": "PASS 칠판 앞 신난 Adam '?' → Cedric 불덩이가 빙빙 'UH-OH' → 지팡이를 들지만 휙 'TOO SLOW!' → 불덩이 폭발·충격파·후드가 날아감 → 붉은 기억 속 붉은 눈·두 뿔 Noct 윙크 → '\"Long time no see.\"' 손 인사 → 노을 교실 '...' 덜덜 → 밤 벽 3,614 DAYS",
+    "lipsync": "PASS Adam 나오는 장면마다 A.setMouth(window.CTX.mouth), Noct·Cedric 은 말하지 않음(S06 인사 대사는 화면 글자)",
+    "twist_size": "PASS 반전(S05) Noct 얼굴·뿔 클로즈업이 화면 높이의 약 40%, 직전 S04 끝 0.6초 정지 줌, 직후 0.4초 줌(지침 1)",
+    "screen_text": "PASS ? · UH-OH · TOO SLOW! · \"Long time no see.\" · ... · FIRE SPELL / PRACTICE · 3,614 DAYS(1화 양식, 지침 8) 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "dup_14days": "PASS 최근 14일 연재(편지·룸메이트·전학생·Mochi)와 소재 겹침 없음(불 마법 실습·정체 공개)",
+    "cover": "PASS cover_at 16.8 붉은 눈 Noct 클로즈업, 시즌 줄·EP.7·제목이 읽히고 눈·입을 가리지 않음(제목은 이마 위, 눈 y 약 880)"
+  }
+}
