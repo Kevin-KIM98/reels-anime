@@ -37,11 +37,11 @@
 | 12 | 제작 20261221-rainy-day-walk | Rainy Day Walk | 비 때문에 산책이 취소되자 Bean이 목줄을 몇 번이고 물어 온다 | 할머니가 노란 우비를 입혀 빗속 산책을 나가고, 창가의 Tofu가 부러워한다 | Rain changes the plan, not the fun. |
 | 13 | 제작 20261227-the-leaf-pile | The Leaf Pile | 할머니가 쓸어 모은 낙엽 더미를 둘이 지키기로 한다 | 먼저 뛰어든 건 지키자던 Tofu. 할머니도 갈퀴를 놓고 웃는다 | Some piles are made for jumping. |
 | 14 | 예정 | The Heater Spot | 추운 밤, 난로 앞 따뜻한 자리를 두고 둘이 신경전을 벌인다 | 할머니가 담요 두 장을 겹쳐 깔자 Tofu가 Bean 등 위에서 잠든다 | Warm spots get warmer when shared. |
-| 15 | 예정 | Snow Footprints | 눈 마당에 찍힌 수상한 발자국을 Bean이 추적한다 | 마당을 한 바퀴 돈 발자국의 주인은 Bean 자신 | Sometimes you're chasing your own tail. |
 | 16 | 예정 | The Icicle | 처마 끝 반짝이는 고드름을 Tofu가 따려고 온갖 작전을 쓴다 | 해가 뜨자 고드름이 녹아 Tofu 코끝에 똑 떨어진다 | Some things come to you if you wait. |
+| 19 | 예정 | The Snowman Guard | Bean이 할머니가 만든 눈사람을 낯선 개로 알고 밤새 지킨다 | 아침에 녹은 눈사람 목도리를 물어다 할머니께 '구해 왔다' | Not every stranger is a stranger. |
+| 15 | 예정 | Snow Footprints | 눈 마당에 찍힌 수상한 발자국을 Bean이 추적한다 | 마당을 한 바퀴 돈 발자국의 주인은 Bean 자신 | Sometimes you're chasing your own tail. |
 | 17 | 예정 | Foggy Morning | 안개 낀 아침, 마당에서 Bean이 집을 잃어버린다 | 할머니 국 냄새를 따라 코로 길을 찾아 돌아온다 | Follow what you love, and you'll find home. |
 | 18 | 예정 | Rainbow Chase | 비 갠 뒤, Tofu가 무지개 끝을 찾아 마당을 뒤진다 | 무지개 끝은 창가 유리 장식이 거실 바닥에 만든 작은 무지개 | Sometimes the treasure is already home. |
-| 19 | 예정 | The Snowman Guard | Bean이 할머니가 만든 눈사람을 낯선 개로 알고 밤새 지킨다 | 아침에 녹은 눈사람 목도리를 물어다 할머니께 '구해 왔다' | Not every stranger is a stranger. |
 | 20 | 예정 | First Sunrise | 새해 첫 해돋이를 보겠다고 둘이 밤새 버틴다 | 해가 뜰 때 둘 다 잠들고, 할머니가 햇살 속 둘을 사진에 담는다 | The best moments don't wait for you to be ready. |
 
 2026-12-11 영주 요청: 11~20번 새 아이디어 목록(겨울·날씨 사건 소재 위주 — 2026-46~49 주간 리포트에서 날씨·계절 단편이 4주 연속 그 주 1위, 생일 소재는 당분간 피함). 상태 '예정'으로 바로 제작 순서에 넣음.

@@ -35,11 +35,11 @@
 | 11 | 제작 20261217-snow-meditation | Snow Meditation | 눈보라 속에서도 눈이 쌓이지 않는 사부의 명상을 Yun이 따라 한다 | Yun은 눈사람이 되고, 사부는 뜨거운 찻주전자 위에 앉아 있었다 | Wisdom is staying warm on purpose. |
 | 12 | 제작 20261223-catch-the-wind | Catch the Wind | "바람을 잡아라"는 사부의 말에 Yun이 하루 종일 허공을 벤다 | 사부가 건넨 건 연. 바람을 타는 연을 보며 깨닫는다 | Don't fight the wind. Ride it. |
 | 13 | 제작 20261229-the-frozen-pond | The Frozen Pond | 얼어붙은 연못 위에서 검술 수련, Yun은 계속 미끄러진다 | 사부는 찻잔 하나 흘리지 않고 춤추듯 미끄러진다. 비결은 무릎을 낮추는 것 | Balance first. Then the sword. |
-| 14 | 예정 | The Fog Duel | 짙은 산안개 속, 보이지 않는 상대가 칼 부딪치는 소리를 낸다 | 소리의 정체는 사부가 처마에 달아 둔 대나무 풍경 | Fear is louder in the fog. |
-| 15 | 예정 | Snow Master | 사부가 잠든 밤, Yun이 사부 모양 눈사람을 세워 도관을 지킨다 | 산적들이 눈사람 사부를 보고 줄행랑, 진짜 사부는 코를 곤다 | Sometimes your name does the fighting. |
-| 16 | 예정 | Moon in the Pond | 연못에 비친 달을 베려는 Yun, 벨수록 달이 부서진다 | 사부가 물이 잔잔해지길 기다려 찻잔에 온전한 달을 담는다 | Stillness shows what chasing breaks. |
-| 17 | 예정 | The Lost Gourd | 사부의 호리병이 사라져 Yun이 온 산을 수색한다 | 호리병은 사부가 베고 자던 베개 속에 있었다 | Look close before you look far. |
 | 18 | 예정 | Hot Spring Training | 겨울 온천, Yun은 극한의 인내 수련인 줄 알고 버틴다 | 사부는 그냥 목욕이 하고 싶었을 뿐. 둘이 귤을 나눠 먹는다 | Rest is part of the training. |
+| 17 | 예정 | The Lost Gourd | 사부의 호리병이 사라져 Yun이 온 산을 수색한다 | 호리병은 사부가 베고 자던 베개 속에 있었다 | Look close before you look far. |
+| 15 | 예정 | Snow Master | 사부가 잠든 밤, Yun이 사부 모양 눈사람을 세워 도관을 지킨다 | 산적들이 눈사람 사부를 보고 줄행랑, 진짜 사부는 코를 곤다 | Sometimes your name does the fighting. |
+| 14 | 예정 | The Fog Duel | 짙은 산안개 속, 보이지 않는 상대가 칼 부딪치는 소리를 낸다 | 소리의 정체는 사부가 처마에 달아 둔 대나무 풍경 | Fear is louder in the fog. |
+| 16 | 예정 | Moon in the Pond | 연못에 비친 달을 베려는 Yun, 벨수록 달이 부서진다 | 사부가 물이 잔잔해지길 기다려 찻잔에 온전한 달을 담는다 | Stillness shows what chasing breaks. |
 | 19 | 예정 | The Unbreakable Stance | Yun이 "아무도 날 못 쓰러뜨린다"며 마을에 도전장을 낸다 | 힘센 장정들은 못 했는데, 꼬마의 간지럼 한 번에 넘어진다 | Strength isn't the only way to win. |
 | 20 | 예정 | The Longest Night | 동짓날 가장 긴 밤, Yun이 혼자 도관을 지키겠다고 나선다 | 새벽에 돌아보니 사부가 밤새 뒤에서 차를 끓이며 지키고 있었다 | Someone is always watching your back. |
 

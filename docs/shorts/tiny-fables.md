@@ -35,9 +35,12 @@
 | 10 | 제작 20261201-the-race-again | The Race, Again | 다시 경주, 이번엔 Clover 가 확실히 앞선다 | 결승선 앞에서 Moss 를 기다렸다가 같이 들어간다 | Winning together beats winning alone. |
 | 11 | 제작 20261213-the-first-frost | The First Frost | 새벽 서리에 Nutmeg가 겨울이 왔다며 숲 구멍마다 도토리를 쑤셔 넣는다 | 정오가 되자 서리는 다 녹았다. 아직 가을이었다 | Don't panic before the sun is up. |
 | 12 | 제작 20261219-the-giant-snowball | The Giant Snowball | Clover가 숲에서 제일 큰 눈덩이를 굴리겠다고 한다 | 혼자 못 굴려 셋이 밀다 보니 눈덩이가 셋의 눈집이 된다 | Big ideas are better built together. |
-| 13 | 예정 | Kite Day | Nutmeg의 연이 아무리 뛰어도 날지 않는다 | Moss가 가만히 줄을 잡고 서 있자 연이 하늘 높이 뜬다 | Every team needs someone who stays put. |
+| 26 | 예정 | The Quiet Game | 낮잠 자는 Moss를 위해 둘이 조용히 하려 하지만 눈 밟는 소리·재채기로 계속 실패 | 둘이 몰래 킥킥대자 Moss가 오히려 더 깊이, 웃으며 잠든다 | Friends' noise can sound like home. |
 | 14 | 제작 20261225-the-hibernation-plan | The Hibernation Plan | Moss가 겨울 내내 잔다고 하자 둘이 깨워 두려 애쓴다 | 등딱지 옆 햇볕에서 셋 다 같이 잠든다 | Rest is not a waste of time. |
 | 15 | 제작 20261231-fog-hide-and-seek | Fog Hide-and-Seek | 안개 낀 날 숨바꼭질, 다들 길을 잃는다 | 한 발짝도 안 움직인 Moss 덕에 모두 Moss 곁으로 돌아온다 | Be the friend others can find. |
+| 27 | 예정 | The Snow Statue | Clover가 숲 한가운데 자기 모양 눈조각상을 세우고 자랑한다 | 햇볕에 녹은 웅덩이에 셋이 함께 비친 모습이 조각상보다 훨씬 예쁘다 | Bragging melts. Friends stay. |
+| 24 | 예정 | The Sled Plan | Clover는 빠른 썰매, Nutmeg는 튼튼한 썰매를 나무껍질로 만든다 | 둘 다 실패. 언덕 위에서 미끄러진 Moss 등딱지가 셋을 태운 최고의 썰매가 된다 | Use what you already have. |
+| 13 | 예정 | Kite Day | Nutmeg의 연이 아무리 뛰어도 날지 않는다 | Moss가 가만히 줄을 잡고 서 있자 연이 하늘 높이 뜬다 | Every team needs someone who stays put. |
 | 16 | 예정 | The Snow Angel Contest | 눈천사 대회, 팔다리가 짧은 Moss는 날개를 못 그린다 | Moss 등딱지 자국이 눈 위에 커다란 꽃무늬로 찍혀 우승 | Different shapes make beautiful marks. |
 | 17 | 예정 | Thin Ice | 얼음 연못을 건너지 말라는 Nutmeg의 걱정을 Clover가 무시한다 | 금이 가는 얼음 위에서 Moss가 덩굴을 천천히 당겨 Clover를 구한다 | Sometimes the worrier is right. |
 | 18 | 예정 | The Warmest Scarf | 추운 날, Clover가 자기 클로버 스카프를 떨고 있는 Moss에게 감아 준다 | 떨던 Clover를 Nutmeg가 큰 꼬리로 감싸 셋이 다 따뜻해진다 | Warmth grows when you give it away. |
@@ -46,10 +49,7 @@
 | 21 | 예정 | The Shadow Race | 겨울 해가 낮게 떠 길어진 자기 그림자를 Clover가 떼어 내려고 전력으로 달린다 | 지쳐 Moss·Nutmeg 옆에 털썩 앉자 세 그림자가 하나로 겹쳐 커다란 꽃 모양이 된다 | Don't run from yourself. Sit with friends. |
 | 22 | 예정 | The Too-Big House | Nutmeg가 겨울 내내 쓸 숲에서 제일 큰 집을 짓는다 | 너무 넓어 춥고 메아리만 울려, 셋이 작은 통나무 구멍에 꼭 붙어 따뜻하게 잔다 | Cozy beats big. |
 | 23 | 예정 | The Perfect Snowflake | 셋이 Moss에게 보여 줄 '완벽한 눈송이'를 잡으려 애쓴다 | 손에 잡는 족족 녹는데, 차가운 Moss 등딱지 꽃 위에 눈송이들이 왕관처럼 내려앉는다 | Some gifts are for this moment only. |
-| 24 | 예정 | The Sled Plan | Clover는 빠른 썰매, Nutmeg는 튼튼한 썰매를 나무껍질로 만든다 | 둘 다 실패. 언덕 위에서 미끄러진 Moss 등딱지가 셋을 태운 최고의 썰매가 된다 | Use what you already have. |
 | 25 | 예정 | The Snow Monster Tracks | 눈 위에 커다란 발자국이 빙 둘러 찍혀 있어 Nutmeg가 괴물이라며 떤다 | 발자국은 아침에 셋이 같은 자리를 빙빙 돌며 찍은 자기들 발자국 | Most monsters are made of worry. |
-| 26 | 예정 | The Quiet Game | 낮잠 자는 Moss를 위해 둘이 조용히 하려 하지만 눈 밟는 소리·재채기로 계속 실패 | 둘이 몰래 킥킥대자 Moss가 오히려 더 깊이, 웃으며 잠든다 | Friends' noise can sound like home. |
-| 27 | 예정 | The Snow Statue | Clover가 숲 한가운데 자기 모양 눈조각상을 세우고 자랑한다 | 햇볕에 녹은 웅덩이에 셋이 함께 비친 모습이 조각상보다 훨씬 예쁘다 | Bragging melts. Friends stay. |
 | 28 | 예정 | Nutmeg's Big Jump | 겁 많은 Nutmeg가 눈 덮인 가지 사이를 못 건너 친구들이 응원한다 | 생각 대신 떨어지는 눈송이를 쫓다 보니 어느새 훌쩍 건너 있다 | Sometimes you do best when you stop worrying. |
 | 29 | 예정 | Spring Cleaning | 겨울 끝, Nutmeg가 굴 청소를 하며 물건을 하나씩 버린다 | 가장 마지막까지 못 버린 건 셋이 함께 낙엽에 찍은 발자국 그림 | Keep what makes you smile. |
 | 30 | 예정 | Planting Day | 셋이 씨앗 하나를 심고, 성급한 Clover가 자랐나 보려고 매일 파 본다 | Moss처럼 기다린 어느 아침, 흙 위로 작은 싹이 올라와 있다 | Good things need time to grow. |
