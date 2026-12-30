@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: forestPath-hide
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S02 | Hide — 안개 속 숲길(forestPath 낮 흐린 하늘, 달 없음 + fogBank 0.9). Clover(2.4)가 0~1.2초 깡충 숨으러 왼→오른쪽, 1.4초 멈춰 두리번(look) 걱정 표정. 2.0초 '?'.
+window.seek = (t) => {
+  let s = W.defs2() + W.forestPath(t, { top: "#C9D1DC", bottom: "#E9EDF2", moon: false });
+  const go = W.easeOut(W.seg(t, 0, 1.2));
+  s += C({ pose: t < 1.2 ? "hop" : "look", p: t < 1.2 ? (t * 2) % 1 : 0.5, expression: t > 1.4 ? "sad" : "happy", x: 300 + 300 * go, y: 1150, scale: 2.4, flip: t > 1.9 && t < 2.6 });
+  s += W.fogBank(t, 0.9, { y0: 500, y1: 1600 });
+  if (t > 2.0) s += W.text(820, 560, "?", 120, W.P.gold, { opacity: W.seg(t, 2.0, 2.2) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.22));
+};
+window.seek(0);
+</script>
+</body>
+</html>

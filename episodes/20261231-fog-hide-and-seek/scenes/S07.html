@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: bokeh-found
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S07 | Found — 따뜻한 빛망울(주황·보라). 가운데 Moss(1.6)가 졸린 눈으로 빙그레(happy↔sleepy), 양옆 Clover(1.6)·Nutmeg(1.6)가 기대 앉음. 1.4초 'FOUND!'.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2C08A", "#8A7AB8", "bk7");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#F4EEE6" opacity="0.9"/>`;
+  s += C({ pose: "sit", p: (t * 0.5) % 1, expression: "happy", x: 230, y: 1150, scale: 1.6 });
+  s += N({ pose: "sit", p: (t * 0.5) % 1, expression: "happy", x: 790, y: 1150, scale: 1.6, flip: true });
+  s += M({ pose: "stand", p: (t * 0.4) % 1, expression: t > 0.8 ? "happy" : "sleepy", x: 480, y: 1160, scale: 1.6 });
+  if (t > 1.4) s += W.text(540, 560, "FOUND!", 100, W.P.gold, { opacity: W.seg(t, 1.4, 1.6) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.28));
+};
+window.seek(0);
+</script>
+</body>
+</html>

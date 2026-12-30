@@ -1,0 +1,138 @@
+{
+  "total": 29.59,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 25.24,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.04
+    },
+    {
+      "id": "S02",
+      "start": 4.04,
+      "end": 7.73
+    },
+    {
+      "id": "S03",
+      "start": 7.73,
+      "end": 10.82
+    },
+    {
+      "id": "S04",
+      "start": 10.82,
+      "end": 14.6
+    },
+    {
+      "id": "S05",
+      "start": 14.6,
+      "end": 18.35
+    },
+    {
+      "id": "S06",
+      "start": 18.35,
+      "end": 22.19
+    },
+    {
+      "id": "S07",
+      "start": 22.19,
+      "end": 26.07
+    },
+    {
+      "id": "S08",
+      "start": 26.07,
+      "end": 29.59
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.69,
+      "en": "Foggy day. Clover wants hide-and-seek. Smart?",
+      "ko": [
+        "안개 낀 날, Clover가",
+        "숨바꼭질 하재. 괜찮을까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.04,
+      "end": 7.38,
+      "en": "Clover hops off to hide. Then, where is everyone?",
+      "ko": [
+        "Clover가 숨으러 깡충.",
+        "그런데 다들 어디 갔지?"
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.73,
+      "end": 10.47,
+      "en": "Nutmeg goes seeking and walks in a big circle.",
+      "ko": [
+        "술래 Nutmeg는",
+        "같은 자리를 빙빙 돈다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.82,
+      "end": 14.25,
+      "en": "Now everyone is lost. \"Hello? Is anyone there?\"",
+      "ko": [
+        "이제 모두 길을 잃었다.",
+        "\"얘들아? 어디야?\""
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.6,
+      "end": 17.7,
+      "en": "Then, through the fog, one tiny white flower...",
+      "ko": [
+        "그때 안개 속에",
+        "작은 흰 꽃 하나가…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.35,
+      "end": 21.64,
+      "en": "It's Moss. He never moved. Everyone finds him.",
+      "ko": [
+        "Moss다. 꼼짝도 안 했다.",
+        "모두 Moss를 찾아온다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 22.19,
+      "end": 25.72,
+      "en": "Moss smiles sleepily. He found everyone by waiting.",
+      "ko": [
+        "Moss가 졸린 듯 웃는다.",
+        "기다려서 모두를 찾았다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 26.07,
+      "end": 28.59,
+      "en": "Lesson: be the friend others can find.",
+      "ko": [
+        "교훈: 다른 친구들이",
+        "찾을 수 있는 친구가 되자."
+      ]
+    }
+  ]
+}

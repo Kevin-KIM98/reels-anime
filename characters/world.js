@@ -2803,3 +2803,25 @@
   W.iceSkid = (x, y, len, k = 1) => k <= 0 ? "" : `<g opacity="${k.toFixed(2)}"><path d="M${x} ${y} q${len / 2} -10 ${len} 0 M${x + 10} ${y + 14} q${len / 2} -8 ${len - 20} 0" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>` +
     [0, 1, 2, 3].map((i) => `<circle cx="${x + len + 10 + i * 14 * Math.sign(len || 1)}" cy="${y - 10 - (i % 2) * 14}" r="${6 - i}" fill="#FFFFFF"/>`).join("") + `</g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Tiny Fables No.14 'Fog Hide-and-Seek' (2026-12-31) 추가: 짙은 숲 안개 · 안개 속 흰 꽃 반짝임 =====
+(function (root) {
+  const W = root.W;
+  // 짙은 안개: 화면을 가로지르며 천천히 흐르는 흰 띠 여러 겹 + 전체를 덮는 흐린 막. k 0~1 짙기, o.y0~y1 띠가 놓이는 높이, o.tint 안개 색, o.id
+  W.fogBank = (t, k = 1, o = {}) => {
+    if (k <= 0) return "";
+    const y0 = o.y0 === undefined ? 600 : o.y0, y1 = o.y1 === undefined ? 1700 : o.y1, c = o.tint || "#F2F4F8", n = o.n || 7;
+    let s = `<rect width="1080" height="1920" fill="${c}" opacity="${(0.38 * k).toFixed(3)}"/>`;
+    for (let i = 0; i < n; i++) {
+      const y = y0 + (y1 - y0) * (i / Math.max(1, n - 1)), sp = 18 + (i * 13) % 22, x = ((t * sp + i * 260) % 1700) - 600, w = 900 + (i * 170) % 500, h = 120 + (i * 37) % 90;
+      s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w / 2}" ry="${h / 2}" fill="${c}" opacity="${(0.55 * k).toFixed(3)}" filter="url(#blur18)"/>`;
+      s += `<ellipse cx="${(x + 1300).toFixed(1)}" cy="${(y + 40).toFixed(1)}" rx="${w / 2.4}" ry="${h / 2.2}" fill="${c}" opacity="${(0.45 * k).toFixed(3)}" filter="url(#blur18)"/>`;
+    }
+    return s;
+  };
+  // 안개 속에서 반짝이는 작은 흰 꽃(Moss 등딱지 꽃을 알아보게 하는 신호). (x,y) 가운데, s 크기, k 0~1
+  W.fogFlower = (x, y, s = 1, k = 1) => k <= 0 ? "" : W.glow(x, y, 90 * s, "#FFFFFF", 0.7 * k) +
+    `<g transform="translate(${x} ${y}) scale(${(s * (0.6 + 0.4 * k)).toFixed(3)})" opacity="${k.toFixed(2)}">` +
+    [0, 1, 2, 3, 4].map((i) => { const a = i * 72 * Math.PI / 180; return `<ellipse cx="${(Math.cos(a) * 16).toFixed(1)}" cy="${(Math.sin(a) * 16).toFixed(1)}" rx="13" ry="9" transform="rotate(${i * 72} ${(Math.cos(a) * 16).toFixed(1)} ${(Math.sin(a) * 16).toFixed(1)})" fill="#FFFFFF" stroke="#22223B" stroke-width="3"/>`; }).join("") +
+    `<circle r="8" fill="#FFD166" stroke="#22223B" stroke-width="3"/></g>`;
+})(typeof window !== "undefined" ? window : globalThis);

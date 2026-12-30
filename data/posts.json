@@ -1525,5 +1525,18 @@
     "approved_by": "auto-qa",
     "approved_at": "2026-12-30T10:01+09:00",
     "qa_passed_at": "2026-12-30T10:01+09:00"
+  },
+  {
+    "id": "20261231-fog-hide-and-seek",
+    "title": "Fog Hide-and-Seek",
+    "created_at": "2026-12-31T08:25+09:00",
+    "status": "제작중",
+    "caption": "Hide-and-seek in thick fog. Everyone got lost, except the one who never moved. 🌫️🐢\n짙은 안개 속 숨바꼭질, 다들 길을 잃었는데 꼼짝 않던 Moss 곁으로 모두 돌아왔다.\n너에게도 늘 그 자리에 있어 주는 친구가 있어?\n📌 오늘의 교훈, 저장해 두고 다시 꺼내 봐",
+    "hashtags": "#안개 #숨바꼭질",
+    "files": [
+      "episodes/20261231-fog-hide-and-seek/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]
