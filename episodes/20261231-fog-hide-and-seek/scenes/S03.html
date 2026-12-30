@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: seasonField-circle
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S03 | Circle — 안개 낀 겨울 들판(seasonField winter hour 0.15 + fogBank 0.8). 술래 Nutmeg(1.6)가 큰 타원을 따라 빙 돌며 걷고, 뒤에 발자국 점이 동그랗게 남음. 2.2초 'SAME TREE...?'.
+window.seek = (t) => {
+  let s = W.defs2() + W.seasonField(t, { season: "winter", hour: 0.15, tree: 540, treeY: 1000, treeS: 0.6, id: "sf3" });
+  const a0 = Math.PI / 2, a = a0 + (t / 3.0) * Math.PI * 2, cx = 540, cy = 1250, rx = 300, ry = 95;
+  for (let i = 0; i < 40; i++) { const b = a0 + (i / 40) * Math.PI * 2; if (b > a - 0.15) break; s += `<ellipse cx="${(cx + rx * Math.cos(b)).toFixed(1)}" cy="${(cy + ry * Math.sin(b)).toFixed(1)}" rx="10" ry="6" fill="#8E9AB0" opacity="0.7"/>`; }
+  const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a) - 100, dir = -Math.sin(a);
+  s += N({ pose: "walk", p: (t * 1.6) % 1, expression: "worried", x, y, scale: 1.6, flip: dir < 0 });
+  s += W.fogBank(t, 0.8, { y0: 600, y1: 1500 });
+  if (t > 2.2) s += W.text(540, 520, "SAME TREE...?", 80, "#FFFFFF", { opacity: W.seg(t, 2.2, 2.4) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.22));
+};
+window.seek(0);
+</script>
+</body>
+</html>

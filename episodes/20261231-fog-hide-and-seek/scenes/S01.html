@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: forestEdge-fog
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S01 | Hook — 안개 낀 숲가(forestEdge hour 0.1 + 새 W.fogBank 0.55). 왼쪽 Clover(1.6)가 뽐내며 외침(brag), 가운데 Moss(1.6)는 졸린 눈으로 그 자리에, 오른쪽 Nutmeg(1.6)는 걱정(worry). 처음 2.6초 y 340 위 비움. 2.8초 'HIDE-AND-SEEK!'.
+window.seek = (t) => {
+  let s = W.defs2() + W.forestEdge(t, { hour: 0.1 });
+  s += M({ pose: "stand", p: (t * 0.4) % 1, expression: "sleepy", x: 500, y: 1150, scale: 1.6 });
+  s += C({ pose: t > 0.6 ? "brag" : "hop", p: (t * 1.1) % 1, expression: "proud", x: 220, y: 1150, scale: 1.6 });
+  s += N({ pose: "worry", p: (t * 0.8) % 1, expression: "worried", x: 790, y: 1150, scale: 1.6, flip: true });
+  s += W.fogBank(t, 0.55, { y0: 700, y1: 1500 });
+  if (t > 2.8) s += W.text(540, 470, "HIDE-AND-SEEK!", 84, W.P.gold, { opacity: W.seg(t, 2.8, 3.0) });
+  s += W.vignette(0.4);
+  W.stage(W.bloom(W.camera(s, 1.0 + 0.04 * W.seg(t, 0, DUR()), 540, 1000), 0.22));
+};
+window.seek(0);
+</script>
+</body>
+</html>

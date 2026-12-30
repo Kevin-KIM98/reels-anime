@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/clover.js"></script>
+<script src="../../../characters/moss.js"></script>
+<script src="../../../characters/nutmeg.js"></script>
+<script>
+// BG: forestEdge-found
+const C = (o) => Clover.shadow(o) + Clover.svg(o);
+const M = (o) => Moss.shadow(o) + Moss.svg(o);
+const N = (o) => Nutmeg.shadow(o) + Nutmeg.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S06 | Moss (반전) — 숲가 처음 자리(forestEdge hour 0.15), 0~1.2초 안개가 걷히며(fogBank 1.2→0.2) 그 자리에 그대로 앉은 Moss(1.6). 1.0~2.2초 왼쪽에서 Clover(1.6), 오른쪽에서 Nutmeg(1.6)가 달려옴. 0초 살짝 번쩍. 1.6초 'MOSS!'. 끝 0.4초 줌(지침 1).
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.forestEdge(t, { hour: 0.15 });
+  s += M({ pose: "stand", p: (t * 0.4) % 1, expression: t > 1.6 ? "happy" : "sleepy", x: 470, y: 1150, scale: 1.6 });
+  const r = W.easeOut(W.seg(t, 1.0, 2.2));
+  s += C({ pose: r < 1 ? "run" : "wave", p: (t * 2) % 1, expression: "happy", x: -100 + 330 * r, y: 1150, scale: 1.6 });
+  s += N({ pose: r < 1 ? "run" : "wave", p: (t * 2) % 1, expression: "happy", x: 1180 - 390 * r, y: 1150, scale: 1.6, flip: true });
+  s += W.fogBank(t, 1.2 - W.seg(t, 0, 1.2), { y0: 600, y1: 1500 });
+  if (t > 1.6) s += W.text(540, 520, "MOSS!", 110, W.P.gold, { opacity: W.seg(t, 1.6, 1.8) });
+  s += `<rect width="1080" height="1920" fill="#FFFFFF" opacity="${(0.35 * (1 - W.seg(t, 0, 0.3))).toFixed(2)}"/>`;
+  s += W.vignette(0.4);
+  const z = 1.0 + 0.1 * W.easeOut(W.seg(t, d - 0.5, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 540, 1000), 0.25));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@
 | 12 | 제작 20261219-the-giant-snowball | The Giant Snowball | Clover가 숲에서 제일 큰 눈덩이를 굴리겠다고 한다 | 혼자 못 굴려 셋이 밀다 보니 눈덩이가 셋의 눈집이 된다 | Big ideas are better built together. |
 | 13 | 예정 | Kite Day | Nutmeg의 연이 아무리 뛰어도 날지 않는다 | Moss가 가만히 줄을 잡고 서 있자 연이 하늘 높이 뜬다 | Every team needs someone who stays put. |
 | 14 | 제작 20261225-the-hibernation-plan | The Hibernation Plan | Moss가 겨울 내내 잔다고 하자 둘이 깨워 두려 애쓴다 | 등딱지 옆 햇볕에서 셋 다 같이 잠든다 | Rest is not a waste of time. |
-| 15 | 예정 | Fog Hide-and-Seek | 안개 낀 날 숨바꼭질, 다들 길을 잃는다 | 한 발짝도 안 움직인 Moss 덕에 모두 Moss 곁으로 돌아온다 | Be the friend others can find. |
+| 15 | 제작 20261231-fog-hide-and-seek | Fog Hide-and-Seek | 안개 낀 날 숨바꼭질, 다들 길을 잃는다 | 한 발짝도 안 움직인 Moss 덕에 모두 Moss 곁으로 돌아온다 | Be the friend others can find. |
 | 16 | 예정 | The Snow Angel Contest | 눈천사 대회, 팔다리가 짧은 Moss는 날개를 못 그린다 | Moss 등딱지 자국이 눈 위에 커다란 꽃무늬로 찍혀 우승 | Different shapes make beautiful marks. |
 | 17 | 예정 | Thin Ice | 얼음 연못을 건너지 말라는 Nutmeg의 걱정을 Clover가 무시한다 | 금이 가는 얼음 위에서 Moss가 덩굴을 천천히 당겨 Clover를 구한다 | Sometimes the worrier is right. |
 | 18 | 예정 | The Warmest Scarf | 추운 날, Clover가 자기 클로버 스카프를 떨고 있는 Moss에게 감아 준다 | 떨던 Clover를 Nutmeg가 큰 꼬리로 감싸 셋이 다 따뜻해진다 | Warmth grows when you give it away. |
