@@ -1,0 +1,138 @@
+{
+  "total": 31.06,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 26.71,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.42
+    },
+    {
+      "id": "S02",
+      "start": 4.42,
+      "end": 8.03
+    },
+    {
+      "id": "S03",
+      "start": 8.03,
+      "end": 10.9
+    },
+    {
+      "id": "S04",
+      "start": 10.9,
+      "end": 14.28
+    },
+    {
+      "id": "S05",
+      "start": 14.28,
+      "end": 18.39
+    },
+    {
+      "id": "S06",
+      "start": 18.39,
+      "end": 21.92
+    },
+    {
+      "id": "S07",
+      "start": 21.92,
+      "end": 25.13
+    },
+    {
+      "id": "S08",
+      "start": 25.13,
+      "end": 31.06
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.07,
+      "en": "Day 37. Fire spell practice. What could go wrong?",
+      "ko": [
+        "37일째. 불 마법 실습.",
+        "별일 있겠어?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.42,
+      "end": 7.68,
+      "en": "Cedric's fireball wobbles, then spins out of control.",
+      "ko": [
+        "Cedric의 불덩이가",
+        "흔들리다 제멋대로 빙빙."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.03,
+      "end": 10.55,
+      "en": "Adam raises his wand. Too slow!",
+      "ko": [
+        "Adam이 지팡이를 든다.",
+        "늦었다!"
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.9,
+      "end": 13.63,
+      "en": "The blast hits Noct. His hood flies off...",
+      "ko": [
+        "폭풍이 Noct를 덮친다.",
+        "후드가 날아간다…"
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.28,
+      "end": 17.84,
+      "en": "Red eyes. Two small horns. Adam knows that face.",
+      "ko": [
+        "붉은 눈. 작은 두 뿔.",
+        "Adam이 아는 얼굴이다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 18.39,
+      "end": 21.57,
+      "en": "Noct just smiles. \"Long time no see, Adam.\"",
+      "ko": [
+        "Noct가 씩 웃는다.",
+        "\"오랜만이야, Adam.\""
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.92,
+      "end": 24.78,
+      "en": "After class, Adam still can't stop shaking.",
+      "ko": [
+        "수업이 끝나도 Adam은",
+        "떨림이 멈추지 않는다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.13,
+      "end": 30.06,
+      "en": "3,614 days. The Demon King is his classmate.",
+      "ko": [
+        "3,614일. 마왕은",
+        "같은 반 친구였다."
+      ]
+    }
+  ]
+}

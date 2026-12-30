@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: classroom-dusk
+// S07 | Frozen — 노을 교실 창가(classroom, 따뜻한 해 빛). 창 옆에 굳어 선 Adam(3/4), 모자 위 Mochi 가 계속 덜덜(놀란 눈). 1.6초 "..." .
+const S = W3.stage({ lift: 190, bg: 0xE8C9A8, fogNear: 12, fogFar: 34, amb: 0.4, hemi: 0.28, sun: 0.55, sunColor: 0xFFC48A, sunPos: [-8, 5, 2], bloom: [0.3, 0.45, 0.93] });
+const P = W3.place.classroom(S.scene, { board: ["FIRE SPELL", "PRACTICE"] });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(-4.7, 0, -0.3);
+window.seek = function (t) {
+  P.update(t, { boardK: 1 });
+  A.setPose({ turn: 0.75, headTurn: -0.5 + 0.35 * W3.ss(1.2, 2.4, t), headTilt: 0.1, armL: -0.15, armR: -0.95, armRout: -0.3, wand: false, bob: EP.breathe(t) }); A.setExpression("determined"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  M.group.position.set(0, 0, 0); EP.shiver(M, t, 1); M.setExpression("surprised");
+  EP.text([{ x: 700, y: 560, text: "...", size: 90, color: "#FFD166", op: W3.ss(1.6, 1.8, t) }]);
+  S.cam([-2.4, 1.75, 3.2 - 0.3 * W3.ss(0, 3.8, t)], [-4.5, 1.45, -0.6]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

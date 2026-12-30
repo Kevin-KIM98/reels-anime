@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: academy-adam
+// S03 | Wand — 안뜰 다른 쪽, Adam(3/4) 이 0.2~0.7초 지팡이를 번쩍 들지만 불덩이가 0.6~1.3초 앞을 휙 지나감(주황빛이 얼굴을 스침). 1.3초 'TOO SLOW!'. Mochi 놀람.
+const S = W3.stage({ lift: 210, bg: 0xC8D4EC, fogNear: 10, fogFar: 40, amb: 0.42, hemi: 0.3, sun: 0.5, bloom: [0.35, 0.45, 0.92] });
+const P = W3.place.academy(S.scene, { hour: 0.35 });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0.2, 0, 0);
+const F = W3.prop.fireball({ r: 0.2, seed: 713, camera: S.camera }); S.scene.add(F.group);
+window.seek = function (t) {
+  if (P.update) P.update(t, {});
+  const up = W3.ss(0.2, 0.7, t), fly = W3.ss(0.6, 1.3, t);
+  A.setPose({ turn: 0.45, armR: -0.2 - 2.2 * up, armRout: -0.15, armL: -0.25, wand: true, headTurn: 0.3 * fly, bob: EP.breathe(t) }); A.setExpression(t > 1.0 ? "surprised" : "determined"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  M.group.position.set(0, 0, 0); if (t > 0.8) EP.shiver(M, t, 0.6); M.setExpression(t > 0.8 ? "surprised" : "neutral");
+  F.group.position.set(W3.lerp(-2.6, 2.8, fly), 1.5 + 0.2 * Math.sin(fly * 3.14), 1.0); F.update(t, fly > 0 && fly < 1 ? 1 : 0, 0.6);
+  EP.text([{ x: 540, y: 520, text: "TOO SLOW!", size: 92, color: "#FFFFFF", op: W3.ss(1.3, 1.5, t) }]);
+  S.cam([-0.6, 1.7, 4.0], [0.2, 1.45, 0]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

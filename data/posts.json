@@ -1505,5 +1505,18 @@
     "posted_at": "2026-12-29T12:42:17+0900",
     "memo": "API 게시 2026-12-29 12:42 media_id 17972998212235953",
     "purged_at": "2026-12-29T12:42:18+0900"
+  },
+  {
+    "id": "20261230-red-eyes-under-the-hood",
+    "title": "Red Eyes Under the Hood",
+    "created_at": "2026-12-30T09:45+09:00",
+    "status": "제작중",
+    "caption": "One wild fireball. One flying hood. And a face Adam hoped he'd never see again. 🔥👁️\n불덩이 하나에 후드가 벗겨졌다. 붉은 눈, 작은 뿔 — 마왕은 같은 반 친구였다.\n마왕이 짝꿍이라면, 너는 어떻게 할래?\n📌 저장해 두고 다음 화에서 이어 보자",
+    "hashtags": "#시즌2 #마왕",
+    "files": [
+      "episodes/20261230-red-eyes-under-the-hood/out/final.mp4"
+    ],
+    "kind": "reel",
+    "url": ""
   }
 ]

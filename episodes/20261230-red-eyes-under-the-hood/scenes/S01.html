@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: classroom-fire
+// S01 | Hook — 교실(classroom, 칠판 'FIRE SPELL' 'PRACTICE' 가 0.5~1.6초 써짐). 칠판 앞 Adam 이 신나서 주먹을 쥐고(happy), 모자 위 Mochi 가 통통. 2.8초 '?'. 처음 2.6초 y 340 위에 인물 없음.
+const S = W3.stage({ lift: 110, bg: 0xDCD6C8, fogNear: 14, fogFar: 40, amb: 0.42, hemi: 0.3, sun: 0.5, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.classroom(S.scene, { board: ["FIRE SPELL", "PRACTICE"] });
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(0.9, 0, -1.4);
+window.seek = function (t) {
+  P.update(t, { boardK: W3.ss(0.5, 1.6, t) });
+  const pump = Math.max(0, Math.sin(t * 6)) * W3.ss(1.6, 2.0, t);
+  A.setPose({ turn: -0.25, armL: -0.2, armR: -1.6 - 0.5 * pump, armRout: -0.2, wand: false, bob: EP.breathe(t) + 0.03 * pump }); A.setExpression("happy"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  M.group.position.set(0, 0, 0); EP.hop(M, t, 1); M.setExpression("happy");
+  EP.text([{ x: 330, y: 560, text: "?", size: 110, color: "#FFD166", op: W3.ss(2.8, 3.0, t) }]);
+  S.cam([0.4, 1.8, 6.4 - 0.3 * W3.ss(0, 4.4, t)], [0.5, 2.05, -1.4]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
