@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.99s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.7 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 25.24s vs audio 25.24s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "60 samples, min variance 521"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck PASS(WARN 없음). 미리보기 단계: S01·S06·S07·S08 셋이 겹쳐 Moss 머리가 Clover·Nutmeg 뒤에 가려 Moss 를 왼쪽(x 470~500)·Clover 220~240·Nutmeg 790 으로 벌리고 S01 줌 1.12→1.0, S05 꽃 위치를 Moss 등딱지 위로. 대본 --script 에서 S01·S06 영어 줄 폭·S06 KO 17자 고친 뒤 녹음, 녹음 뒤 S01 이 891px 로 남아 한 번 더 줄여 그 문장만 다시 녹음(manifest 전체 재작성), 29.59초 + 0.4 = 29.99초",
+    "idea_skip": "아이디어 13번 Kite Day 는 최근 14일 안 Wuxia No.12 Catch the Wind(12-23, 연 날리기)와 소재가 겹쳐 건너뛰고 15번 Fog Hide-and-Seek 를 No.14 로 만듦(13번은 '예정' 그대로)",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음. S06 시작(반전 직후 18.70초) Clover·Nutmeg 가 화면 양 끝에서 달려 들어오는 0.6초는 의도한 등장(장면 중간 20.27초에는 둘 다 안쪽)",
+    "bands": "PASS 처음 2.6초 y 340 위에 캐릭터 없음(Clover 귀 끝 y 약 620, 나무는 배경). 끝 2.4초 교훈 카드(y 약 435~595)는 하늘·나무 자리, 귀 끝 y 약 710·얼굴 y 약 800. 얼굴이 자막 띠에 걸리지 않음",
+    "sheet_match": "PASS Clover·Moss·Nutmeg SVG 시트 그대로(모듈 변경 없음)",
+    "artifacts": "PASS 그림 깨짐 없음. 새 world.js fogBank·fogFlower 정상(안개가 얼굴을 가리지 않을 만큼 옅게, S05 만 의도적으로 짙게)",
+    "motion_readable": "PASS 'HIDE-AND-SEEK!' → 깡충 숨으러 갔다 두리번 '?' → 술래 Nutmeg 가 발자국 동그라미를 그리며 빙빙 'SAME TREE...?' → 서로 등지고 'HELLO?' 'ANYONE?' → 짙은 안개 속 흰 꽃 반짝 → 안개가 걷히며 그 자리의 Moss, 둘이 달려옴 'MOSS!' → 'FOUND!' → 노을 숲가 + 교훈 카드",
+    "lipsync": "해당 없음 — 동물은 말하지 않고 내레이터만(시리즈 규칙)",
+    "twist_size": "PASS 반전(S06) 셋이 화면 가운데(화면 높이의 약 20%), 직전 S05 끝 0.6초 정지 줌(꽃·Moss 실루엣), 직후 0.4초 줌",
+    "screen_text": "PASS HIDE-AND-SEEK! · ? · SAME TREE...? · HELLO? · ANYONE? · MOSS! · FOUND! 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "dup_14days": "PASS 최근 14일 단편(비 산책·연 날리기·겨울잠·낙엽 더미·얼음 연못)과 소재 겹침 없음(안개·숨바꼭질)",
+    "cover": "PASS cover_at 23.0 웃는 셋(화면 글자 없음), 시리즈 줄·No.14·제목이 읽히고 얼굴을 가리지 않음"
+  }
+}
