@@ -33,7 +33,7 @@
 | 4 | 제작 20261224-roommates | Roommates | D | 마법학교 기숙사 첫날 | 룸메이트는 Cedric. 둘 다 질색, Mochi만 신났다 |
 | 5 | 제작 20261226-the-quiet-transfer-student | The Quiet Transfer Student | E | 후드를 깊이 쓴 전학생 Noct, 아무도 말을 걸지 않는다 | 혼자 밥 먹는 Noct에게 Lina가 사탕을 건넨다 |
 | 6 | 제작 20261228-mochi-wont-go-near-him | Mochi Won't Go Near Him | M | Noct 근처에서 Mochi가 검게 변하려다 멈춘다 | Noct가 쓰다듬자 Mochi가 다시 민트색이 된다 |
-| 7 | 예정 | Red Eyes Under the Hood | A | 실습 사고로 Noct의 후드가 벗겨진다 | 붉은 눈과 작은 뿔. "Long time no see, Adam." 마왕은 반 친구였다 |
+| 7 | 제작 20261230-red-eyes-under-the-hood | Red Eyes Under the Hood | A | 실습 사고로 Noct의 후드가 벗겨진다 | 붉은 눈과 작은 뿔. "Long time no see, Adam." 마왕은 반 친구였다 |
 
 ### Arc 2 — Enemy at the Desk (8~14화)
 

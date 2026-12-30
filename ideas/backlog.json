@@ -1,13 +1,5 @@
 [
   {
-    "title": "Red Eyes Under the Hood",
-    "season_ep": 7,
-    "season": 2,
-    "type": "A",
-    "source": "docs/season-2.md",
-    "added": "2026-12-22"
-  },
-  {
     "title": "Truce Over Pudding",
     "season_ep": 8,
     "season": 2,
@@ -30,5 +22,13 @@
     "type": "C",
     "source": "docs/season-2.md",
     "added": "2026-12-28"
+  },
+  {
+    "title": "His Version of the Future",
+    "season_ep": 11,
+    "season": 2,
+    "type": "T",
+    "source": "docs/season-2.md",
+    "added": "2026-12-30"
   }
 ]
