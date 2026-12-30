@@ -43,5 +43,17 @@
 | 18 | 예정 | The Warmest Scarf | 추운 날, Clover가 자기 클로버 스카프를 떨고 있는 Moss에게 감아 준다 | 떨던 Clover를 Nutmeg가 큰 꼬리로 감싸 셋이 다 따뜻해진다 | Warmth grows when you give it away. |
 | 19 | 예정 | Who Stole the Sun? | 겨울 해가 일찍 지자 Clover가 해를 훔쳐 간 범인을 찾는다 | 범인은 없다. 내일 아침 해는 Moss 등딱지 꽃 위로 다시 뜬다 | What goes away can come back. |
 | 20 | 예정 | Spring Is Coming | 셋이 숲에서 올해 첫 꽃을 찾아 헤맨다 | 첫 꽃은 내내 곁에 있던 Moss 등딱지 위에서 피어 있었다 | Good things grow right where you are. |
+| 21 | 예정 | The Shadow Race | 겨울 해가 낮게 떠 길어진 자기 그림자를 Clover가 떼어 내려고 전력으로 달린다 | 지쳐 Moss·Nutmeg 옆에 털썩 앉자 세 그림자가 하나로 겹쳐 커다란 꽃 모양이 된다 | Don't run from yourself. Sit with friends. |
+| 22 | 예정 | The Too-Big House | Nutmeg가 겨울 내내 쓸 숲에서 제일 큰 집을 짓는다 | 너무 넓어 춥고 메아리만 울려, 셋이 작은 통나무 구멍에 꼭 붙어 따뜻하게 잔다 | Cozy beats big. |
+| 23 | 예정 | The Perfect Snowflake | 셋이 Moss에게 보여 줄 '완벽한 눈송이'를 잡으려 애쓴다 | 손에 잡는 족족 녹는데, 차가운 Moss 등딱지 꽃 위에 눈송이들이 왕관처럼 내려앉는다 | Some gifts are for this moment only. |
+| 24 | 예정 | The Sled Plan | Clover는 빠른 썰매, Nutmeg는 튼튼한 썰매를 나무껍질로 만든다 | 둘 다 실패. 언덕 위에서 미끄러진 Moss 등딱지가 셋을 태운 최고의 썰매가 된다 | Use what you already have. |
+| 25 | 예정 | The Snow Monster Tracks | 눈 위에 커다란 발자국이 빙 둘러 찍혀 있어 Nutmeg가 괴물이라며 떤다 | 발자국은 아침에 셋이 같은 자리를 빙빙 돌며 찍은 자기들 발자국 | Most monsters are made of worry. |
+| 26 | 예정 | The Quiet Game | 낮잠 자는 Moss를 위해 둘이 조용히 하려 하지만 눈 밟는 소리·재채기로 계속 실패 | 둘이 몰래 킥킥대자 Moss가 오히려 더 깊이, 웃으며 잠든다 | Friends' noise can sound like home. |
+| 27 | 예정 | The Snow Statue | Clover가 숲 한가운데 자기 모양 눈조각상을 세우고 자랑한다 | 햇볕에 녹은 웅덩이에 셋이 함께 비친 모습이 조각상보다 훨씬 예쁘다 | Bragging melts. Friends stay. |
+| 28 | 예정 | Nutmeg's Big Jump | 겁 많은 Nutmeg가 눈 덮인 가지 사이를 못 건너 친구들이 응원한다 | 생각 대신 떨어지는 눈송이를 쫓다 보니 어느새 훌쩍 건너 있다 | Sometimes you do best when you stop worrying. |
+| 29 | 예정 | Spring Cleaning | 겨울 끝, Nutmeg가 굴 청소를 하며 물건을 하나씩 버린다 | 가장 마지막까지 못 버린 건 셋이 함께 낙엽에 찍은 발자국 그림 | Keep what makes you smile. |
+| 30 | 예정 | Planting Day | 셋이 씨앗 하나를 심고, 성급한 Clover가 자랐나 보려고 매일 파 본다 | Moss처럼 기다린 어느 아침, 흙 위로 작은 싹이 올라와 있다 | Good things need time to grow. |
 
 2026-12-11 영주 요청: 11~20번 새 아이디어 목록(겨울·날씨 사건 소재 위주 — 2026-46~49 주간 리포트에서 날씨·계절 단편이 4주 연속 그 주 1위, 생일 소재는 당분간 피함). 상태 '예정'으로 바로 제작 순서에 넣음.
+
+2026-12-31 영주 요청: 21~30번 새 아이디어 목록(겨울 → 늦겨울·봄 순서, 날씨·계절 사건 소재 유지. 최근 14일 단편과 겹치는 연·얼음 연못·메아리·별 세기 소재는 피함, 매번 Moss 만 이기지 않게 Nutmeg·셋이 함께 해결하는 편을 섞음). 상태 '예정'으로 바로 제작 순서에 넣음.
