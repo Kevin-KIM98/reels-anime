@@ -22,7 +22,7 @@
 const S = W3.stage({ lift: 200, bg: 0xC8D4EC, fogNear: 12, fogFar: 46, amb: 0.42, hemi: 0.3, sun: 0.5, bloom: [0.35, 0.45, 0.92] });
 const P = W3.place.academy(S.scene, { hour: 0.35 });
 const N = EP.noct(true); S.scene.add(N.group); N.group.position.set(0, 0, 0);
-const F = W3.prop.fireball({ r: 0.2, seed: 717, camera: S.camera }); S.scene.add(F.group);
+const F = W3.prop.fireball({ r: 0.2, seed: 717, camera: S.camera, light: false }); S.scene.add(F.group);
 const SR = W3.prop.shockRing({ r: 3 }); SR.group.position.set(0, 0.05, -1.2); S.scene.add(SR.group);
 const H = W3.prop.flyingHood({ s: 0.92 }); S.scene.add(H);
 const hit = new THREE.PointLight(0xFFB060, 0, 8, 2); hit.position.set(0, 1.0, -1.4); S.scene.add(hit);
