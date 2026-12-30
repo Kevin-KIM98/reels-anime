@@ -24,7 +24,7 @@
 
 1. **단편 6편 + 연재 1화.** 연재는 1화(높은 설정 한 줄: 마왕을 죽였더니 7살) 뒤로 500 을 넘은 편이 없다.
 2. **물건 하나·욕심 하나를 둘러싼 작은 장난/소동.** 첫눈과의 전쟁, 잎사귀 하나 양보, 몰래 본 비급, 빌린 당근 한 개, 천둥 무서워하기, '최고의 고수' 소문. 큰 사건이 아니라 누구나 겪는 작은 상황 + 몸 개그 반전.
-3. **캡션 첫 줄이 웃긴 결과까지 말한다.** 7편 모두 '설정 + 결과(펀치라인)' 한 줄(“…and ate all of it”, “Page one: brew tea”, “became a hat”). 조회 하위 6편(30~110) 중 4편은 결과를 숨긴 예고형이었다 — “has three plans to stop him”(30), “does something nobody expected”(109), “is determined to catch the artist”(110), “It did not go well…”(117).
+3. **캡션 첫 줄이 웃긴 결과까지 말한다.** 7편 모두 '설정 + 결과(펀치라인)' 한 줄(“…and ate all of it”, “Page one: brew tea”, “became a hat”). 조회 하위 6편(0~110, 0 은 수집값 이상 가능) 중 3편은 결과를 숨긴 예고형이었다 — “has three plans to stop him”(30), “does something nobody expected”(109), “is determined to catch the artist”(110). 그 위 117~125 에도 “It did not go well…”(117)·“But someone else is counting too.”(115) 같은 예고형이 몰려 있다. 7편 대 3편이라 차이는 작고, 경향으로만 본다.
 4. 게시 시각·길이·단어 수·장면 수는 바이럴 편과 나머지가 같다(28.4~31.0초, 63~83단어, 8장면, 단편 13:2x).
 
 ## 3. 12월 하락은 계정 전체 현상
