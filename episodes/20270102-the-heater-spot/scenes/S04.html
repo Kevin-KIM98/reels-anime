@@ -20,7 +20,7 @@ window.seek = (t) => {
   s += T({ pose: "sit", p: 0.5, expression: "angry", x: 380 + j, y: 1150, scale: 1.6 });
   s += B({ pose: "sit", p: 0.5, expression: "angry", x: 700 + j, y: 1150, scale: 1.6, flip: true });
   if (t > 0.3) s += W.text(300, 520, "PUSH!", 90, "#FFFFFF", { opacity: W.seg(t, 0.3, 0.5) * (1 - W.seg(t, 1.0, 1.2)) });
-  if (t > 1.2) s += W.text(760, 600, "SHOVE!", 90, "#FFFFFF", { opacity: W.seg(t, 1.2, 1.4) * (1 - W.seg(t, 2.0, 2.2)) });
+  if (t > 1.2) s += W.text(700, 620, "SHOVE!", 90, "#FFFFFF", { opacity: W.seg(t, 1.2, 1.4) * (1 - W.seg(t, 2.0, 2.2)) });
   if (t > 2.2) s += W.text(540, 520, "GRR...", 90, W.P.gold, { opacity: W.seg(t, 2.2, 2.4) });
   s += W.vignette(0.45);
   W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
