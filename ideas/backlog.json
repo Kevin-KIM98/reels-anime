@@ -1,13 +1,5 @@
 [
   {
-    "title": "Truce Over Pudding",
-    "season_ep": 8,
-    "season": 2,
-    "type": "C",
-    "source": "docs/season-2.md",
-    "added": "2026-12-24"
-  },
-  {
     "title": "Why Did You Come Back?",
     "season_ep": 9,
     "season": 2,
@@ -30,5 +22,13 @@
     "type": "T",
     "source": "docs/season-2.md",
     "added": "2026-12-30"
+  },
+  {
+    "title": "Lina Picks a Side",
+    "season_ep": 12,
+    "season": 2,
+    "type": "E",
+    "source": "docs/season-2.md",
+    "added": "2027-01-01"
   }
 ]

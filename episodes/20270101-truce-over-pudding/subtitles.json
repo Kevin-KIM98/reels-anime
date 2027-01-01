@@ -1,0 +1,138 @@
+{
+  "total": 29.08,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.13,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.45
+    },
+    {
+      "id": "S02",
+      "start": 4.45,
+      "end": 7.75
+    },
+    {
+      "id": "S03",
+      "start": 7.75,
+      "end": 11.09
+    },
+    {
+      "id": "S04",
+      "start": 11.09,
+      "end": 13.62
+    },
+    {
+      "id": "S05",
+      "start": 13.62,
+      "end": 16.45
+    },
+    {
+      "id": "S06",
+      "start": 16.45,
+      "end": 19.9
+    },
+    {
+      "id": "S07",
+      "start": 19.9,
+      "end": 23.32
+    },
+    {
+      "id": "S08",
+      "start": 23.32,
+      "end": 29.08
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 3.9,
+      "en": "Day 38. Lunch with the Demon King. Who moves?",
+      "ko": [
+        "38일째, 마왕과 점심.",
+        "누가 먼저 움직일까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.45,
+      "end": 7.2,
+      "en": "They glare. Mochi hides behind the soup.",
+      "ko": [
+        "서로 노려본다.",
+        "Mochi는 수프 뒤로 쏙."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 7.75,
+      "end": 10.54,
+      "en": "Last life, these two fought for three whole days.",
+      "ko": [
+        "전생에선 사흘 밤낮을",
+        "싸운 사이다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 11.09,
+      "end": 13.27,
+      "en": "Then Noct reaches for the last pudding.",
+      "ko": [
+        "그런데 Noct의 손이",
+        "마지막 푸딩 쪽으로."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 13.62,
+      "end": 15.8,
+      "en": "Two hands grab it at the same time.",
+      "ko": [
+        "두 손이 동시에",
+        "푸딩을 잡는다."
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 16.45,
+      "end": 19.35,
+      "en": "Noct splits it in two. \"Truce. Half each.\"",
+      "ko": [
+        "Noct가 반으로 가른다.",
+        "\"휴전. 반씩 하자.\""
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 19.9,
+      "end": 22.97,
+      "en": "Adam takes a bite. Annoyingly, it's delicious.",
+      "ko": [
+        "한 입 먹은 Adam.",
+        "짜증 나게 맛있다."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 23.32,
+      "end": 28.08,
+      "en": "3,613 days. Peace lasts as long as the pudding.",
+      "ko": [
+        "3,613일. 평화는",
+        "푸딩이 남아 있을 때까지."
+      ]
+    }
+  ]
+}

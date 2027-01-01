@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.48s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.2 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -4.4 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.13s vs audio 24.13s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "59 samples, min variance 354"
+    }
+  ],
+  "manual": {
+    "render_attempts": "최종 렌더 1회(재렌더 사용 안 함), qa·selfcheck PASS(WARN 없음). 미리보기 단계: 마주 앉은 둘이 바깥쪽(카메라 반대)으로 돌아 얼굴이 안 보여 turn 을 카메라 쪽으로 바꾸고 카메라 거리를 7.0m 로(지침 4, 2026-12-28 보강), 푸딩이 작아 소품 크기 1.3→1.8, S08 이전 편 본문 복사 때 생긴 중복 끝줄 제거. 대본 --script 에서 S01·S04 영어 줄 폭·S02 KO 17자 고침, 첫 길이 28.88초라 S01~S03 HOLD 0.2→0.4 로 29.48초(지침 2)",
+    "bg_run": "hall 3장면 연속(S04 hall-reach · S05 hall-grab · S06 hall-split)은 '마지막 푸딩' 한 순간이라 장소를 유지하고 카메라 높이·거리를 바꿈(위에서 → 식탁 높이 클로즈업·끝 줌 → 식탁 끝 미디엄), BG 이름이 달라 selfcheck WARN 없음",
+    "cut_safe_area": "PASS 얼굴이 오른쪽 15%·아래 UI 영역 밖으로 나가지 않음. S04·S05 의 Adam 은 왼쪽 가장자리에 걸치지만 눈·입은 화면 안, S05 끝 줌(반전 직전 16.20초)은 푸딩 클로즈업이라 두 얼굴이 양끝으로 빠지는 의도",
+    "bands": "PASS 처음 2.6초 y 340 위에 얼굴 없음(Adam 모자 끝 y 약 335 은 제목 글자 아래). 끝 1초 NEXT · EP.9 띠와 벽 날짜(y 약 1340)가 겹치지 않음. 얼굴이 자막 띠에 걸리지 않음",
+    "sheet_match": "PASS Adam·Mochi·Noct 3D 시트 그대로(모듈 변경 없음). S03 마왕은 기존 W3.prop.demonKing 실루엣",
+    "background_world3d": "PASS hall·voidRealm·academy·dorm 모두 world3d.js 장소 그대로. 새로 추가한 것은 소품 pudding 뿐",
+    "artifacts": "PASS 줄무늬 그림자·계단 현상·면 뚫림 없음",
+    "overexposure": "PASS 하얗게 날아간 프레임 없음(S03 빛 부딪힘·S05 GRAB·S06 시작 번쩍은 짧은 의도 연출)",
+    "occlusion": "PASS 가림 없음. 반전 직후 16.80초·S06 중간 18.17초 모두 두 얼굴의 눈·입과 가른 푸딩이 보임",
+    "motion_readable": "PASS 마주 앉은 대치 'VS' → 노려봄·Mochi 수프 뒤로 '!!' → 전생 마왕과의 싸움 기억 → Noct 손이 푸딩 쪽 'slowly...' → 동시에 'GRAB!' → 숟가락으로 반 갈라 밀어 줌 'TRUCE' → 벤치에서 반쪽씩 '...so good' → 밤 벽 3,613 DAYS",
+    "lipsync": "PASS Adam 나오는 장면마다 A.setMouth(window.CTX.mouth), Noct 는 말하지 않음(대사는 내레이션과 화면 글자)",
+    "twist_size": "PASS 반전(S06) 가른 푸딩과 두 인물이 한 화면(푸딩 화면 폭의 약 20%), 직전 S05 끝 0.6초 정지 줌(푸딩 클로즈업), 직후 0.4초 줌",
+    "screen_text": "PASS VS · !! · slowly... · GRAB! · TRUCE · ...so good · 3,613 DAYS(1화 양식, 지침 8) 철자 확인",
+    "subtitle_spelling": "PASS 한글 자막 맞춤법 확인",
+    "dup_14days": "PASS 최근 14일 연재(룸메이트·전학생·Mochi·후드 공개)와 소재 겹침 없음. 식당(hall)은 EP.5 와 같은 장소지만 사건이 다름",
+    "caption_rule": "PASS 영어 첫 줄 펀치라인형(2026-12-31 규칙): 'The Demon King cut it in half.'",
+    "cover": "PASS cover_at 16.2 푸딩 클로즈업, 시즌 줄·EP.8·제목이 읽히고 두 얼굴은 제목 칸 밖(양끝)"
+  }
+}

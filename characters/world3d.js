@@ -821,3 +821,24 @@
     g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
     return g; };
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== S2 EP.8 "Truce Over Pudding" (2027-01-01) 추가: 반으로 갈라지는 푸딩(접시 + 캐러멜 윗면 + 숟가락) =====
+(function (root) {
+  const W3 = root.W3, T = () => root.THREE;
+  // 푸딩: 작은 흰 접시 위 크림색 푸딩(아래가 넓은 원기둥) + 갈색 캐러멜 윗면. set(split 0~1): 가운데를 따라 두 반쪽이 좌우(x)로 벌어짐. spoon: true 면 접시 옆 은 숟가락. s 크기
+  W3.prop.pudding = (o = {}) => { const THREE = T(), g = new THREE.Group(), s = o.s || 1;
+    const M = (c, r = 0.55, e = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, emissive: e ? c : 0x000000, emissiveIntensity: e });
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.1 * s, 0.015 * s, 28), M(0xF6F2EA, 0.4)); plate.position.y = 0.008 * s; plate.receiveShadow = true; g.add(plate);
+    const halves = [-1, 1].map((k) => { const h = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.055 * s, 0.072 * s, 0.085 * s, 24, 1, false, k < 0 ? Math.PI : 0, Math.PI), M(0xF6D98A, 0.45, 0.05)); body.position.y = 0.058 * s; body.castShadow = true; h.add(body);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.056 * s, 0.055 * s, 0.018 * s, 24, 1, false, k < 0 ? Math.PI : 0, Math.PI), M(0x8A4A1E, 0.3, 0.05)); top.position.y = 0.108 * s; h.add(top);
+      const cut = new THREE.Mesh(new THREE.PlaneGeometry(0.13 * s, 0.1 * s), M(0xF1CF78, 0.5)); cut.rotation.y = Math.PI / 2; cut.position.y = 0.06 * s; h.add(cut);
+      g.add(h); return h; });
+    let spoon = null;
+    if (o.spoon) { spoon = new THREE.Group(); const sm = M(0xC9CED6, 0.25); sm.metalness = 0.6;
+      const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.022 * s, 12, 8), sm); bowl.scale.set(1, 0.35, 1.4); spoon.add(bowl);
+      const hd = new THREE.Mesh(new THREE.CylinderGeometry(0.005 * s, 0.006 * s, 0.13 * s, 8), sm); hd.rotation.x = Math.PI / 2; hd.position.z = 0.085 * s; spoon.add(hd);
+      spoon.position.set(0.16 * s, 0.01 * s, 0); g.add(spoon); }
+    const api = { group: g, spoon, set(split = 0) { const d = 0.09 * s * split; halves[0].position.x = -d; halves[1].position.x = d; halves[0].rotation.z = 0.15 * split; halves[1].rotation.z = -0.15 * split; } };
+    api.set(0); return api; };
+})(typeof window !== "undefined" ? window : globalThis);
