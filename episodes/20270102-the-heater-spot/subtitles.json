@@ -1,0 +1,138 @@
+{
+  "total": 28.86,
+  "gap": 0.15,
+  "lead": 0.4,
+  "audio_total": 24.51,
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 4.36
+    },
+    {
+      "id": "S02",
+      "start": 4.36,
+      "end": 8.06
+    },
+    {
+      "id": "S03",
+      "start": 8.06,
+      "end": 10.69
+    },
+    {
+      "id": "S04",
+      "start": 10.69,
+      "end": 14.43
+    },
+    {
+      "id": "S05",
+      "start": 14.43,
+      "end": 17.45
+    },
+    {
+      "id": "S06",
+      "start": 17.45,
+      "end": 21.35
+    },
+    {
+      "id": "S07",
+      "start": 21.35,
+      "end": 25.13
+    },
+    {
+      "id": "S08",
+      "start": 25.13,
+      "end": 28.86
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01-1",
+      "scene": "S01",
+      "start": 0.4,
+      "end": 4.01,
+      "en": "Cold night. One heater, one warm spot. Who gets it?",
+      "ko": [
+        "추운 밤, 난로 앞 명당은",
+        "하나. 누가 차지할까?"
+      ]
+    },
+    {
+      "id": "S02-1",
+      "scene": "S02",
+      "start": 4.36,
+      "end": 7.71,
+      "en": "Tofu claims it first. Loaf mode activated.",
+      "ko": [
+        "Tofu가 먼저 차지.",
+        "식빵 자세 발동."
+      ]
+    },
+    {
+      "id": "S03-1",
+      "scene": "S03",
+      "start": 8.06,
+      "end": 10.34,
+      "en": "Bean scoots in with a big, fluffy butt.",
+      "ko": [
+        "Bean이 큰 엉덩이로",
+        "슬금슬금 밀고 들어온다."
+      ]
+    },
+    {
+      "id": "S04-1",
+      "scene": "S04",
+      "start": 10.69,
+      "end": 14.08,
+      "en": "Push. Shove. Grumble. Nobody gets any warmer.",
+      "ko": [
+        "밀고, 밀리고, 투덜투덜.",
+        "아무도 안 따뜻하다."
+      ]
+    },
+    {
+      "id": "S05-1",
+      "scene": "S05",
+      "start": 14.43,
+      "end": 16.8,
+      "en": "Then Grandma arrives with two blankets...",
+      "ko": [
+        "그때 할머니가",
+        "담요 두 장을 들고…"
+      ]
+    },
+    {
+      "id": "S06-1",
+      "scene": "S06",
+      "start": 17.45,
+      "end": 20.8,
+      "en": "Bean lies down. Tofu curls up on his warm back.",
+      "ko": [
+        "Bean이 눕자 Tofu가",
+        "그 등 위에서 몸을 만다."
+      ]
+    },
+    {
+      "id": "S07-1",
+      "scene": "S07",
+      "start": 21.35,
+      "end": 24.78,
+      "en": "Now there are two warm spots. Both taken, happily.",
+      "ko": [
+        "이제 따뜻한 자리가 둘.",
+        "둘 다 행복하게 만석."
+      ]
+    },
+    {
+      "id": "S08-1",
+      "scene": "S08",
+      "start": 25.13,
+      "end": 27.86,
+      "en": "Lesson: warm spots get warmer when shared.",
+      "ko": [
+        "교훈: 따뜻한 자리는",
+        "나눌수록 더 따뜻해."
+      ]
+    }
+  ]
+}

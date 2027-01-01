@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: bokeh-shove
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S04 | Shove — 따뜻한 빛망울(주황·보라). 나란히 앉은 Tofu(1.6)·Bean(1.6)이 서로 어깨로 밀치기(좌우 흔들림), 0.3초 'PUSH!' 1.2초 'SHOVE!' 2.2초 'GRR...'.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2A86A", "#7A5AA8", "bk4");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#E9C9A8" opacity="0.92"/>`;
+  const j = 30 * Math.sin(t * 7);
+  s += T({ pose: "sit", p: 0.5, expression: "angry", x: 380 + j, y: 1150, scale: 1.6 });
+  s += B({ pose: "sit", p: 0.5, expression: "angry", x: 700 + j, y: 1150, scale: 1.6, flip: true });
+  if (t > 0.3) s += W.text(300, 520, "PUSH!", 90, "#FFFFFF", { opacity: W.seg(t, 0.3, 0.5) * (1 - W.seg(t, 1.0, 1.2)) });
+  if (t > 1.2) s += W.text(700, 620, "SHOVE!", 90, "#FFFFFF", { opacity: W.seg(t, 1.2, 1.4) * (1 - W.seg(t, 2.0, 2.2)) });
+  if (t > 2.2) s += W.text(540, 520, "GRR...", 90, W.P.gold, { opacity: W.seg(t, 2.2, 2.4) });
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

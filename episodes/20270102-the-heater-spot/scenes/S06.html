@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyRoom-stack
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S06 | Stack (반전) — 난로 앞(오른쪽 난로). 0~0.6초 겹쳐 깐 담요 두 장(새 W.floorBlanket 빨강 위 파랑)이 펼쳐지고, Bean(1.6)이 담요 위에 엎드려 눕고(sleep), 1.0~1.8초 Tofu(1.6)가 폴짝 올라가 Bean 등 위에서 식빵(loaf). 0초 살짝 번쩍, 2.0초 'PERFECT.'. 끝 0.4초 줌(지침 1).
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.cozyRoom(t, { hour: 1, windowX: 90, rugY: 1500 });
+  s += `<rect width=\"1080\" height=\"1920\" fill=\"#1E2A4A\" opacity=\"0.24\"/>`; // 밤 색조(난로 빛은 그 위에)
+  s += W.heater(790, 1100, 1.0, 1, t);
+  const k = W.easeOut(W.seg(t, 0, 0.6));
+  s += W.floorBlanket(470, 1180, 520, "#C95A5A", k, "fb6a") + W.floorBlanket(470, 1160, 460, "#5A8AC9", k, "fb6b");
+  s += B({ pose: "sleep", p: (t * 0.4) % 1, expression: t > 1.0 ? "sleepy" : "happy", x: 470, y: 1165, scale: 1.6 });
+  const hp = W.seg(t, 1.0, 1.8), hx = 250 + 210 * W.easeInOut(hp), hy = 1160 - 95 * hp - 120 * Math.sin(Math.PI * hp);
+  s += T({ pose: hp < 1 ? "jump" : "loaf", p: hp, expression: hp < 1 ? "happy" : "sleepy", x: hx, y: hy, scale: 1.6 });
+  if (t > 2.0) s += W.text(540, 540, "PERFECT.", 96, W.P.gold, { opacity: W.seg(t, 2.0, 2.2) });
+  s += `<rect width="1080" height="1920" fill="#FFFFFF" opacity="${(0.3 * (1 - W.seg(t, 0, 0.3))).toFixed(2)}"/>`;
+  s += W.vignette(0.5);
+  const z = 1.05 + 0.15 * W.easeOut(W.seg(t, d - 0.5, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 500, 1020), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: bokeh-zzz
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S07 | Zzz — 따뜻한 빛망울. 담요 위 엎드려 잠든 Bean(2.4) 등 위에 식빵 Tofu(1.6), 둘 다 새근새근 + Zzz. 1.6초 'x2'.
+window.seek = (t) => {
+  let s = W.defs2() + W.bokeh(t, "#F2C08A", "#8A7AB8", "bk7");
+  s += `<rect x="0" y="1150" width="1080" height="770" fill="#F4EEE6" opacity="0.92"/>`;
+  s += W.floorBlanket(540, 1185, 700, "#5A8AC9", 1, "fb7");
+  s += B({ pose: "sleep", p: (t * 0.4) % 1, expression: "sleepy", x: 540, y: 1160, scale: 2.4 });
+  s += T({ pose: "loaf", p: 0, expression: "sleepy", x: 520, y: 1020, scale: 1.6 });
+  s += W.zzz(t, 700, 760, 60);
+  s += W.vignette(0.45);
+  W.stage(W.bloom(W.camera(s, 1.0, 540, 960), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

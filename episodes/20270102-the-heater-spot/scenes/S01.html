@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyRoom-heater
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S01 | Hook — 밤 거실(cozyRoom hour 1), 가운데 발갛게 달아오른 난로(새 W.heater)와 바닥 빛 웅덩이, 왼쪽 Tofu(1.6)·오른쪽 Bean(1.6)이 서로 노려봄(1.2초부터). 처음 2.6초 y 340 위 비움. 2.8초 'MINE!'.
+window.seek = (t) => {
+  let s = W.defs2() + W.cozyRoom(t, { hour: 1, windowX: 90, rugY: 1500 });
+  s += `<rect width=\"1080\" height=\"1920\" fill=\"#1E2A4A\" opacity=\"0.24\"/>`; // 밤 색조(난로 빛은 그 위에)
+  s += W.heater(540, 1110, 1.0, 1, t);
+  s += T({ pose: "stand", p: 0.5, expression: t > 1.2 ? "angry" : "neutral", x: 250, y: 1160, scale: 1.6 });
+  s += B({ pose: "stand", p: 0.5, expression: t > 1.2 ? "angry" : "neutral", x: 790, y: 1160, scale: 1.6, flip: true });
+  if (t > 2.8) s += W.text(540, 560, "MINE!", 110, W.P.gold, { opacity: W.seg(t, 2.8, 3.0) });
+  s += W.vignette(0.5);
+  W.stage(W.bloom(W.camera(s, 1.02 + 0.04 * W.seg(t, 0, DUR()), 540, 1000), 0.35));
+};
+window.seek(0);
+</script>
+</body>
+</html>

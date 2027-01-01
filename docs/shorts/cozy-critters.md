@@ -36,7 +36,7 @@
 | 11 | 제작 20261215-the-frosty-window | The Frosty Window | 겨울 아침, Tofu가 유리창에 피는 성에 무늬를 잡으려 한다 | 성에를 그린 건 창밖에서 코를 대고 김을 불던 Bean | Some magic is just a friend saying hi. |
 | 12 | 제작 20261221-rainy-day-walk | Rainy Day Walk | 비 때문에 산책이 취소되자 Bean이 목줄을 몇 번이고 물어 온다 | 할머니가 노란 우비를 입혀 빗속 산책을 나가고, 창가의 Tofu가 부러워한다 | Rain changes the plan, not the fun. |
 | 13 | 제작 20261227-the-leaf-pile | The Leaf Pile | 할머니가 쓸어 모은 낙엽 더미를 둘이 지키기로 한다 | 먼저 뛰어든 건 지키자던 Tofu. 할머니도 갈퀴를 놓고 웃는다 | Some piles are made for jumping. |
-| 14 | 예정 | The Heater Spot | 추운 밤, 난로 앞 따뜻한 자리를 두고 둘이 신경전을 벌인다 | 할머니가 담요 두 장을 겹쳐 깔자 Tofu가 Bean 등 위에서 잠든다 | Warm spots get warmer when shared. |
+| 14 | 제작 20270102-the-heater-spot | The Heater Spot | 추운 밤, 난로 앞 따뜻한 자리를 두고 둘이 신경전을 벌인다 | 할머니가 담요 두 장을 겹쳐 깔자 Tofu가 Bean 등 위에서 잠든다 | Warm spots get warmer when shared. |
 | 16 | 예정 | The Icicle | 처마 끝 반짝이는 고드름을 Tofu가 따려고 온갖 작전을 쓴다 | 해가 뜨자 고드름이 녹아 Tofu 코끝에 똑 떨어진다 | Some things come to you if you wait. |
 | 19 | 예정 | The Snowman Guard | Bean이 할머니가 만든 눈사람을 낯선 개로 알고 밤새 지킨다 | 아침에 녹은 눈사람 목도리를 물어다 할머니께 '구해 왔다' | Not every stranger is a stranger. |
 | 15 | 예정 | Snow Footprints | 눈 마당에 찍힌 수상한 발자국을 Bean이 추적한다 | 마당을 한 바퀴 돈 발자국의 주인은 Bean 자신 | Sometimes you're chasing your own tail. |
