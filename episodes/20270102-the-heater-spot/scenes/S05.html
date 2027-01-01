@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../characters/adam.js"></script>
+<script src="../../../characters/world.js"></script>
+<script src="../../../characters/tofu.js"></script>
+<script src="../../../characters/bean.js"></script>
+<script>
+// BG: cozyRoom-grandma
+const B = (o) => Bean.shadow(o) + Bean.svg(o);
+const T = (o) => Tofu.shadow(o) + Tofu.svg(o);
+const DUR = () => (W.ctx && W.ctx().dur) || 4;
+// S05 | Grandma — 거실 창가 쪽(창 오른쪽). 할머니 두 손(W.grandmaHands)이 0.3~1.2초 왼쪽 위에서 개킨 담요 두 장(새 W.foldedBlankets)을 들고 들어옴, 아래에서 올려다보는 Tofu·Bean(1.6) '?'. 끝 0.6초 정지 + 담요 쪽 줌인(지침 1).
+window.seek = (t) => {
+  const d = DUR();
+  let s = W.defs2() + W.cozyRoom(t, { hour: 1, windowX: 880, rugY: 1500 });
+  s += `<rect width=\"1080\" height=\"1920\" fill=\"#1E2A4A\" opacity=\"0.24\"/>`; // 밤 색조(난로 빛은 그 위에)
+  const e = W.easeOut(W.seg(t, 0.3, 1.2));
+  s += T({ pose: "sit", p: 0, expression: "surprised", x: 330, y: 1160, scale: 1.6 });
+  s += B({ pose: "sit", p: 0, expression: "surprised", x: 700, y: 1160, scale: 1.6, flip: true });
+  s += W.grandmaHands(520, 660 + 60 * (1 - e), e, 1);
+  s += `<g opacity="${e.toFixed(2)}">${W.foldedBlankets(400, 700 + 60 * (1 - e), 1.5)}</g>`;
+  if (t > 1.4) s += W.text(820, 560, "?", 110, W.P.gold, { opacity: W.seg(t, 1.4, 1.6) });
+  s += W.vignette(0.5);
+  const z = 1.0 + 0.3 * W.easeOut(W.seg(t, d - 0.6, d - 0.1));
+  W.stage(W.bloom(W.camera(s, z, 520, 760), 0.3));
+};
+window.seek(0);
+</script>
+</body>
+</html>

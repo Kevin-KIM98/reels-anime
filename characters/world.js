@@ -2825,3 +2825,37 @@
     [0, 1, 2, 3, 4].map((i) => { const a = i * 72 * Math.PI / 180; return `<ellipse cx="${(Math.cos(a) * 16).toFixed(1)}" cy="${(Math.sin(a) * 16).toFixed(1)}" rx="13" ry="9" transform="rotate(${i * 72} ${(Math.cos(a) * 16).toFixed(1)} ${(Math.sin(a) * 16).toFixed(1)})" fill="#FFFFFF" stroke="#22223B" stroke-width="3"/>`; }).join("") +
     `<circle r="8" fill="#FFD166" stroke="#22223B" stroke-width="3"/></g>`;
 })(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Cozy Critters No.14 'The Heater Spot' (2027-01-02) 추가: 작은 난로 · 바닥 담요 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 거실 작은 난로(크림색 둥근 몸통 + 주황으로 달아오른 창살 + 바닥 빛 웅덩이). (x,y)=바닥 가운데, s 크기, k 0~1 달아오름, t 깜빡임
+  W.heater = (x, y, s = 1, k = 1, t = 0) => {
+    const f = 1 + 0.05 * Math.sin(t * 7) + 0.03 * Math.sin(t * 13);
+    let g = W.glow(x, y - 150 * s, 260 * s * f, "#FFB060", 0.55 * k) + `<ellipse cx="${x}" cy="${y + 8}" rx="${300 * s}" ry="${46 * s}" fill="#FFB25A" opacity="${(0.28 * k).toFixed(2)}" filter="url(#blur18)"/>`;
+    g += `<g transform="translate(${x} ${y}) scale(${s})">` +
+      `<rect x="-20" y="-30" width="40" height="30" rx="6" fill="#8A6A4E" stroke="${L}" stroke-width="5"/>` +
+      `<rect x="-120" y="-300" width="240" height="280" rx="60" fill="#F1E2C6" stroke="${L}" stroke-width="7"/>` +
+      `<rect x="-86" y="-250" width="172" height="170" rx="34" fill="${k > 0.5 ? "#5A2A1E" : "#4A3A34"}" stroke="${L}" stroke-width="5"/>` +
+      [0, 1, 2, 3].map((i) => `<rect x="-70" y="${-232 + i * 40}" width="140" height="16" rx="8" fill="#FF8A3D" opacity="${(0.35 + 0.65 * k * (0.8 + 0.2 * Math.sin(t * 6 + i))).toFixed(2)}"/>`).join("") +
+      `<circle cx="-70" cy="-50" r="12" fill="#C9583A" stroke="${L}" stroke-width="4"/><circle cx="70" cy="-50" r="12" fill="#E8C98A" stroke="${L}" stroke-width="4"/></g>`;
+    return g;
+  };
+  // 바닥에 깐 체크무늬 담요(원근으로 납작한 사각형). (x,y)=가운데, w 너비, color 바탕, k 0~1 펼쳐짐(0이면 안 보임), dy 살짝 위로(겹쳐 깔 때)
+  W.floorBlanket = (x, y, w = 420, color = "#C95A5A", k = 1, id = "fb") => {
+    if (k <= 0) return "";
+    const h = w * 0.28 * k, ww = w * (0.6 + 0.4 * k);
+    let s = `<defs><pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${color}"/><rect width="40" height="10" fill="#FFFFFF" opacity="0.22"/><rect width="10" height="40" fill="#FFFFFF" opacity="0.22"/></pattern></defs>`;
+    s += `<path d="M${x - ww / 2} ${y + h / 2} L${x - ww * 0.42} ${y - h / 2} L${x + ww * 0.42} ${y - h / 2} L${x + ww / 2} ${y + h / 2} Z" fill="url(#${id})" stroke="${L}" stroke-width="6" stroke-linejoin="round"/>`;
+    s += `<path d="M${x - ww / 2 + 10} ${y + h / 2 + 10} L${x + ww / 2 - 10} ${y + h / 2 + 10}" stroke="${L}" stroke-width="4" stroke-dasharray="8 10" opacity="0.5"/>`;
+    return s;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+// ===== Cozy Critters No.14 추가(2027-01-02): 할머니가 들고 오는 개킨 담요 두 장 =====
+(function (root) {
+  const W = root.W, L = "#22223B";
+  // 개킨 담요 두 장(빨강 체크 아래 · 파랑 체크 위). (x,y)=아래 담요 가운데 바닥, s 크기
+  W.foldedBlankets = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">` +
+    [["#C95A5A", 0], ["#5A8AC9", -46]].map(([c, dy]) => `<rect x="-130" y="${dy - 46}" width="260" height="50" rx="16" fill="${c}" stroke="${L}" stroke-width="6"/><path d="M-110 ${dy - 30} H110 M-110 ${dy - 14} H110" stroke="#FFFFFF" stroke-width="5" opacity="0.35"/>`).join("") + `</g>`;
+})(typeof window !== "undefined" ? window : globalThis);
