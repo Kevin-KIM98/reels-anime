@@ -1514,17 +1514,21 @@
     "id": "20261230-red-eyes-under-the-hood",
     "title": "Red Eyes Under the Hood",
     "created_at": "2026-12-30T09:45+09:00",
-    "status": "승인",
+    "status": "발행완료",
     "caption": "One wild fireball. One flying hood. And a face Adam hoped he'd never see again. 🔥👁️\n불덩이 하나에 후드가 벗겨졌다. 붉은 눈, 작은 뿔 — 마왕은 같은 반 친구였다.\n마왕이 짝꿍이라면, 너는 어떻게 할래?\n📌 저장해 두고 다음 화에서 이어 보자",
     "hashtags": "#시즌2 #마왕",
     "files": [
       "episodes/20261230-red-eyes-under-the-hood/out/final.mp4"
     ],
     "kind": "reel",
-    "url": "",
+    "url": "https://www.instagram.com/reel/DhpyY7ZBMyV/",
     "approved_by": "auto-qa",
     "approved_at": "2026-12-30T10:01+09:00",
-    "qa_passed_at": "2026-12-30T10:01+09:00"
+    "qa_passed_at": "2026-12-30T10:01+09:00",
+    "media_id": "18089386658376931",
+    "posted_at": "2027-01-01T21:20:43+0900",
+    "memo": "API 게시 2027-01-01 21:20 media_id 18089386658376931",
+    "purged_at": "2027-01-01T21:20:44+0900"
   },
   {
     "id": "20261231-fog-hide-and-seek",
