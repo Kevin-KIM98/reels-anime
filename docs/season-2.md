@@ -39,7 +39,7 @@
 
 | # | 상태 | 제목 | 유형 | 로그라인 | 반전·떡밥 |
 | --- | --- | --- | --- | --- | --- |
-| 8 | 예정 | Truce Over Pudding | C | 급식실에서 Adam과 Noct가 대치한다 | 휴전 조건은 푸딩 반씩 |
+| 8 | 제작 20270101-truce-over-pudding | Truce Over Pudding | C | 급식실에서 Adam과 Noct가 대치한다 | 휴전 조건은 푸딩 반씩 |
 | 9 | 예정 | Why Did You Come Back? | E | Adam이 왜 회귀했냐고 묻는다 | Noct: "이번엔 마왕이 되기 싫어서." |
 | 10 | 예정 | Group Project | C | 조별 과제로 둘이 한 팀이 된다 | 둘이 만든 마법진이 너무 강해 교실 지붕이 날아간다 |
 | 11 | 예정 | His Version of the Future | T | Noct가 기억하는 미래는 Adam의 기억과 다르다 | 그의 미래에서는 Adam이 먼저 배신했다 |
