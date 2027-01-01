@@ -1570,13 +1570,15 @@
     "id": "20270102-the-heater-spot",
     "title": "The Heater Spot",
     "created_at": "2027-01-02T08:23+09:00",
-    "status": "제작중",
+    "status": "승인",
     "caption": "Tofu and Bean fought over the one warm spot by the heater. Grandma's fix: Tofu sleeps on Bean. 🔥🐾\n난로 앞 명당을 두고 밀치던 둘, 할머니 담요 두 장에 Tofu는 Bean 등 위에서 잠들었다.\n너에게도 서로 데워 주는 짝꿍이 있어?\n📌 오늘의 교훈, 저장해 두고 다시 꺼내 봐",
     "hashtags": "#난로 #겨울밤",
     "files": [
       "episodes/20270102-the-heater-spot/out/final.mp4"
     ],
     "kind": "reel",
-    "url": ""
+    "url": "",
+    "approved_by": "auto-qa",
+    "approved_at": "2027-01-02T08:39:16+09:00"
   }
 ]

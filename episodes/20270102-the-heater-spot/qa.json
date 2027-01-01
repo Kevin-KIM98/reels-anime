@@ -1,0 +1,71 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "resolution",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "codec",
+      "pass": true,
+      "detail": "h264 + aac"
+    },
+    {
+      "check": "length",
+      "pass": true,
+      "detail": "29.26s (설정 30±2.0)"
+    },
+    {
+      "check": "loudness",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no_clipping",
+      "pass": true,
+      "detail": "true peak -3.7 dBFS"
+    },
+    {
+      "check": "subtitle_lines",
+      "pass": true,
+      "detail": "8 cues OK"
+    },
+    {
+      "check": "subtitle_coverage",
+      "pass": true,
+      "detail": "every VO has KO"
+    },
+    {
+      "check": "subtitle_timing",
+      "pass": true,
+      "detail": "subs 24.51s vs audio 24.51s"
+    },
+    {
+      "check": "no_blank_frames",
+      "pass": true,
+      "detail": "58 samples, min variance 645"
+    }
+  ],
+  "manual": {
+    "render_attempts": 2,
+    "rerender_reason": "S04 SHOVE! 글자가 오른쪽 15% 영역에 닿아 x700으로 옮겨 1회 재렌더",
+    "cut_safe_area": "PASS - SHOVE! 오른쪽 끝 약 x870(<918), 얼굴·글자 안전 영역 안",
+    "bands": "PASS - 처음 2.6초 제목 띠와 장면 겹침 없음, 끝 교훈 카드 y420~700",
+    "sheet_match": "PASS - Tofu(흰 고양이)·Bean(갈색 강아지) 시트와 일치",
+    "artifacts": "PASS - 깨진 도형 없음",
+    "motion_readable": "PASS - 식빵 자세, 엉덩이 밀기, 밀치기, 담요 두 장, 포개 자기가 읽힘",
+    "lipsync": "N/A - 내레이션형",
+    "twist_size": "PASS - 17.2s 담요 두 장 → 17.8s Tofu가 Bean 등 위에서 잠, 화면 중앙 크게",
+    "screen_text": "PASS - LOAF MODE, SHOVE! 짧고 안전 영역 안",
+    "subtitle_spelling": "PASS",
+    "dup_14days": "PASS - 최근 14일 난로·담요 소재 없음",
+    "caption_rule": "PASS - 첫 줄 상황+결과(펀치라인), 저장 유도 줄 포함",
+    "cover": "PASS"
+  }
+}
