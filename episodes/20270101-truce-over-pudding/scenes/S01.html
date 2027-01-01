@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: hall-standoff
+// S01 | Hook — 점심 학교 식당(W3.place.hall), 식탁 끝에서 본 옆모습 대치: 왼쪽 Adam(모자 위 Mochi), 오른쪽 후드 쓴 Noct, 사이 식탁 가운데 마지막 푸딩(새 W3.prop.pudding). 1.2초부터 서로 노려봄. 2.8초 'VS'. 처음 2.6초 y 340 위 비움.
+const S = W3.stage({ lift: 190, bg: 0xD8D0E0, fogNear: 12, fogFar: 34, amb: 0.44, hemi: 0.3, sun: 0.45, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.hall(S.scene, {});
+const TX = -1.2, TZ = 0.5; // 식탁 1(x -1.2), 둘이 마주 앉는 자리 z 0.5
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(TX - 0.85, 0.12, TZ);
+const N = EP.noct(true); S.scene.add(N.group); N.group.position.set(TX + 0.85, 0.12, TZ);
+const TA = W3.prop.tray({}); TA.position.set(TX - 0.3, 0.84, TZ + 0.05); TA.rotation.y = Math.PI / 2; S.scene.add(TA);
+const TN = W3.prop.tray({}); TN.position.set(TX + 0.3, 0.84, TZ - 0.05); TN.rotation.y = -Math.PI / 2; S.scene.add(TN);
+const PD = W3.prop.pudding({ s: 1.8, spoon: true }); PD.group.position.set(TX, 0.84, TZ + 0.32); S.scene.add(PD.group);
+const SIT = { legL: -1.45, legR: -1.45 };
+window.seek = function (t) {
+  P.update(t, {});
+  A.setPose(Object.assign({ turn: Math.PI / 2 - 0.35, armL: -1.0, armR: -1.0, wand: false, bob: -0.02 }, SIT)); A.setExpression(t > 1.2 ? "angry" : "neutral"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  N.setPose(Object.assign({ turn: -Math.PI / 2 + 0.35, armL: -1.0, armR: -1.0, headTilt: 0.05, bob: -0.02 }, SIT)); N.setExpression(t > 1.2 ? "smug" : "neutral");
+  M.group.position.set(0, 0, 0); M.setExpression("surprised"); if (t > 1.2) EP.shiver(M, t, 0.5);
+  EP.text([{ x: 540, y: 560, text: "VS", size: 120, color: "#FFD166", op: W3.ss(2.8, 3.0, t) }]);
+  S.cam([TX, 1.8, 7.0 - 0.3 * W3.ss(0, 4.4, t)], [TX, 1.2, TZ]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>

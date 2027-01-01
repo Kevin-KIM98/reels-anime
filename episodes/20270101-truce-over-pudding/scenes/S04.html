@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../pipeline/scene.css"><style>
+  html,body{background:#0B1026}
+  #c,#vig,#dmg,#flash{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #vig{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,20,.55) 100%);pointer-events:none}
+  #flash{background:#EAF4FF;opacity:0}
+  .n{position:absolute;font-family:Pretendard,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:8px #0B1026;paint-order:stroke;transform:translate(-50%,-50%);white-space:nowrap}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="dmg"></div><div id="flash"></div>
+<script src="../../../vendor/three.min.js"></script>
+<script src="../../../vendor/three-bloom.js"></script>
+<script src="../../../characters/world3d.js"></script>
+<script src="../../../characters/base3d.js"></script>
+<script src="../../../characters/adam3d.js"></script>
+<script src="../../../characters/mochi3d.js"></script>
+<script src="../../../characters/noct3d.js"></script>
+<script src="../../../characters/cedric3d.js"></script>
+<script src="common.js"></script>
+<script>
+
+// BG: hall-reach
+// S04 | Reach — 식당, 식탁 위에서 비스듬히 내려다본 구도(푸딩이 가운데). 0.3~2.0초 Noct 가 한 손(armL)을 마지막 푸딩 쪽으로 천천히 뻗음, Adam 눈이 커짐(surprised). 1.4초 'slowly...'.
+const S = W3.stage({ lift: 120, bg: 0xD8D0E0, fogNear: 10, fogFar: 30, amb: 0.44, hemi: 0.3, sun: 0.45, bloom: [0.3, 0.45, 0.94] });
+const P = W3.place.hall(S.scene, {});
+const TX = -1.2, TZ = 0.5; // 식탁 1(x -1.2), 둘이 마주 앉는 자리 z 0.5
+const { A, M } = EP.adam(); S.scene.add(A.group); A.group.position.set(TX - 0.85, 0.12, TZ);
+const N = EP.noct(true); S.scene.add(N.group); N.group.position.set(TX + 0.85, 0.12, TZ);
+const TA = W3.prop.tray({}); TA.position.set(TX - 0.3, 0.84, TZ + 0.05); TA.rotation.y = Math.PI / 2; S.scene.add(TA);
+const TN = W3.prop.tray({}); TN.position.set(TX + 0.3, 0.84, TZ - 0.05); TN.rotation.y = -Math.PI / 2; S.scene.add(TN);
+const PD = W3.prop.pudding({ s: 1.8, spoon: true }); PD.group.position.set(TX, 0.84, TZ + 0.32); S.scene.add(PD.group);
+const SIT = { legL: -1.45, legR: -1.45 };
+window.seek = function (t) {
+  P.update(t, {});
+  const r = W3.ss(0.3, 2.0, t);
+  A.setPose(Object.assign({ turn: Math.PI / 2 - 0.35, armL: -1.0, armR: -1.0, wand: false, bob: -0.02 }, SIT)); A.setExpression(t > 0.9 ? "surprised" : "angry"); A.setMouth((window.CTX && window.CTX.mouth) || 0);
+  N.setPose(Object.assign({ turn: -Math.PI / 2 + 0.35, armL: -1.0 - 0.45 * r, armLout: -0.25 * r, armR: -1.0, lean: 0.12 * r, bob: -0.02 }, SIT)); N.setExpression("smug");
+  M.group.position.set(0, 0, 0); M.setExpression("surprised");
+  EP.text([{ x: 760, y: 560, text: "slowly...", size: 62, color: "#FFFFFF", op: W3.ss(1.4, 1.6, t) }]);
+  S.cam([TX + 0.1, 2.4, TZ + 4.8], [TX, 1.05, TZ + 0.1]);
+  S.render();
+};
+window.ready = Promise.resolve().then(function () { window.seek(0); return true; });
+</script></body></html>
