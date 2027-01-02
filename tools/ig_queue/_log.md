@@ -105,3 +105,4 @@ API 오류 400 1393070143897369: {"error":{"message":"(#100) Tried accessing non
 - 2026-12-30 21:18 · 20261228-mochi-wont-go-near-him · https://www.instagram.com/reel/DhkohxPhG2e/
 - 2026-12-31 12:44 · 20261231-fog-hide-and-seek · https://www.instagram.com/reel/DhmSgAthw8D/
 - 2027-01-01 21:20 · 20261230-red-eyes-under-the-hood · https://www.instagram.com/reel/DhpyY7ZBMyV/
+- 2027-01-02 12:41 · 20270102-the-heater-spot · https://www.instagram.com/reel/DhrbxF9Oj7W/
